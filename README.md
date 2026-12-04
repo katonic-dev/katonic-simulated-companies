@@ -31,24 +31,33 @@ To give a system to an agent, point an MCP client at its address, for example `h
 
 Every company starts the same way from its own folder, on Python 3.11 or newer. Each folder has a Dockerfile too.
 
+## Start all of them
+
+```
+pip install -r demo-bank/requirements.txt
+python start_all.py
+```
+
+This starts every company on its own port, on the date its tests use, with one key for all of them. The ports and the dates are in the table below and in `companies.json`. Set `SIMULATED_COMPANIES_KEY` to choose the key; left unset, a key is made and printed once. `python start_all.py demo-bank demo-health` starts those two. Ctrl+C stops them all.
+
 ## The companies
 
-| Company | It plays | Systems | Operations | Date its tests use |
-|---|---|---|---|---|
-| [Wrenmoor Airways and Marlow Reach Airport](demo-airline/README.md) | an airline and its home airport | 5 | 52 | `AIRLINE_TODAY=2026-11-30` |
-| [Meridian Trust Bank](demo-bank/README.md) | a bank | 19 | 148 | `BANK_TODAY=2026-11-24` |
-| [Tarnwell Group](demo-company/README.md) | a group company: finance, HR, procurement, sales, customer service and legal | 10 | 427 | `COMPANY_TODAY=2026-11-30` |
-| [Tarnwell Group IT](demo-company-it/README.md) | the IT department of the same group: service desk, identity, assets, operations and cloud | 5 | 190 | `COMPANY_TODAY=2026-11-30` |
-| [Varrowby Energy](demo-energy/README.md) | an oil, gas and energy company | 5 | 60 | `ENERGY_TODAY=2026-11-30` |
-| [Halverne Health](demo-health/README.md) | a hospital and clinic network | 5 | 118 | `HEALTH_TODAY=2026-11-30` |
-| [Thornmere Mutual Insurance](demo-insurer/README.md) | an insurer | 9 | 174 | `INSURER_TODAY=2026-11-26` |
-| [Tessmoor Components](demo-manufacturer/README.md) | a maker of pumps and valves | 5 | 82 | `PLANT_TODAY=2026-11-30` |
-| [Port Ilvane Municipality](demo-municipality/README.md) | a city authority | 11 | 122 | `MUNICIPALITY_TODAY=2026-11-30` |
-| [Larkstone Telecom](demo-operator/README.md) | a telecom operator | 14 | 215 | `OPERATOR_TODAY=2026-11-28` |
-| [Ilvane Ports and Logistics](demo-port/README.md) | a port and logistics operator | 4 | 122 | `PORT_TODAY=2026-11-30` |
-| [Rowanmere Group](demo-retailer/README.md) | a retailer and restaurant operator | 14 | 146 | `RETAILER_TODAY=2026-11-24` |
-| [Corrowdale University](demo-university/README.md) | a university | 5 | 52 | `UNI_TODAY=2026-11-30` |
-| [Quillmoor Utilities](demo-utility/README.md) | an electricity, water and gas utility | 5 | 93 | `UTILITY_TODAY=2026-11-30` |
+| Company | It plays | Systems | Operations | Date its tests use | Port with `start_all.py` |
+|---|---|---|---|---|---|
+| [Wrenmoor Airways and Marlow Reach Airport](demo-airline/README.md) | an airline and its home airport | 5 | 52 | `AIRLINE_TODAY=2026-11-30` | 8101 |
+| [Meridian Trust Bank](demo-bank/README.md) | a bank | 19 | 148 | `BANK_TODAY=2026-11-24` | 8102 |
+| [Tarnwell Group](demo-company/README.md) | a group company: finance, HR, procurement, sales, customer service and legal | 10 | 427 | `COMPANY_TODAY=2026-11-30` | 8103 |
+| [Tarnwell Group IT](demo-company-it/README.md) | the IT department of the same group: service desk, identity, assets, operations and cloud | 5 | 190 | `COMPANY_TODAY=2026-11-30` | 8104 |
+| [Varrowby Energy](demo-energy/README.md) | an oil, gas and energy company | 5 | 60 | `ENERGY_TODAY=2026-11-30` | 8105 |
+| [Halverne Health](demo-health/README.md) | a hospital and clinic network | 5 | 118 | `HEALTH_TODAY=2026-11-30` | 8106 |
+| [Thornmere Mutual Insurance](demo-insurer/README.md) | an insurer | 9 | 174 | `INSURER_TODAY=2026-11-26` | 8107 |
+| [Tessmoor Components](demo-manufacturer/README.md) | a maker of pumps and valves | 5 | 82 | `PLANT_TODAY=2026-11-30` | 8108 |
+| [Port Ilvane Municipality](demo-municipality/README.md) | a city authority | 11 | 122 | `MUNICIPALITY_TODAY=2026-11-30` | 8109 |
+| [Larkstone Telecom](demo-operator/README.md) | a telecom operator | 14 | 215 | `OPERATOR_TODAY=2026-11-28` | 8110 |
+| [Ilvane Ports and Logistics](demo-port/README.md) | a port and logistics operator | 4 | 122 | `PORT_TODAY=2026-11-30` | 8111 |
+| [Rowanmere Group](demo-retailer/README.md) | a retailer and restaurant operator | 14 | 146 | `RETAILER_TODAY=2026-11-24` | 8112 |
+| [Corrowdale University](demo-university/README.md) | a university | 5 | 52 | `UNI_TODAY=2026-11-30` | 8113 |
+| [Quillmoor Utilities](demo-utility/README.md) | an electricity, water and gas utility | 5 | 93 | `UTILITY_TODAY=2026-11-30` | 8114 |
 
 Each folder is one service. Its `README.md` lists the systems, the settings and the events. Its `SCENARIOS.md` lists the cases planted in the data, with their right answers. Start a company with the setting in the last column and it holds the data its tests prove those answers on.
 
