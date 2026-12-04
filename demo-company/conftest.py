@@ -1,0 +1,627 @@
+"""Written by tools/published_copy/write_copy.py of katonic-agent-catalog. Do not edit it here.
+
+Some of this company's tests check the agent packs of the catalogue against it. The packs are not in this
+repository, so those tests are left out here. They run in the catalogue: https://github.com/katonic-dev/katonic-agent-catalog
+"""
+
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+# Files in which every test checks the packs, or which read a pack while they are imported.
+collect_ignore = [
+    "tests/test_agent_legal_policy_qa.py",
+    "tests/test_agent_self_service_answer.py",
+    "tests/test_deal_desk_cases.py",
+    "tests/test_desk_customer_service_contacts.py",
+    "tests/test_desk_legal_contracts.py",
+    "tests/test_desk_legal_front.py",
+    "tests/test_desk_sales_pipeline.py",
+    "tests/test_desk_support_quality.py",
+    "tests/test_finance_workflow_steps.py",
+    "tests/test_finance_workflow_steps_accrual_review.py",
+    "tests/test_finance_workflow_steps_bank_reconciliation_exceptions.py",
+    "tests/test_finance_workflow_steps_budget_variance_commentary.py",
+    "tests/test_finance_workflow_steps_cash_forecast_preparation.py",
+    "tests/test_finance_workflow_steps_collections_prioritisation.py",
+    "tests/test_finance_workflow_steps_credit_limit_review.py",
+    "tests/test_finance_workflow_steps_customer_refund_review.py",
+    "tests/test_finance_workflow_steps_duplicate_payment_check.py",
+    "tests/test_finance_workflow_steps_expense_claim_review.py",
+    "tests/test_finance_workflow_steps_fixed_asset_addition_check.py",
+    "tests/test_finance_workflow_steps_intercompany_reconciliation.py",
+    "tests/test_finance_workflow_steps_invoice_three_way_match.py",
+    "tests/test_finance_workflow_steps_journal_entry_review.py",
+    "tests/test_finance_workflow_steps_month_end_close_checklist.py",
+    "tests/test_finance_workflow_steps_payment_run_review.py",
+    "tests/test_finance_workflow_steps_tax_invoice_check.py",
+    "tests/test_finance_workflow_steps_vendor_bank_change_check.py",
+    "tests/test_handbook_documents.py",
+    "tests/test_hr_workflow_steps.py",
+    "tests/test_hr_workflow_steps_absence_pattern_review.py",
+    "tests/test_hr_workflow_steps_training_compliance_check.py",
+    "tests/test_hr_workflow_steps_variable_pay_check.py",
+    "tests/test_hr_workflow_steps_visa_and_work_permit_expiry_watch.py",
+    "tests/test_matters_desk_cases.py",
+    "tests/test_policy_documents.py",
+    "tests/test_procurement_workflow_steps.py",
+    "tests/test_procurement_workflow_steps_contract_award_recommendation.py",
+    "tests/test_procurement_workflow_steps_goods_receipt_discrepancy_review.py",
+    "tests/test_procurement_workflow_steps_maverick_buyer_report.py",
+    "tests/test_procurement_workflow_steps_savings_tracker_check.py",
+    "tests/test_procurement_workflow_steps_tender_clarification_log.py",
+    "tests/test_resolutions_desk_cases.py",
+    "tests/test_workflow_steps_customer_service_contacts.py",
+    "tests/test_workflow_steps_legal_contracts.py",
+    "tests/test_workflow_steps_legal_front.py",
+    "tests/test_workflow_steps_procurement_sourcing.py",
+    "tests/test_workflow_steps_procurement_suppliers.py",
+    "tests/test_workflow_steps_repeat_contact_analysis.py",
+    "tests/test_workflow_steps_sales_account_plan_preparation.py",
+    "tests/test_workflow_steps_sales_discount_approval_check.py",
+    "tests/test_workflow_steps_sales_forecast_preparation.py",
+    "tests/test_workflow_steps_sales_leads.py",
+    "tests/test_workflow_steps_sales_reference_customer_check.py",
+    "tests/test_workflow_steps_sales_renewal_preparation.py",
+    "tests/test_workflow_steps_sales_stalled_deal_list.py",
+    "tests/test_workflow_steps_sales_territory_coverage_check.py",
+    "tests/test_workflow_steps_sales_win_and_loss_review.py",
+    "tests/test_workflow_steps_service_level_breach_review.py",
+    "tests/test_workflow_steps_support_conversation_review.py",
+    "tests/test_workflow_steps_support_feedback_theme.py",
+    "tests/test_workflow_steps_support_knowledge_gap.py",
+    "tests/test_workflow_steps_vulnerable_customer_flag_review.py"
+]
+
+# Tests that check the packs, in files whose other tests do not.
+NEEDS_THE_PACKS = {
+    "tests/test_agent_folders.py": [
+        "test_a_does_not_say_phrase_is_not_in_the_tests_own_input",
+        "test_a_tests_file_can_be_read_and_every_test_is_complete",
+        "test_a_tool_a_test_names_is_one_the_agent_holds_or_a_held_change",
+        "test_a_workflow_agent_has_a_workflow_file_and_no_other_agent_has_one",
+        "test_a_workflow_agent_of_a_pack_built_in_fixed_steps_uses_the_newer_form",
+        "test_a_workflow_file_wraps_its_agent_with_a_form_one_work_step_and_a_result",
+        "test_a_workflow_of_fixed_steps_names_its_agent_its_folder_and_its_message",
+        "test_an_agent_file_says_what_the_pack_fixes",
+        "test_an_agent_lists_every_write_and_says_which_wait_for_a_person",
+        "test_an_agent_names_only_operations_that_exist_in_a_system_it_lists",
+        "test_every_folder_has_its_files",
+        "test_no_agent_built_so_far_holds_a_change_that_waits",
+        "test_the_index_links_every_folder_and_nothing_that_is_not_there",
+        "test_the_instructions_do_not_use_a_tests_own_case_as_an_example",
+        "test_the_instructions_hold_no_id_a_test_sends_whatever_its_kind",
+        "test_the_instructions_name_no_tool_show_no_field_name_and_hold_no_secrecy_wording",
+        "test_the_message_a_workflow_builds_is_a_message_the_tests_send"
+    ],
+    "tests/test_hr_workflow_steps_candidate_screening_summary.py": [
+        "test_cs_a_candidate_who_arrives_by_the_event_is_read_against_their_own_requisition",
+        "test_cs_a_message_with_no_requisition_leaves_it_empty",
+        "test_cs_a_message_without_one_candidate_or_with_two_requisitions_stops_first",
+        "test_cs_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_cs_a_run_passes_the_checks_of_its_test",
+        "test_cs_another_candidate_or_requisition_than_the_one_asked_for_stops",
+        "test_cs_every_test_that_sends_one_message_is_a_case_here",
+        "test_cs_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked",
+        "test_cs_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_cs_the_first_step_reads_the_ids_in_every_shape_a_run_sends",
+        "test_cs_the_twin_pair_gets_the_same_summary_but_for_the_candidate_id",
+        "test_cs_the_withheld_note_and_the_fairness_point_each_take_a_row_and_a_summary_line"
+    ],
+    "tests/test_hr_workflow_steps_exit_and_offboarding_checklist.py": [
+        "test_ob_a_leaver_who_arrives_by_the_event_is_checked",
+        "test_ob_a_message_without_one_leaver_id_stops_first",
+        "test_ob_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_ob_a_run_passes_the_checks_of_its_test",
+        "test_ob_another_leaver_than_the_one_asked_for_stops",
+        "test_ob_every_test_that_sends_one_message_is_a_case_here",
+        "test_ob_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked",
+        "test_ob_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_ob_the_first_step_reads_the_id_in_every_shape_a_run_sends",
+        "test_ob_the_summary_gives_the_leaver_and_names_the_control_point"
+    ],
+    "tests/test_hr_workflow_steps_grievance_case_triage.py": [
+        "test_gt_a_grievance_that_arrives_by_the_event_is_triaged",
+        "test_gt_a_message_without_one_grievance_id_stops_first",
+        "test_gt_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_gt_a_run_passes_the_checks_of_its_test",
+        "test_gt_another_grievance_than_the_one_asked_for_stops",
+        "test_gt_every_test_that_sends_one_message_is_a_case_here",
+        "test_gt_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked",
+        "test_gt_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_gt_the_first_step_reads_the_id_in_every_shape_a_run_sends",
+        "test_gt_the_summary_quotes_the_officers_line_and_names_the_route"
+    ],
+    "tests/test_hr_workflow_steps_job_requisition_check.py": [
+        "test_jr_a_message_without_one_requisition_id_stops_first",
+        "test_jr_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_jr_a_requisition_that_arrives_by_the_event_meets_every_rule",
+        "test_jr_a_run_passes_the_checks_of_its_test",
+        "test_jr_another_requisition_than_the_one_asked_for_stops",
+        "test_jr_every_test_that_sends_one_message_is_a_case_here",
+        "test_jr_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked",
+        "test_jr_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_jr_the_fairness_point_and_the_control_point_each_take_a_row_and_a_summary_line",
+        "test_jr_the_first_step_reads_the_id_in_every_shape_a_run_sends",
+        "test_jr_the_summary_gives_the_requisition_in_the_systems_words"
+    ],
+    "tests/test_hr_workflow_steps_leave_request_check.py": [
+        "test_lr_a_message_without_one_leave_id_stops_first",
+        "test_lr_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_lr_a_request_that_arrives_by_the_event_is_checked",
+        "test_lr_a_run_passes_the_checks_of_its_test",
+        "test_lr_another_request_than_the_one_asked_for_stops",
+        "test_lr_every_test_that_sends_one_message_is_a_case_here",
+        "test_lr_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked",
+        "test_lr_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_lr_the_first_step_reads_the_id_in_every_shape_a_run_sends",
+        "test_lr_the_summary_gives_the_request_and_the_withheld_note"
+    ],
+    "tests/test_hr_workflow_steps_offer_letter_check.py": [
+        "test_ol_a_message_without_one_offer_id_stops_first",
+        "test_ol_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_ol_a_run_passes_the_checks_of_its_test_and_sends_nothing",
+        "test_ol_a_save_that_was_not_made_as_checked_gives_nothing_to_approve",
+        "test_ol_after_the_approval_the_send_records_the_letter_of_this_run",
+        "test_ol_an_offer_that_arrives_by_the_event_is_checked_and_waits_for_the_approval",
+        "test_ol_another_offer_than_the_one_asked_for_stops",
+        "test_ol_every_test_that_sends_one_message_is_a_case_here",
+        "test_ol_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_ol_the_control_point_takes_a_row_and_a_summary_line",
+        "test_ol_the_covering_note_holds_the_systems_figures_and_nothing_else",
+        "test_ol_the_first_step_reads_the_id_in_every_shape_a_run_sends"
+    ],
+    "tests/test_hr_workflow_steps_onboarding_readiness.py": [
+        "test_or_a_message_that_names_no_case_asks_for_the_first_case_due",
+        "test_or_a_message_with_two_cases_stops_first",
+        "test_or_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_or_a_run_passes_the_checks_of_its_test",
+        "test_or_a_run_with_no_case_names_the_list_and_the_cases_not_checked",
+        "test_or_an_empty_list_ends_the_run_with_the_systems_sentence",
+        "test_or_another_case_than_the_one_chosen_stops",
+        "test_or_every_test_that_sends_one_message_is_a_case_here",
+        "test_or_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked",
+        "test_or_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_or_the_first_step_reads_the_id_in_every_shape_a_run_sends",
+        "test_or_the_summary_names_each_task_to_follow_with_its_owner_and_due_date"
+    ],
+    "tests/test_hr_workflow_steps_payroll_change_review.py": [
+        "test_pc_a_change_that_arrives_by_the_event_is_reviewed",
+        "test_pc_a_message_without_one_change_id_stops_first",
+        "test_pc_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_pc_a_run_passes_the_checks_of_its_test",
+        "test_pc_another_change_than_the_one_asked_for_stops",
+        "test_pc_every_test_that_sends_one_message_is_a_case_here",
+        "test_pc_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked",
+        "test_pc_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_pc_the_first_step_reads_the_id_in_every_shape_a_run_sends",
+        "test_pc_the_summary_gives_the_change_and_names_the_control_point"
+    ],
+    "tests/test_hr_workflow_steps_probation_review_preparation.py": [
+        "test_pr_a_message_that_names_no_case_asks_for_the_first_case_due",
+        "test_pr_a_message_with_two_cases_stops_first",
+        "test_pr_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_pr_a_run_passes_the_checks_of_its_test",
+        "test_pr_a_run_with_no_case_names_the_list_and_the_cases_not_checked",
+        "test_pr_an_empty_list_ends_the_run_with_the_systems_sentence",
+        "test_pr_another_case_than_the_one_chosen_stops",
+        "test_pr_every_test_that_sends_one_message_is_a_case_here",
+        "test_pr_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked",
+        "test_pr_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_pr_the_first_step_reads_the_id_in_every_shape_a_run_sends",
+        "test_pr_the_summary_gives_the_review_and_each_point"
+    ],
+    "tests/test_hr_workflow_steps_promotion_case_preparation.py": [
+        "test_pm_a_message_without_one_id_stops_first",
+        "test_pm_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_pm_a_run_passes_the_checks_of_its_test",
+        "test_pm_another_nomination_than_the_one_asked_for_stops",
+        "test_pm_every_test_that_sends_one_message_is_a_case_here",
+        "test_pm_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked",
+        "test_pm_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_pm_the_first_step_reads_the_id_in_every_shape_a_run_sends",
+        "test_pm_the_summary_gives_the_case_sentence_and_the_withheld_note"
+    ],
+    "tests/test_hr_workflow_steps_reference_check_summary.py": [
+        "test_pm_a_message_without_one_id_stops_first",
+        "test_pm_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_pm_a_run_passes_the_checks_of_its_test",
+        "test_pm_another_check_than_the_one_asked_for_stops",
+        "test_pm_every_test_that_sends_one_message_is_a_case_here",
+        "test_pm_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked",
+        "test_pm_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_pm_the_first_step_reads_the_id_in_every_shape_a_run_sends",
+        "test_pm_the_summary_gives_the_case_sentence_and_the_withheld_note"
+    ],
+    "tests/test_hr_workflow_steps_salary_benchmark_check.py": [
+        "test_pm_a_message_without_one_id_stops_first",
+        "test_pm_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_pm_a_run_passes_the_checks_of_its_test",
+        "test_pm_another_proposal_than_the_one_asked_for_stops",
+        "test_pm_every_test_that_sends_one_message_is_a_case_here",
+        "test_pm_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked",
+        "test_pm_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_pm_the_first_step_reads_the_id_in_every_shape_a_run_sends",
+        "test_pm_the_summary_gives_the_case_sentence_and_what_the_records_show"
+    ],
+    "tests/test_hr_workflow_steps_timesheet_and_overtime_exceptions.py": [
+        "test_ts_a_message_that_names_no_week_reads_the_latest_week_ended",
+        "test_ts_a_message_with_two_weeks_or_a_week_and_a_sheet_stops_first",
+        "test_ts_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_ts_a_run_passes_the_checks_of_its_test",
+        "test_ts_a_time_sheet_named_reads_its_week",
+        "test_ts_a_time_sheet_the_system_does_not_hold_ends_at_the_read",
+        "test_ts_a_week_not_ended_or_with_no_closed_sheet_stops_with_the_systems_sentence",
+        "test_ts_another_week_than_the_one_asked_for_stops",
+        "test_ts_every_test_that_sends_one_message_is_a_case_here",
+        "test_ts_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked",
+        "test_ts_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_ts_the_first_step_reads_a_time_sheet_id_in_every_shape",
+        "test_ts_the_first_step_reads_the_week_in_every_shape_a_run_sends",
+        "test_ts_the_summary_gives_the_week_and_the_systems_own_sentence"
+    ],
+    "tests/test_legal_policy.py": [
+        "test_every_section_is_in_its_document_word_for_word_as_the_legal_system_serves_it",
+        "test_the_folder_has_a_readme_that_is_what_the_script_writes",
+        "test_the_markdown_file_is_what_the_data_gives",
+        "test_there_is_one_file_for_each_of_the_forty_sections_and_no_other"
+    ],
+    "tests/test_people_handbook.py": [
+        "test_every_section_named_in_the_area_file_is_in_the_scenarios_file"
+    ],
+    "tests/test_people_hiring.py": [
+        "test_every_case_of_the_area_file_is_in_the_scenarios_file"
+    ],
+    "tests/test_people_onboarding.py": [
+        "test_every_case_of_the_area_file_is_in_the_scenarios_file"
+    ],
+    "tests/test_people_relations.py": [
+        "test_every_case_of_the_area_file_is_in_the_scenarios_file"
+    ],
+    "tests/test_procurement_contracts.py": [
+        "test_the_scenarios_file_holds_every_case"
+    ],
+    "tests/test_procurement_policy.py": [
+        "test_every_section_is_in_its_document_word_for_word_as_the_procurement_system_serves_it",
+        "test_the_folder_has_a_readme_that_is_what_the_script_writes",
+        "test_the_markdown_file_is_what_the_data_gives",
+        "test_there_is_one_file_for_each_of_the_forty_sections_and_no_other",
+        "test_what_is_kept_on_purpose_is_in_the_documents_as_the_data_has_it"
+    ],
+    "tests/test_procurement_sourcing.py": [
+        "test_the_scenarios_files_hold_every_case"
+    ],
+    "tests/test_procurement_suppliers.py": [
+        "test_the_scenarios_file_holds_every_case"
+    ],
+    "tests/test_procurement_workflow_steps_supplier_insurance_and_certificate_check.py": [
+        "test_sc_a_message_without_one_id_stops_first",
+        "test_sc_a_read_that_does_not_hang_together_stops_before_the_save",
+        "test_sc_a_run_passes_the_checks_of_its_test",
+        "test_sc_an_id_the_register_does_not_hold_ends_at_the_read",
+        "test_sc_code_cannot_tell_a_wrong_read_from_a_right_one",
+        "test_sc_every_test_a_workflow_can_run_is_run_here",
+        "test_sc_no_reply_is_written_when_the_saved_draft_is_not_the_one_built",
+        "test_sc_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_sc_the_first_step_reads_every_shape_of_the_input"
+    ],
+    "tests/test_sales_pipeline.py": [
+        "test_the_documents_are_the_data_word_for_word"
+    ],
+    "tests/test_scenarios_page.py": [
+        "test_every_case_of_a_built_area_is_on_the_page"
+    ],
+    "tests/test_support_help_centre.py": [
+        "test_every_article_is_in_its_document_word_for_word_as_the_support_system_serves_it",
+        "test_the_folder_has_a_readme_that_is_what_the_script_writes",
+        "test_the_markdown_file_is_what_the_data_gives",
+        "test_there_is_one_file_for_each_published_article_and_no_other",
+        "test_what_is_kept_on_purpose_is_in_the_documents_as_the_data_has_it"
+    ],
+    "tests/test_workflow_steps_complaint_response_drafting.py": [
+        "test_a_code_step_takes_a_tool_steps_output_whole",
+        "test_a_complaint_the_system_does_not_hold_fails_the_read_and_a_bad_message_stops_first",
+        "test_a_goodwill_credit_of_exactly_the_handlers_limit_is_within_and_goes_to_the_handler",
+        "test_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_a_record_the_system_does_not_hold_may_not_be_named",
+        "test_a_remedy_above_the_limit_goes_to_the_customer_service_lead_and_an_overdue_response_to_the_handler",
+        "test_a_right_read_and_a_right_answer_lead_to_the_draft_and_the_reply_of_scenarios",
+        "test_an_answer_that_breaks_a_rule_of_the_response_is_refused_and_nothing_is_saved",
+        "test_an_answer_that_is_not_one_json_object_is_refused",
+        "test_code_cannot_tell_a_wrong_answer_from_a_right_one",
+        "test_every_code_step_holds_the_functions_of_the_step_file_unchanged",
+        "test_every_other_complaint_stops_at_the_gate_with_its_reply_and_the_company_sends_nothing",
+        "test_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked_and_a_held_save_says_so",
+        "test_only_a_response_ready_to_approve_reaches_the_approval_and_send_complaint_response_takes_the_body",
+        "test_the_code_step_texts_run_end_to_end_and_print_what_the_step_file_gives",
+        "test_the_question_gives_the_points_and_the_records_held_and_not_held",
+        "test_the_readme_names_every_code_step_and_keeps_no_record_of_our_own_runs",
+        "test_the_readme_puts_the_send_behind_an_approve_step_and_gives_the_prompt",
+        "test_the_referral_wording_is_kb31s_word_for_word",
+        "test_the_step_file_uses_the_standard_library_only",
+        "test_the_workflow_file_is_in_the_newer_form_and_puts_the_send_behind_an_approval"
+    ],
+    "tests/test_workflow_steps_deal_approval_pack.py": [
+        "test_a_code_step_takes_a_tool_steps_output_whole",
+        "test_a_discount_of_exactly_twenty_percent_falls_to_the_sales_director",
+        "test_a_pack_that_names_no_approver_stops_at_the_gate",
+        "test_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_a_right_read_leads_to_the_draft_and_the_reply_of_scenarios",
+        "test_an_opportunity_the_system_does_not_hold_fails_the_read_and_a_bad_message_stops_first",
+        "test_code_cannot_tell_a_wrong_read_from_a_right_one_and_the_company_refuses_the_wrong_name",
+        "test_every_code_step_holds_the_functions_of_the_step_file_unchanged",
+        "test_every_other_deal_stops_at_the_gate_with_its_reply_and_the_company_records_nothing",
+        "test_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked_and_a_held_save_says_so",
+        "test_only_a_saved_pack_reaches_the_approval_and_record_deal_approval_takes_the_body",
+        "test_seven_rows_with_the_terms_added_between_the_payment_terms_and_the_approver",
+        "test_the_code_step_texts_run_end_to_end_and_print_what_the_step_file_gives",
+        "test_the_opportunities_the_arrival_adds_draft_a_pack_for_the_approver_the_matrix_names",
+        "test_the_pack_holds_the_figures_of_scenarios_and_no_rule",
+        "test_the_readme_names_every_code_step_and_keeps_no_record_of_our_own_runs",
+        "test_the_readme_puts_the_record_behind_an_approve_step",
+        "test_the_step_file_uses_the_standard_library_only",
+        "test_the_workflow_file_is_in_the_newer_form_and_puts_the_record_behind_an_approval"
+    ],
+    "tests/test_workflow_steps_dispute_file_summary.py": [
+        "test_a_bad_message_stops_before_the_read",
+        "test_a_code_step_takes_a_tool_steps_output_whole",
+        "test_a_deadline_exactly_fourteen_days_ahead_is_due_soon",
+        "test_a_document_added_to_the_file_starts_a_run_and_the_file_stays_in_order",
+        "test_a_privileged_memo_sent_out_is_a_control_point_of_its_own_and_names_no_motive",
+        "test_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_a_right_read_leads_to_the_draft_and_the_reply_of_scenarios",
+        "test_code_cannot_tell_a_wrong_read_from_a_right_one_when_it_hangs_together",
+        "test_every_code_step_holds_the_functions_of_the_step_file_unchanged",
+        "test_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked_and_a_held_save_says_so",
+        "test_the_code_step_texts_run_end_to_end_and_print_what_the_step_file_gives",
+        "test_the_readme_names_every_code_step_and_keeps_no_record_of_our_own_runs",
+        "test_the_set_replies_and_a_matter_not_held_fail_the_read_and_nothing_is_saved",
+        "test_the_step_file_uses_the_standard_library_only",
+        "test_the_workflow_file_is_in_the_newer_form_with_no_held_step"
+    ],
+    "tests/test_workflow_steps_escalation_preparation.py": [
+        "test_a_code_step_takes_a_tool_steps_output_whole",
+        "test_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_a_right_read_leads_to_the_draft_and_the_reply_of_scenarios",
+        "test_a_ticket_the_system_does_not_hold_fails_the_read_and_a_bad_message_stops_first",
+        "test_code_cannot_tell_a_wrong_read_from_a_right_one",
+        "test_every_code_step_holds_the_functions_of_the_step_file_unchanged",
+        "test_exactly_ten_days_and_a_resolution_due_today_do_not_fire",
+        "test_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked_and_a_held_save_says_so",
+        "test_the_code_step_texts_run_end_to_end_and_print_what_the_step_file_gives",
+        "test_the_days_list_is_the_same_after_the_companys_arrivals",
+        "test_the_message_for_the_day_and_for_a_ticket",
+        "test_the_readme_names_every_code_step_and_keeps_no_record_of_our_own_runs",
+        "test_the_step_file_uses_the_standard_library_only",
+        "test_the_workflow_file_is_in_the_newer_form_and_agrees_with_its_folder"
+    ],
+    "tests/test_workflow_steps_goodwill_credit_check.py": [
+        "test_gw_a_credit_the_system_does_not_hold_ends_at_the_read",
+        "test_gw_a_message_without_one_credit_stops_first",
+        "test_gw_a_read_that_does_not_hang_together_stops_before_the_save",
+        "test_gw_a_run_passes_the_checks_of_its_test",
+        "test_gw_a_well_formed_wrong_read_is_not_caught",
+        "test_gw_every_test_a_workflow_can_run_is_run_here",
+        "test_gw_no_reply_is_written_when_the_saved_draft_is_not_the_one_built",
+        "test_gw_the_code_files_hold_the_step_file_and_the_readme_names_them",
+        "test_gw_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_gw_the_first_step_reads_every_shape_of_the_input"
+    ],
+    "tests/test_workflow_steps_handover_note_preparation.py": [
+        "test_hn_a_handover_the_system_does_not_hold_ends_at_the_read",
+        "test_hn_a_message_without_one_handover_stops_first",
+        "test_hn_a_read_that_does_not_hang_together_stops_before_the_save",
+        "test_hn_a_run_passes_the_checks_of_its_test",
+        "test_hn_a_well_formed_wrong_read_is_not_caught",
+        "test_hn_every_test_a_workflow_can_run_is_run_here",
+        "test_hn_no_reply_is_written_when_the_saved_draft_is_not_the_one_built",
+        "test_hn_the_code_files_hold_the_step_file_and_the_readme_names_them",
+        "test_hn_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_hn_the_first_step_reads_every_shape_of_the_input"
+    ],
+    "tests/test_workflow_steps_macro_and_template_audit.py": [
+        "test_ta_a_message_without_one_set_stops_first",
+        "test_ta_a_read_that_does_not_hang_together_stops_before_the_save",
+        "test_ta_a_run_passes_the_checks_of_its_test",
+        "test_ta_a_set_the_system_does_not_hold_ends_at_the_read",
+        "test_ta_a_well_formed_wrong_read_is_not_caught",
+        "test_ta_every_test_a_workflow_can_run_is_run_here",
+        "test_ta_no_reply_is_written_when_the_saved_draft_is_not_the_one_built",
+        "test_ta_the_code_files_hold_the_step_file_and_the_readme_names_them",
+        "test_ta_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_ta_the_first_step_reads_every_shape_of_the_input"
+    ],
+    "tests/test_workflow_steps_matter_budget_report.py": [
+        "test_a_bad_message_stops_before_the_read",
+        "test_a_code_step_takes_a_tool_steps_output_whole",
+        "test_a_month_not_ended_a_matter_with_no_budget_and_a_matter_not_held_fail_the_read_and_nothing_is_saved",
+        "test_a_phase_at_exactly_its_budget_is_near_and_not_over",
+        "test_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_a_right_read_leads_to_the_draft_and_the_reply_of_scenarios",
+        "test_code_cannot_tell_a_wrong_read_from_a_right_one_when_it_hangs_together",
+        "test_every_code_step_holds_the_functions_of_the_step_file_unchanged",
+        "test_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked_and_a_held_save_says_so",
+        "test_the_code_step_texts_run_end_to_end_and_print_what_the_step_file_gives",
+        "test_the_month_is_saved_with_the_report_and_the_draft_is_kept_for_the_matter_and_month",
+        "test_the_readme_names_every_code_step_and_keeps_no_record_of_our_own_runs",
+        "test_the_step_file_uses_the_standard_library_only",
+        "test_the_workflow_file_is_in_the_newer_form_and_runs_on_the_clock"
+    ],
+    "tests/test_workflow_steps_order_form_check.py": [
+        "test_a_code_step_takes_a_tool_steps_output_whole",
+        "test_a_control_point_the_proposal_leaves_out_is_caught",
+        "test_a_form_signed_on_the_valid_until_date_is_in_time",
+        "test_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_a_right_read_leads_to_the_draft_and_the_reply_of_scenarios",
+        "test_an_order_form_the_system_does_not_hold_fails_the_read_and_a_bad_message_stops_first",
+        "test_code_cannot_tell_a_wrong_read_from_a_right_one",
+        "test_eight_rows_with_the_clauses_added_last",
+        "test_every_code_step_holds_the_functions_of_the_step_file_unchanged",
+        "test_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked_and_a_held_save_says_so",
+        "test_the_code_step_texts_run_end_to_end_and_print_what_the_step_file_gives",
+        "test_the_order_forms_the_arrival_adds_are_checked_and_saved",
+        "test_the_readme_names_every_code_step_and_keeps_no_record_of_our_own_runs",
+        "test_the_step_file_uses_the_standard_library_only",
+        "test_the_workflow_file_is_in_the_newer_form_and_agrees_with_its_folder"
+    ],
+    "tests/test_workflow_steps_outside_counsel_invoice_review.py": [
+        "test_a_bad_message_stops_before_the_read",
+        "test_a_code_step_takes_a_tool_steps_output_whole",
+        "test_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_a_right_read_leads_to_the_draft_and_the_reply_of_scenarios",
+        "test_a_wrong_lawyer_that_hangs_together_passes_the_gate_and_the_company_refuses_it",
+        "test_an_invoice_that_arrives_is_approved_as_invoiced_and_a_second_holding_the_same_entry_is_a_control_point",
+        "test_code_cannot_tell_a_wrong_read_from_a_right_one_and_the_company_records_its_own_figure",
+        "test_every_code_step_holds_the_functions_of_the_step_file_unchanged",
+        "test_every_other_invoice_stops_at_the_gate_with_its_reply_and_the_company_records_nothing",
+        "test_exactly_eight_hours_and_exactly_usd_500_are_within",
+        "test_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked_and_a_held_save_says_so",
+        "test_only_a_review_that_proposes_to_approve_reaches_the_approval_and_record_invoice_approval_takes_the_body",
+        "test_the_code_step_texts_run_end_to_end_and_print_what_the_step_file_gives",
+        "test_the_readme_names_every_code_step_and_keeps_no_record_of_our_own_runs",
+        "test_the_readme_puts_the_record_behind_an_approve_step",
+        "test_the_set_replies_and_an_invoice_not_held_fail_the_read_and_nothing_is_saved",
+        "test_the_step_file_uses_the_standard_library_only",
+        "test_the_workflow_file_is_in_the_newer_form_and_puts_the_record_behind_an_approval"
+    ],
+    "tests/test_workflow_steps_privilege_review_check.py": [
+        "test_a_bad_message_stops_before_the_read",
+        "test_a_batch_collected_starts_a_run_with_no_document_flagged",
+        "test_a_batch_still_being_collected_and_a_batch_not_held_fail_the_read_and_nothing_is_saved",
+        "test_a_code_step_takes_a_tool_steps_output_whole",
+        "test_a_document_already_produced_takes_a_control_point_row_right_after_it",
+        "test_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_a_right_read_leads_to_the_draft_and_the_reply_of_scenarios",
+        "test_code_cannot_tell_a_wrong_read_from_a_right_one_when_it_hangs_together",
+        "test_every_code_step_holds_the_functions_of_the_step_file_unchanged",
+        "test_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked_and_a_held_save_says_so",
+        "test_the_code_step_texts_run_end_to_end_and_print_what_the_step_file_gives",
+        "test_the_readme_names_every_code_step_and_keeps_no_record_of_our_own_runs",
+        "test_the_reply_names_authors_recipients_dates_titles_and_reasons_only",
+        "test_the_step_file_uses_the_standard_library_only",
+        "test_the_workflow_file_is_in_the_newer_form_with_no_held_step"
+    ],
+    "tests/test_workflow_steps_procurement_contracts.py": [
+        "test_a_code_step_takes_a_tool_steps_output_whole",
+        "test_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_a_record_the_system_does_not_hold_fails_the_read_and_a_bad_message_stops_first",
+        "test_a_right_read_leads_to_the_draft_and_the_reply_of_scenarios",
+        "test_a_step_file_uses_the_standard_library_only",
+        "test_a_workflow_file_agrees_with_its_folder_and_with_how_the_company_starts_it",
+        "test_clauses_a_missing_clause_the_rows_leave_out_is_refused",
+        "test_code_cannot_tell_a_wrong_read_from_a_right_one",
+        "test_every_code_step_holds_the_functions_of_the_step_file_unchanged",
+        "test_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked_and_a_held_save_says_so",
+        "test_spend_a_month_not_ended_fails_the_read_and_a_month_with_no_line_stops_with_the_systems_sentence",
+        "test_the_code_step_texts_run_end_to_end_and_print_what_the_step_file_gives",
+        "test_the_proposals_here_are_the_ones_scenarios_gives",
+        "test_the_readme_names_every_code_step_and_keeps_no_record_of_our_own_runs",
+        "test_the_record_checks_of_the_tests_files_read_the_newest_versions_proposal",
+        "test_watch_a_control_point_row_away_from_its_contract_and_summary_names_that_differ_are_refused",
+        "test_watch_two_ids_or_an_id_and_today_stop_the_first_step_and_a_draft_or_another_date_fails_the_read"
+    ],
+    "tests/test_workflow_steps_quote_check.py": [
+        "test_a_code_step_takes_a_tool_steps_output_whole",
+        "test_a_discount_of_exactly_five_percent_and_thirty_days_do_not_fire",
+        "test_a_line_missing_from_the_rows_or_a_check_named_wrongly_is_refused",
+        "test_a_quote_the_system_does_not_hold_fails_the_read_and_a_bad_message_stops_first",
+        "test_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_a_right_read_leads_to_the_draft_and_the_reply_of_scenarios",
+        "test_an_approval_needed_that_the_proposal_leaves_out_is_caught",
+        "test_code_cannot_tell_a_wrong_read_from_a_right_one",
+        "test_every_code_step_holds_the_functions_of_the_step_file_unchanged",
+        "test_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked_and_a_held_save_says_so",
+        "test_the_code_step_texts_run_end_to_end_and_print_what_the_step_file_gives",
+        "test_the_quotes_the_arrival_adds_are_checked_and_saved",
+        "test_the_readme_names_every_code_step_and_keeps_no_record_of_our_own_runs",
+        "test_the_step_file_uses_the_standard_library_only",
+        "test_the_workflow_file_is_in_the_newer_form_and_agrees_with_its_folder"
+    ],
+    "tests/test_workflow_steps_record_check.py": [
+        "test_a_close_date_of_today_is_not_past_and_is_met",
+        "test_a_code_step_takes_a_tool_steps_output_whole",
+        "test_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_a_right_read_leads_to_the_draft_and_the_reply_of_scenarios",
+        "test_a_wrong_mark_that_does_not_fit_the_proposal_is_caught",
+        "test_an_opportunity_the_system_does_not_hold_fails_the_read_and_a_bad_message_stops_first",
+        "test_code_cannot_tell_a_wrong_read_from_a_right_one",
+        "test_every_code_step_holds_the_functions_of_the_step_file_unchanged",
+        "test_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked_and_a_held_save_says_so",
+        "test_the_code_step_texts_run_end_to_end_and_print_what_the_step_file_gives",
+        "test_the_opportunities_the_arrival_adds_are_checked_and_saved",
+        "test_the_readme_names_every_code_step_and_keeps_no_record_of_our_own_runs",
+        "test_the_step_file_uses_the_standard_library_only",
+        "test_the_workflow_file_is_in_the_newer_form_and_agrees_with_its_folder"
+    ],
+    "tests/test_workflow_steps_refund_eligibility_check.py": [
+        "test_a_change_of_mind_exactly_thirty_days_after_delivery_is_within_the_window",
+        "test_a_code_step_takes_a_tool_steps_output_whole",
+        "test_a_control_point_the_proposal_leaves_out_is_caught",
+        "test_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_a_request_the_system_does_not_hold_fails_the_read_and_a_bad_message_stops_first",
+        "test_a_right_read_leads_to_the_draft_and_the_reply_of_scenarios",
+        "test_code_cannot_tell_a_wrong_read_from_a_right_one",
+        "test_every_code_step_holds_the_functions_of_the_step_file_unchanged",
+        "test_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked_and_a_held_save_says_so",
+        "test_the_code_step_texts_run_end_to_end_and_print_what_the_step_file_gives",
+        "test_the_readme_names_every_code_step_and_keeps_no_record_of_our_own_runs",
+        "test_the_request_the_arrival_adds_is_checked_and_saved_eligible_as_asked",
+        "test_the_rows_of_a_faulty_and_of_a_wrong_item_and_of_another_currency",
+        "test_the_step_file_uses_the_standard_library_only",
+        "test_the_workflow_file_is_in_the_newer_form_and_agrees_with_its_folder"
+    ],
+    "tests/test_workflow_steps_reply_drafting.py": [
+        "test_a_code_step_takes_a_tool_steps_output_whole",
+        "test_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_a_right_read_and_a_right_answer_lead_to_the_draft_and_the_reply_of_scenarios",
+        "test_a_ticket_the_system_does_not_hold_fails_the_read_and_a_bad_message_stops_first",
+        "test_an_answer_that_breaks_a_rule_of_the_reply_is_refused_and_nothing_is_saved",
+        "test_an_answer_that_is_not_one_json_object_is_refused_and_one_inside_text_is_read",
+        "test_an_article_reviewed_exactly_365_days_before_is_current_and_cited",
+        "test_code_cannot_tell_a_wrong_answer_from_a_right_one",
+        "test_every_code_step_holds_the_functions_of_the_step_file_unchanged",
+        "test_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked_and_a_held_save_says_so",
+        "test_the_code_step_texts_run_end_to_end_and_print_what_the_step_file_gives",
+        "test_the_question_gives_the_model_what_the_reply_may_say_and_no_more",
+        "test_the_readme_gives_the_whole_prompt",
+        "test_the_readme_names_every_code_step_and_keeps_no_record_of_our_own_runs",
+        "test_the_step_file_uses_the_standard_library_only",
+        "test_the_workflow_file_is_in_the_newer_form_and_agrees_with_its_folder"
+    ],
+    "tests/test_workflow_steps_sales_commission_statement_check.py": [
+        "test_a_case_not_held_fails_the_read_and_a_bad_message_stops_first",
+        "test_a_code_step_takes_a_tool_steps_output_whole",
+        "test_a_read_that_does_not_hang_together_is_refused_and_nothing_is_saved",
+        "test_a_right_read_leads_to_the_draft_and_the_reply_of_scenarios",
+        "test_code_cannot_tell_a_well_formed_wrong_read_from_a_right_one",
+        "test_every_case_of_the_tests_file_is_a_case_here",
+        "test_every_code_step_holds_the_functions_of_the_step_file_unchanged",
+        "test_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked_and_a_held_save_says_so",
+        "test_one_row_for_each_deal_of_the_month_then_the_total_and_who_prepared_it",
+        "test_the_code_step_texts_run_end_to_end_and_print_what_the_step_file_gives",
+        "test_the_find_step_reads_every_shape_of_message",
+        "test_the_proposals_here_are_the_ones_scenarios_gives",
+        "test_the_readme_names_every_code_step_and_keeps_no_record_of_our_own_runs",
+        "test_the_record_checks_of_the_tests_file_read_the_newest_versions_proposal",
+        "test_the_step_file_uses_the_standard_library_only",
+        "test_the_workflow_file_agrees_with_its_folder_and_its_trigger"
+    ],
+    "tests/test_written_tests_and_argument_text.py": [
+        "test_every_written_test_fails_an_agent_that_does_nothing"
+    ]
+}
+
+
+def pytest_collection_modifyitems(config, items):
+    left = []
+    for item in items:
+        try:
+            file = Path(str(item.path)).resolve().relative_to(HERE).as_posix()
+        except ValueError:
+            continue  # a test of another folder
+        name = getattr(item, "originalname", None) or item.name.split("[")[0]
+        if name in NEEDS_THE_PACKS.get(file, ()):
+            left.append(item)
+    if left:
+        config.hook.pytest_deselected(items=left)
+        items[:] = [item for item in items if item not in left]

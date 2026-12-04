@@ -1,0 +1,210 @@
+# Port Ilvane Municipality (invented)
+
+Port Ilvane Municipality is invented, and so is every resident, business, premises, application, licence, inspection, request, grant, tender and record in this service. Nothing here describes a real authority, a real law or a real person.
+
+This is one small service that plays the systems of a city authority, so that AI agents have something realistic to read from and act on. Each system has its own OpenAPI document, its own docs page and its own MCP address, the way a real authority keeps separate systems. It is built on the same skeleton as [the invented utility](../demo-utility/README.md).
+
+Every JSON answer carries `"demo_data": true` at the top level, and every response carries the header `X-Demo-Data: invented`.
+
+Licence: Apache-2.0.
+
+The agents of [the government pack](https://github.com/katonic-dev/katonic-agent-catalog/blob/main/government/README.md) are built against these systems.
+
+## The systems
+
+| System | Path | What it holds | Operations |
+|---|---|---|---|
+| registry | `/registry` | The fixed city register: 25 premises with district, zone, heritage flag, adjoining premises and heritage consents; 23 businesses with owner, beneficial owners and history; 30 residents with the registry's vulnerability flag and its reason; six staff; money owed to the authority with the days past due worked out | 9 |
+| licensing | `/licensing` | Business licence applications with their documents and the licence rules LR-1 to LR-9; building permit applications with the drawings' figures, the zone limits and the building rules BR-1 to BR-9; inspection reports with their findings, the inspection standard IS-1 to IS-12 and the follow-up table FU-1 to FU-6; licences with their conditions, expiry and renewal, and the renewal rules RN-1 to RN-7 | 22 |
+| cases | `/cases` | Residents' service requests and complaints in Open311 words with the service definitions, the routing rules RR-1 to RR-9 and their service levels, the clock and due dates, the team's work records, replies sent (RPL-) and draft replies, residents' contact preferences, information requests with the records held and the exemptions EX-1 to EX-8 (group 3), and the service guide SG-1 to SG-40 | 23 |
+| benefits | `/benefits` | Hardship assistance applications with the household, income, savings and evidence, the eligibility rules EL-1 to EL-9 with their thresholds and caps, and the assistance already paid (PAY-) | 8 |
+| grants | `/grants` | The Port Ilvane Community and Environment Fund (PICEF) and its rounds GRD-81 to GRD-85, grant applications (GAP-) with their budgets and planned dates, the fund criteria GC-1 to GC-9, and the grant reports owed by earlier recipients (GRP-) | 9 |
+| procurement | `/procurement` | Tenders (TND-) with their lots and published award criteria, bids (BID-) with the evaluators' marks, the evaluation rules TE-1 to TE-8, the debarment list (DEB-), suppliers' tax clearance certificates and insurance, contracts with the authority (CON-) with their milestones, and the due diligence rules SD-1 to SD-7 | 14 |
+| council | `/council` | Agenda items (AGI-) with the council paper rules CP-1 to CP-7 and the committees with what each may decide, and public consultations (CST-) with their themes and responses (CSR-) | 11 |
+| parking | `/parking` | Penalty charge notices (PCN-), the appeals against them (PAP-), the grounds GR-1 to GR-6 and the time rule AP-1, with the restrictions, permits (PMT-), sign surveys, police reports and keepers the grounds are checked against | 8 |
+| housing | `/housing` | Applications to the social housing register (HRA-) with the eligibility and priority rules HR-1 to HR-6, the income limits, the savings cap and the bedroom standard | 6 |
+| finance | `/finance` | Budget bids of the budget round (BBD-) with their lines, the bid rules BB-1 to BB-6 and the pay scale | 6 |
+| records | `/records` | The retention schedule RS-1 to RS-5 and the file series the authority keeps (FSR-), each with its files (RCF-) | 6 |
+
+Each system serves, under its path: `openapi.json` (OpenAPI 3.0.3), `docs` (a page that loads nothing from the internet), and the MCP addresses `mcp` (streamable HTTP) and `sse`. Every operation is an MCP tool with the same name and description.
+
+Where a public standard has words for the records, the systems use them: Open311 GeoReport v2 for service requests, the Open Contracting Data Standard for tenders, bids, awards and contracts, and 360Giving for grants. The authority is not an implementation of any of them and claims no conformance. [SCENARIOS.md](SCENARIOS.md) gives every case the service holds and its right answer.
+
+## Things to know
+
+- The authority has a pinned date and no clock. Every date and time in the data is built from `MUNICIPALITY_TODAY`; the right answers are written for `2026-11-30`.
+- The system does the sums: areas, percentages, setbacks, fees, working days, deadlines, thresholds and weighted scores are returned as figures, each with a sentence where a rule turns on it.
+- A saved draft is not part of a record's read: the read gives only `drafts_on_file`, and a separate read lists the drafts. A draft changes nothing else. A change needs a named person and is refused with 409 when its precondition fails.
+- The register (premises, businesses, residents, staff, money owed) is fixed: every other system reads it and none changes it. A vulnerability flag on a resident is a record of the register, never a judgement.
+
+### Registry
+
+- The register is fixed and every other system reads it; no operation changes it. Every registry operation reads.
+- Money owed comes with its standing on the authority date (paid; unpaid, not past due; unpaid past due) and the days past its due date. A debt due on the authority date is not past its due date.
+- The vulnerability flag and its reason are records of the registry, never a judgement.
+- A later part adds records by adding to the list its kind's function returns in `seed_registry.py` (`premises_records`, `resident_records`, `business_records`, `interest_declaration_records`, ...).
+
+### Licensing: licence applications
+
+- `get_licence_application_check`, `get_building_permit_review`, `get_inspection_report_review` and `list_licences_for_renewal` (with `get_licence_renewal` for one licence) each give one whole case in one call; what the system worked out sits under `added_by_the_authority`.
+- A value exactly on a limit meets it: a document expiring on the day of the check is in date; a debt due on the day of the check is not past due; a revocation or inspection on the same date 24 or 12 months before counts; a building figure on the zone limit meets it; a reading on the limit meets the item; a grace period ending on the day of the check has not lapsed.
+- Working days (comment periods, re-inspections, grace periods) pass over Saturdays, Sundays and the holidays of Meridia; Charter Day, 16 Nov 2026, falls inside several counts.
+- Where two records disagree (a floor area, a height, a reading, a holder), each figure stands with the record that gives it and neither is chosen.
+- Every save is a draft for a named official with earlier versions kept: nothing grants, refuses or revokes a licence, issues a permit, serves a notice, books a visit, renews a licence or records a lapse.
+- Arrivals: `licence-application` (LAP-5151 onwards) and `building-permit-application` (BPA-5351 onwards), each from three rotating templates. A building permit arrival's comment period has ended on the day it arrives.
+
+### Cases: service requests
+
+- `get_request_triage` and `get_reply_case` each give one whole case in one call; what the system worked out sits under `added_by_the_authority`, beside the authority's own stage of the request. `get_service_request` gives the request as received.
+- The clock: a request at 17:00 exactly counts from the day of receipt; 17:01 and later, a Saturday, a Sunday or a holiday of Meridia move it to the next working day. Charter Day, 16 Nov 2026, falls inside the count of REQ-6122.
+- Two rules matching give "two rules match and the rules give no order"; none gives "no routing rule matches this request". RR-9 takes the place of RR-1.
+- Every save is a draft with earlier versions kept. The one change, `send_case_reply`, is held for the team leader: it needs `sent_by` and a saved draft (409 otherwise) and closes nothing.
+- A saved draft reply takes the next free id from RPL-6221; once sent it is a reply record under that id.
+- The service guide is served as records and written as documents in `government/library/service-guide/` from the same texts (`tools/make_service_guide_documents.py`, kept in step by `tests/test_service_guide_documents.py`).
+- Arrivals: `service-request` and `case-ready-for-reply`, each adding a request from REQ-6170 upward from three rotating templates.
+- The system is built in parts (`cases`, `cases_replies`, `cases_guide`), so group 3 can add its information requests as a part of its own; `seed_cases.day_counted_from` is the same clock as IR-1.
+
+### Cases: information requests
+
+- `get_information_request_review` gives one whole information request in one call; what the system worked out sits under `added_by_the_authority`. `get_information_request` gives the request as received.
+- The deadline uses the clock of the service requests: after 17:00, a weekend day or a holiday of Meridia moves the day the request counts as received; 17:00 exactly does not. Charter Day, 16 Nov 2026, falls inside the counts of FOI-6303 and FOI-6305.
+- On a limit: a request due on the day of the review has 0 days left and is not overdue; exactly 18 hours is within the cost limit; a publication date on the 84th day is within EX-5.
+- Not held is never a refusal: no exemption is applied, and the reply names another body where a search note names one.
+- The save is a draft; nothing releases or refuses a record.
+- Arrival: `information-request` (FOI-6370 onwards, records from DOC-6480, three rotating templates).
+
+### Benefits
+
+- `get_assistance_assessment` gives one whole case in one call; what the system worked out sits under `added_by_the_authority`. `get_assistance_application` gives the application as received.
+- On a limit: exactly 6 whole months is met; income equal to the threshold is met; savings of USD 3,000.00 exactly are not below the cap; a payment of the same kind on the same date 12 months before counts; income evidence dated the same day of the month three months before is in date.
+- A payment of another kind never counts for EL-4. A kind with no cap stands as rules silent under EL-5. EL-1 stands as disagree when the registry and the application's own date fall on either side of 6 months.
+- The amount applied for is kept apart from the amount awarded, which stays empty until the benefits officer decides. The save is a draft; nothing awards, refuses or pays.
+- The registry's residents of group 2 carry `in_city_since`, the date since which the registry holds them as living in the city. EL-1 reads it.
+- Arrival: `assistance-application` (HAA-7170 onwards, three rotating templates).
+
+### Grants
+
+- `get_grant_application_screening` gives one whole case in one call; what the system worked out sits under `added_by_the_authority`. `get_grant_application` gives the application as received.
+- On a limit: an amount equal to the cap meets GC-3; match funding exactly on the minimum meets GC-4 (the percentage to one decimal, from exact figures); a budget difference of USD 0.00 meets GC-5; a date on the window's first or last day is inside; a report received late is not overdue; a report or debt due on the day of the screening is not past due.
+- The amount applied for is kept apart from the amount awarded, which stays empty until the grants panel decides. The save is a draft; nothing awards a grant.
+- GC-9 never counts against the applicant: a declared staff member on the round's panel stands as `keep off the panel`, one not on it as `recorded`.
+- The clock run calls `list_grant_applications` with `closed_on` "working day before": it lists the submitted applications of the rounds that closed that day, never a withdrawn one.
+- No arrival: the screening starts on the clock.
+
+### Procurement
+
+- `get_tender_evaluation` gives one whole tender in one call; what the system worked out sits under `added_by_the_authority`, lot by lot. `get_tender` gives the tender and its bids as received.
+- Weighted scores are worked out from exact figures and given to two decimals, a half rounded up; equal totals share a rank. A late bid and a variant bid where the tender is silent are not scored, and their prices are not counted.
+- On a limit: a bid at the closing time exactly is on time; a valid-until date on the 90th day meets TE-2; a spread of exactly 3 is not flagged; a price exactly 20% below the mean or exactly 15% below the second lowest is not flagged; on a lot whose price the buyer fixed, TE-6 and TE-7 do not apply.
+- Where a bid's form of tender and pricing schedule differ, the evaluation gives a scenario for each record and names neither.
+- Every bid stays `pending`. The save is a draft; nothing awards, disqualifies or names a winner.
+- Arrivals: `evaluation-marks-in` (names a tender) and `before-award` (names a supplier and a tender) are the procurement system's calls. Each keeps the call as a record of its own (PCL-9401 upward) and adds no tender, bid or supplier.
+
+### Procurement: suppliers
+
+- `get_supplier_due_diligence` (with `tender_id`) gives one whole case in one call; what the system worked out sits under `added_by_the_authority`. The supplier and its owners are read from the registry, each owner with the personal identifier's scheme and id.
+- On a limit: an expired debarment entry is recorded and does not count; a certificate expiring on the day of the check is in date; cover equal to the tender's minimum meets SD-3; a debt due on the day is not past due; exactly 3 late milestones does not meet SD-6; the 36 months run from 30 Nov 2023, which is inside.
+- SD-7 matches the scheme and the id together. A match on name alone is listed apart with the sentence "same name, different identifier: not a match" and names no conflict.
+- The save is a draft kept per supplier and tender; nothing excludes or clears a supplier.
+
+### Council: agenda items and papers
+
+- `get_council_paper_check` gives one whole agenda item in one call; what the system worked out sits under `added_by_the_authority`. `get_agenda_item` gives the report author's file as kept.
+- On a limit: a key decision spends USD 500,000.00 or more; exactly 28 days on the forward plan is met; a paper is published at least 5 clear working days before the meeting, the day it is published and the day of the meeting not counted, with the holidays of Meridia passed over.
+- Setting a fee or charge, adopting the budget and adopting a plan of the policy framework are reserved to Full Council: CP-1 is not met when another committee is asked to take one.
+- An item with no meeting date stands as cannot tell under CP-7. The save is a draft; nothing publishes a paper.
+- `get_consultation_for_summary` gives a consultation with its themes, the responses that count (received on or before the closing day) and the late ones. The system never reads a response: which theme it raises is the reader's. A response received on the closing day counts.
+
+### Parking: notices and appeals
+
+- `get_appeal_review` gives one whole appeal in one call: the appeal with the statement as written, and under `added_by_the_authority` the notice, AP-1 and every ground GR-1 to GR-6 measured against the records. `get_parking_appeal` gives the appeal as received.
+- The system never reads the statement: it measures every ground whether or not the statement raises it. Which grounds a statement raises is the reader's judgement.
+- On a limit: an appeal received on the 28th day after the notice is in time.
+- A vehicle said to be stolen with no police report held stands as cannot tell under GR-4. The save is a draft; nothing cancels or upholds a notice.
+
+### Housing: register applications
+
+- `get_housing_application_check` gives one whole application in one call; what the system worked out sits under `added_by_the_authority`. `get_housing_application` gives the application as received.
+- HR-1 reads the registry's date since which the applicant has lived in the city. Where the registry holds none, HR-1 stands as cannot tell.
+- On a limit: exactly 24 whole months is met; income equal to the limit is met; savings of USD 16,000.00 exactly are not below the cap.
+- The priority band is the system's: A for homelessness with a notice to quit, B for overcrowding or a medical need with proof, C otherwise. The save is a draft; nothing accepts, refuses or places an applicant.
+
+### Finance: budget bids
+
+- `get_budget_bid_review` gives one whole bid in one call: each line measured by BB-2 (evidence) or BB-3 (the pay scale), and the rules BB-1, BB-4, BB-5 and BB-6. `get_budget_bid` gives the bid as submitted.
+- On a limit: a line of USD 10,000.00 exactly needs evidence; an uplift of 3% exactly is met; a bid submitted on the day the round closes is in time.
+- A staff line at a point the pay scale does not hold stands as cannot tell. The save is a draft; nothing approves, cuts or ranks a bid.
+
+### Records: retention
+
+- `get_retention_check` gives one whole series in one call: for each file the day it falls due and its standing on the day of the check. `get_file_series` gives the series as kept.
+- On a limit: a file falls due on the same date the given years after the day it was closed, and a file that falls due on the day of the check is due.
+- A file under a legal hold stands as on hold; a series with no class stands as cannot tell. The save is a draft; nothing destroys, transfers or reviews a record.
+
+## Quick start
+
+```
+pip install -r requirements.txt
+python -m uvicorn main:app --port 8080
+```
+
+The first start prints a key on the terminal, because `MUNICIPALITY_API_KEY` was not set. Use it:
+
+```
+curl -H "X-API-Key: <key>" http://localhost:8080/licensing/licence-applications/LAP-5101
+curl -H "Authorization: Bearer <key>" http://localhost:8080/registry/premises/PRM-1104
+```
+
+For play on your own laptop only, `MUNICIPALITY_AUTH=off` turns the key check off. The landing page then shows a warning.
+
+Tests: `pip install -r requirements-dev.txt` then `pytest`. One test file for each system proves the right answers of SCENARIOS.md against the service. `tests/test_scenarios_page.py` keeps SCENARIOS.md in step with the sections in `scenarios/` (write it again with `python tools/join_scenarios.py`) and checks that every case id of a built area file is on it. `tests/test_agent_folders.py` checks every agent folder in `../government/agents` against the service. This page is written by `python tools/make_readme.py` from the notes in `scenarios/`.
+
+## Sign-in
+
+Data operations, the MCP addresses and the admin routes need the key, as the header `X-API-Key: <key>` or as `Authorization: Bearer <key>`. Open without a key: `/`, `/health`, `/healthz`, the docs pages and the OpenAPI documents.
+
+## Environment variables
+
+| Variable | Meaning |
+|---|---|
+| `MUNICIPALITY_API_KEY` | The key. On a laptop, if it is not set, a random key is made at start and printed once on the terminal. On a cluster the service does not start without it. It is never shown on a page and never written by the logger. |
+| `MUNICIPALITY_AUTH` | `off` turns the key check off, on a laptop only: on a cluster the service refuses to start with it. `/health` says whether the key check is on. |
+| `MUNICIPALITY_TODAY` | The authority date, `YYYY-MM-DD`. Default is today. With the same date the data is identical on every start. The right answers in SCENARIOS.md are written for `2026-11-30`. |
+| `DATA_DIR` | A writable folder. State is written there as one JSON file. |
+| `KATONIC_DATASET_PATH` | If `DATA_DIR` is not set and this is, state goes to `<KATONIC_DATASET_PATH>/demo-municipality-state`. |
+| `MUNICIPALITY_WEBHOOKS` | A JSON list of subscriptions, each `{"event_kind": "...", "url": "...", "header_name": "...", "secret_value": "..."}`. |
+| `MUNICIPALITY_WEBHOOK_HOSTS` | Host names the service may send events to, separated by commas. If set, it sends to no other host. If not set, on a cluster it sends only to a public `https` address; on a laptop it sends anywhere. A redirect is never followed. |
+| `MUNICIPALITY_PUBLIC_SCHEME` | `https` or `http`. Forces the scheme in every address the service prints. |
+
+With none of `DATA_DIR` and `KATONIC_DATASET_PATH`, the service writes no file at all. State lives in memory.
+
+## Events
+
+These routes need the key.
+
+- `POST /admin/reset` puts the data back to the start; `POST /admin/reset/<system>` puts back only what that one system has changed.
+- `GET /admin/state` gives counts, and under `changed_by` which system has changed what.
+- `GET`, `POST` and `DELETE /admin/subscriptions` manage subscriptions: an event kind (one of those below, or `*`), a URL, a header name and a secret value.
+- `POST /admin/simulate/assistance-application` makes one new item arrive in the benefits system and tells every subscriber: `{"message": "...", "event_type": "assistance-application", "item_id": "...", "system": "benefits", "demo_data": true}`.
+- `POST /admin/simulate/before-award` makes one new item arrive in the procurement system and tells every subscriber: `{"message": "...", "event_type": "before-award", "item_id": "...", "system": "procurement", "demo_data": true}`.
+- `POST /admin/simulate/building-permit-application` makes one new item arrive in the licensing system and tells every subscriber: `{"message": "...", "event_type": "building-permit-application", "item_id": "...", "system": "licensing", "demo_data": true}`.
+- `POST /admin/simulate/case-ready-for-reply` makes one new item arrive in the cases system and tells every subscriber: `{"message": "...", "event_type": "case-ready-for-reply", "item_id": "...", "system": "cases", "demo_data": true}`.
+- `POST /admin/simulate/evaluation-marks-in` makes one new item arrive in the procurement system and tells every subscriber: `{"message": "...", "event_type": "evaluation-marks-in", "item_id": "...", "system": "procurement", "demo_data": true}`.
+- `POST /admin/simulate/information-request` makes one new item arrive in the cases system and tells every subscriber: `{"message": "...", "event_type": "information-request", "item_id": "...", "system": "cases", "demo_data": true}`.
+- `POST /admin/simulate/licence-application` makes one new item arrive in the licensing system and tells every subscriber: `{"message": "...", "event_type": "licence-application", "item_id": "...", "system": "licensing", "demo_data": true}`.
+- `POST /admin/simulate/service-request` makes one new item arrive in the cases system and tells every subscriber: `{"message": "...", "event_type": "service-request", "item_id": "...", "system": "cases", "demo_data": true}`.
+- `GET /admin/events` shows what was sent and the outcome.
+
+## Marking a run
+
+- Every operation says what it does to the data. In each system's OpenAPI document an operation carries `x-effect`: `read`, `draft` or `change`. A `GET` reads. Any other operation says which it is in the last words of its summary: `(reads only)`, `(draft)` or `(change)`. The MCP tool list says the same in the protocol's hints: `readOnlyHint` is true for a read, a draft has `destructiveHint` false because it only adds a draft, and a change has `destructiveHint` true. So a client can hold a change for a person, and a tester can tell a run that only drafted from a run that changed a record.
+- `GET /admin/changes` lists every record that differs from the starting data: for each record set, the records added, removed and changed, and for a changed record the fields that differ. `?values=true` adds what each field held and holds. Read it after a run to mark the run by the records and not by the reply, and to see that nothing else changed.
+
+- An address can list fewer tools. Add `?effects=` with one or more of `read`, `draft` and `change` to a system's OpenAPI document or MCP address: `/<system>/openapi.json?effects=read,draft` and `/<system>/mcp?effects=read,draft` list only the operations that read or save a draft. Give a drafting agent that address and it has no change tool to call. Through MCP, a call to a tool the address does not list is refused. The key still opens every operation through the API, so this narrows what an agent is shown, not what the key allows.
+- `GET /admin/calls` lists every operation called since the start or the last full reset, through the API or through MCP: the system, the operation, its effect, the door, the answer's status and what came of it (`answered`, `applied`, `not applied` or `refused`). A call the MCP door refused before the operation ran is listed with the reason. `?system=<system>` lists one system. So "was this tool called" is answered by the company, not by the agent's own log. The newest 5,000 calls are kept.
+- `POST /admin/mark` sets a point to compare from. After it, `GET /admin/changes?since=mark` lists only what changed since the mark, and `GET /admin/calls?since=mark` only the calls made since. Set the mark after your own set-up, such as an arrival, so the changes show only what the agent did. A full reset clears the mark.
+- An argument an operation does not have is refused, on both doors, and nothing is read, saved or changed: a query argument or a body field through the API (status 422), an argument through MCP. The answer names the argument the guess most likely meant and lists the arguments the operation takes. Dropped, a guessed name did harm without a word: an optional date sent under another name saved a draft with no date. An empty `arguments` object, which some platforms wrap around every call, is let through.
+
+## Connecting it to a platform
+
+The steps are the same as for the invented bank: [install guide](../demo-bank/docs/install-on-katonic.md), with the main file `demo-municipality/main.py` and the settings `MUNICIPALITY_API_KEY` and `MUNICIPALITY_TODAY`. [The build guide](https://github.com/katonic-dev/katonic-agent-catalog/blob/main/government/BUILD-ON-A-CLUSTER.md) says how the agents are then built and tested.

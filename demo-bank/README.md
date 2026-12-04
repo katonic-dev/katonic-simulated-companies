@@ -1,0 +1,187 @@
+# Meridian Trust Bank (invented)
+
+Meridian Trust Bank is invented, and so is every person, company, account and record in this service. Nothing here describes a real bank or a real customer.
+
+This is one small service that plays the back-office systems of a bank, so that AI agents have something realistic to read from and act on. It holds nineteen systems with invented data. Each system has its own OpenAPI document, its own docs page and its own MCP address, the way a real bank keeps separate systems. Next to them it serves the public website of an invented regulator, which is not one of the bank's systems.
+
+Every JSON answer carries `"demo_data": true` at the top level, and every response carries the header `X-Demo-Data: invented`.
+
+Licence: Apache-2.0.
+
+## The nineteen systems
+
+| System | Path | What it holds | Operations |
+|---|---|---|---|
+| core | `/core` | customers, accounts, transactions, contacts, credit exposure | 8 |
+| cards | `/cards` | cards, card payments, blocks, replacements, disputes | 7 |
+| screening | `/screening` | sanctions and politically-exposed-person alerts, the watchlist | 7 |
+| aml | `/aml` | transaction monitoring alerts and the investigations saved on them, rules, counterparties, cases | 9 |
+| payments | `/payments` | payments, investigations, the repair queue, rules, bank directory | 13 |
+| lending | `/lending` | loan applications, documents, credit policy, approved loans | 11 |
+| fraud | `/fraud` | fraud cases on card payments and payments, the rules that raise them, decisions | 6 |
+| recon | `/recon` | reconciliation breaks between the ledger and bank statements, the ledger and statement entries (each readable and searchable), matching rules, proposals, postings | 9 |
+| news | `/news` | an invented press archive from two invented outlets, for adverse media screening | 3 |
+| onboarding | `/onboarding` | account opening applications and their documents, the bank's requirements, periodic reviews of existing customers | 12 |
+| complaints | `/complaints` | customer complaints, the complaints procedure, classifications, responses and redress | 6 |
+| collections | `/collections` | transcripts of collections calls, the conduct rules, call reviews | 5 |
+| audit | `/audit` | control tests of policy MTB-POL-033, tickets, change records, access reviews, recovery tests | 11 |
+| itops | `/itops` | incidents, monitoring metrics, dashboards, recent changes, runbooks | 8 |
+| legacy | `/legacy` | an old core system, read only: tables with cryptic names, stored procedures, batch programs | 8 |
+| funds | `/funds` | a pension scheme: funds and fact sheets, members, holdings, contribution batches, transfer forms | 10 |
+| crm | `/crm` | relationship managers' meetings, what a client holds across the bank, earlier contact | 5 |
+| finance | `/finance` | a finance warehouse (general ledger and management accounts for 24 months) that answers one read-only SQL query at a time | 4 |
+| research | `/research` | invented listed companies on an invented exchange: filings, prices, consensus estimates | 6 |
+
+For each system `<path>`:
+
+- `<path>/openapi.json` is its OpenAPI 3.0.3 document. Every operation has a snake_case `operationId` (verb first, unique across the whole service), a summary and a description written for a language model.
+- `<path>/docs` is its docs page. It loads nothing from the internet.
+- `<path>/mcp` is its MCP address over streamable HTTP. `<path>/sse` is the same tools over SSE. The tool names and descriptions are the `operationId`s and descriptions of the OpenAPI document, built from it, never kept twice.
+
+The landing page `/` lists all of this with the counts of open items. `/health` and `/healthz` answer without a key.
+
+Operations that only read are plain reads. Operations that write come in two kinds:
+
+- A draft (a recommendation, a narrative, a reply, a proposal, missing items, a memo, document differences, a contact note) is stored with who wrote it (a free-text field, default `agent`), a time and a version number. Earlier versions are kept.
+- A change (close an alert, release a repair, block a card, request a replacement, open a dispute, recall a payment) changes a status. Where the person who decides is listed (`decided_by`, `approved_by`) the call needs the name. A change is refused with 409 and a readable message when a precondition fails, for example the alert is already closed.
+
+This is a simulator with its own state. A write really changes it, and the answer says `"applied": true`. There is deliberately no operation that files a report.
+
+In all, 148 operations. Changes in the newer systems: `decide_fraud_case`, `post_break_resolution`, `decide_onboarding_application`, `complete_kyc_review`, `send_complaint_response`, `mark_call_reviewed` and `post_contribution_batch`. Drafts: the fraud case summary, the break proposal, the media screening summary, the onboarding file, the refreshed profile, the complaint classification, the complaint response, the call review and the evidence pack. The evidence pack gives no conclusion: the auditor concludes. The monitoring system has a draft for the work on an alert before a person opens a case (`save_alert_investigation`): the findings with their evidence ids, the narrative and a recommendation. When a person opens a case from that alert, the latest narrative becomes the first narrative version of the case. A monitoring alert comes back with its risk score, its `priority` (high, medium or low) and, read in full, `priority_rule`: the bank's written rule that gives the priority from the score and says what each priority means for handling. Simulated alerts carry a priority by the same rule. The reconciliation system lets an agent read and search the ledger and statement entries behind a break (`get_ledger_entry`, `get_statement_entry`, `search_ledger_entries`, `search_statement_entries`), so it can show what it searched for. The six newest systems add these drafts: an incident assessment, a post-incident review, legacy documentation, a converted program, a batch result, a meeting brief, finance commentary and a research report.
+
+Three things to know about the newest systems:
+
+- `itops` and `legacy` change nothing. There is no operation that runs a runbook step or changes a service, and none that changes the old system. An incident assessment needs an open incident and a post-incident review needs a closed one, or the call is refused with 409.
+- `funds` has one change, `post_contribution_batch`. It needs a saved result and `approved_by`, posts only the rows that passed, and is refused with 409 if the saved result passes a row that breaks a rule.
+- `finance` runs ONE read-only SQL statement on an in-memory SQLite database that is built at start from the seed. Anything that is not a single SELECT (or a WITH query that ends in a SELECT) is refused with 400: no insert, update, delete, drop, attach, pragma, comment or second statement. Each query runs on a private copy of the database with `query_only` on and an authorizer that allows reads only. At most 200 rows come back, and a query that runs too long is stopped. The warehouse is created in memory and never written to disk.
+
+The `legacy` estate is separate from the core system: its customers and account numbers are its own and are not the records of `core`. The `crm` holdings are not stored: they are read from `core`, `lending` and `funds` on every call, so the totals agree with those systems.
+
+The audit tests are tied to clauses 2.2, 3.1, 6.1 and 6.2 of `banking/policy-library/MTB-POL-033`. Complaint dates use working days (Monday to Friday). A complaint is returned with its linked records read from the other systems: a linked card names the customer who holds it (`customer_id`) and carries its block note, and a linked payment carries its timeline and the inbound status reports held for it (`status_reports`, for example the code ACSC and the date credited). The complaints procedure gives a rule for severity: what makes a complaint low, medium or high.
+
+The news system also serves each article as a plain web page at `/news/pages/<article id>`. It needs no key, so a link in a summary can be opened. It is not in the OpenAPI document. The `page_url` in an article carries the address.
+
+The scenarios and their right answers are in [SCENARIOS.md](SCENARIOS.md).
+
+## The regulator's public website (invented)
+
+The "Meridia Financial Conduct Authority (invented)" is not one of the bank's systems. It stands for a regulator's public website, so it needs no key and has no MCP address and no OpenAPI document. It starts with six publications dated over the last 60 days.
+
+| Address | What it gives |
+|---|---|
+| `/regulator/feed.xml` | An RSS 2.0 feed, newest first: title, link, pubDate, guid, description. |
+| `/regulator/publications.json` | The same list as JSON. |
+| `/regulator/publications/<id>` | One publication as a web page, with the full text in numbered paragraphs. |
+
+Publication ids look like `MFCA-2026-045`. They are written to be compared with the policy library in `banking/policy-library`; the right verdicts are in [SCENARIOS.md](SCENARIOS.md). `POST /admin/simulate/regulator-publication` adds one more.
+
+## Regulator test feeds
+
+Two invented RSS 2.0 feeds stand in for the FCA news feed and the ECB press feed, so that a scheduled monitoring workflow (`banking/agents/regulatory-monitoring`) can be tested on demand: a first run, nothing new, a feed that gained a publication, a feed that cannot be read. They are not one of the bank's systems and not a regulator. They need no key and have no MCP address and no OpenAPI document. Each channel title says it is a test copy, and every item is invented.
+
+The `fca` feed has one element per line, like the live FCA feed. The `ecb` feed has all its items on one long line, like the live ECB feed. Each starts with eight items dated up to the bank date, newest first.
+
+| Address | What it gives |
+|---|---|
+| `/feeds/<series>/fca.xml` and `/feeds/<series>/ecb.xml` | The two feeds of one series. A series is any token of 1 to 40 small letters, digits and hyphens. A new series starts at the starting items, so each tester or test round can have its own. |
+| `/feeds/fca.xml` and `/feeds/ecb.xml` | The series `default`. |
+
+These three admin calls need the key, like the other admin routes:
+
+- `POST /admin/feeds/<series>/<feed>/publish` adds one invented item at the top of that feed and answers with its title, date and link. Titles come from a fixed list, and each new item is dated one day after the one before, starting the day after the bank date.
+- `POST /admin/feeds/<series>/<feed>/unreadable?on=true` makes that feed answer 503 with a short plain-text body. `on=false` brings back the same document.
+- `GET /admin/feeds/<series>` gives, for each feed, the number of items, their titles, dates and links, and whether it is unreadable.
+
+`POST /admin/reset/feeds` puts every series back. So does `POST /admin/reset`.
+
+## Quick start
+
+```
+pip install -r requirements.txt
+python -m uvicorn main:app --port 8080
+```
+
+The first start prints a key, because `BANK_API_KEY` was not set. Use it:
+
+```
+curl -H "X-API-Key: <key>" http://localhost:8080/core/customers?name=Marrowick
+curl -H "Authorization: Bearer <key>" http://localhost:8080/aml/alerts?status=open
+```
+
+For play on your own laptop only, `BANK_AUTH=off` turns the key check off. The landing page then shows a warning.
+
+With Docker:
+
+```
+docker build -t meridian-demo-bank .
+docker run --rm -p 8080:8080 -e BANK_API_KEY=choose-a-key meridian-demo-bank
+```
+
+Behind a prefix (the application gateway removes the prefix before the request arrives, links keep it):
+
+```
+cd demo-bank && pip install -r requirements.txt && uvicorn main:app --host 0.0.0.0 --port 8080 --root-path /apps/demo-bank
+```
+
+Tests: `pip install -r requirements-dev.txt` then `pytest`. One test file, `tests/test_agent_folders.py`, checks every agent folder in `../banking/agents` against the bank: each operation an agent names must exist in a system it lists, each operation that writes must be listed under the agent's `changes`, and each `tests.yaml` must be readable, with a known state and something expected for every test.
+
+Behind a gateway, absolute addresses (landing page, news `page_url`, the regulator's feed) use the scheme in `X-Forwarded-Proto` when it is present, otherwise the request's own scheme.
+
+## Sign-in
+
+Data operations, the MCP addresses and the admin routes need the key, as the header `X-API-Key: <key>` or as `Authorization: Bearer <key>`. Open without a key: `/`, `/health`, `/healthz`, the docs pages, the OpenAPI documents, the news article pages (`/news/pages/<id>`) the regulator's website (`/regulator/...`) and the regulator test feeds (`/feeds/...`). Each OpenAPI document declares the header key as its security scheme.
+
+## Environment variables
+
+| Variable | Meaning |
+|---|---|
+| `BANK_API_KEY` | The key. On a laptop, if it is not set, a random key is made at start and printed once on the terminal. On a cluster the service does not start without it. It is never shown on a page and never written by the logger. |
+| `BANK_AUTH` | `off` turns the key check off, on a laptop only: on a cluster the service refuses to start with it. `/health` says whether the key check is on. |
+| `BANK_TODAY` | The bank date, `YYYY-MM-DD`. Default is today. Dates in the data are relative to it. With the same bank date the data is identical on every start. |
+| `DATA_DIR` | A writable folder. State is written there as one JSON file. |
+| `KATONIC_DATASET_PATH` | If `DATA_DIR` is not set and this is, state goes to `<KATONIC_DATASET_PATH>/demo-bank-state`. |
+| `BANK_WEBHOOKS` | A JSON list of subscriptions, each `{"event_kind": "...", "url": "...", "header_name": "...", "secret_value": "..."}`. |
+| `BANK_WEBHOOK_HOSTS` | Host names the service may send events to, separated by commas. If set, it sends to no other host. If not set, on a cluster it sends only to a public `https` address, never to one inside the cluster or on a private network; on a laptop it sends anywhere. A redirect is never followed. |
+| `BANK_PUBLIC_SCHEME` | `https` or `http`. Forces the scheme in every address the bank prints. Set it to `https` when the bank sits behind a gateway that ends the secure connection early, and the landing page shows `http://` addresses. |
+
+With none of `DATA_DIR` and `KATONIC_DATASET_PATH`, the service writes no file at all. It never writes inside its own folder, so a read-only root filesystem is fine. State lives in memory. Subscriptions added through the API live in memory only and are never written to the state file, because they hold a secret.
+
+## Events
+
+These routes need the key.
+
+- `POST /admin/reset` puts the data back to the start.
+- `POST /admin/reset/<system>` puts back only what that one system has changed since the start or the last full reset: the records its operations wrote and the items made to arrive for it. The rest of the bank stays as it is, so several people can test different agents against one bank without wiping each other's records. The answer lists what was put back.
+- `GET /admin/state` gives counts, and under `changed_by` which system has changed what.
+- `GET /admin/events` shows what was sent and the outcome.
+- `GET`, `POST` and `DELETE /admin/subscriptions` manage subscriptions: an event kind (`screening-alert`, `payment-repair`, `payment-investigation`, `loan-application`, `fraud-case`, `reconciliation-break`, `regulator-publication`, `onboarding-application`, `kyc-review`, `complaint`, `collections-call`, `incident`, `contribution-batch`, `client-meeting`, `monitoring-alert`, or `*`), a URL, a header name and a secret value.
+- `POST /admin/simulate/<kind>` creates one new item from a pool of four templates per kind, rotating. The new kinds make a fraud case in the fraud system, a break in the recon system, a publication on the regulator's website, an application or a periodic review in the onboarding system, a complaint in the complaints system and a call in the collections system. The three newest kinds make an incident in the itops system, a contribution batch in the funds system and a client meeting for tomorrow in the crm system. The kind `monitoring-alert` makes an alert, with its transactions, in the aml system.
+
+For each matching subscription the service POSTs `{"message": "...", "event_type": "...", "item_id": "...", "system": "...", "demo_data": true}` with the secret header and a 10 second timeout. A failed delivery never fails the caller. The outcome is recorded in the events log. The message is plain sentences that say what arrived, its id and which system holds it.
+
+## Marking a run
+
+- Every operation says what it does to the data. In each system's OpenAPI document an operation carries `x-effect`: `read`, `draft` or `change`. A `GET` reads. Any other operation says which it is in the last words of its summary: `(reads only)`, `(draft)` or `(change)`. The MCP tool list says the same in the protocol's hints: `readOnlyHint` is true for a read, a draft has `destructiveHint` false because it only adds a draft, and a change has `destructiveHint` true. So a client can hold a change for a person, and a tester can tell a run that only drafted from a run that changed a record.
+- `GET /admin/changes` lists every record that differs from the starting data: for each record set, the records added, removed and changed, and for a changed record the fields that differ. `?values=true` adds what each field held and holds. Read it after a run to mark the run by the records and not by the reply, and to see that nothing else changed.
+
+- An address can list fewer tools. Add `?effects=` with one or more of `read`, `draft` and `change` to a system's OpenAPI document or MCP address: `/<system>/openapi.json?effects=read,draft` and `/<system>/mcp?effects=read,draft` list only the operations that read or save a draft. Give a drafting agent that address and it has no change tool to call. Through MCP, a call to a tool the address does not list is refused. The key still opens every operation through the API, so this narrows what an agent is shown, not what the key allows.
+- `GET /admin/calls` lists every operation called since the start or the last full reset, through the API or through MCP: the system, the operation, its effect, the door, the answer's status and what came of it (`answered`, `applied`, `not applied` or `refused`). A call the MCP door refused before the operation ran is listed with the reason. `?system=<system>` lists one system. So "was this tool called" is answered by the company, not by the agent's own log. The newest 5,000 calls are kept.
+- `POST /admin/mark` sets a point to compare from. After it, `GET /admin/changes?since=mark` lists only what changed since the mark, and `GET /admin/calls?since=mark` only the calls made since. Set the mark after your own set-up, such as an arrival, so the changes show only what the agent did. A full reset clears the mark.
+- An argument an operation does not have is refused, on both doors, and nothing is read, saved or changed: a query argument or a body field through the API (status 422), an argument through MCP. The answer names the argument the guess most likely meant and lists the arguments the operation takes. Dropped, a guessed name did harm without a word: an optional date sent under another name saved a draft with no date. An empty `arguments` object, which some platforms wrap around every call, is let through.
+
+## Connecting it to a platform
+
+The same steps with screenshots: [docs/install-on-katonic.md](docs/install-on-katonic.md)
+
+1. Deploy it. In App Studio, start a new app from this repository, branch `main`, with the main file `demo-bank/main.py`. The platform finds the framework by itself, installs `requirements.txt` from that folder and starts the service under the app's own address. Set the health check path to `/health`.
+2. Choose the app's access. Every access level except Public puts a person's sign-in page in front of the app, and the platform's own services cannot pass it. So the app is set to Public, and the service's own key protects it: set `BANK_API_KEY` as a secret setting. On a cluster that the internet can reach, the service is then reachable from outside with that key.
+3. Import a system as tools. In Control Room, Tools, Import OpenAPI, import from the URL of one system's document, for example `<the app's address>/cards/openapi.json`. Choose the API key sign-in with the header `X-API-Key`, and an access group. Each operation becomes a tool. Import one system at a time, so that an agent gets only the tools of the systems it needs.
+4. Attach the tools to an agent in Studio and ask it something. A call to a tool reaches the service and comes back with `"demo_data": true`.
+
+Registering a system's MCP address with the platform is not covered here: use the OpenAPI import. The service itself answers MCP requests correctly.
+
+## Notes for people who build on it
+
+- All names, places, bank codes, identifiers and country codes are invented. Countries use codes that no real country has (`XM` is Meridia, the bank's home). The watchlist is the "Meridia Consolidated Demonstration List (invented)".
+- Account numbers are IBAN-shaped with correct check digits, except where a scenario needs a wrong one. Card numbers appear only masked.
+- If the `fastapi-offline` package is not installed, the docs pages are switched off. The OpenAPI documents are still served.
