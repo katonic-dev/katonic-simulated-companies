@@ -13,6 +13,7 @@ collect_ignore = [
     "tests/test_pack_pages_agree.py",
     "tests/test_runbook_documents.py",
     "tests/test_site_manual_documents.py",
+    "tests/test_systems_pages.py",
     "tests/test_work_room_form_message.py",
     "tests/test_workflow_canvases.py",
     "tests/test_workflow_canvases_every_pack.py",

@@ -12,17 +12,35 @@ HERE = Path(__file__).resolve().parent
 collect_ignore = [
     "tests/test_procedure_documents.py",
     "tests/test_workflow_steps.py",
+    "tests/test_workflow_steps_alternate_component_substitution_check.py",
     "tests/test_workflow_steps_batch_record_check.py",
     "tests/test_workflow_steps_bill_of_materials_change_review.py",
+    "tests/test_workflow_steps_component_shortage_outlook.py",
     "tests/test_workflow_steps_downtime_cause_review.py",
+    "tests/test_workflow_steps_first_article_inspection_check.py",
+    "tests/test_workflow_steps_gauge_calibration_failure_impact.py",
+    "tests/test_workflow_steps_inspection_readiness_check.py",
+    "tests/test_workflow_steps_late_production_order_list.py",
+    "tests/test_workflow_steps_lot_trace_and_recall_scope.py",
+    "tests/test_workflow_steps_maintenance_job_debrief_draft.py",
+    "tests/test_workflow_steps_maintenance_request_review.py",
     "tests/test_workflow_steps_maintenance_work_order_enrichment.py",
+    "tests/test_workflow_steps_material_compliance_declaration_gap_list.py",
+    "tests/test_workflow_steps_material_planning_exception_review.py",
+    "tests/test_workflow_steps_preventive_maintenance_compliance_report.py",
+    "tests/test_workflow_steps_production_order_completion_variance.py",
     "tests/test_workflow_steps_production_order_readiness_check.py",
+    "tests/test_workflow_steps_production_part_approval_check.py",
     "tests/test_workflow_steps_production_shift_handover.py",
     "tests/test_workflow_steps_quality_non_conformance_review.py",
+    "tests/test_workflow_steps_repeat_failure_asset_review.py",
+    "tests/test_workflow_steps_repeat_non_conformance_pattern_list.py",
     "tests/test_workflow_steps_safety_incident_report_review.py",
     "tests/test_workflow_steps_scrap_and_rework_analysis.py",
     "tests/test_workflow_steps_supplier_corrective_action_follow_up.py",
-    "tests/test_workflow_steps_warranty_claim_assessment.py"
+    "tests/test_workflow_steps_supplier_non_conformance_notice_draft.py",
+    "tests/test_workflow_steps_warranty_claim_assessment.py",
+    "tests/test_workflow_steps_warranty_failure_trend_report.py"
 ]
 
 # Tests that check the packs, in files whose other tests do not.
