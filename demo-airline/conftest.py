@@ -12,17 +12,35 @@ HERE = Path(__file__).resolve().parent
 collect_ignore = [
     "tests/test_policy_documents.py",
     "tests/test_workflow_steps.py",
+    "tests/test_workflow_steps_air_cargo_quote_draft.py",
     "tests/test_workflow_steps_aircraft_defect_deferral_review.py",
+    "tests/test_workflow_steps_aircraft_maintenance_due_list.py",
     "tests/test_workflow_steps_airport_tenant_billing_check.py",
+    "tests/test_workflow_steps_airworthiness_directive_applicability_pack.py",
     "tests/test_workflow_steps_baggage_claim_assessment.py",
     "tests/test_workflow_steps_cargo_booking_exception_review.py",
     "tests/test_workflow_steps_catering_uplift_reconciliation.py",
     "tests/test_workflow_steps_crew_duty_time_check.py",
+    "tests/test_workflow_steps_crew_qualification_expiry_list.py",
+    "tests/test_workflow_steps_crew_roster_rule_check.py",
+    "tests/test_workflow_steps_delayed_bag_follow_up_list.py",
+    "tests/test_workflow_steps_disruption_recovery_options_brief.py",
+    "tests/test_workflow_steps_flight_delay_code_review.py",
     "tests/test_workflow_steps_flight_disruption_summary.py",
+    "tests/test_workflow_steps_fuel_uplift_reconciliation.py",
+    "tests/test_workflow_steps_ground_damage_event_review.py",
     "tests/test_workflow_steps_ground_handling_service_level_report.py",
+    "tests/test_workflow_steps_maintenance_work_package_draft.py",
     "tests/test_workflow_steps_passenger_compensation_eligibility_check.py",
+    "tests/test_workflow_steps_passenger_rebooking_options_draft.py",
+    "tests/test_workflow_steps_repetitive_defect_report.py",
+    "tests/test_workflow_steps_safety_occurrence_trend_report.py",
     "tests/test_workflow_steps_safety_report_triage.py",
-    "tests/test_workflow_steps_slot_and_schedule_change_review.py"
+    "tests/test_workflow_steps_slot_and_schedule_change_review.py",
+    "tests/test_workflow_steps_slot_usage_report.py",
+    "tests/test_workflow_steps_stand_allocation_plan_check.py",
+    "tests/test_workflow_steps_technical_log_completeness_check.py",
+    "tests/test_workflow_steps_turnaround_delay_review.py"
 ]
 
 # Tests that check the packs, in files whose other tests do not.

@@ -227,7 +227,7 @@ class SettlementDispute(ForgivingModel):
 
 def build(ctx: Ctx):
     app = make_subapp(ctx, key=KEY, title=TITLE, summary_line=LINE, description=(
-        "The wholesale system of the invented operator. It holds six invented partner operators, the agreements sent for review and "
+        "The wholesale system of the simulated operator. It holds six simulated partner operators, the agreements sent for review and "
         "the agreements in force, each as numbered clauses with the schedules on file, Larkstone's standard terms for each kind of "
         "agreement (STD-1 roaming, STD-2 interconnect, STD-3 wholesale access), the review checklist RC-1 to RC-9, the partners' "
         "monthly settlement statements, and the operator's own records of the same traffic by route and by day. It compares no "
@@ -314,10 +314,10 @@ def build(ctx: Ctx):
 
     @reg(app, "get", "/partners", "list_partners", "List the partner operators",
          "List the six partner operators, each with its id, its name, the kind of agreement it has with Larkstone, its country and a "
-         "sentence. Every partner operator is invented. Three have sent an agreement for review and three have an agreement in force "
+         "sentence. Every partner operator is simulated. Three have sent an agreement for review and three have an agreement in force "
          "and send a settlement statement each month.")
     def list_partners():
-        return listing(list(d()["wh_partners"].values()), sentence="Six partner operators, all invented.")
+        return listing(list(d()["wh_partners"].values()), sentence="Six partner operators, all simulated.")
 
     @reg(app, "get", "/agreements", "list_agreements", "List the agreements",
          "List the agreements, whole, each as get_agreement gives it, optionally only those with a status (proposed or in force), of a "
@@ -886,7 +886,7 @@ def build(ctx: Ctx):
     @reg(app, "post", "/statements/{statement_id}/disputes", "raise_settlement_dispute", "Raise a dispute on rows of a settlement statement (change)",
          "Record that a named settlement analyst disputes rows of a statement, with the reason. This is a change for a named person, "
          "held for the settlement analyst and not for an agent: the statement's status becomes disputed and the dispute is kept with "
-         "its id. The invented operator sends nothing to the partner and pays nothing. Refused with 409, and nothing changed, when the "
+         "its id. The simulated operator sends nothing to the partner and pays nothing. Refused with 409, and nothing changed, when the "
          "statement is settled or already disputed, or when a row number is not a row of the statement. Refused with 422 when no "
          "name is given. The system has no operation that pays a statement.")
     def raise_settlement_dispute(body: SettlementDispute, statement_id: str = stm_p):

@@ -110,6 +110,39 @@ NEEDS_THE_PACKS = {
         "test_cr_the_first_step_reads_the_id_in_every_shape_the_platform_sends",
         "test_cr_the_reply_to_the_resident_holds_no_internal_code_and_no_flag"
     ],
+    "tests/test_workflow_steps_code_enforcement_case_file.py": [
+        "test_ce_a_message_without_one_id_stops_first",
+        "test_ce_a_run_passes_the_checks_of_its_test",
+        "test_ce_another_case_than_the_one_asked_for_stops",
+        "test_ce_each_part_is_a_row_with_the_systems_standing",
+        "test_ce_no_reply_is_written_when_the_saved_draft_is_not_the_one_built",
+        "test_ce_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_ce_the_first_step_reads_the_id_in_every_shape_the_platform_sends"
+    ],
+    "tests/test_workflow_steps_committee_minutes_draft.py": [
+        "test_cm_a_declaration_must_name_a_member_present",
+        "test_cm_a_message_without_one_meeting_id_stops_first",
+        "test_cm_a_quote_in_part_or_with_an_end_mark_is_no_fault",
+        "test_cm_a_run_passes_the_checks_of_its_test",
+        "test_cm_a_wrong_answer_is_refused_before_the_save",
+        "test_cm_an_answer_that_is_not_json_is_refused",
+        "test_cm_another_meeting_than_the_one_asked_for_stops",
+        "test_cm_every_resolution_is_the_clerks_and_a_decision_in_the_notes_shows_only_where_none_is_recorded",
+        "test_cm_no_reply_is_written_when_the_saved_draft_is_not_the_one_built",
+        "test_cm_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_cm_the_first_step_reads_the_id_in_every_shape_the_platform_sends",
+        "test_cm_the_question_gives_the_agenda_and_the_notes_and_not_the_resolutions"
+    ],
+    "tests/test_workflow_steps_council_complaints_annual_report.py": [
+        "test_car_a_date_is_not_read_as_a_year",
+        "test_car_a_message_without_one_id_stops_first",
+        "test_car_a_run_passes_the_checks_of_its_test",
+        "test_car_another_case_than_the_one_asked_for_stops",
+        "test_car_each_part_is_a_row_with_the_systems_standing",
+        "test_car_no_reply_is_written_when_the_saved_draft_is_not_the_one_built",
+        "test_car_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_car_the_first_step_reads_the_id_in_every_shape_the_platform_sends"
+    ],
     "tests/test_workflow_steps_council_meeting_paper_preparation.py": [
         "test_cp_a_message_without_one_item_id_stops_first",
         "test_cp_a_read_without_the_seven_rules_stops",
@@ -121,6 +154,30 @@ NEEDS_THE_PACKS = {
         "test_cp_the_items_for_the_report_author_are_the_systems",
         "test_cp_the_sections_are_the_councils_and_each_rule_has_the_systems_standing"
     ],
+    "tests/test_workflow_steps_councillor_interest_agenda_check.py": [
+        "test_cia_a_message_without_one_id_stops_first",
+        "test_cia_a_run_passes_the_checks_of_its_test",
+        "test_cia_another_case_than_the_one_asked_for_stops",
+        "test_cia_each_part_is_a_row_with_the_systems_standing",
+        "test_cia_no_reply_is_written_when_the_saved_draft_is_not_the_one_built",
+        "test_cia_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_cia_the_first_step_reads_the_id_in_every_shape_the_platform_sends"
+    ],
+    "tests/test_workflow_steps_disclosure_redaction_proposal.py": [
+        "test_dr_a_member_of_staff_in_role_is_not_marked_under_ex1",
+        "test_dr_a_message_without_one_request_id_stops_first",
+        "test_dr_a_protected_person_has_the_systems_sentence_and_a_record_with_nothing_marked_has_its_row",
+        "test_dr_a_quote_with_an_end_mark_is_no_fault",
+        "test_dr_a_run_passes_the_checks_of_its_test",
+        "test_dr_a_wrong_answer_is_refused_before_the_save",
+        "test_dr_an_answer_that_is_not_json_is_refused",
+        "test_dr_another_request_than_the_one_asked_for_stops",
+        "test_dr_each_row_gives_the_whole_sentence_and_the_ground_in_the_systems_words",
+        "test_dr_no_reply_is_written_when_the_saved_draft_is_not_the_one_built",
+        "test_dr_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_dr_the_first_step_reads_the_id_in_every_shape_the_platform_sends",
+        "test_dr_the_question_gives_the_records_the_exemptions_and_the_people"
+    ],
     "tests/test_workflow_steps_grant_application_screening.py": [
         "test_gs_a_declared_interest_has_a_gc9_row_of_its_own_that_changes_no_proposal",
         "test_gs_a_message_without_one_id_stops_first",
@@ -131,6 +188,15 @@ NEEDS_THE_PACKS = {
         "test_gs_the_code_steps_as_pasted_give_what_step_py_gives",
         "test_gs_the_first_step_reads_the_id_in_every_shape_the_platform_sends",
         "test_gs_the_two_amount_rows_come_first"
+    ],
+    "tests/test_workflow_steps_grant_monitoring_report_review.py": [
+        "test_gm_a_message_without_one_id_stops_first",
+        "test_gm_a_run_passes_the_checks_of_its_test",
+        "test_gm_another_case_than_the_one_asked_for_stops",
+        "test_gm_each_part_is_a_row_with_the_systems_standing",
+        "test_gm_no_reply_is_written_when_the_saved_draft_is_not_the_one_built",
+        "test_gm_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_gm_the_first_step_reads_the_id_in_every_shape_the_platform_sends"
     ],
     "tests/test_workflow_steps_information_request_review.py": [
         "test_ir_a_case_that_arrives_by_the_event_is_handled",
@@ -156,6 +222,29 @@ NEEDS_THE_PACKS = {
         "test_in_the_code_steps_as_pasted_give_what_step_py_gives",
         "test_in_the_first_step_reads_the_id_in_every_shape_the_platform_sends"
     ],
+    "tests/test_workflow_steps_licensed_premises_complaint_review.py": [
+        "test_lp_a_complaint_that_bears_on_two_conditions_is_beside_both",
+        "test_lp_a_complaint_with_no_text_is_named_and_read_for_nothing",
+        "test_lp_a_message_without_one_licence_id_stops_first",
+        "test_lp_a_quote_in_part_or_with_an_end_mark_is_no_fault",
+        "test_lp_a_run_passes_the_checks_of_its_test",
+        "test_lp_a_wrong_answer_is_refused_before_the_save",
+        "test_lp_an_answer_that_is_not_json_is_refused",
+        "test_lp_another_licence_than_the_one_asked_for_stops",
+        "test_lp_no_reply_is_written_when_the_saved_draft_is_not_the_one_built",
+        "test_lp_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_lp_the_first_step_reads_the_id_in_every_shape_the_platform_sends",
+        "test_lp_the_question_gives_the_conditions_and_not_the_words_they_are_filed_under"
+    ],
+    "tests/test_workflow_steps_ombudsman_enquiry_response_pack.py": [
+        "test_oe_a_message_without_one_id_stops_first",
+        "test_oe_a_run_passes_the_checks_of_its_test",
+        "test_oe_another_case_than_the_one_asked_for_stops",
+        "test_oe_each_part_is_a_row_with_the_systems_standing",
+        "test_oe_no_reply_is_written_when_the_saved_draft_is_not_the_one_built",
+        "test_oe_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_oe_the_first_step_reads_the_id_in_every_shape_the_platform_sends"
+    ],
     "tests/test_workflow_steps_parking_and_fine_appeal_review.py": [
         "test_pa_a_message_without_one_appeal_id_stops_first",
         "test_pa_a_quote_is_printed_as_its_whole_sentence_and_an_end_mark_is_no_fault",
@@ -170,6 +259,39 @@ NEEDS_THE_PACKS = {
         "test_pa_the_first_step_reads_the_id_in_every_shape_the_platform_sends",
         "test_pa_the_question_gives_the_statement_and_the_grounds_and_no_record"
     ],
+    "tests/test_workflow_steps_permit_drawing_figures_extraction.py": [
+        "test_df_a_figure_not_shown_has_no_sheet",
+        "test_df_a_message_without_one_application_id_stops_first",
+        "test_df_a_run_passes_the_checks_of_its_test",
+        "test_df_a_value_as_a_word_or_with_a_comma_and_a_quote_with_an_end_mark_are_no_fault",
+        "test_df_a_wrong_answer_is_refused_before_the_save",
+        "test_df_an_answer_that_is_not_json_is_refused",
+        "test_df_another_application_than_the_one_asked_for_stops",
+        "test_df_code_sets_each_figure_beside_the_form_and_shows_both_where_they_differ",
+        "test_df_no_reply_is_written_when_the_saved_draft_is_not_the_one_built",
+        "test_df_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_df_the_first_step_reads_the_id_in_every_shape_the_platform_sends",
+        "test_df_the_question_gives_the_sheets_and_not_the_form"
+    ],
+    "tests/test_workflow_steps_premises_inspection_due_list.py": [
+        "test_pid_a_message_without_one_id_stops_first",
+        "test_pid_a_month_in_words_is_read_as_its_year_and_month",
+        "test_pid_a_run_passes_the_checks_of_its_test",
+        "test_pid_another_case_than_the_one_asked_for_stops",
+        "test_pid_each_part_is_a_row_with_the_systems_standing",
+        "test_pid_no_reply_is_written_when_the_saved_draft_is_not_the_one_built",
+        "test_pid_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_pid_the_first_step_reads_the_id_in_every_shape_the_platform_sends"
+    ],
+    "tests/test_workflow_steps_premises_pre_inspection_brief.py": [
+        "test_pib_a_message_without_one_id_stops_first",
+        "test_pib_a_run_passes_the_checks_of_its_test",
+        "test_pib_another_case_than_the_one_asked_for_stops",
+        "test_pib_each_part_is_a_row_with_the_systems_standing",
+        "test_pib_no_reply_is_written_when_the_saved_draft_is_not_the_one_built",
+        "test_pib_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_pib_the_first_step_reads_the_id_in_every_shape_the_platform_sends"
+    ],
     "tests/test_workflow_steps_public_consultation_summary.py": [
         "test_cs_a_message_without_one_consultation_id_stops_first",
         "test_cs_a_quote_with_an_end_mark_is_no_fault",
@@ -183,6 +305,15 @@ NEEDS_THE_PACKS = {
         "test_cs_the_code_steps_as_pasted_give_what_step_py_gives",
         "test_cs_the_first_step_reads_the_id_in_every_shape_the_platform_sends",
         "test_cs_the_question_gives_only_the_responses_that_count"
+    ],
+    "tests/test_workflow_steps_public_contract_notice_draft.py": [
+        "test_pcn_a_message_without_one_id_stops_first",
+        "test_pcn_a_run_passes_the_checks_of_its_test",
+        "test_pcn_another_case_than_the_one_asked_for_stops",
+        "test_pcn_each_part_is_a_row_with_the_systems_standing",
+        "test_pcn_no_reply_is_written_when_the_saved_draft_is_not_the_one_built",
+        "test_pcn_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_pcn_the_first_step_reads_the_id_in_every_shape_the_platform_sends"
     ],
     "tests/test_workflow_steps_records_retention_check.py": [
         "test_rr_a_file_on_hold_is_never_due_for_disposal",

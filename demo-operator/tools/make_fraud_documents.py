@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from operator_demo.seed import build_all  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[2] / "telecom" / "library" / "fraud"
-NOTICE = ("Larkstone Telecom is invented, and so is this document. It is written for demonstration. Nothing here describes a real "
+NOTICE = ("Larkstone Telecom is simulated, and so is this document. It is written for demonstration. Nothing here describes a real "
           "operator, a real customer or a real procedure.")
 # The rules do not move with the operator date: any date gives the same text.
 DATA = build_all(date(2026, 11, 28))
@@ -67,7 +67,7 @@ def rule_line(rule: tuple[str, str, str]) -> str:
 
 
 def markdown(doc: dict) -> str:
-    lines = [f"# {doc['title']} (invented)", "", "Larkstone Telecom (invented). A document of the fraud desk.", "", f"> {NOTICE}", "",
+    lines = [f"# {doc['title']} (simulated)", "", "Larkstone Telecom (simulated). A document of the fraud desk.", "", f"> {NOTICE}", "",
              "## What this document is", "", doc["about"], ""]
     for heading, rules in doc["parts"]:
         lines += [f"## {heading}", ""]
@@ -91,24 +91,24 @@ def pdf(doc: dict, path: Path) -> None:
     def footer(canvas, page):
         canvas.saveState()
         canvas.setFont("Helvetica", 8)
-        canvas.drawString(20 * mm, 12 * mm, f"{doc['title']}. Larkstone Telecom (invented). Demonstration only.")
+        canvas.drawString(20 * mm, 12 * mm, f"{doc['title']}. Larkstone Telecom (simulated). Demonstration only.")
         canvas.drawRightString(190 * mm, 12 * mm, f"Page {page.page}")
         canvas.restoreState()
 
-    story = [Paragraph(f"{doc['title']} (invented)", h1), Paragraph("Larkstone Telecom (invented). A document of the fraud desk.", body),
+    story = [Paragraph(f"{doc['title']} (simulated)", h1), Paragraph("Larkstone Telecom (simulated). A document of the fraud desk.", body),
              Paragraph(NOTICE, small), Spacer(1, 6), Paragraph("What this document is", h2), Paragraph(doc["about"], body)]
     for heading, rules in doc["parts"]:
         story.append(Paragraph(heading, h2))
         for ident, title, text in rules:
             story.append(Paragraph(f"<b>{ident} {title}.</b> {text}", body))
     out = SimpleDocTemplate(str(path), pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm, topMargin=20 * mm, bottomMargin=20 * mm,
-                            title=f"{doc['title']} (invented)", author="Larkstone Telecom (invented)")
+                            title=f"{doc['title']} (simulated)", author="Larkstone Telecom (simulated)")
     out.build(story, onFirstPage=footer, onLaterPages=footer)
 
 
-README = """# Fraud desk documents (invented)
+README = """# Fraud desk documents (simulated)
 
-The written rules of the fraud desk of Larkstone Telecom, an invented operator, as documents. Nothing here describes a real operator, a real customer or a real procedure.
+The written rules of the fraud desk of Larkstone Telecom, a simulated operator, as documents. Nothing here describes a real operator, a real customer or a real procedure.
 
 | Document | Files |
 |---|---|
@@ -116,7 +116,7 @@ The written rules of the fraud desk of Larkstone Telecom, an invented operator, 
 
 ## Why they are here
 
-The invented operator serves each of these rules as numbered records through its fraud system, so that an agent can be tried before any document store is connected. A real operator keeps them as documents. These files are the same texts as documents, for trying an agent with the rules in a knowledge source.
+The simulated operator serves each of these rules as numbered records through its fraud system, so that an agent can be tried before any document store is connected. A real operator keeps them as documents. These files are the same texts as documents, for trying an agent with the rules in a knowledge source.
 
 The files are written from the operator's own data by [`demo-operator/tools/make_fraud_documents.py`](../../../demo-operator/tools/make_fraud_documents.py), and a test keeps the Markdown in step with the data. Do not edit them by hand. Run the script again after a change to the data. The PDF files need the reportlab package.
 """

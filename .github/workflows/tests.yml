@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        company: [demo-airline, demo-bank, demo-company, demo-company-it, demo-energy, demo-health, demo-insurer, demo-manufacturer, demo-municipality, demo-operator, demo-port, demo-retailer, demo-university, demo-utility]
+        company: [demo-airline, demo-bank, demo-company, demo-company-data-analytics, demo-company-it, demo-company-risk-compliance, demo-company-security, demo-energy, demo-health, demo-insurer, demo-manufacturer, demo-municipality, demo-operator, demo-port, demo-retailer, demo-university, demo-utility]
     defaults:
       run:
         working-directory: ${{ matrix.company }}

@@ -318,7 +318,7 @@ class CallBackRequest(ForgivingModel):
 
 def build(ctx: Ctx):
     app = make_subapp(ctx, key=KEY, title=TITLE, summary_line=LINE, description=(
-        "The care system of the invented operator. It holds the complaints log, the complaints code as nine numbered clauses "
+        "The care system of the simulated operator. It holds the complaints log, the complaints code as nine numbered clauses "
         "CC-1 to CC-9 with the four public holidays of Meridia, the draft responses saved for the complaints officer, and the "
         "requests that a member of the care team rings a customer. The system counts every date the code sets: the last day to "
         "acknowledge in working days, the last day for the final response, and the first day the customer may go to the "
@@ -587,7 +587,7 @@ def build(ctx: Ctx):
          "what day and the text. The version is the latest saved draft unless one is named. Refused with 409, and nothing "
          "changed, in four cases: the complaint is with an outside body (CC-7); a final response was already given; no draft is "
          "saved on the complaint, or the version named is not held; the draft holds no response text. Refused with 422 when no "
-         "name is given. The operator is invented: this record sends no letter and no email. It gives the customer nothing and "
+         "name is given. The operator is simulated: this record sends no letter and no email. It gives the customer nothing and "
          "changes no bill.")
     def send_complaint_response(body: SendResponse, complaint_id: str = cmp_p):
         c = complaint_or_404(complaint_id)
@@ -614,7 +614,7 @@ def build(ctx: Ctx):
         return {"applied": True, "kind": "change", "complaint_id": c["id"], "status": c["status"],
                 "final_response_given": c["final_response_given"], "sent": c["responses_sent"][-1],
                 "message": (f"The response of draft version {version} is recorded as the final response on {c['id']}, sent by "
-                            f"{body.sent_by.strip()} on {long_date(today())}. No letter and no email left the invented operator.")}
+                            f"{body.sent_by.strip()} on {long_date(today())}. No letter and no email left the simulated operator.")}
 
     @reg(app, "post", "/complaints/{complaint_id}/remedies", "record_complaint_remedy",
          "Record what a complaints officer decided to give on a complaint (change)",

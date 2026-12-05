@@ -11,17 +11,35 @@ HERE = Path(__file__).resolve().parent
 # Files in which every test checks the packs, or which read a pack while they are imported.
 collect_ignore = [
     "tests/test_workflow_steps.py",
+    "tests/test_workflow_steps_annulus_pressure_review.py",
     "tests/test_workflow_steps_contractor_prequalification_check.py",
+    "tests/test_workflow_steps_daily_production_variance_report.py",
     "tests/test_workflow_steps_emissions_return_preparation.py",
+    "tests/test_workflow_steps_equipment_failure_cause_draft.py",
+    "tests/test_workflow_steps_field_production_return_preparation.py",
+    "tests/test_workflow_steps_fiscal_meter_verification_review.py",
     "tests/test_workflow_steps_fuel_retail_site_reconciliation.py",
+    "tests/test_workflow_steps_fuel_tank_replenishment_proposal.py",
     "tests/test_workflow_steps_incident_investigation_summary.py",
+    "tests/test_workflow_steps_installation_shift_handover.py",
     "tests/test_workflow_steps_joint_venture_billing_check.py",
     "tests/test_workflow_steps_lifting_and_nomination_check.py",
+    "tests/test_workflow_steps_maintenance_deferral_request_check.py",
     "tests/test_workflow_steps_management_of_change_review.py",
+    "tests/test_workflow_steps_methane_leak_repair_follow_up.py",
     "tests/test_workflow_steps_permit_to_work_review.py",
+    "tests/test_workflow_steps_pipeline_inspection_anomaly_review.py",
+    "tests/test_workflow_steps_process_safety_event_classification.py",
+    "tests/test_workflow_steps_produced_water_discharge_check.py",
     "tests/test_workflow_steps_production_allocation_reconciliation.py",
+    "tests/test_workflow_steps_production_deferment_report.py",
+    "tests/test_workflow_steps_pump_price_change_check.py",
+    "tests/test_workflow_steps_safety_critical_maintenance_backlog_report.py",
+    "tests/test_workflow_steps_safety_system_override_review.py",
     "tests/test_workflow_steps_shutdown_scope_review.py",
-    "tests/test_workflow_steps_well_and_equipment_integrity_check.py"
+    "tests/test_workflow_steps_well_and_equipment_integrity_check.py",
+    "tests/test_workflow_steps_well_intervention_candidate_list.py",
+    "tests/test_workflow_steps_well_test_validation.py"
 ]
 
 # Tests that check the packs, in files whose other tests do not.

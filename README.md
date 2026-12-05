@@ -1,6 +1,6 @@
 # Katonic simulated companies
 
-14 simulated companies to build and test AI agents on.
+17 simulated companies to build and test AI agents on.
 
 Each one is a small service that plays the back-office systems of a company: a bank, an insurer, a telecom operator, a hospital network, a city authority and more. An agent reads from those systems and acts on them through MCP or OpenAPI. Afterwards the service tells you which operations the agent called and which records it changed, so a run is marked by what happened and not by what the agent said.
 
@@ -44,20 +44,23 @@ This starts every company on its own port, on the date its tests use, with one k
 
 | Company | It plays | Systems | Operations | Date its tests use | Port with `start_all.py` |
 |---|---|---|---|---|---|
-| [Wrenmoor Airways and Marlow Reach Airport](demo-airline/README.md) | an airline and its home airport | 5 | 52 | `AIRLINE_TODAY=2026-11-30` | 8101 |
+| [Wrenmoor Airways and Marlow Reach Airport](demo-airline/README.md) | an airline and its home airport | 5 | 128 | `AIRLINE_TODAY=2026-11-30` | 8101 |
 | [Meridian Trust Bank](demo-bank/README.md) | a bank | 19 | 148 | `BANK_TODAY=2026-11-24` | 8102 |
 | [Tarnwell Group](demo-company/README.md) | a group company: finance, HR, procurement, sales, customer service and legal | 10 | 427 | `COMPANY_TODAY=2026-11-30` | 8103 |
-| [Tarnwell Group IT](demo-company-it/README.md) | the IT department of the same group: service desk, identity, assets, operations and cloud | 5 | 190 | `COMPANY_TODAY=2026-11-30` | 8104 |
-| [Varrowby Energy](demo-energy/README.md) | an oil, gas and energy company | 5 | 60 | `ENERGY_TODAY=2026-11-30` | 8105 |
-| [Halverne Health](demo-health/README.md) | a hospital and clinic network | 5 | 118 | `HEALTH_TODAY=2026-11-30` | 8106 |
-| [Thornmere Mutual Insurance](demo-insurer/README.md) | an insurer | 9 | 174 | `INSURER_TODAY=2026-11-26` | 8107 |
-| [Tessmoor Components](demo-manufacturer/README.md) | a maker of pumps and valves | 5 | 82 | `PLANT_TODAY=2026-11-30` | 8108 |
-| [Port Ilvane Municipality](demo-municipality/README.md) | a city authority | 11 | 122 | `MUNICIPALITY_TODAY=2026-11-30` | 8109 |
-| [Larkstone Telecom](demo-operator/README.md) | a telecom operator | 14 | 215 | `OPERATOR_TODAY=2026-11-28` | 8110 |
-| [Ilvane Ports and Logistics](demo-port/README.md) | a port and logistics operator | 4 | 122 | `PORT_TODAY=2026-11-30` | 8111 |
-| [Rowanmere Group](demo-retailer/README.md) | a retailer and restaurant operator | 14 | 146 | `RETAILER_TODAY=2026-11-24` | 8112 |
-| [Corrowdale University](demo-university/README.md) | a university | 5 | 52 | `UNI_TODAY=2026-11-30` | 8113 |
-| [Quillmoor Utilities](demo-utility/README.md) | an electricity, water and gas utility | 5 | 93 | `UTILITY_TODAY=2026-11-30` | 8114 |
+| [Tarnwell Group data and analytics](demo-company-data-analytics/README.md) | the data and analytics department of the same group: catalogue, warehouse, pipelines, reporting, models and master data | 6 | 180 | `COMPANY_TODAY=2026-11-30` | 8104 |
+| [Tarnwell Group IT](demo-company-it/README.md) | the IT department of the same group: service desk, identity, assets, operations and cloud | 5 | 190 | `COMPANY_TODAY=2026-11-30` | 8105 |
+| [Tarnwell Group risk and compliance](demo-company-risk-compliance/README.md) | the risk and compliance department of the same group: compliance, risk, control testing, third-party risk, internal audit, and privacy and AI governance | 6 | 199 | `COMPANY_TODAY=2026-11-30` | 8106 |
+| [Tarnwell Group security](demo-company-security/README.md) | the security department of the same group: monitoring, incidents, mail protection, exposure, access and assurance | 6 | 161 | `COMPANY_TODAY=2026-11-30` | 8107 |
+| [Varrowby Energy](demo-energy/README.md) | an oil, gas and energy company | 5 | 133 | `ENERGY_TODAY=2026-11-30` | 8108 |
+| [Halverne Health](demo-health/README.md) | a hospital and clinic network | 5 | 118 | `HEALTH_TODAY=2026-11-30` | 8109 |
+| [Thornmere Mutual Insurance](demo-insurer/README.md) | an insurer | 9 | 174 | `INSURER_TODAY=2026-11-26` | 8110 |
+| [Tessmoor Components](demo-manufacturer/README.md) | a maker of pumps and valves | 5 | 82 | `PLANT_TODAY=2026-11-30` | 8111 |
+| [Port Ilvane Municipality](demo-municipality/README.md) | a city authority | 11 | 158 | `MUNICIPALITY_TODAY=2026-11-30` | 8112 |
+| [Larkstone Telecom](demo-operator/README.md) | a telecom operator | 14 | 215 | `OPERATOR_TODAY=2026-11-28` | 8113 |
+| [Ilvane Ports and Logistics](demo-port/README.md) | a port and logistics operator | 4 | 122 | `PORT_TODAY=2026-11-30` | 8114 |
+| [Rowanmere Group](demo-retailer/README.md) | a retailer and restaurant operator | 14 | 146 | `RETAILER_TODAY=2026-11-24` | 8115 |
+| [Corrowdale University](demo-university/README.md) | a university | 5 | 124 | `UNI_TODAY=2026-11-30` | 8116 |
+| [Quillmoor Utilities](demo-utility/README.md) | an electricity, water and gas utility | 5 | 93 | `UTILITY_TODAY=2026-11-30` | 8117 |
 
 Each folder is one service. Its `README.md` lists the systems, the settings and the events. Its `SCENARIOS.md` lists the cases planted in the data, with their right answers. Start a company with the setting in the last column and it holds the data its tests prove those answers on.
 
@@ -69,7 +72,7 @@ For each system `<path>` of a company:
 - `<path>/openapi.json` is its OpenAPI 3.0.3 document. The MCP tools are built from it, so the two say the same.
 - `<path>/docs` is its docs page. It loads nothing from the internet.
 
-Every operation says what it does to the data: it reads, it saves a draft, or it changes a record. The OpenAPI document says so in `x-effect`, and the MCP tool list says so in the protocol's hints. Across the 14 companies there are 116 systems and 2,001 operations: 1,553 read, 365 save a draft and 83 change a record.
+Every operation says what it does to the data: it reads, it saves a draft, or it changes a record. The OpenAPI document says so in `x-effect`, and the MCP tool list says so in the protocol's hints. Across the 17 companies there are 134 systems and 2,798 operations: 2,183 read, 532 save a draft and 83 change a record.
 
 A company keeps its own state. A change really changes the record, and the answer says so.
 
@@ -129,7 +132,7 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-4,255 test functions travel with this copy. The tests that check the catalogue's agent packs against a company stay in the catalogue, because the packs are not here.
+4,705 test functions travel with this copy. The tests that check the catalogue's agent packs against a company stay in the catalogue, because the packs are not here.
 
 ## Licence
 
