@@ -24,6 +24,7 @@ collect_ignore = [
     "tests/test_workflow_steps_data_subject_request.py",
     "tests/test_workflow_steps_fraud_detection.py",
     "tests/test_workflow_steps_network_optimization.py",
+    "tests/test_workflow_steps_network_security.py",
     "tests/test_workflow_steps_order_fallout.py",
     "tests/test_workflow_steps_planned_work_notification.py",
     "tests/test_workflow_steps_predictive_maintenance.py",
@@ -54,7 +55,7 @@ NEEDS_THE_PACKS = {
     "tests/test_billing.py": [
         "test_every_case_of_the_area_file_is_in_the_scenarios_file",
         "test_the_eight_adjustment_rules_in_order",
-        "test_the_system_has_its_sixteen_operations_by_the_names_of_the_area_file"
+        "test_the_system_has_its_eighteen_operations_by_the_names_of_the_area_file"
     ],
     "tests/test_business.py": [
         "test_every_case_of_the_area_file_is_in_the_scenarios_file"
@@ -140,6 +141,7 @@ NEEDS_THE_PACKS = {
         "test_tte_a_ticket_with_no_alarm_quotes_the_note_that_no_test_was_run",
         "test_tte_a_well_formed_wrong_answer_is_not_seen_by_the_code",
         "test_tte_a_wrong_answer_is_refused_and_nothing_is_saved",
+        "test_tte_after_an_approval_the_note_is_the_summary_the_reply_shows_word_for_word",
         "test_tte_another_ticket_than_the_one_asked_for_stops",
         "test_tte_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked",
         "test_tte_the_code_steps_as_pasted_give_what_step_py_gives"
@@ -148,6 +150,7 @@ NEEDS_THE_PACKS = {
         "test_bdi_a_charge_of_a_shape_the_code_is_not_written_for_stops",
         "test_bdi_a_message_without_one_dispute_id_stops_first",
         "test_bdi_a_pass_bought_after_the_usage_does_not_cover_it_and_goodwill_is_left_open",
+        "test_bdi_a_read_with_no_marker_stops_and_the_save_refuses_a_draft_that_drops_or_adds_it",
         "test_bdi_a_right_answer_passes_the_checks_of_its_test",
         "test_bdi_a_third_partys_charge_is_not_stretched_to_a_rule",
         "test_bdi_a_well_formed_wrong_answer_is_not_seen_by_the_code",
@@ -157,7 +160,9 @@ NEEDS_THE_PACKS = {
         "test_bdi_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked",
         "test_bdi_rules_the_code_was_not_written_for_stop_before_the_model",
         "test_bdi_the_age_is_the_systems_and_the_earlier_contact_is_worth_a_look",
-        "test_bdi_the_code_steps_as_pasted_give_what_step_py_gives"
+        "test_bdi_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_bdi_the_marker_is_not_sent_to_the_model_and_no_answer_moves_it",
+        "test_bdi_the_marker_stands_first_and_changes_no_amount_figure_or_finding"
     ],
     "tests/test_workflow_steps_change_request_review.py": [
         "test_crr_a_core_site_approval_is_read_from_the_request",
@@ -261,6 +266,7 @@ NEEDS_THE_PACKS = {
         "test_sr_every_mark_and_cause_is_the_one_the_scenarios_give",
         "test_sr_no_reply_is_written_when_the_saved_draft_is_not_the_one_checked",
         "test_sr_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_sr_the_proposal_is_the_first_of_five_that_fits_and_names_the_rows_of_the_measure",
         "test_sr_the_rows_of_stm_5401_quote_the_system_in_full",
         "test_sr_the_system_refuses_a_body_the_code_would_not_write"
     ],
@@ -296,6 +302,7 @@ NEEDS_THE_PACKS = {
         "test_war_reads_that_are_not_what_was_asked_for_stop_before_the_model",
         "test_war_the_cells_are_the_records_own_words_and_figures",
         "test_war_the_code_steps_as_pasted_give_what_step_py_gives",
+        "test_war_the_proposal_is_the_first_of_five_that_fits_and_the_system_calls_for_the_same",
         "test_war_the_question_gives_the_standard_clause_of_each_point_and_flags_the_schedule_not_on_file"
     ],
     "tests/test_written_tests_and_argument_text.py": [

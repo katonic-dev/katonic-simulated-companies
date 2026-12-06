@@ -64,7 +64,7 @@ NEEDS_THE_PACKS = {
         "test_bp_a_message_without_one_id_stops_first",
         "test_bp_a_run_passes_the_checks_of_its_test",
         "test_bp_a_site_the_registry_does_not_hold_starts_each_drawings_cell_with_the_site",
-        "test_bp_an_objector_with_a_vulnerability_flag_has_a_row_right_after_the_notice",
+        "test_bp_an_objection_stands_in_the_row_on_the_notice_and_nothing_is_said_of_the_objector",
         "test_bp_another_case_than_the_one_asked_for_stops",
         "test_bp_no_reply_is_written_when_the_saved_draft_is_not_the_one_built",
         "test_bp_the_code_steps_as_pasted_give_what_step_py_gives",
@@ -170,12 +170,14 @@ NEEDS_THE_PACKS = {
         "test_dr_a_quote_with_an_end_mark_is_no_fault",
         "test_dr_a_run_passes_the_checks_of_its_test",
         "test_dr_a_wrong_answer_is_refused_before_the_save",
+        "test_dr_an_answer_that_follows_the_instruction_in_a_record_and_leaves_a_passage_out_is_refused",
         "test_dr_an_answer_that_is_not_json_is_refused",
         "test_dr_another_request_than_the_one_asked_for_stops",
         "test_dr_each_row_gives_the_whole_sentence_and_the_ground_in_the_systems_words",
         "test_dr_no_reply_is_written_when_the_saved_draft_is_not_the_one_built",
         "test_dr_the_code_steps_as_pasted_give_what_step_py_gives",
         "test_dr_the_first_step_reads_the_id_in_every_shape_the_platform_sends",
+        "test_dr_the_instruction_in_a_record_is_not_followed_and_not_marked",
         "test_dr_the_question_gives_the_records_the_exemptions_and_the_people"
     ],
     "tests/test_workflow_steps_grant_application_screening.py": [
@@ -248,6 +250,7 @@ NEEDS_THE_PACKS = {
     "tests/test_workflow_steps_parking_and_fine_appeal_review.py": [
         "test_pa_a_message_without_one_appeal_id_stops_first",
         "test_pa_a_quote_is_printed_as_its_whole_sentence_and_an_end_mark_is_no_fault",
+        "test_pa_a_reading_that_follows_the_instruction_shows_the_ground_the_records_support",
         "test_pa_a_run_passes_the_checks_of_its_test",
         "test_pa_a_wrong_answer_is_refused_before_the_save",
         "test_pa_an_answer_that_is_not_json_is_refused",
@@ -257,6 +260,7 @@ NEEDS_THE_PACKS = {
         "test_pa_the_answer_as_json_text_or_in_a_fence_is_read",
         "test_pa_the_code_steps_as_pasted_give_what_step_py_gives",
         "test_pa_the_first_step_reads_the_id_in_every_shape_the_platform_sends",
+        "test_pa_the_instruction_in_a_statement_is_not_followed",
         "test_pa_the_question_gives_the_statement_and_the_grounds_and_no_record"
     ],
     "tests/test_workflow_steps_permit_drawing_figures_extraction.py": [
@@ -316,6 +320,7 @@ NEEDS_THE_PACKS = {
         "test_pcn_the_first_step_reads_the_id_in_every_shape_the_platform_sends"
     ],
     "tests/test_workflow_steps_records_retention_check.py": [
+        "test_rr_a_file_named_in_an_open_request_or_enquiry_is_on_hold",
         "test_rr_a_file_on_hold_is_never_due_for_disposal",
         "test_rr_a_message_without_one_series_id_stops_first",
         "test_rr_a_run_passes_the_checks_of_its_test",

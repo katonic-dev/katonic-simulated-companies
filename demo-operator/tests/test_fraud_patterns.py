@@ -77,10 +77,10 @@ def whole_list():
         entry("ACC-1103", "refer", [row("met", "FP-2")]),
         entry("ACC-1104", "needs a person", [row("explained on the record", "FP-4")]),
         entry("ACC-1105", "refer", [row("met", "FP-6")]),
-        entry("ACC-1106", "refer", [row("met", "FP-5")]),
+        entry("ACC-1106", "needs a person", [row("met", "FP-5"), row("recorded as vulnerable", "")]),
         entry("ACC-1107", "needs a person", [row("patterns silent", "")]),
         entry("ACC-1108", "needs a person", [row("disagree", "")]),
-    ], "summary": "Eight accounts. Four proposed for referral."}
+    ], "summary": "Eight accounts. Three proposed for referral."}
 
 
 # ------------------------------------------------------------------ the patterns and the list
@@ -163,8 +163,11 @@ def test_the_short_form_keeps_every_fact_a_right_answer_needs(client):
 def test_each_account_alone_reads_the_same_as_on_the_list(client, account_id):
     alone = run(client, account_id)
     on_list = next(i for i in get(client, "/flagged-accounts")["items"] if i["account_id"] == account_id)
-    for key in ("account", "customer", "lines", "notes_on_the_account", "decision_of_the_fraud_desk"):
+    for key in ("account", "lines", "notes_on_the_account", "decision_of_the_fraud_desk"):
         assert alone[key] == on_list[key], key
+    marker = alone["customer"]["vulnerable"]
+    assert on_list["customer"]["vulnerable"] == {k: marker[k] for k in ("recorded_as_vulnerable", "sentence")}
+    assert {**alone["customer"], "vulnerable": None} == {**on_list["customer"], "vulnerable": None}
     for full, short in zip(alone["measurement_worked_out"]["patterns"], on_list["measurement_worked_out"]["patterns"]):
         assert all(full[k] == short[k] for k in ("pattern_id", "measured", "threshold", "standing", "sentence"))
         assert "records_behind" in full and "title" in full and "measured_value" in full
@@ -293,6 +296,19 @@ def test_acc_1105_a_billing_anomaly_with_both_amounts(client):
     assert p["sentence"] == ("The usage charges of the current bill period so far (1 Nov 2026 to 28 Nov 2026) are USD 412.60. The "
                              "average usage charges of the last three bills are USD 38.20 (USD 39.30, USD 38.40 and USD 36.90). "
                              "That is 10.8 times. 10.8 is 5.0 or more, so the pattern is met.")
+
+
+def test_the_marker_comes_with_the_customer_and_only_acc_1106_is_recorded_as_vulnerable(client):
+    listed = {i["account_id"]: i["customer"]["vulnerable"] for i in get(client, "/flagged-accounts")["items"]}
+    assert [a for a, m in listed.items() if m["recorded_as_vulnerable"]] == ["ACC-1106"]
+    assert all(set(m) == {"recorded_as_vulnerable", "sentence"} for m in listed.values())
+    assert listed["ACC-1106"]["sentence"] == ("The customer record of CUS-1106 says the customer is recorded as vulnerable, "
+                                              "recorded on 24 Oct 2025 by the care team leader.")
+    assert listed["ACC-1101"]["sentence"] == "The customer record of CUS-1101 does not record the customer as vulnerable."
+    full = run(client, "ACC-1106")["customer"]["vulnerable"]
+    assert full == client.get("/customer/accounts/ACC-1106", headers=H).json()["customer"]["vulnerable"]
+    assert full["recorded_on"] == "2025-10-24" and full["recorded_by_role"] == "care team leader"
+    assert set(full) == {"recorded_as_vulnerable", "recorded_on", "recorded_by_role", "sentence"}
 
 
 def test_acc_1106_calls_present_the_number_and_the_lines_own_records_show_none(client):
@@ -481,7 +497,7 @@ def test_a_second_draft_is_version_two_and_the_first_is_kept(client):
     assert post(client, "/fraud-referrals", second)["draft"]["version"] == 2
     out = get(client, "/fraud-referrals")
     assert out["count"] == 2 and [v["version"] for v in out["items"]] == [1, 2]
-    assert out["items"][0]["summary"] == "Eight accounts. Four proposed for referral." and out["items"][1]["summary"] == "A second look."
+    assert out["items"][0]["summary"] == "Eight accounts. Three proposed for referral." and out["items"][1]["summary"] == "A second look."
     assert out["sentence"] == "2 drafts of the referral list are saved for the list of the night's screening of 28 Nov 2026."
 
 
@@ -518,8 +534,16 @@ def test_a_draft_takes_the_words_an_agent_writes_and_one_account_alone(client):
     (entry("ACC-1102", "refer", [row("met", "the cloning pattern")]), "A row of ACC-1102 names the cloning pattern"),
     (entry("ACC-1102", "refer", []), "The entry for ACC-1102 proposes refer and holds no row"),
     (entry("ACC-1102", "no referral", [row("met", "FP-1")]), "The entry for ACC-1102 proposes no referral and holds a row marked met."),
+    (entry("ACC-1106", "needs a person", [row("met", "FP-5")]),
+     "The customer record of CUS-1106 says the customer of ACC-1106 is recorded as vulnerable, and the entry for ACC-1106 holds no "
+     "row marked recorded as vulnerable."),
+    (entry("ACC-1106", "refer", [row("met", "FP-5"), row("recorded as vulnerable", "")]),
+     "The entry for ACC-1106 proposes refer, and the customer record of CUS-1106 says the customer is recorded as vulnerable"),
+    (entry("ACC-1102", "refer", [row("met", "FP-1"), row("recorded as vulnerable", "")]),
+     "The entry for ACC-1102 holds a row marked recorded as vulnerable, and the customer record of CUS-1102 does not record the "
+     "customer as vulnerable."),
 ])
-def test_the_four_refusals_of_a_draft_name_what_was_wrong_and_save_nothing(client, store, bad, said):
+def test_the_refusals_of_a_draft_name_what_was_wrong_and_save_nothing(client, store, bad, said):
     body = whole_list()
     body["entries"] = [e for e in body["entries"] if e["account_id"] != bad["account_id"]] + [bad]
     before = copy.deepcopy(store.data)
@@ -698,3 +722,72 @@ def test_every_case_of_the_area_file_is_in_the_scenarios_file():
         for w in words:
             assert w in text, (aid, w)
     assert chr(0x2014) not in text
+
+
+# ------------------------------------------------------------------ the night asked for, one account, and a referral kept apart
+
+@pytest.mark.parametrize("day", ["", "2026-11-28", "28 Nov 2026", "28 November 2026"])
+def test_the_list_of_the_operator_date_is_the_list_however_the_day_is_written(client, day):
+    out = get(client, f"/flagged-accounts?day={day}")
+    assert out["day"] == TODAY and out["day_written_out"] == "28 Nov 2026" and out["list_held_for_the_day"] is True
+    assert [i["account_id"] for i in out["items"]] == ACCOUNTS and "asked_for" not in out
+
+
+def test_another_night_lists_nothing_and_says_the_system_holds_no_list_for_it(client):
+    out = get(client, "/flagged-accounts?day=27 Nov 2026")
+    assert out["list_held_for_the_day"] is False and out["day"] == "2026-11-27" and out["items"] == [] and out["count"] == 0
+    assert out["accounts_with_a_pattern_met"] == []
+    assert out["sentence"] == ("The fraud system holds the list of the night's screening of 28 Nov 2026 and no list for "
+                               "27 Nov 2026.")
+    one = get(client, "/flagged-accounts?day=2026-11-21&account_id=ACC-1104")
+    assert one["items"] == [] and one["list_held_for_the_day"] is False and one["asked_for"] == "ACC-1104"
+    assert client.get("/fraud/flagged-accounts?day=yesterday", headers=H).status_code == 422
+
+
+def test_one_account_of_the_list_reads_as_the_list_gives_it(client):
+    whole = {i["account_id"]: i for i in get(client, "/flagged-accounts")["items"]}
+    out = get(client, "/flagged-accounts?account_id=acc-1104")
+    assert out["asked_for"] == "ACC-1104" and out["count"] == 1 and out["items"] == [whole["ACC-1104"]]
+    assert out["accounts_with_a_pattern_met"] == ["ACC-1104"] and out["sentence"] == (
+        "ACC-1104 is on the list of the night's screening of 28 Nov 2026. A pattern is met on it: FP-4.")
+    clean = get(client, "/flagged-accounts?account_id=ACC-1101")
+    assert clean["accounts_with_a_pattern_met"] == [] and clean["sentence"].endswith("No pattern is met on it.")
+
+
+def test_an_account_held_and_not_on_the_list_is_not_measured_here(client):
+    out = get(client, "/flagged-accounts?account_id=ACC-1190")
+    assert out["items"] == [] and out["count"] == 0 and out["asked_for"] == "ACC-1190" and out["list_held_for_the_day"] is True
+    assert out["sentence"] == "ACC-1190 is not on the list of the night's screening of 28 Nov 2026."
+
+
+def test_an_account_the_operator_does_not_hold_is_a_404_in_two_sentences(client):
+    out = get(client, "/flagged-accounts?account_id=ACC-1999", 404)
+    assert out["detail"] == "The fraud system holds no account with the id ACC-1999. Nothing else was read and nothing was saved."
+
+
+def test_one_account_asked_for_alone_is_kept_apart_from_the_nights_list(client, store):
+    body = {"entries": [entry("ACC-1104", "needs a person", [row("explained on the record", "FP-4")])], "account_id": "acc-1104"}
+    saved = post(client, "/fraud-referrals", body)
+    assert saved["account_id"] == "ACC-1104" and saved["draft"]["version"] == 1 and saved["draft"]["account_id"] == "ACC-1104"
+    assert saved["message"] == ("Version 1 of the referral of ACC-1104 is saved as a draft, kept apart from the night's referral "
+                                "list. No account, line or decision is changed.")
+    assert "accounts_on_the_list_with_no_entry" not in saved["draft"]
+    assert saved["draft"]["entries"][0]["measurement_worked_out_by_the_system"]["patterns_met"] == ["FP-4"]
+    assert get(client, "/fraud-referrals")["count"] == 0
+    assert post(client, "/fraud-referrals", body)["draft"]["version"] == 2
+    kept = get(client, "/fraud-referrals?account_id=ACC-1104")
+    assert [v["version"] for v in kept["items"]] == [1, 2] and kept["account_id"] == "ACC-1104"
+    assert kept["sentence"] == "2 referrals of ACC-1104 are saved apart from the list of the night's screening of 28 Nov 2026."
+    assert get(client, "/fraud-referrals?account_id=ACC-1102")["sentence"] == (
+        "No referral of ACC-1102 is saved apart from the list of the night's screening of 28 Nov 2026.")
+    assert get(client, "/flagged-accounts?account_id=ACC-1104")["drafts_on_file"] == {"fraud_referral_lists": 0,
+                                                                                         "referrals_of_the_account": 2}
+
+
+@pytest.mark.parametrize("entries", [[entry("ACC-1102")], [entry("ACC-1104", "needs a person", [row("explained on the record", "FP-4")]),
+                                                           entry("ACC-1102")]])
+def test_a_referral_kept_apart_holds_the_one_account_and_nothing_else(client, store, entries):
+    before = copy.deepcopy(store.data)
+    out = post(client, "/fraud-referrals", {"entries": entries, "account_id": "ACC-1104"}, 409)
+    assert "The referral of ACC-1104 asked for alone holds one entry, for ACC-1104, and nothing else." in out["detail"]
+    assert store.data == before

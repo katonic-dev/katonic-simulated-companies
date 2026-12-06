@@ -6,14 +6,14 @@ from __future__ import annotations
 from datetime import date
 from typing import Literal
 
-from fastapi import Path, Query
+from fastapi import HTTPException, Path, Query, Request
 from pydantic import Field, field_validator
 
 from ..common import Ctx, ForgivingModel, conflict, listing, make_subapp, not_found, reg
 from ..seed_billing import (CREDIT_LIMIT_CENTS, DECIDED, DISPUTE_DAYS, GOODWILL_HOURS, OPEN, TARIFF_OF_PLAN, TOLERANCE_CENTS,
                             amount_of, cents, close_before, part_cents, period_of)
 from ..seed_common import clock, days_between, long_date, long_time, minutes_between
-from ..seed_customer import account_whole, contacts_of
+from ..seed_customer import VULNERABLE_PROCEDURE, account_of_sign_in, account_whole, contacts_of, is_vulnerable
 from ..store import now_iso
 
 KEY = "billing"
@@ -23,18 +23,38 @@ LINE = ("Bills with their lines and what is behind each line, tariffs TF-11 to T
 
 ADJ_IDS = tuple(f"ADJ-{n}" for n in range(1, 9))
 DRAFT_SETS = ("findings_drafts", "investigation_drafts")
+# The header that carries who is asking, for the two reads of a customer's own bills. The platform puts the signed-in
+# person's identity in it when the connection forwards caller identity. It is who is asking, not the credential: the key
+# is needed as for every operation.
+PRINCIPAL_HEADER = "X-Principal"
+NO_IDENTITY = ("This read is for a signed-in customer, and the request carries no identity: no X-Principal header was sent. "
+               "Nothing was read.")
+NOT_A_CUSTOMER = ("This read is for a signed-in customer, and the identity in the X-Principal header is no customer's sign-in. "
+                  "Nothing was read.")
 DRAFTED_BY = Field("agent", description="Who wrote the draft. Free text.")
 
 RUN_MARK = Literal["likely cause shown", "no cause shown", "explained", "within tolerance", "incomplete"]
-RUN_PROPOSAL = Literal["for the revenue assurance team", "for the revenue assurance team, the comparison is incomplete"]
+# The proposals of revenue assurance findings: the next step for the team, filled from the run and the groups sent. The save
+# works out the one that follows and refuses any other.
+RUN_PROPOSAL_LOAD = "load the {files} of {days} and run the comparison again before deciding on any row"
+RUN_PROPOSAL_NO_CAUSE = "look into {rows} first, the records show no cause"
+RUN_PROPOSAL_LIKELY = "check {rows} first, the largest group with a likely cause: {cause}"
+RUN_PROPOSAL_EXPLAINED = "nothing to act on, the records explain every difference over the tolerance"
+RUN_PROPOSAL_NOTHING_OVER = "nothing to act on, no difference is over the tolerance"
 DISPUTE_MARK = Literal["supports the charge", "does not support the charge", "in time", "out of time", "within the limit",
-                       "over the limit", "disagree", "worth a look", "missing", "rules silent"]
-DISPUTE_PROPOSAL = Literal["for billing staff, credit in full supported by the records",
-                           "for billing staff, credit in part supported by the records",
-                           "for billing staff, not supported by the records",
-                           "for billing staff, not supported by the records, goodwill rule open",
-                           "for the billing supervisor, outside the time limit",
-                           "for billing staff, the adjustment rules do not cover it"]
+                       "over the limit", "disagree", "worth a look", "missing", "rules silent", "recorded as vulnerable"]
+VULNERABLE = "recorded as vulnerable"
+# A proposal on the dispute of a customer the customer record says is recorded as vulnerable names the operator's
+# procedure for vulnerable customers, after the proposal's own words, so that a desk matching a proposal by its first
+# words reads it the same way. The marker changes no amount, no figure and no finding.
+WITH_PROCEDURE = ", with " + VULNERABLE_PROCEDURE
+DISPUTE_PROPOSALS = ("for billing staff, credit in full supported by the records",
+                     "for billing staff, credit in part supported by the records",
+                     "for billing staff, not supported by the records",
+                     "for billing staff, not supported by the records, goodwill rule open",
+                     "for the billing supervisor, outside the time limit",
+                     "for billing staff, the adjustment rules do not cover it")
+DISPUTE_PROPOSAL = Literal[DISPUTE_PROPOSALS + tuple(p + WITH_PROCEDURE for p in DISPUTE_PROPOSALS)]
 OUTCOME = Literal["credit in full", "credit in part", "no credit", "goodwill credit"]
 
 WORDS_NOTE = ("A bill uses the words of the public standard TMF678: it is a customerBill with a state (sent for a bill that was "
@@ -72,6 +92,31 @@ def quantity(q, unit: str) -> str:
 def in_a_row(items: list) -> str:
     items = [str(x) for x in items]
     return items[0] if len(items) == 1 else f"{', '.join(items[:-1])} and {items[-1]}"
+
+
+def _letters(text: str) -> str:
+    return "".join(c for c in text.lower() if c.isalnum())
+
+
+def run_proposal(run: dict, any_over: bool, groups: list) -> str:
+    """The proposal that follows from a run, whether any of its rows is over the tolerance, and the groups sent with its
+    findings: the first of five that fits."""
+    if not run["complete"]:
+        files = run["usage_files_not_loaded"]
+        return RUN_PROPOSAL_LOAD.format(files="usage file" if len(files) == 1 else "usage files",
+                                        days=in_a_row([long_date(x) for x in files]) if files else "the period")
+    if not any_over:
+        return RUN_PROPOSAL_NOTHING_OVER
+    words = lambda rows: f"{'row' if len(rows) == 1 else 'rows'} {in_a_row(rows)}"
+    none = [g for g in groups if g.mark == "no cause shown"]
+    if none:
+        return RUN_PROPOSAL_NO_CAUSE.format(rows=words(list(dict.fromkeys(none[0].rows))))
+    shown = [g for g in groups if g.mark == "likely cause shown"]
+    if shown:
+        largest = max(shown, key=lambda g: (len(set(g.rows)), -min(g.rows)))
+        cause = " ".join(largest.likely_cause.split())
+        return RUN_PROPOSAL_LIKELY.format(rows=words(list(dict.fromkeys(largest.rows))), cause=cause[:1].lower() + cause[1:])
+    return RUN_PROPOSAL_EXPLAINED
 
 
 def span(minutes: int) -> str:
@@ -151,16 +196,17 @@ class RevenueAssuranceFindings(ForgivingModel):
     groups: list[FindingGroup] = Field(..., min_length=1, description="One entry for each group of rows, the groups with a likely "
                                        "cause first. Every row of the run belongs in one group. The system adds the count and the "
                                        "total of each group itself.")
-    proposal: RUN_PROPOSAL = Field(..., description="for the revenue assurance team: the run's comparison is complete. for the "
-                                   "revenue assurance team, the comparison is incomplete: the run says its comparison is not "
-                                   "complete. Send the words without the word Proposal in front.")
+    proposal: str = Field(..., min_length=1, description="The next step, the first of these five that fits, with the run's dates "
+                          "and the groups' rows and cause filled in. A comparison that is not complete: load the usage file of "
+                          "<the days the run names> and run the comparison again before deciding on any row. No row over the "
+                          "tolerance: nothing to act on, no difference is over the tolerance. A group marked no cause shown: look "
+                          "into rows <its rows> first, the records show no cause. A group marked likely cause shown: check rows "
+                          "<the rows of the largest such group, the first where two are as large> first, the largest group with a "
+                          "likely cause: <its likely cause>. Otherwise: nothing to act on, the records explain every difference "
+                          "over the tolerance. Capitals, punctuation and a leading Proposal: make no difference.")
     summary: str = Field("", description="The few lines of summary. May be left empty.")
     drafted_by: str = DRAFTED_BY
 
-    @field_validator("proposal", mode="before")
-    @classmethod
-    def _proposal_as_written(cls, value):
-        return _clean_proposal(value, RUN_PROPOSAL.__args__)
 
 
 class BillingCorrection(ForgivingModel):
@@ -185,13 +231,17 @@ class InvestigationFinding(ForgivingModel):
                                "point. in time or out of time: the age of the charge as the system gives it. within the limit or "
                                "over the limit: the amount as the system gives it. disagree: the customer's account and a record "
                                "say different things. worth a look: a point a person should read. missing: a record that is "
-                               "needed is not held. rules silent: no adjustment rule covers the point.")
+                               "needed is not held. rules silent: no adjustment rule covers the point. recorded as vulnerable: "
+                               "the row that gives the customer record's marker, on a dispute whose customer the record says is "
+                               "recorded as vulnerable, and on no other.")
 
 
 class DisputeInvestigation(ForgivingModel):
     findings: list[InvestigationFinding] = Field(..., min_length=1, description="One row for each point of the investigation.")
     proposal: DISPUTE_PROPOSAL = Field(..., description="Exactly one of the six proposals, as written in the description of this "
-                                       "operation. Send the words without the word Proposal in front.")
+                                       "operation. Where the customer record says the customer is recorded as vulnerable, the "
+                                       "proposal is followed by: , with the operator's procedure for vulnerable customers. Send the "
+                                       "words without the word Proposal in front.")
     rules_read: list[str] = Field(default_factory=list, description="The adjustment rules the investigation rests on, by id, for "
                                   "example [ADJ-3, ADJ-5]. Leave empty when no rule covers the dispute.")
     summary: str = Field("", description="The few lines of summary. May be left empty.")
@@ -248,12 +298,26 @@ def build(ctx: Ctx):
     run_p = Path(..., description="The revenue assurance run's id, for example RA-4301.")
     dsp_p = Path(..., description="The dispute's id, for example DSP-4201.")
 
+    def no_such_bill(bill_id: str) -> HTTPException:
+        return not_found("bill", bill_id, "The billing system holds no bill with that id. Nothing else was looked up and nothing "
+                         "was saved.")
+
     def bill_or_404(bill_id: str) -> dict:
         b = d()["bl_bills"].get(bill_id.strip().upper())
         if b is None:
-            raise not_found("bill", bill_id, "The billing system holds no bill with that id. Nothing else was looked up and nothing "
-                            "was saved.")
+            raise no_such_bill(bill_id)
         return b
+
+    def own_account(request: Request) -> str:
+        """The account of the customer who asks, from the identity the platform forwards in the X-Principal header. Never
+        from an argument: a model cannot choose whose bills it reads."""
+        asking = request.headers.get(PRINCIPAL_HEADER, "").strip()
+        if not asking:
+            raise HTTPException(401, NO_IDENTITY)
+        aid = account_of_sign_in(d(), asking, ctx.settings.customer_sign_ins)
+        if aid is None:
+            raise HTTPException(403, NOT_A_CUSTOMER)
+        return aid
 
     def run_or_404(run_id: str) -> dict:
         r = d()["bl_runs"].get(run_id.strip().upper())
@@ -540,12 +604,44 @@ def build(ctx: Ctx):
          "name comes with the list where the customer system holds the account. An account with no bill answers with an empty "
          "list and a sentence that says so. It reads only.")
     def list_bills_for_account(account_id: str = acc_p):
-        aid = account_id.strip().upper()
+        return bills_of(account_id.strip().upper())
+
+    def bills_of(aid: str) -> dict:
         found = sorted((b for b in d()["bl_bills"].values() if b["account_id"] == aid), key=lambda b: b["cycle_close"], reverse=True)
         items = [bill_brief(b) for b in found]
         return listing(items, looked_for=aid, customer=who(aid, found[0]["line_id"] if found else None),
                        sentence=(f"The billing system holds {count_of(len(items), 'bill')} of account {aid}." if items else
                                  f"The billing system holds no bill of account {aid}."))
+
+    # ------------------------------------------------------------ a customer's own bills
+    OWN = ("Who is asking is taken from the X-Principal header, which the platform fills with the signed-in person's identity "
+           "when the connection forwards caller identity. It is never taken from an argument. The identity is a customer's "
+           "sign-in, matched to the customer's account. The key is needed as for every operation: the header says who is "
+           "asking, the key is the credential. With no X-Principal header the answer is 401 and nothing is read. An identity "
+           "that is no customer's sign-in answers 403 and nothing is read.")
+
+    @reg(app, "get", "/own/bills", "list_own_bills", "List the bills of the signed-in customer",
+         "For a customer's own use. List every bill the billing system holds for the account of the customer who is asking, "
+         "the newest first, in short, exactly as the list of one account's bills gives them: each bill's id, state, bill date, "
+         "due date, period with its days, the amount due and its lines with description, kind and amount, and one sentence. "
+         "What is behind each line and the comparison with the previous bill are in the read of one of the customer's own "
+         "bills. An account with no bill answers with an empty list and a sentence that says so. " + OWN + " It reads only.")
+    def list_own_bills(request: Request):
+        return bills_of(own_account(request))
+
+    @reg(app, "get", "/own/bills/{bill_id}", "get_own_bill", "Get one bill of the signed-in customer, with what is behind every line",
+         "For a customer's own use. Read one bill of the customer who is asking, whole, in one call: the same view, by the same "
+         "code, as the read of one bill for care staff. It gives the bill, the account and the customer's name, every line "
+         "with what is behind it and the same line on the previous bill with the difference, what billing worked out against "
+         "the previous bill, and the numbered terms of every tariff the bill names. A bill of another account answers exactly "
+         "as a bill the system does not hold: 404 with the id written out. So the answer never tells that another customer's "
+         "bill exists. " + OWN + " It reads only.")
+    def get_own_bill(request: Request, bill_id: str = bill_p):
+        aid = own_account(request)
+        b = d()["bl_bills"].get(bill_id.strip().upper())
+        if b is None or b["account_id"] != aid:
+            raise no_such_bill(bill_id)
+        return bill_view(b)
 
     @reg(app, "get", "/tariffs", "list_tariffs", "List the tariffs",
          "List the seven tariffs, each whole: its id, its name, whether it is the price record of a plan or a list of charges, the "
@@ -777,12 +873,17 @@ def build(ctx: Ctx):
     @reg(app, "post", "/runs/{run_id}/findings", "save_revenue_assurance_findings", "Save the findings on a revenue assurance run (draft)",
          "Save the findings on one run for the revenue assurance team: the groups, each with the likely cause as read from the "
          "records, the numbers of its rows, what the records show and a mark (likely cause shown, no cause shown, explained, within "
-         "tolerance, incomplete), then the proposal (for the revenue assurance team; for the revenue assurance team, the "
-         "comparison is incomplete) and an optional summary. The system adds to each group the count of its rows and their total, "
+         "tolerance, incomplete), then the proposal, the next step for the team, and an optional summary. The proposal is the "
+         "first of five that fits, filled from the run and the groups: load the usage file of the days the run names and run the "
+         "comparison again before deciding on any row; nothing to act on, no difference is over the tolerance; look into the rows "
+         "of the first group marked no cause shown first, the records show no cause; check the rows of the largest group marked "
+         "likely cause shown first, the largest group with a likely cause, with its cause; nothing to act on, the records explain "
+         "every difference over the tolerance. Capitals, punctuation and a leading 'Proposal:' make no difference. The system adds to each group the count of its rows and their total, "
          "and names any row of the run that is in no group. This is a draft: stored with who wrote it, a time and a version "
          "number, with earlier versions kept. It changes nothing else: no bill is corrected and no row is marked. Refused with "
          "409, and nothing saved, when a row number is not a row of the run, when a row is in more than one group, or when the "
-         "proposal does not agree with what the run says about its comparison being complete: the refusal says which.")
+         "proposal is not the one that follows from the run and the groups: the refusal says which, and gives the proposal "
+         "that follows.")
     def save_revenue_assurance_findings(body: RevenueAssuranceFindings, run_id: str = run_p):
         run = run_or_404(run_id)
         numbers = {row["row"] for row in run["rows"]}
@@ -793,12 +894,10 @@ def build(ctx: Ctx):
             raise conflict(f"{run['id']} has no row {in_a_row(unknown)}: its rows are numbered 1 to {len(run['rows'])}. Nothing was saved.")
         if twice:
             raise conflict(f"Row {in_a_row(twice)} of {run['id']} is in more than one group. A row goes in one group only. Nothing was saved.")
-        wants_incomplete = body.proposal.endswith("incomplete")
-        if wants_incomplete and run["complete"]:
-            raise conflict(f"The comparison of {run['id']} is complete, and the proposal says it is incomplete. Nothing was saved.")
-        if not wants_incomplete and not run["complete"]:
-            raise conflict(f"The comparison of {run['id']} is not complete, and the proposal does not say so. The proposal for such a "
-                           "run is: for the revenue assurance team, the comparison is incomplete. Nothing was saved.")
+        wanted = run_proposal(run, bool(run_head(run)["rows_over_tolerance"]), body.groups)
+        if _letters(body.proposal.strip()) not in (_letters(wanted), "proposal" + _letters(wanted)):
+            raise conflict(f"The proposal does not follow from {run['id']} and the groups sent. The proposal that follows is: {wanted}. "
+                           "Nothing was saved.")
         groups = []
         for g in body.groups:
             s = sum_rows(run, g.rows)
@@ -807,7 +906,7 @@ def build(ctx: Ctx):
                            "total": s["total"], "what_the_records_show": g.what_the_records_show, "mark": g.mark})
         left = sorted(numbers - set(sent))
         v = st.add_draft(run, "findings_drafts", {"run_id": run["id"], "groups": groups, "rows_in_no_group": left,
-                                                  "proposal": body.proposal, "summary": body.summary}, body.drafted_by)
+                                                  "proposal": wanted, "summary": body.summary}, body.drafted_by)
         note = (f" {'Row' if len(left) == 1 else 'Rows'} {in_a_row(left)} of the run {'is' if len(left) == 1 else 'are'} in no group."
                 if left else " Every row of the run is in a group.")
         return {"applied": True, "kind": "draft", "run_id": run["id"], "draft": v,
@@ -1049,6 +1148,9 @@ def build(ctx: Ctx):
         figures = dispute_figures(x, b)
         records = [usage_record_view(d()["bl_usage"][u]) for ln in lines for u in ln["usage_ids"]]
         person = who(x["account_id"], x["line_id"])
+        acc = account_whole(d(), x["account_id"]) if person["held_by_the_customer_system"] == "yes" else None
+        if acc is not None:
+            person = {**person, "vulnerable": acc["customer"]["vulnerable"]}
         plan_tariff = TARIFF_OF_PLAN.get((person.get("line") or {}).get("plan_id") or "")
         tariff_ids = sorted({ln["tariff_id"] for ln in lines if ln["tariff_id"]} | ({plan_tariff} if plan_tariff else set()))
         rule_ids = sorted({ln["rating_rule_id"] for ln in lines if ln["rating_rule_id"]})
@@ -1092,7 +1194,9 @@ def build(ctx: Ctx):
 
     @reg(app, "get", "/disputes/{dispute_id}", "get_bill_dispute", "Get one bill dispute with its bill, its records and the system's figures",
          "Read one bill dispute, whole, in one call. It gives the dispute (the date it was opened, the channel, what the customer "
-         "says in the customer's words, the disputed lines); the customer; the bill as the read of a bill gives it, with what is "
+         "says in the customer's words, the disputed lines); the customer, with the customer record's marker: whether the "
+         "customer is recorded as vulnerable, the day it was recorded, the role that recorded it and a sentence, and no reason; "
+         "the bill as the read of a bill gives it, with what is "
          "behind every line; the usage records behind the disputed line, each with its date, time, quantity and amount; the "
          "tariffs with their numbered terms and the rating rules behind the line; the three bills before the disputed bill, each "
          "with its id, its total, the amount of the same kind of charge on it and whether a dispute is held on it; and the contact "
@@ -1115,18 +1219,37 @@ def build(ctx: Ctx):
     @reg(app, "post", "/disputes/{dispute_id}/investigations", "save_dispute_investigation", "Save the investigation of a bill dispute (draft)",
          "Save the investigation of one dispute for billing staff: the findings, one row for each point with what the records "
          "show, the source and a mark (supports the charge, does not support the charge, in time, out of time, within the limit, "
-         "over the limit, disagree, worth a look, missing, rules silent); the adjustment rules read, by id; exactly one proposal; "
-         "and an optional summary. The proposals are: for billing staff, credit in full supported by the records; for billing "
+         "over the limit, disagree, worth a look, missing, rules silent, recorded as vulnerable); the adjustment rules read, by "
+         "id; exactly one proposal; and an optional summary. The proposals are: for billing staff, credit in full supported by the records; for billing "
          "staff, credit in part supported by the records; for billing staff, not supported by the records; for billing staff, not "
          "supported by the records, goodwill rule open; for the billing supervisor, outside the time limit; for billing staff, the "
-         "adjustment rules do not cover it. This is a draft: stored with who wrote it, a time and a version number, with earlier "
+         "adjustment rules do not cover it. Where the customer record says the customer is recorded as vulnerable, each is followed "
+         "by \", with the operator's procedure for vulnerable customers\". This is a draft: stored with who wrote it, a time and a version number, with earlier "
          "versions kept. It changes nothing else: the dispute stays open, no credit is recorded, no outcome is set and nothing is "
-         "sent to the customer. Refused with 409, and nothing saved, when a rule named is not one of ADJ-1 to ADJ-8.")
+         "sent to the customer. Refused with 409, and nothing saved, when a rule named is not one of ADJ-1 to ADJ-8, or when "
+         "the draft does not hold the customer record's marker as the record holds it: for a customer recorded as vulnerable, no "
+         "row marked recorded as vulnerable or a proposal that does not name the operator's procedure for vulnerable customers; "
+         "for any other customer, such a row or such a proposal. The refusal names the row.")
     def save_dispute_investigation(body: DisputeInvestigation, dispute_id: str = dsp_p):
         x = dispute_or_404(dispute_id)
         unknown = [r for r in body.rules_read if r not in ADJ_IDS]
         if unknown:
             raise conflict(f"The adjustment rules are ADJ-1 to ADJ-8. Not one of them: {in_a_row(unknown)}. Nothing was saved.")
+        acc = account_whole(d(), x["account_id"]) if d().get("cu_accounts") and d().get("cu_customers") is not None else None
+        cust = acc["customer"] if acc else None
+        marked = [f.point for f in body.findings if f.mark == VULNERABLE]
+        named = body.proposal.endswith(WITH_PROCEDURE)
+        if cust and is_vulnerable(cust) and (not marked or not named):
+            raise conflict(f"The customer record of {cust['id']} says the customer of {x['id']} is recorded as vulnerable, and the "
+                           + ("draft holds no row marked recorded as vulnerable" if not marked else
+                              "proposal does not name the operator's procedure for vulnerable customers") + ". The row of the "
+                           "marker comes first, and the proposal names the procedure. Nothing was saved.")
+        if (not cust or not is_vulnerable(cust)) and (marked or named):
+            whose = f"the customer record of {cust['id']}" if cust else "the customer system"
+            raise conflict((f"The row \"{marked[0]}\" of the draft on {x['id']} is marked recorded as vulnerable" if marked else
+                            f"The proposal of the draft on {x['id']} names the operator's procedure for vulnerable customers")
+                           + f", and {whose} does not record the customer as vulnerable. Only the operator's own record says so. "
+                           "Nothing was saved.")
         rules = sorted(dict.fromkeys(body.rules_read), key=ADJ_IDS.index)
         v = st.add_draft(x, "investigation_drafts", {"dispute_id": x["id"], "findings": [f.model_dump() for f in body.findings],
                                                      "rules_read": rules, "proposal": body.proposal, "summary": body.summary},

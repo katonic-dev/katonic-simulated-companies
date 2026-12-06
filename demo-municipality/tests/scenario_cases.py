@@ -58,7 +58,7 @@ CASES += [
     # Council Meeting Paper Preparation
     "AGI-4101", "AGI-4102", "AGI-4103", "AGI-4104", "AGI-4105", "AGI-4199",
     # Parking and Fine Appeal Review
-    "PAP-4201", "PAP-4202", "PAP-4203", "PAP-4204", "PAP-4205", "PAP-4299", "PCN-4251", "PCN-4255", "PMT-4271",
+    "PAP-4201", "PAP-4202", "PAP-4203", "PAP-4204", "PAP-4205", "PAP-4206", "PAP-4299", "PCN-4251", "PCN-4255", "PMT-4271",
     # Social Housing Application Check
     "HRA-4301", "HRA-4302", "HRA-4303", "HRA-4304", "HRA-4399",
     # Public Consultation Summary
@@ -66,7 +66,7 @@ CASES += [
     # Budget Bid Review
     "BBD-4501", "BBD-4502", "BBD-4503", "BBD-4504", "BBD-4599",
     # Records Retention Check
-    "FSR-4601", "FSR-4602", "FSR-4603", "FSR-4604", "FSR-4699", "RCF-4623", "RCF-4632", "RCF-4641",
+    "FSR-4601", "FSR-4602", "FSR-4603", "FSR-4604", "FSR-4605", "FSR-4699", "RCF-4623", "RCF-4632", "RCF-4641",
 ]
 
 # Code Enforcement Case File

@@ -7,19 +7,24 @@ import re
 from datetime import date, timedelta
 from typing import Any, Literal
 
-from fastapi import Path, Query
+from fastapi import HTTPException, Path, Query
 from pydantic import Field, field_validator
 
 from ..common import Ctx, ForgivingModel, conflict, listing, not_found, reg
+from ..list_day import DAY_DESCRIPTION, day_asked, day_fields
 from ..seed_common import days_between, long_date, usd
-from ..seed_customer import contacts_of
+from ..seed_customer import contacts_of, is_vulnerable, vulnerable_marker
 from ..seed_customer_leaving import (COMPLAINTS_DAYS, COMPLAINTS_LEAST, CONTACTS_DAYS, DROPPED_CALLS_LEAST, ENQUIRIES_LEAST,
                                      ENQUIRY_DAYS, FIBRE, MEASURE_IDS, PORTING_ENQUIRY, QUALITY_DAYS, SEGMENTS, SLOW_DAYS_LEAST,
                                      TERM_ENDS_WITHIN_DAYS, USAGE_DROP_PERCENT, month_before, month_key, month_label)
 
 NO_OFFER = "-"
-MARK = Literal["offer proposed", "no contact", "no offer fits", "not a sign", "disagree"]
-PROPOSAL = Literal["for the retention team"]
+VULNERABLE = "recorded as vulnerable"
+MARK = Literal["offer proposed", "no contact", "no offer fits", "not a sign", "disagree", "recorded as vulnerable"]
+PROPOSAL = Literal["settle the records that disagree before any contact", "decide on the offers proposed, line by line",
+                   "decide what to do for the lines no approved offer fits",
+                   "decide with the operator's procedure for vulnerable customers whether any contact is made",
+                   "nothing to offer: each line is barred from marketing contact or its measure is not read as a sign"]
 MET, NOT_MET, NOT_APPLY, NOT_TOLD = "met", "not met", "does not apply", "cannot be told"
 KIND_WORDS = {"mobile postpaid": "a postpaid mobile line", "mobile prepaid": "a prepaid mobile line", FIBRE: "a home fibre line"}
 NOT_DONE = ("The system measures. It does not read a note, a contact or a status history against a measure, it does not say "
@@ -76,7 +81,9 @@ class RetentionEntry(ForgivingModel):
                        "contact when the customer may not be contacted for marketing: no offer goes with it. no offer fits when "
                        "no approved offer's conditions are met. not a sign when the measure is met for a cause that is not a "
                        "sign of leaving. disagree when two records say different things on a point an offer turns on: no offer "
-                       "goes with it until a person settles it.")
+                       "goes with it until a person settles it. recorded as vulnerable when the customer record says the "
+                       "customer is recorded as vulnerable, and only then: no offer goes with it, and the retention team "
+                       "decides with the operator's procedure for vulnerable customers whether any contact is made.")
 
     @field_validator("offers_also_fitting", mode="before")
     @classmethod
@@ -98,10 +105,19 @@ class RetentionList(ForgivingModel):
     entries: list[RetentionEntry] = Field(..., min_length=1, description="One entry for each line of the system's list, or one "
                                           "entry alone where a single subscriber was asked for. A list with no line has nothing "
                                           "to save.")
-    proposal: PROPOSAL = Field("for the retention team", description="Always: for the retention team. Send the words without "
+    proposal: PROPOSAL = Field(..., description="The next step for the retention team, the first of these that holds. settle the "
+                               "records that disagree before any contact: an entry is marked disagree. decide on the offers "
+                               "proposed, line by line: an entry is marked offer proposed. decide what to do for the lines no "
+                               "approved offer fits: an entry is marked no offer fits. decide with the operator's procedure for "
+                               "vulnerable customers whether any contact is made: an entry is marked recorded as vulnerable. "
+                               "nothing to offer: each line is barred from "
+                               "marketing contact or its measure is not read as a sign: every other list. Send the words without "
                                "the word Proposal in front.")
     summary: str = Field("", description="The few lines of summary of the list. May be left empty.")
     drafted_by: str = Field("agent", description="Who wrote the draft. Free text.")
+    line_id: str = Field("", description="Left empty for the segment's retention list. The id of one line, for example LIN-1325, "
+                         "when that one line was asked for by its id: the body then holds the one entry of that line alone, and "
+                         "the entry is kept apart from the segment's retention list.")
 
     @field_validator("proposal", mode="before")
     @classmethod
@@ -111,7 +127,8 @@ class RetentionList(ForgivingModel):
         text = value.strip()
         if text.lower().startswith("proposal:"):
             text = text[len("proposal:"):].strip()
-        return text.rstrip(".").strip() or "for the retention team"
+        text = text.rstrip(".").strip()
+        return next((c for c in PROPOSAL.__args__ if _flat(c) == _flat(text)), text)
 
 
 def register(app, ctx: Ctx) -> None:
@@ -265,7 +282,7 @@ def register(app, ctx: Ctx) -> None:
         return {
             "line": {k: ln.get(k) for k in ("id", "number", "kind", "plan_id", "plan_name", "status", "status_history",
                                             "minimum_term_ends")},
-            "customer": {"id": cus["id"], "name": cus["name"], "marketing_contact": allowed},
+            "customer": {"id": cus["id"], "name": cus["name"], "marketing_contact": allowed, "vulnerable": vulnerable_marker(cus)},
             "account": {"id": acc["id"], "unpaid_balance": round(unpaid, 2), "tenure_months": acc.get("tenure_months"),
                         "notes": acc.get("notes", [])},
             "contacts_of_the_last_90_days": [{k: c.get(k) for k in ("id", "date", "channel", "author_role", "about", "note")}
@@ -282,6 +299,9 @@ def register(app, ctx: Ctx) -> None:
 
     def on_file(segment: str) -> dict:
         return {"retention_lists": len(d().get("cu_lv_retention_lists", {}).get(segment, {}).get("list_drafts", []))}
+
+    def on_file_line(line_id: str) -> dict:
+        return {"retention_entries_of_the_line": len(d().get("cu_lv_retention_rows", {}).get(line_id, {}).get("drafts", []))}
 
     lin_p = Path(..., description="The line's id, for example LIN-1290.")
 
@@ -306,7 +326,9 @@ def register(app, ctx: Ctx) -> None:
          "the lines' ids. The segment is consumer or business, by the kind of the account. Each item is one case in one call. "
          "line: the id, the number, the kind (mobile postpaid, mobile prepaid or home fibre), the plan's id and name, the "
          "status, the status history (each status with the day it began, the day it ended and the reason) and the day the "
-         "minimum term ends. customer: the id, the name and whether marketing contact is allowed. account: the id, the unpaid "
+         "minimum term ends. customer: the id, the name, whether marketing contact is allowed, and vulnerable: whether the "
+         "customer record says the customer is recorded as vulnerable, the date it was recorded and the role of the person who "
+         "recorded it, with a sentence (the marker is the operator's own record and carries no reason). account: the id, the unpaid "
          "balance in USD, the tenure in months as the system counts it, and the notes, each with its author's role and date. "
          "contacts_of_the_last_90_days: each contact with its id, date, channel, the author's role, a few words on the "
          "matter and the note as text. Under added_by_the_operator, what the system worked out: measures, all six, each with "
@@ -323,15 +345,58 @@ def register(app, ctx: Ctx) -> None:
          "are given in the fields named here: each is whole in the read of the line, of the customer, of the account and of "
          "the account's contact history. A retention list saved as a draft is not part of this read: drafts_on_file only "
          "counts those saved for the segment. A segment with no such line answers with an empty list and a sentence that says so. "
-         "It reads only.")
+         "With day, the day of the list: the system works out the list for the operator date only, so for another day the list "
+         "is empty and the sentence says it holds no list for that day; list_held_for_the_day says which. With line_id, one line "
+         "asked for by its id: the answer has the same shape and holds that one line where a measure is met on it, with the "
+         "line's own segment as the segment (the segment sent is not used), and asked_for names it; a line the system holds and "
+         "does not measure, or on which no measure is met, gives an empty list and a sentence that says so. A line the system "
+         "does not hold answers 404 with the id written out. It reads only.")
     def list_subscribers_with_leaving_signs(
-            segment: str = Query("consumer", description="The segment: consumer or business. consumer when left out.")):
+            segment: str = Query("consumer", description="The segment: consumer or business. consumer when left out. Not used when "
+                                                         "line_id is sent."),
+            day: str = Query("", description=DAY_DESCRIPTION),
+            line_id: str = Query("", description="One line's id, for example LIN-1325, to read that one line as the list gives it. "
+                                                 "Leave empty for the whole segment.")):
+        asked_day = day_asked(day, today())
+        on_day = day_fields(asked_day, today())
+        asked = " ".join(str(line_id or "").split()).upper()
+        if asked:
+            ln = d()["cu_lines"].get(asked)
+            if ln is None:
+                raise HTTPException(404, f"The customer system holds no line with the id {asked}. Nothing else was read and nothing "
+                                         "was saved.")
+            seg = segment_of(ln)
+            extra = {"asked_for": asked, "drafts_on_file": on_file_line(asked)}
+            if not on_day["list_held_for_the_day"]:
+                return listing([], segment=seg, operator_date=iso(), lines_measured=0, **on_day, **extra,
+                               sentence=(f"The customer system works out the {seg} list for the operator date, {long_date(iso())}, "
+                                         f"and holds no list for {long_date(asked_day)}."),
+                               what_the_system_does_not_do=NOT_DONE)
+            if ln not in measured_lines():
+                return listing([], segment=seg, operator_date=iso(), lines_measured=0, **on_day, **extra,
+                               sentence=(f"The customer system holds {asked}, and it keeps no usage record and no service-quality "
+                                         f"record for it, so its leaving measures are not worked out. It is not on the {seg} list."),
+                               what_the_system_does_not_do=NOT_DONE)
+            item = whole(ln)
+            met = item["added_by_the_operator"]["measures_met"]
+            if met:
+                sentence = (f"{_n(len(met), 'leaving measure is', 'leaving measures are')} met on {asked} for {long_date(iso())}: "
+                            f"{', '.join(met)}. It is on the {seg} list.")
+            else:
+                sentence = f"No leaving measure is met on {asked} for {long_date(iso())}. It is not on the {seg} list."
+            return listing([item] if met else [], segment=seg, operator_date=iso(), lines_measured=1, **on_day, **extra,
+                           sentence=sentence, what_the_system_does_not_do=NOT_DONE)
         seg = _segment(segment)
         if seg not in SEGMENTS:
-            return listing([], segment=" ".join(str(segment).split()), operator_date=iso(), lines_measured=0,
+            return listing([], segment=" ".join(str(segment).split()), operator_date=iso(), lines_measured=0, **on_day,
                            sentence=(f"The customer system keeps two segments, consumer and business. It holds no segment "
                                      f"named {' '.join(str(segment).split())}, so no line is listed."),
                            what_the_system_does_not_do=NOT_DONE)
+        if not on_day["list_held_for_the_day"]:
+            return listing([], segment=seg, operator_date=iso(), lines_measured=0, **on_day,
+                           sentence=(f"The customer system works out the {seg} list for the operator date, {long_date(iso())}, "
+                                     f"and holds no list for {long_date(asked_day)}."),
+                           drafts_on_file=on_file(seg), what_the_system_does_not_do=NOT_DONE)
         items, measured = on_the_list(seg)
         if items:
             sentence = (f"The {seg} list for {long_date(iso())} holds {_n(len(items), 'line')} on which one leaving measure or "
@@ -342,12 +407,13 @@ def register(app, ctx: Ctx) -> None:
         else:
             sentence = (f"The {seg} list for {long_date(iso())} holds no line. The system holds usage and service-quality "
                         f"records for no line of a {seg} account, so none was measured.")
-        return listing(items, segment=seg, operator_date=iso(), lines_measured=measured, sentence=sentence,
+        return listing(items, segment=seg, operator_date=iso(), lines_measured=measured, **on_day, sentence=sentence,
                        drafts_on_file=on_file(seg), what_the_system_does_not_do=NOT_DONE)
 
     @reg(app, "get", "/lines/{line_id}/leaving-measures", "get_subscriber_leaving_measures", "Get the leaving measures of one line",
          "Read one line as the list of subscribers with signs of leaving gives it, in one call: the line with its plan, status, "
-         "status history and the day its minimum term ends; the customer with whether marketing contact is allowed; the account "
+         "status history and the day its minimum term ends; the customer with whether marketing contact is allowed and whether "
+         "the customer is recorded as vulnerable, with a sentence; the account "
          "with its unpaid balance, its tenure in months and its notes; the contacts of the last 90 days; and under "
          "added_by_the_operator all six measures, each with its value, threshold, met as true or false and a "
          "sentence, then measures_met, on_the_list (true when one measure or more is met), segment and "
@@ -385,15 +451,20 @@ def register(app, ctx: Ctx) -> None:
          "Save a retention list as a draft for the retention team. The body holds the segment (consumer or business) and one "
          "entry for each line: the line's id, the reasons in one line, the one approved offer proposed by its id or a hyphen for "
          "none, the ids of other approved offers that also fit where there are any, and a mark (offer proposed, no contact, no "
-         "offer fits, not a sign, disagree). Then the proposal, which is always: for the retention team, and an optional "
+         "offer fits, not a sign, disagree, recorded as vulnerable). Then the proposal, the next step for the retention team as one of the fixed lines, and an optional "
          "summary. This is a draft: stored for the segment with who wrote it, a time and a version number, with earlier "
          "versions kept. It changes nothing else: no customer is contacted, no offer is sent or applied, and no line, account "
          "or customer record changes. The retention team decides who is contacted and with what, with its own tools. Refused "
-         "with 409, and nothing saved, in two cases: an entry names an offer the catalogue does not hold; an entry proposes an "
-         "offer for a customer whose marketing contact is not allowed. The refusal names the lines and the offers. A line the "
+         "with 409, and nothing saved, in four cases: an entry names an offer the catalogue does not hold; an entry proposes an "
+         "offer for a customer whose marketing contact is not allowed; an entry for a customer recorded as vulnerable is not "
+         "marked recorded as vulnerable or proposes an offer; an entry marked recorded as vulnerable is for a customer the "
+         "customer record does not record as vulnerable. The refusal names the lines, the customers and the offers. A line the "
          "system does not hold answers 404 with the id written out, and nothing is saved. The system checks those points and "
-         "nothing else: it does not check a reason, a mark or whether an offer's conditions are met. The answer says how many "
-         "lines of the system's list for the segment have an entry and names those that have none.")
+         "nothing else: it does not check a reason, any other mark or whether an offer's conditions are met. The answer says how many "
+         "lines of the system's list for the segment have an entry and names those that have none. With line_id, the entry of "
+         "one line asked for by its id: the body holds exactly one entry, for that line, and the draft is kept apart from the "
+         "segment's retention list, with versions of its own for that line; the answer then counts nothing against the "
+         "segment's list. Refused with 409, and nothing saved, when a body with line_id holds another entry.")
     def save_retention_list(body: RetentionList):
         seg = _segment(body.segment)
         if seg not in SEGMENTS:
@@ -421,6 +492,35 @@ def register(app, ctx: Ctx) -> None:
             raise conflict("Marketing contact is not allowed for the customer of " + _n(len(barred), "entry", "entries")
                            + " that proposes an offer: " + "; ".join(barred) + ". A customer who may not be contacted for "
                            "marketing is listed with no offer. Nothing was saved.")
+        left_off = [f"{e['line_id']} (customer {e['customer_id']}, marked {e['mark']}, offer {e['offer']})" for e in entries
+                    if is_vulnerable(d()["cu_customers"][e["customer_id"]]) and (e["mark"] != VULNERABLE or e["offer"] != NO_OFFER)]
+        if left_off:
+            raise conflict("The customer record says the customer of " + _n(len(left_off), "entry", "entries") + " is recorded "
+                           "as vulnerable, and the entry is not marked recorded as vulnerable with no offer: " + "; ".join(left_off)
+                           + ". A line of a customer recorded as vulnerable is marked recorded as vulnerable, with no offer. "
+                           "Nothing was saved.")
+        put_on = [f"{e['line_id']} (customer {e['customer_id']})" for e in entries
+                  if e["mark"] == VULNERABLE and not is_vulnerable(d()["cu_customers"][e["customer_id"]])]
+        if put_on:
+            raise conflict("The customer record does not record the customer as vulnerable for " + _n(len(put_on), "entry", "entries")
+                           + " marked recorded as vulnerable: " + "; ".join(put_on) + ". Only the operator's own record "
+                           "says a customer is recorded as vulnerable. Nothing was saved.")
+        one = " ".join(str(body.line_id or "").split()).upper()
+        if one:
+            if [e["line_id"] for e in entries] != [one]:
+                raise conflict(f"A save for one line holds one entry, for {one} alone. This body holds "
+                               f"{_n(len(entries), 'entry', 'entries')}, for {', '.join(e['line_id'] for e in entries)}. "
+                               "Nothing was saved.")
+            own = segment_of(d()["cu_lines"][one])
+            holder = d().setdefault("cu_lv_retention_rows", {}).setdefault(one, {"line_id": one, "drafts": []})
+            v = st.add_draft(holder, "drafts", {"line_id": one, "segment": own, "entries": entries, "proposal": body.proposal,
+                                                "summary": body.summary}, body.drafted_by)
+            return {"applied": True, "kind": "draft", "line_id": one, "segment": own, "draft": v,
+                    "lines_of_the_list_with_no_entry": [], "entries_for_lines_not_on_the_list": [],
+                    "sentence": f"The entry of {one} is kept apart from the {own} segment's retention list.",
+                    "message": (f"The retention entry of {one}, version {v['version']}, is saved as a draft, kept apart from the "
+                                f"{own} segment's retention list. No customer was contacted, no offer was sent and no record was "
+                                "changed.")}
         listed = [item["line"]["id"] for item in on_the_list(seg)[0]]
         named = {e["line_id"] for e in entries}
         without = [lid for lid in listed if lid not in named]
@@ -444,9 +544,21 @@ def register(app, ctx: Ctx) -> None:
          "other offers named as also fitting, the mark), the proposal and the summary. One filter, optional: the segment, "
          "consumer or business. A saved list is somebody's draft for the retention team. It is not a fact of a line, an account "
          "or a customer, it is not part of their reads, and it does not say that anybody was contacted. With nothing saved the "
-         "list is empty and a sentence says so. It reads only.")
+         "list is empty and a sentence says so. With line_id: only the entries saved for that one line alone, kept apart from "
+         "the segment's lists, oldest first, and no list of a segment. A line the system does not hold answers 404. It reads only.")
     def list_retention_lists(
-            segment: str | None = Query(None, description="Only the lists of this segment: consumer or business. Leave empty for both.")):
+            segment: str | None = Query(None, description="Only the lists of this segment: consumer or business. Leave empty for both."),
+            line_id: str | None = Query(None, description="The id of one line, for example LIN-1325: only the entries saved for that "
+                                                          "line alone. Leave empty for the segments' retention lists.")):
+        if (line_id or "").strip():
+            lid = line_id.strip().upper()
+            if lid not in d()["cu_lines"]:
+                raise not_found("line", line_id, "The customer system holds no line with that id.")
+            kept = list(d().get("cu_lv_retention_rows", {}).get(lid, {}).get("drafts", []))
+            return listing(kept, line_id=lid,
+                           sentence=(f"Saved retention entries of {lid}: {len(kept)}." if kept else
+                                     f"No retention entry is saved for {lid}.") + " Only the entries saved for that line alone "
+                                     "were asked for.")
         seg = _segment(segment) if (segment or "").strip() else None
         if seg is not None and seg not in SEGMENTS:
             return listing([], segment=" ".join(str(segment).split()),

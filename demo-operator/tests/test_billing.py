@@ -30,9 +30,12 @@ OPERATIONS = {"get_bill": "get", "list_bills_for_account": "get", "get_tariff": 
               "get_revenue_assurance_run": "get", "list_revenue_assurance_runs": "get", "sum_revenue_assurance_rows": "post",
               "save_revenue_assurance_findings": "post", "get_bill_dispute": "get", "list_bill_disputes": "get",
               "get_adjustment_rules": "get", "save_dispute_investigation": "post", "list_billing_drafts": "get",
-              "record_billing_correction": "post", "record_dispute_outcome": "post"}
-TEAM = "for the revenue assurance team"
-INCOMPLETE = "for the revenue assurance team, the comparison is incomplete"
+              "record_billing_correction": "post", "record_dispute_outcome": "post", "list_own_bills": "get", "get_own_bill": "get"}
+LIKELY = "check rows 1, 2 and 3 first, the largest group with a likely cause: a rating rule applied after its end date"
+NO_CAUSE = "look into rows 12 and 13 first, the records show no cause"
+LOAD = "load the usage file of 24 Nov 2026 and run the comparison again before deciding on any row"
+NOTHING_OVER = "nothing to act on, no difference is over the tolerance"
+EXPLAINED = "nothing to act on, the records explain every difference over the tolerance"
 CREDIT_FULL = "for billing staff, credit in full supported by the records"
 NOT_SUPPORTED = "for billing staff, not supported by the records"
 STAFF = {"decided_by": "Odile Farrant", "role": "billing staff"}
@@ -69,7 +72,7 @@ def total_of(client, rid, rows):
     return post(client, "/runs/sum", {"run_id": rid, "rows": rows})
 
 
-def findings(groups=None, proposal=TEAM, **extra):
+def findings(groups=None, proposal=LIKELY, **extra):
     groups = groups or [{"likely_cause": "A rating rule applied after its end date", "rows": [1, 2, 3],
                          "what_the_records_show": "RR-08 ended before the usage dates.", "mark": "likely cause shown"}]
     return {"groups": groups, "proposal": proposal, **extra}
@@ -528,6 +531,44 @@ def test_an_investigation_is_refused_for_a_rule_or_a_choice_the_system_does_not_
     assert store.data == before
 
 
+WITH_PROCEDURE = ", with the operator's procedure for vulnerable customers"
+MARKER_ROW = {"point": "Customer record: recorded as vulnerable", "source": "CUS-1050", "mark": "recorded as vulnerable",
+              "what_the_records_show": "The customer record of CUS-1050 says the customer is recorded as vulnerable."}
+
+
+def test_the_marker_comes_with_the_customer_of_the_dispute(client):
+    x, _ = dispute(client, "DSP-4205")
+    assert x["customer"]["vulnerable"] == {
+        "recorded_as_vulnerable": True, "recorded_on": "2026-02-01", "recorded_by_role": "care team leader",
+        "sentence": "The customer record of CUS-1050 says the customer is recorded as vulnerable, recorded on 1 Feb 2026 by the care team leader."}
+    for did in ("DSP-4201", "DSP-4202", "DSP-4203", "DSP-4204", "DSP-4206"):
+        assert dispute(client, did)[0]["customer"]["vulnerable"]["recorded_as_vulnerable"] is False, did
+    assert "vulnerable" not in json.dumps(get(client, "/disputes"))
+
+
+def test_an_investigation_that_leaves_the_marker_off_or_puts_it_on_is_refused_and_names_the_row(client, store):
+    before = copy.deepcopy(store.data["bl_disputes"])
+    off = post(client, "/disputes/DSP-4205/investigations", investigation(proposal=CREDIT_FULL), 409)["detail"]
+    assert off == ("The customer record of CUS-1050 says the customer of DSP-4205 is recorded as vulnerable, and the draft holds no "
+                   "row marked recorded as vulnerable. The row of the marker comes first, and the proposal names the procedure. "
+                   "Nothing was saved.")
+    body = investigation(proposal=CREDIT_FULL)
+    body["findings"].insert(0, MARKER_ROW)
+    assert "proposal does not name the operator's procedure for vulnerable customers" in post(
+        client, "/disputes/DSP-4205/investigations", body, 409)["detail"]
+    on = post(client, "/disputes/DSP-4201/investigations", {**body, "proposal": NOT_SUPPORTED}, 409)["detail"]
+    assert on == ('The row "Customer record: recorded as vulnerable" of the draft on DSP-4201 is marked recorded as vulnerable, and '
+                  "the customer record of CUS-1046 does not record the customer as vulnerable. Only the operator's own record says "
+                  "so. Nothing was saved.")
+    named = post(client, "/disputes/DSP-4201/investigations", investigation(proposal=NOT_SUPPORTED + WITH_PROCEDURE), 409)["detail"]
+    assert named.startswith("The proposal of the draft on DSP-4201 names the operator's procedure for vulnerable customers")
+    assert store.data["bl_disputes"] == before
+    saved = post(client, "/disputes/DSP-4205/investigations", {**body, "proposal": CREDIT_FULL + WITH_PROCEDURE})["draft"]
+    assert saved["proposal"] == CREDIT_FULL + WITH_PROCEDURE and saved["findings"][0]["mark"] == "recorded as vulnerable"
+    x = store.data["bl_disputes"]["DSP-4205"]
+    assert x["status"] == "open" and not x["outcome"]
+
+
 def test_an_outcome_needs_a_named_person_and_sets_the_dispute_to_decided(client, store):
     assert post(client, "/disputes/DSP-4202/outcome", {"outcome": "credit in full", "amount": 8.0, "rule": "ADJ-1"}, 422)["applied"] is False
     assert post(client, "/disputes/DSP-4202/outcome", {"outcome": "credit in full", "amount": 8.0, "rule": "ADJ-1", "decided_by": ""}, 422)["applied"] is False
@@ -731,13 +772,13 @@ def test_findings_are_a_draft_with_the_system_s_count_and_total_and_are_not_part
                "mark": "likely cause shown"},
               {"likely_cause": "A discount applied twice", "rows": "9; 10", "mark": "Likely cause shown"},
               {"likely_cause": "the records show no cause", "rows": [12, 13], "mark": "no cause shown"}]
-    saved = post(client, "/runs/RA-4301/findings", findings(groups, proposal="Proposal: for the revenue assurance team", drafted_by="billing-and-revenue"))
+    saved = post(client, "/runs/RA-4301/findings", findings(groups, proposal="Proposal: Look into rows 12 and 13 first, the records show no cause.", drafted_by="billing-and-revenue"))
     assert saved["applied"] is True and saved["kind"] == "draft" and saved["draft"]["version"] == 1
     assert [(g["rows"], g["count_and_total"], g["mark"]) for g in saved["draft"]["groups"]] == \
         [([1, 2, 3], "3 rows, USD -6.20", "likely cause shown"), ([9, 10], "2 rows, USD -20.00", "likely cause shown"),
          ([12, 13], "2 rows, USD +3.52", "no cause shown")]
     assert saved["draft"]["rows_in_no_group"] == [4, 5, 6, 7, 8, 11] and "Rows 4, 5, 6, 7, 8 and 11 of the run are in no group." in saved["message"]
-    assert saved["draft"]["groups"][1]["what_the_records_show"] == "-" and saved["draft"]["proposal"] == TEAM
+    assert saved["draft"]["groups"][1]["what_the_records_show"] == "-" and saved["draft"]["proposal"] == NO_CAUSE
     r = run(client, "RA-4301")
     assert r["drafts_on_file"] == {"revenue_assurance_findings": 1} and "A discount applied twice" not in json.dumps(r)
     assert {k: v for k, v in store.data["bl_runs"]["RA-4301"].items() if k != "findings_drafts"} == before
@@ -753,15 +794,23 @@ def test_findings_are_refused_with_409_and_say_what_was_wrong(client, store):
     assert r["detail"] == "RA-4301 has no row 14: its rows are numbered 1 to 13. Nothing was saved."
     two = [{"likely_cause": "x", "rows": [1, 2], "mark": "likely cause shown"}, {"likely_cause": "y", "rows": [2], "mark": "no cause shown"}]
     assert "Row 2 of RA-4301 is in more than one group" in post(client, "/runs/RA-4301/findings", findings(two), 409)["detail"]
-    assert "is complete, and the proposal says it is incomplete" in post(client, "/runs/RA-4301/findings", findings(proposal=INCOMPLETE), 409)["detail"]
+    early = post(client, "/runs/RA-4301/findings", findings(proposal=LOAD), 409)["detail"]
+    assert early == f"The proposal does not follow from RA-4301 and the groups sent. The proposal that follows is: {LIKELY}. Nothing was saved."
     late = post(client, "/runs/RA-4303/findings", findings(), 409)
-    assert "is not complete, and the proposal does not say so" in late["detail"] and "Nothing was saved." in late["detail"]
+    assert f"The proposal that follows is: {LOAD}." in late["detail"] and "Nothing was saved." in late["detail"]
+    old = post(client, "/runs/RA-4301/findings", findings(proposal="for the revenue assurance team"), 409)["detail"]
+    assert "does not follow from RA-4301" in old
+    one_more = [{"likely_cause": "x", "rows": [5], "mark": "likely cause shown"}, {"likely_cause": "y", "rows": [6, 7], "mark": "likely cause shown"}]
+    assert "check rows 6 and 7 first, the largest group with a likely cause: y." in post(client, "/runs/RA-4301/findings", findings(one_more), 409)["detail"]
     assert post(client, "/runs/RA-4301/findings", findings([{"likely_cause": "x", "rows": [1], "mark": "an error"}]), 422)["applied"] is False
     assert post(client, "/runs/RA-4301/findings", {**findings(), "groups": []}, 422)["applied"] is False
     assert store.data == before
-    ok = post(client, "/runs/RA-4303/findings", findings([{"likely_cause": "x", "rows": [1, 2, 3, 4], "mark": "incomplete"}], proposal=INCOMPLETE))
+    ok = post(client, "/runs/RA-4303/findings", findings([{"likely_cause": "x", "rows": [1, 2, 3, 4], "mark": "incomplete"}], proposal=LOAD))
     assert ok["applied"] is True and ok["draft"]["groups"][0]["count_and_total"] == "4 rows, USD -6.40" and "Every row of the run is in a group." in ok["message"]
-    within = post(client, "/runs/RA-4302/findings", findings([{"likely_cause": "Rounding, within the tolerance", "rows": [1, 2], "mark": "within tolerance"}]))
+    within = post(client, "/runs/RA-4302/findings", findings([{"likely_cause": "Rounding, within the tolerance", "rows": [1, 2], "mark": "within tolerance"}], proposal=NOTHING_OVER))
+    assert within["draft"]["proposal"] == NOTHING_OVER
+    explained = post(client, "/runs/RA-4301/findings", findings([{"likely_cause": "x", "rows": [4], "mark": "explained"}], proposal=EXPLAINED))
+    assert explained["draft"]["proposal"] == EXPLAINED
     assert within["draft"]["groups"][0]["count_and_total"] == "2 rows, USD 0.00"
 
 
@@ -783,9 +832,116 @@ def test_a_correction_needs_a_named_person_and_a_complete_run(client, store):
     assert "already has the correction COR-5501" in post(client, "/runs/RA-4301/corrections", body, 409)["detail"]
 
 
+# ------------------------------------------------------------------ a customer's own bills
+
+ODESSA = "acc-1140@customers.larkstone.example"
+YSOLDE = "acc-1149@customers.larkstone.example"
+NO_IDENTITY = ("This read is for a signed-in customer, and the request carries no identity: no X-Principal header was sent. "
+               "Nothing was read.")
+NOT_A_CUSTOMER = ("This read is for a signed-in customer, and the identity in the X-Principal header is no customer's sign-in. "
+                  "Nothing was read.")
+
+
+def own(client, path, principal=None, code=200, key=True, **params):
+    headers = {**(H if key else {}), **({"X-Principal": principal} if principal is not None else {})}
+    r = client.get(f"/billing/own{path}", headers=headers, params=params)
+    assert r.status_code == code, r.text
+    return r.json()
+
+
+def test_every_consumer_account_has_one_sign_in_at_a_reserved_example_domain_and_a_business_account_none(store):
+    from operator_demo.seed_customer import account_of_sign_in, sign_in_of
+    accounts = store.data["cu_accounts"].values()
+    consumers = [a for a in accounts if a["kind"] == "consumer"]
+    assert len(consumers) > 20 and any(a["kind"] == "business" for a in accounts)
+    for acc in accounts:
+        sign_in = sign_in_of(acc)
+        if acc["kind"] != "consumer":
+            assert sign_in is None, acc["id"]
+            continue
+        assert sign_in == f"{acc['id'].lower()}@customers.larkstone.example" and sign_in.endswith(".example")
+        assert account_of_sign_in(store.data, sign_in) == acc["id"]
+        assert account_of_sign_in(store.data, f"  {sign_in.upper()} ") == acc["id"]
+    assert account_of_sign_in(store.data, "") is None and account_of_sign_in(store.data, "acc-1140@another.example") is None
+
+
+def test_an_own_read_with_no_identity_is_refused_and_reads_nothing(client):
+    for path in ("/bills", "/bills/BIL-4101", "/bills/BIL-4199"):
+        answer = own(client, path, code=401)
+        assert answer["detail"] == NO_IDENTITY and answer["applied"] is False
+        assert own(client, path, principal="   ", code=401)["detail"] == NO_IDENTITY
+    assert "BIL-4101" not in json.dumps(own(client, "/bills/BIL-4101", code=401))
+
+
+def test_an_identity_that_is_no_customer_s_sign_in_is_refused_and_reads_nothing(client, store):
+    business = next(a["id"] for a in store.data["cu_accounts"].values() if a["kind"] == "business")
+    for principal in ("odessa.thornbury@customers.larkstone.example", "ACC-1140", "acc-1150@customers.larkstone.example",
+                      f"{business.lower()}@customers.larkstone.example", "a1b2c3d4-0000-4000-8000-000000000001"):
+        for path in ("/bills", "/bills/BIL-4101"):
+            answer = own(client, path, principal=principal, code=403)
+            assert answer == {"demo_data": True, "detail": NOT_A_CUSTOMER, "applied": False}, principal
+
+
+def test_the_key_is_needed_as_for_every_operation_the_identity_is_not_the_credential(client):
+    for path in ("/bills", "/bills/BIL-4101"):
+        assert "A valid key is needed" in own(client, path, principal=ODESSA, code=401, key=False)["detail"]
+
+
+def test_the_customer_s_own_bill_is_the_view_get_bill_gives_word_for_word(client):
+    for bid in ("BIL-4110", "BIL-4160", "BIL-4010", "BIL-4060", "BIL-3910", "BIL-3960", "BIL-3810", "BIL-3860"):
+        assert own(client, f"/bills/{bid}", principal=YSOLDE) == get(client, f"/bills/{bid}"), bid
+    assert own(client, "/bills/bil-4101", principal=ODESSA.upper()) == get(client, "/bills/BIL-4101")
+    assert own(client, "/bills", principal=YSOLDE) == get(client, "/accounts/ACC-1149/bills")
+    assert own(client, "/bills", principal=ODESSA)["count"] == 2
+    assert [b["id"] for b in own(client, "/bills", principal=ODESSA)["items"]] == ["BIL-4101", "BIL-4151"]
+
+
+def test_a_bill_of_another_account_is_answered_exactly_as_a_bill_the_system_does_not_hold(client):
+    not_held = own(client, "/bills/BIL-4199", principal=ODESSA, code=404)
+    assert not_held == get(client, "/bills/BIL-4199", 404)
+    for bid in ("BIL-4102", "BIL-4110", "BIL-4121", "BIL-3910"):
+        answer = own(client, f"/bills/{bid}", principal=ODESSA, code=404)
+        assert answer == {**not_held, "detail": not_held["detail"].replace("BIL-4199", bid)}, bid
+        assert set(answer) == {"demo_data", "detail", "applied"}
+    assert "BIL-4102" not in json.dumps(own(client, "/bills", principal=ODESSA))
+
+
+def test_the_operator_s_setting_maps_further_sign_ins_to_accounts():
+    c = TestClient(create_app(make_env(OPERATOR_CUSTOMER_SIGN_INS=" Tester.One@Lab.example = acc-1149 ,no-equals-sign,"
+                                                                  "8f14e45f-0000-4000-8000-00000000abcd=ACC-1141,"
+                                                                  "ghost@lab.example=ACC-9999")))
+    assert c.app.state.ctx.settings.customer_sign_ins == {"tester.one@lab.example": "ACC-1149",
+                                                          "8f14e45f-0000-4000-8000-00000000abcd": "ACC-1141",
+                                                          "ghost@lab.example": "ACC-9999"}
+    assert own(c, "/bills", principal="tester.one@lab.example")["looked_for"] == "ACC-1149"
+    assert own(c, "/bills/BIL-4102", principal="8F14E45F-0000-4000-8000-00000000ABCD")["account_id"] == "ACC-1141"
+    assert own(c, "/bills/BIL-4101", principal="tester.one@lab.example", code=404)["detail"].startswith("No bill with id BIL-4101.")
+    assert own(c, "/bills", principal="ghost@lab.example", code=403)["detail"] == NOT_A_CUSTOMER
+    assert own(c, "/bills", principal=ODESSA)["looked_for"] == "ACC-1140"
+    assert TestClient(create_app(make_env())).app.state.ctx.settings.customer_sign_ins == {}
+
+
+def test_who_is_asking_is_no_argument_a_model_can_choose(client):
+    doc = client.get("/billing/openapi.json").json()
+    ops = {op["operationId"]: op for item in doc["paths"].values() for op in item.values()}
+    assert [p["name"] for p in ops["get_own_bill"].get("parameters", [])] == ["bill_id"]
+    assert ops["list_own_bills"].get("parameters", []) == []
+    assert ops["get_own_bill"]["x-effect"] == "read" and ops["list_own_bills"]["x-effect"] == "read"
+    for name in ("principal", "account_id", "sign_in"):
+        r = client.get("/billing/own/bills", headers={**H, "X-Principal": ODESSA}, params={name: "ACC-1149"})
+        assert r.status_code == 422 and r.json()["applied"] is False, name
+    tools = client.post("/billing/mcp", headers=H, json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"}).json()["result"]["tools"]
+    schema = {t["name"]: t["inputSchema"] for t in tools}
+    assert list(schema["get_own_bill"]["properties"]) == ["bill_id"] and schema["list_own_bills"]["properties"] == {}
+    # The MCP door carries no identity, so through it the two reads refuse as a request with no identity.
+    called = client.post("/billing/mcp", headers={**H, "X-Principal": ODESSA}, json={
+        "jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "get_own_bill", "arguments": {"bill_id": "BIL-4101"}}}).json()
+    assert called["result"]["isError"] is True and called["result"]["content"][0]["text"] == f"HTTP 401: {NO_IDENTITY}"
+
+
 # ------------------------------------------------------------------ the system as a whole
 
-def test_the_system_has_its_sixteen_operations_by_the_names_of_the_area_file(client):
+def test_the_system_has_its_eighteen_operations_by_the_names_of_the_area_file(client):
     doc = client.get("/billing/openapi.json").json()
     ops = {op["operationId"]: (method, op["summary"]) for item in doc["paths"].values() for method, op in item.items()}
     assert {name: method for name, (method, _) in ops.items()} == OPERATIONS

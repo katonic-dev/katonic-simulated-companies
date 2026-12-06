@@ -70,7 +70,7 @@ Assurance:
 - A change was carried out only when it has an actual start. Changes that are approved and have no actual start are listed apart: an approved change is not a change that happened.
 - What depends on the equipment comes in four groups with the proof: `affected` needs an alarm, an outage or an open ticket that names the service. A block of home lines is `not checked`: the operator has no test for each line.
 - `get_incident` orders the timeline from alarm times, ticket status changes and bridge note lines, and does not interpret. `get_incident_gaps` gives four waits. A wait longer than the review format's 30 minutes is a gap; exactly 30 is not. A step with no recorded time is "cannot be told".
-- The two changes (`add_trouble_ticket_note`, `update_trouble_ticket_status`) need a named person and are given to no agent.
+- The two changes (`add_trouble_ticket_note`, `update_trouble_ticket_status`) need a named person and are given to no agent. `add_trouble_ticket_note` also takes the version of a saved enrichment in place of a text, and then writes that version's summary as the note, word for word: the workflow of Trouble Ticket Enrichment calls it so after its approval step.
 - `get_security_alert` gives the whole case in one call: the alert, the window (60 minutes before the alert was raised to 60 minutes after, edges included), the log lines, the readings worked out from them, the coverage of each log with every gap, the alarmed equipment with what depends on it, and at most three past incidents.
 - The log lines are numbered log by log: the firewall log first, then the device's own sign-in log, then the flow records, each in the order of its times. Lines that are the same in one minute are one record with a count.
 - A past incident is given when its kind is the kind of the alert. Those on equipment of the same role come first, then the newest. What a past incident turned out to be is that incident's outcome, not a finding on the alert.
@@ -146,6 +146,7 @@ Billing:
 - `get_bill` gives every line with the tariff or the rating rule behind it, the usage behind it, and the same line on the previous bill with the difference. A line with nothing behind it is returned as exactly that.
 - A revenue assurance run gives each difference as a numbered row. A difference of USD 0.01 or less, either way, is within tolerance. The system does not say why a row differs and does not group; `sum_revenue_assurance_rows` adds up the rows it is sent, and saves nothing.
 - The two changes (`record_billing_correction`, `record_dispute_outcome`) are for a named person and are given to no agent.
+- Two reads are for a customer's own use (`list_own_bills`, `get_own_bill`). They take who is asking from the `X-Principal` header, never from an argument, and still need the key. No identity answers 401, an identity that is no customer's sign-in answers 403, and a bill of another account answers 404 exactly as a bill the system does not hold. The customer's own bill is the view `get_bill` gives.
 
 Orders:
 
@@ -264,6 +265,7 @@ Data operations, the MCP addresses and the admin routes need the key, as the hea
 | `OPERATOR_WEBHOOKS` | A JSON list of subscriptions, each `{"event_kind": "...", "url": "...", "header_name": "...", "secret_value": "..."}`. |
 | `OPERATOR_WEBHOOK_HOSTS` | Host names the service may send events to, separated by commas. If set, it sends to no other host. If not set, on a cluster it sends only to a public `https` address, never to one inside the cluster or on a private network; on a laptop it sends anywhere. A redirect is never followed. |
 | `OPERATOR_PUBLIC_SCHEME` | `https` or `http`. Forces the scheme in every address the service prints. |
+| `OPERATOR_CUSTOMER_SIGN_INS` | Further sign-ins of customers, for the two reads of a customer's own bills: `sign-in=ACC-...` pairs separated by commas, for example `tester@lab.example=ACC-1149`. A sign-in is the identity the platform forwards in the `X-Principal` header, a user id or an email. Every consumer account already has its own sign-in, `<account id in small letters>@customers.larkstone.example`. Use this on a lab or demo cluster where the testers' own sign-ins are not customers. A sign-in is compared without regard to capital letters. An entry without `=` is ignored with a warning. |
 
 With none of `DATA_DIR` and `KATONIC_DATASET_PATH`, the service writes no file at all. State lives in memory.
 

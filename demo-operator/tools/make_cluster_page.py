@@ -180,6 +180,13 @@ def page() -> str:
         text += f" The other systems ({', '.join(rest)}) are imported the same way if you want them."
     text += " A connection does not learn a new operation by itself: if the operator gains one, import the connection again."
     add(text)
+    own = [op for op in ("list_own_bills", "get_own_bill") if op in ops]
+    if own:
+        add("")
+        add(f"The billing connection also holds {' and '.join(f'`{n}`' for n in own)}, the reads of a customer's own bills. No agent attaches them as built, and "
+            "they answer only a call that carries the signed-in person's identity in the `X-Principal` header. The build guide of "
+            "[Bill Explanation](agents/bill-explanation/) says how to offer them on a second connection with \"Forward caller "
+            "identity\" on, to put that agent in front of customers.")
     add("")
     add("## Step 3: what waits for approval, before the first publish")
     add("")
@@ -226,7 +233,6 @@ def page() -> str:
     add("Never change `instructions.md` to make a test pass. Record the reply word for word and decide which side is wrong: the instructions, the test or the operator's data.")
     add("")
     add("- **An agent of the team builder** is a manager with specialists. Build each specialist first as a chat agent with its own tools, then the manager with the specialists attached: the agent's README gives the order.")
-    add("- **An autonomous agent** is started with one id and works to the end without a further message.")
     add("")
     add("### Runbook Q&A and Plan and Product Q&A with documents")
     add("")
@@ -249,7 +255,7 @@ def page() -> str:
     add("Things to know:")
     add("")
     add("- **A workflow with an approval step.** After the reply comes an approval by the person the table of step 3 names, then the step that calls the held tool with the version of the draft the save step returned. The tester never approves or declines a run: a person approves one and declines one, and what the operator holds after each is checked.")
-    add("- **A run that drafts nothing ends before the save.** A record the system does not hold, or a case with nothing due, gives nothing to approve and nothing to send.")
+    add("- **A run that drafts nothing ends before the save.** A record the system does not hold, or a case with nothing due, gives nothing to approve, and the held step after the approval does not run: nothing is sent and nothing is added to a record.")
     add("- **A start by a call.** Where the operator has no arrival for the case, start the workflow by hand to show a start by a call.")
     add("- **A start by a clock.** After a test start, pause the schedule, and check after every publish that it is still paused.")
     add("- **A start by an event.** Point a subscription (`POST <operator>/admin/subscriptions`) at the workflow's webhook and send the arrival, for example `POST <operator>/admin/simulate/trouble-ticket`. On a cluster the operator sends events only to a public `https` address, unless the host is listed in the operator's setting `OPERATOR_WEBHOOK_HOSTS`. Setting it means deploying the operator again, which puts its data back to the start: do it when no test is running.")
