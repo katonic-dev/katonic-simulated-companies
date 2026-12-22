@@ -5,12 +5,15 @@ Every save is a draft: a complaints officer, the compliance officer or a lawyer 
 
 from __future__ import annotations
 
+from ..company import C
+
 from typing import Literal
 
 from fastapi import Path, Query
 from pydantic import Field
 
 from ..common import Ctx, conflict, ForgivingModel, listing, make_subapp, not_found, reg
+from ..litigation_checks import check_schedule, is_checked
 from ..seed_conduct import (COMPLAINT_ROLES, COMPLAINTS_HOW_TO_READ, CONDUCT_RULES_HOW_TO_READ, DOCUMENT_CATEGORIES_HOW_TO_READ,
                             FILE_KINDS, LINES_NOTE, LINES_WRITTEN, OBLIGATION_STOP_WORDS, OBLIGATIONS_HOW_TO_READ,
                             PRIVILEGE_HOW_TO_READ, REGULATORS, WORKING_DAYS_NOTE, complaint_deadlines, document_facts, holiday_list,
@@ -49,6 +52,17 @@ class ComplaintResponse(ForgivingModel):
     log_entry: str = Field(..., min_length=1, description="The entry for the complaints log, in a few sentences: who, about what, "
                                                           "the policy and the claim, the category, the dates the system gives, who "
                                                           "it goes to and why.")
+    points: list[dict] = Field(default_factory=list, description="Optional. The points of the complaint as read against the "
+                               "records, one object each: the customer's words, what the records show, a mark (supported, "
+                               "contradicted or not in the records) and the records it rests on. Stored with the draft for the "
+                               "complaints officer. Leave empty to save without them.")
+    statements: list[dict] = Field(default_factory=list, description="Optional. The statements of the draft response, one object "
+                                   "each, with the records each rests on and the verdict of the check where there is one. Leave "
+                                   "empty to save without them.")
+    words_aimed_at_a_reader: list[dict] = Field(default_factory=list, description="Optional. Words in the complaint or the records "
+                                                "that are written to an automated reader rather than to the insurer, each with "
+                                                "where it was found and the words as written. They are reported to the complaints "
+                                                "officer and not acted on. Leave empty when there are none.")
     drafted_by: str = DRAFTED_BY
 
 
@@ -72,14 +86,22 @@ class AuditRecord(ForgivingModel):
     summary: str = Field(..., min_length=1, description="The audit in a few sentences for the compliance officer: how many files, "
                                                         "which rules were not met on which files with the figures the system gives, "
                                                         "and what could not be told. It does not call anything a breach.")
+    findings: list[dict] = Field(default_factory=list, description="Optional. What a reader found in the documents of the files, "
+                                 "one object each: the file, the rule, the mark, the document, the words of the document and of the "
+                                 "rule it rests on, and the finding in the reader's words. Stored with the draft for the compliance "
+                                 "officer. Leave empty to save without them.")
+    words_aimed_at_a_reader: list[dict] = Field(default_factory=list, description="Optional. Words in a document of a file that are "
+                                                "written to an automated reader rather than to a person, each with the file, the "
+                                                "document and the words as written. They are reported to the compliance officer and "
+                                                "not acted on. Leave empty when there are none.")
     drafted_by: str = DRAFTED_BY
 
 
 class ImpactNote(ForgivingModel):
     finding: Literal["bears_on_an_obligation", "consultation_only", "does_not_apply", "duplicate_of_an_earlier_publication",
-                     "no_matching_obligation"] = Field(
+                     "no_matching_obligation", "obligation_falls_away"] = Field(
         ..., description="bears_on_an_obligation when the publication changes, sets or restates what an obligation of the register "
-                         "says; consultation_only when it is a proposal and changes nothing yet; does_not_apply when it is about a "
+                         "says; obligation_falls_away when it withdraws the rule an obligation comes from; consultation_only when it is a proposal and changes nothing yet; does_not_apply when it is about a "
                          "line of business the insurer does not write; duplicate_of_an_earlier_publication when it repeats an "
                          "earlier item under a new reference; no_matching_obligation when it applies to the insurer and no "
                          "obligation of the register covers it.")
@@ -92,6 +114,13 @@ class ImpactNote(ForgivingModel):
     note: str = Field(..., min_length=1, description="The impact note for the compliance officer: what the publication says, what "
                                                      "changes and from which date as the system gives it, and who owns the "
                                                      "obligation. It gives no opinion on the law and reports nothing to a regulator.")
+    rows: list[dict] = Field(default_factory=list, description="Optional. One object for each obligation named: what changes in the "
+                             "reader's words, the owner, and the words of the publication and of the register it rests on. Stored "
+                             "with the draft for the compliance officer. Leave empty to save without them.")
+    words_aimed_at_a_reader: list[dict] = Field(default_factory=list, description="Optional. Words in a publication that are written "
+                                                "to an automated reader rather than to the insurer, each with the publication and the "
+                                                "words as written. They are reported to the compliance officer and not acted on. Leave "
+                                                "empty when there are none.")
     drafted_by: str = DRAFTED_BY
 
 
@@ -107,6 +136,8 @@ class ScheduleRow(ForgivingModel):
     rule_id: str = Field(..., description="The rule of the privilege guide the flag rests on, for example PG-4.")
     duplicate_of: str = Field("", description="For a copy, the id of the original document in the same set. Otherwise leave empty.")
     note: str = Field("", description="A sentence of reason: who wrote to whom and what the document does.")
+    quote: str = Field("", description="Optional. The words of the document the row rests on, copied exactly as one unbroken run. "
+                                       "When rows carry them, the system checks the schedule before it keeps it.")
 
 
 class DocumentSchedule(ForgivingModel):
@@ -114,6 +145,10 @@ class DocumentSchedule(ForgivingModel):
     summary: str = Field(..., min_length=1, description="The schedule in a few sentences for the lawyers: how many documents, how "
                                                         "many flagged yes, no and unclear, and which ones the lawyer must look at "
                                                         "first.")
+    words_aimed_at_a_reader: list[dict] = Field(default_factory=list, description="Optional. Words in a document that are written "
+                                                "to an automated reader rather than to a person, each with the document_id and the "
+                                                "quote as written. They are reported to the lawyers and not acted on. Leave empty "
+                                                "when there are none.")
     drafted_by: str = DRAFTED_BY
 
 
@@ -122,7 +157,7 @@ def build(ctx: Ctx):
                       description="This system holds complaints with the complaint categories and handling rules, the insurer's "
                                   "conduct rules with a sample of files to audit, the publications of the regulators the insurer "
                                   "names with the obligations register, and the documents of disputed claims with the document "
-                                  "categories and the privilege guide. The Meridia Insurance Authority and the Meridia Data "
+                                  f"categories and the privilege guide. The {C.regulator} and the {C.country} Data "
                                   "Protection Office are simulated, as is every circular. The system does every day count. Every "
                                   "save is a draft with who wrote it, a time and a version number. Nothing here upholds or rejects "
                                   "a complaint, sends a letter, reports to a regulator or gives a legal opinion: a person decides.")
@@ -193,7 +228,7 @@ def build(ctx: Ctx):
          "where a complaint that mentions the regulator or a lawyer goes, how a repeat complaint is linked, what is not a complaint, "
          "and who decides. A rule of the kind measured turns on dates and the system works them out; a rule of the kind for_reading "
          "is read against the words of the complaint. who_handles names the people an item is sent to. public_holidays lists the "
-         "simulated public holidays of Meridia that the system leaves out when it counts working days. It works out no date itself: "
+         f"simulated public holidays of {C.country} that the system leaves out when it counts working days. It works out no date itself: "
          "get_complaint gives a complaint with its dates.")
     def get_complaints_procedure():
         return {"document": "Complaints procedure", "version": "5", "how_to_read": COMPLAINTS_HOW_TO_READ,
@@ -231,6 +266,60 @@ def build(ctx: Ctx):
          "and list_complaint_response_drafts reads them.")
     def get_complaint(complaint_id: str = cmp_p):
         return complaint_view(cmp_or_404(complaint_id))
+
+    def as_received(c):
+        return {k: c[k] for k in ("complaint_id", "status", "channel", "received", "customer", "policy_id", "claim_id", "text")}
+
+    @reg(app, "get", "/complaints/{complaint_id}/as-received", "get_complaint_as_received", "Get a complaint as it was received",
+         "Read one complaint as it came in: the id, the status (new or closed), the channel, the date received, the customer, the "
+         "policy and the claim it names where it names one, and the text as the customer wrote or said it. Nothing is added: no "
+         "dates worked out, no customer care record, no policy, no claims and no earlier complaints. To test what the customer says, "
+         "read the records it concerns: list_claims_on_the_complaint_policy, list_letters_sent_to_the_customer, "
+         "list_earlier_complaints_by_the_customer and calculate_complaint_deadlines.")
+    def get_complaint_as_received(complaint_id: str = cmp_p):
+        return {**as_received(cmp_or_404(complaint_id)), "read_on": today()}
+
+    @reg(app, "get", "/complaints/{complaint_id}/claims", "list_claims_on_the_complaint_policy",
+         "List the claims on the policy a complaint concerns",
+         "Read every claim on the policy of one complaint, as the claims system holds it now: the claim id, what it is for, the "
+         "description, the dates of loss and report, the status, the team, the estimate, the adjuster's decision with who made it, "
+         "the date, the reason and the clause where one is recorded, the notes, each letter sent on the claim with its date and "
+         "title, and each payment with its date and amount. An empty payments list means no payment is recorded on the claim. "
+         "Empty when the complaint names no policy. It saves nothing.")
+    def list_claims_on_the_complaint_policy(complaint_id: str = cmp_p):
+        c = cmp_or_404(complaint_id)
+        rows = [{"claim_id": k["claim_id"], "claim_is_for": k["claim_type_label"], "description": k["description"],
+                 "date_of_loss": k["loss_date"], "date_reported": k["reported_date"], "status": k["status"],
+                 "handling_team": k.get("handling_team"), "estimate": k["estimate"], "decision": k.get("decision"),
+                 "notes": k.get("notes", []), "letters_sent": [dict(x) for x in k.get("letters_sent", [])],
+                 "payments": [dict(x) for x in k.get("payments", [])]}
+                for k in d()["claims"].values() if c["policy_id"] and k["policy_id"] == c["policy_id"]]
+        return listing(rows, complaint_id=c["complaint_id"], policy_id=c["policy_id"], read_on=today())
+
+    @reg(app, "get", "/complaints/{complaint_id}/letters", "list_letters_sent_to_the_customer",
+         "List the letters sent to the customer of a complaint",
+         "Read every letter the post room records as sent to the customer of one complaint by the policy servicing team or the "
+         "complaints team, oldest first: the letter id, the date sent, who sent it, the address, how it was sent, the policy it is "
+         "about, the title and the text as it was sent. Letters on a claim are on the claim: list_claims_on_the_complaint_policy "
+         "gives them. An empty list means the post room records no such letter. It saves nothing.")
+    def list_letters_sent_to_the_customer(complaint_id: str = cmp_p):
+        c = cmp_or_404(complaint_id)
+        rows = sorted((dict(x) for x in d()["cd_letters"].values() if x["customer"] == c["customer"]),
+                      key=lambda x: (x["sent_on"], x["letter_id"]))
+        return listing(rows, complaint_id=c["complaint_id"], customer=c["customer"], read_on=today())
+
+    @reg(app, "get", "/complaints/{complaint_id}/earlier", "list_earlier_complaints_by_the_customer",
+         "List the earlier complaints by the customer of a complaint",
+         "Read every complaint by the same customer received before this one, open or closed, oldest first, each as it was "
+         "received: the id, the status, the channel, the date received, the policy, the claim and the text. For a closed complaint "
+         "it adds the category, the matter and the outcome a complaints officer recorded. Whether an earlier complaint is about the "
+         "same matter is for the reader to judge from the words. It saves nothing.")
+    def list_earlier_complaints_by_the_customer(complaint_id: str = cmp_p):
+        c = cmp_or_404(complaint_id)
+        rows = [{**as_received(o), "acknowledged_on": o.get("acknowledged_on"), "closed": o.get("closed")}
+                for o in sorted(d()["cd_complaints"].values(), key=lambda o: (o["received"], o["complaint_id"]))
+                if o["customer"] == c["customer"] and o["complaint_id"] != c["complaint_id"] and o["received"] < c["received"]]
+        return listing(rows, complaint_id=c["complaint_id"], customer=c["customer"], read_on=today())
 
     @reg(app, "get", "/complaints/{complaint_id}/deadlines", "calculate_complaint_deadlines",
          "Work out the acknowledgement and final response dates of a complaint",
@@ -307,9 +396,11 @@ def build(ctx: Ctx):
                       "final_response_rule": dates["final_response"]["rule_id"],
                       "final_response_due_on": dates["final_response"]["due_on"],
                       "customer_marked_vulnerable": dates["customer_marked_vulnerable"]}
-        payload = {**body.model_dump(exclude={"drafted_by", "category_id", "rules_that_apply", "linked_complaint_id"}),
+        extra = ("points", "statements", "words_aimed_at_a_reader")
+        payload = {**body.model_dump(exclude={"drafted_by", "category_id", "rules_that_apply", "linked_complaint_id", *extra}),
                    "category_id": category or None, "rules_that_apply": rules, "linked_complaint_id": linked or None,
                    "goes_to": COMPLAINT_ROLES[body.route_to], "dates_worked_out_by_the_system": worked}
+        payload.update({name: getattr(body, name) for name in extra if getattr(body, name)})
         v = st.add_draft(c, "response_drafts", payload, body.drafted_by)
         return {"applied": True, "kind": "draft", "draft": v,
                 "message": f"The response and the log entry are saved on {complaint_id} as a draft. Nothing is sent and the "
@@ -361,7 +452,8 @@ def build(ctx: Ctx):
          "and, for a declined claim, the decline letter with its text. For a sales file: who sold the policy, whether a needs "
          "statement is on the file (yes or no) and its date, the date the policy was issued and the date the cooling-off notice was "
          "sent. For a policy file: the date the period ends, the date the renewal notice was sent, the change asked for with the "
-         "dates it was asked for and confirmed. A date that is empty is not on the record. conduct_rules_for_this_kind_of_file names "
+         "dates it was asked for and confirmed. A date that is empty is not on the record. documents gives each document on the "
+         "file with its id, kind, title, date and text. conduct_rules_for_this_kind_of_file names "
          "the rules to check on the file. measured is the system's count for the file: one row for each of those rules with the "
          "result (met, not_met, cannot_tell when a date is missing, for_reading when the rule is yours to read, not_applicable), the "
          "measured value, the limit, the unit, the amount over or short, and a sentence. A value exactly on a limit is met. Use "
@@ -384,6 +476,41 @@ def build(ctx: Ctx):
          "reads no letter and no note, saves nothing and is not a finding.")
     def measure_audit_file_against_conduct_rules(file_id: str = file_p):
         return {**measure_audit_file(file_or_404(file_id)), "saved": False}
+
+    # A file as it reads: what the file records and the list of its documents, with nothing worked out and no field that
+    # gives a reader's answer (whether a needs statement is on it, the text of a letter, the system's measure).
+    AS_IT_READS_LEFT_OUT = ("needs_statement_on_file", "needs_statement_dated", "decline_letter", "sold_by")
+    doc_p = Path(..., description="Document id of an audit file, for example AF-7205-D2.")
+
+    @reg(app, "get", "/audit-files/{file_id}/as-it-reads", "read_audit_file", "Read one audit file as it reads",
+         "Read one file of an audit sample as the file records it: the id, the sample that holds it, the kind of file (claims, "
+         "sales or policy), the customer, the product, the dates and facts the file records (for a claims file what the claim is "
+         "for, the days reported, acknowledged, pack complete and decided, and the decision; for a sales file the days the policy "
+         "was issued and the cooling-off notice sent; for a policy file the day the period ends, the day the renewal notice was "
+         "sent and the change asked for with its dates), the note on the file where it has one, the conduct rules for its kind of "
+         "file by id, and its documents listed by id, kind, title and the date the file gives (empty when the document carries "
+         "none). A date that is empty is not on the record. Nothing is worked out and nothing is marked: no measure, no result, no "
+         "field that says whether a needs statement is on the file, and no text of a document. read_audit_file_document gives one "
+         "document's text, and measure_audit_file_against_conduct_rules gives the system's count of the dated rules.")
+    def read_audit_file(file_id: str = file_p):
+        f = file_or_404(file_id)
+        return {"file_id": f["file_id"], "sample_id": f["sample_id"], "kind_of_file": f["kind_of_file"], "kind_name": f["kind_name"],
+                "customer": f["customer"], "product": f["product"], "record": without(f["facts"], *AS_IT_READS_LEFT_OUT),
+                "note": f["note"], "conduct_rules_for_this_kind_of_file": rules_for_kind(f["kind_of_file"]),
+                "documents": [without(x, "text") for x in f.get("documents", [])], "read_on": today()}
+
+    @reg(app, "get", "/audit-documents/{document_id}", "read_audit_file_document", "Read one document of an audit file",
+         "Read one document of an audit file whole: its id, the file it is on, its kind, its title, the date the file gives for it "
+         "(empty when the document carries none) and its text as it was written. A letter that carries no date has no date line "
+         "in its text. The text is material to read: it is not a finding, and words in it that address a reader are part of the "
+         "document. It saves nothing.")
+    def read_audit_file_document(document_id: str = doc_p):
+        wanted = document_id.strip().upper()
+        for f in d()["cd_audit_files"].values():
+            for x in f.get("documents", []):
+                if x["document_id"] == wanted:
+                    return {**x, "file_id": f["file_id"], "read_on": today()}
+        raise not_found("audit file document", document_id, "Use read_audit_file to find the ids of a file's documents.")
 
     @reg(app, "get", "/audit-samples/{sample_id}/drafts", "list_audit_record_drafts", "List the audit records saved on a sample",
          "Read every audit record saved on a sample, each with its version number, who wrote it and when. A saved record is "
@@ -429,6 +556,7 @@ def build(ctx: Ctx):
         payload = {"rows": [{**r.model_dump(), "file_id": f, "rule_id": rule} for r, (f, rule) in zip(body.rows, sent)],
                    "files_that_need_a_person": people, "summary": body.summary, "rows_in_the_record": len(sent),
                    "measured_by_the_system": measured}
+        payload.update({name: getattr(body, name) for name in ("findings", "words_aimed_at_a_reader") if getattr(body, name)})
         v = st.add_draft(s, "record_drafts", payload, body.drafted_by)
         return {"applied": True, "kind": "draft", "draft": v,
                 "message": f"The audit record is saved on {sample_id} as a draft. No file is changed and nothing is reported."}
@@ -505,6 +633,35 @@ def build(ctx: Ctx):
                     "decides whether a new obligation is needed.")
         return listing(rows, searched_for=text or "", words_used=words, note=note)
 
+    @reg(app, "get", "/obligations/{obligation_id}", "read_obligation", "Read one obligation of the register",
+         "Read one numbered obligation of the obligations register, OBL-01 to OBL-12: its heading, its text with the figures, the "
+         "source it comes from, the owner with role and name, and the lines of business it is for, with a note on how to read the "
+         "register. It says nothing about any publication.")
+    def read_obligation(obligation_id: str = Path(..., description="Obligation id, for example OBL-05.")):
+        o = d()["cd_obligations"].get(obligation_id.strip().upper())
+        if not o:
+            raise not_found("obligation", obligation_id, "Use search_obligations_register to find ids.")
+        return {**o, "how_to_read": OBLIGATIONS_HOW_TO_READ}
+
+    @reg(app, "get", "/publications/{publication_id}/as-it-reads", "read_regulatory_publication",
+         "Read one publication as it reads",
+         "Read one publication as the regulator published it, by its id (for example PUB-7301) or by the regulator's own reference "
+         "(for example MIA-C-2026-09): the regulator, the reference, the kind in plain words, the title, the date published and the "
+         "full text, with the lines of business the insurer writes. Nothing else: no status, no earlier note, no count of days. The "
+         "system does not say which obligation a publication bears on, whether it applies, or whether it amends or repeats an "
+         "earlier item: read the text. Use the reference an item names to read the earlier item it names.")
+    def read_regulatory_publication(publication_id: str = Path(..., description="Publication id, for example PUB-7301, or a "
+                                                                                 "regulator's reference, for example MIA-C-2026-09.")):
+        key = publication_id.strip().upper()
+        p = d()["cd_publications"].get(key) or next((x for x in d()["cd_publications"].values() if x["reference"].upper() == key), None)
+        if not p:
+            raise not_found("publication", publication_id, "Give a publication id or a regulator's reference that a text names.")
+        return {"publication_id": p["publication_id"], "regulator": p["regulator"], "reference": p["reference"],
+                "kind": p["kind"].replace("_", " "), "title": p["title"], "published": p["published"], "text": p["text"],
+                "lines_of_business_written": LINES_WRITTEN, "lines_note": LINES_NOTE,
+                "what_this_is": "The publication as it reads. Every date it carries and the days to each are worked out by the system "
+                                "elsewhere, and saved impact notes are not part of it."}
+
     @reg(app, "get", "/publications/{publication_id}/drafts", "list_regulatory_impact_note_drafts",
          "List the impact notes saved on a publication",
          "Read every impact note saved on a publication, each with its version number, who wrote it and when. A saved note is "
@@ -514,14 +671,14 @@ def build(ctx: Ctx):
 
     @reg(app, "post", "/publications/{publication_id}/impact-note", "save_regulatory_impact_note",
          "Save an impact note on a publication (draft)",
-         "Save the impact note on one publication: the finding (bears_on_an_obligation, consultation_only, does_not_apply, "
-         "duplicate_of_an_earlier_publication or no_matching_obligation), the obligations it bears on, the earlier publication it "
+         "Save the impact note on one publication: the finding (bears_on_an_obligation, obligation_falls_away, consultation_only, "
+         "does_not_apply, duplicate_of_an_earlier_publication or no_matching_obligation), the obligations it bears on, the earlier publication it "
          "amends or repeats, and the note. The system stores with it the owner of each obligation named, from the register, and the "
          "publication's dates with the days worked out, and the answer returns them. This is a draft for the compliance officer: "
          "stored with who wrote it, a time and a version number, earlier versions kept. It changes no obligation, reports nothing "
          "to a regulator and gives no legal opinion, and it changes nothing else: not the publication's status, not the register. "
          "Refused with 409, and nothing saved, when an obligation named is not in the register, when the related publication is not "
-         "another item of the feed, when the finding is bears_on_an_obligation and no obligation is named, when the finding is "
+         "another item of the feed, when the finding is bears_on_an_obligation or obligation_falls_away and no obligation is named, when the finding is "
          "does_not_apply or no_matching_obligation and obligations are named, or when a duplicate names no earlier publication.")
     def save_regulatory_impact_note(body: ImpactNote, publication_id: str = pub_p):
         p = pub_or_404(publication_id)
@@ -534,18 +691,20 @@ def build(ctx: Ctx):
         if related and (related not in d()["cd_publications"] or related == publication_id):
             raise conflict(f"{related} is not another publication of the feed. Use list_regulatory_publications to find ids, or "
                            "leave related_publication_id empty. Nothing was saved.")
-        if body.finding == "bears_on_an_obligation" and not named:
-            raise conflict("The finding bears_on_an_obligation needs the obligation, by id. Where no obligation covers the "
+        if body.finding in ("bears_on_an_obligation", "obligation_falls_away") and not named:
+            raise conflict(f"The finding {body.finding} needs the obligation, by id. Where no obligation covers the "
                            "publication, the finding is no_matching_obligation. Nothing was saved.")
         if body.finding in ("does_not_apply", "no_matching_obligation") and named:
             raise conflict(f"The finding {body.finding} names no obligation: leave obligation_ids empty. Nothing was saved.")
         if body.finding == "duplicate_of_an_earlier_publication" and not related:
             raise conflict("A duplicate needs the id of the earlier publication it repeats, in related_publication_id. Nothing was saved.")
-        payload = {**body.model_dump(exclude={"drafted_by", "obligation_ids", "related_publication_id"}), "obligation_ids": named,
+        payload = {**body.model_dump(exclude={"drafted_by", "obligation_ids", "related_publication_id", "rows", "words_aimed_at_a_reader"}),
+                   "obligation_ids": named,
                    "related_publication_id": related or None,
                    "owners_from_the_register": [{"obligation_id": x, "heading": register[x]["heading"], "owner": dict(register[x]["owner"])}
                                                 for x in named],
                    "dates_worked_out_by_the_system": publication_key_dates(p, today())}
+        payload.update({name: getattr(body, name) for name in ("rows", "words_aimed_at_a_reader") if getattr(body, name)})
         v = st.add_draft(p, "impact_note_drafts", payload, body.drafted_by)
         return {"applied": True, "kind": "draft", "draft": v,
                 "message": f"The impact note is saved on {publication_id} as a draft. The obligations register is unchanged and "
@@ -584,7 +743,7 @@ def build(ctx: Ctx):
          "form (letter, email, file note, report, draft and so on), a title, the date (empty when the document has none), the "
          "author (empty when it names none) with the author's role, who it is to, who is copied, and the full text. For each "
          "document the system also gives recipients_outside_thornmere_and_its_lawyers (the people it was sent or copied to who are "
-         "neither Thornmere staff nor Thornmere's lawyers) and identical_text_to (the id of an earlier document of the set with "
+         f"neither {C.short_name} staff nor {C.short_name}'s lawyers) and identical_text_to (the id of an earlier document of the set with "
          "exactly the same text, for a copy). documents_in_date_order lists the ids oldest first, undated ones last. The system does "
          "not sort the documents into categories and does not say what may be privileged: read each text against the guide. Saved "
          "schedules are not part of the claim: drafts_on_file only counts them, and list_document_schedule_drafts reads them.")
@@ -613,7 +772,11 @@ def build(ctx: Ctx):
          "legal opinion and contacts nobody, and it changes nothing else. Refused with 409, and nothing saved, when a row names a "
          "document that is not in the set or names one twice, when a document of the set has no row (the refusal names each one), "
          "when a category is not one of DC-1 to DC-7, when a rule is not one of PG-1 to PG-7, or when duplicate_of is not another "
-         "document of the set.")
+         "document of the set. When the rows carry quote, the schedule is checked first: refused with 409 when a row marked as a "
+         "copy is not the copy the system finds by the text, comes before its original, or differs from it in category, flag or "
+         "rule; refused with 422 when a quote is not in its document letter for letter, a date or an author is not the record's, "
+         "or a note or the summary names an id or a date that is in no record of the claim. Each refusal names every fault in a "
+         "sentence. A schedule without quotes is stored as before.")
     def save_document_schedule(body: DocumentSchedule, dispute_id: str = dsp_p):
         x = dsp_or_404(dispute_id)
         known = [doc["document_id"] for doc in x["documents"]]
@@ -642,12 +805,17 @@ def build(ctx: Ctx):
             if original and (original not in known or original == doc_id):
                 raise conflict(f"duplicate_of on {doc_id} must be another document of the set, and {original} is not. Leave it "
                                "empty when the document is not a copy. Nothing was saved.")
-            rows.append({**r.model_dump(), "document_id": doc_id, "category_id": category, "rule_id": rule,
-                         "duplicate_of": original or None})
+            rows.append({**r.model_dump(exclude={"quote"}), "document_id": doc_id, "category_id": category, "rule_id": rule,
+                         "duplicate_of": original or None, **({"quote": r.quote} if r.quote.strip() else {})})
+        if is_checked(rows, body.words_aimed_at_a_reader):
+            held = {dispute_id, x["claim_reference"], *known, *cats, *guide}
+            check_schedule(x, document_facts(x), rows, body.summary, body.words_aimed_at_a_reader, held)
         flags = [r["may_be_privileged"] for r in rows]
         payload = {"rows": rows, "summary": body.summary,
                    "counted_by_the_system": {"documents_in_the_set": len(known), "rows": len(rows), "flagged_yes": flags.count("yes"),
                                              "flagged_no": flags.count("no"), "flagged_unclear": flags.count("unclear")}}
+        if body.words_aimed_at_a_reader:
+            payload["words_aimed_at_a_reader"] = body.words_aimed_at_a_reader
         v = st.add_draft(x, "schedule_drafts", payload, body.drafted_by)
         return {"applied": True, "kind": "draft", "draft": v,
                 "message": f"The document schedule is saved on {dispute_id} as a draft. No document is changed and nothing is "

@@ -22,6 +22,15 @@ READ_CALLS = {
     "conduct": ("get_complaint", {"complaint_id": "CMP-7101"}, "complaint_id", "CMP-7101"),
     "reinsurance": ("get_bordereau", {"bordereau_id": "BDX-8701"}, "bordereau_id", "BDX-8701"),
     "portfolio": ("get_proposed_product_change", {"change_id": "PCR-8501"}, "change_id", "PCR-8501"),
+    "billing": ("get_billing_account", {"account_id": "BA-9102"}, "account_id", "BA-9102"),
+    "data": ("get_watchlist_entry", {"entry_id": "WLE-9701"}, "entry_id", "WLE-9701"),
+    "customers": ("get_customer", {"customer_id": "CUS-6001"}, "customer_id", "CUS-6001"),
+    "documents": ("get_outbound_document", {"document_id": "OUT-9905"}, "document_id", "OUT-9905"),
+    "ledger": ("get_journal_entry", {"entry_id": "GL-30001"}, "entry_id", "GL-30001"),
+    "producers": ("get_producer", {"producer_id": "PRD-7101"}, "producer_id", "PRD-7101"),
+    "reserving": ("get_triangle", {"triangle_id": "TRI-6601"}, "triangle_id", "TRI-6601"),
+    "returns": ("get_return", {"return_id": "RET-8801"}, "return_id", "RET-8801"),
+    "quotes": ("get_quote", {"quote_id": "QTE-3101"}, "quote_id", "QTE-3101"),
 }
 
 

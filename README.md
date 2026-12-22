@@ -59,7 +59,7 @@ To see that every company starts on your machine, run `python start_all.py --che
 | [Tarnwell Group security](demo-company-security/README.md) | the security department of the same group: monitoring, incidents, mail protection, exposure, access and assurance | 6 | 161 | `COMPANY_TODAY=2026-11-30` | 8107 |
 | [Varrowby Energy](demo-energy/README.md) | an oil, gas and energy company | 5 | 133 | `ENERGY_TODAY=2026-11-30` | 8108 |
 | [Halverne Health](demo-health/README.md) | a hospital and clinic network | 5 | 118 | `HEALTH_TODAY=2026-11-30` | 8109 |
-| [Thornmere Mutual Insurance](demo-insurer/README.md) | an insurer | 9 | 174 | `INSURER_TODAY=2026-11-26` | 8110 |
+| [Thornmere Mutual Insurance](demo-insurer/README.md) | an insurer | 18 | 330 | `INSURER_TODAY=2026-11-26` | 8110 |
 | [Tessmoor Components](demo-manufacturer/README.md) | a maker of pumps and valves | 5 | 195 | `PLANT_TODAY=2026-11-30` | 8111 |
 | [Port Ilvane Municipality](demo-municipality/README.md) | a city authority | 11 | 158 | `MUNICIPALITY_TODAY=2026-11-30` | 8112 |
 | [Larkstone Telecom](demo-operator/README.md) | a telecom operator | 14 | 217 | `OPERATOR_TODAY=2026-11-28` | 8113 |
@@ -78,7 +78,7 @@ For each system `<path>` of a company:
 - `<path>/openapi.json` is its OpenAPI 3.0.3 document. The MCP tools are built from it, so the two say the same.
 - `<path>/docs` is its docs page. It loads nothing from the internet.
 
-Every operation says what it does to the data: it reads, it saves a draft, or it changes a record. The OpenAPI document says so in `x-effect`, and the MCP tool list says so in the protocol's hints. Across the 17 companies there are 134 systems and 2,913 operations: 2,280 read, 550 save a draft and 83 change a record.
+Every operation says what it does to the data: it reads, it saves a draft, or it changes a record. The OpenAPI document says so in `x-effect`, and the MCP tool list says so in the protocol's hints. Across the 17 companies there are 143 systems and 3,069 operations: 2,398 read, 561 save a draft and 110 change a record.
 
 A company keeps its own state. A change really changes the record, and the answer says so.
 
@@ -156,7 +156,7 @@ Yes. Meridian Trust Bank is in [`demo-bank`](demo-bank/README.md). Its systems i
 
 ### Are there MCP servers with data to test an agent on?
 
-Yes. Every system of every company here is an MCP server, 134 in all. Each one serves its tools at `<path>/mcp`. The data is simulated, and each company's `SCENARIOS.md` lists the cases planted in it, with their right answers.
+Yes. Every system of every company here is an MCP server, 143 in all. Each one serves its tools at `<path>/mcp`. The data is simulated, and each company's `SCENARIOS.md` lists the cases planted in it, with their right answers.
 
 ### Who makes this?
 
@@ -180,7 +180,7 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-4,896 test functions travel with this copy. The tests that check the catalogue's agent packs against a company stay in the catalogue, because the packs are not here.
+5,202 test functions travel with this copy. The tests that check the catalogue's agent packs against a company stay in the catalogue, because the packs are not here.
 
 ## Licence
 
