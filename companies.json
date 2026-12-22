@@ -18,10 +18,19 @@
     "key_setting": "BANK_API_KEY"
   },
   {
+    "folder": "demo-china-company",
+    "name": "Lanchuan Group (\u6f9c\u5ddd\u96c6\u56e2)",
+    "plays": "a manufacturing and trading group in eastern China, in Simplified Chinese: contracts, expense claims and official documents, with its legal, finance and office systems",
+    "port": 8103,
+    "date_setting": "CHINA_TODAY",
+    "date": "2026-11-30",
+    "key_setting": "CHINA_API_KEY"
+  },
+  {
     "folder": "demo-company",
     "name": "Tarnwell Group",
-    "plays": "a group company: finance, HR, procurement, sales, customer service and legal",
-    "port": 8103,
+    "plays": "a group company: finance, HR, procurement, sales, customer service, marketing and legal",
+    "port": 8104,
     "date_setting": "COMPANY_TODAY",
     "date": "2026-11-30",
     "key_setting": "COMPANY_API_KEY"
@@ -30,7 +39,7 @@
     "folder": "demo-company-data-analytics",
     "name": "Tarnwell Group data and analytics",
     "plays": "the data and analytics department of the same group: catalogue, warehouse, pipelines, reporting, models and master data",
-    "port": 8104,
+    "port": 8105,
     "date_setting": "COMPANY_TODAY",
     "date": "2026-11-30",
     "key_setting": "COMPANY_API_KEY"
@@ -39,7 +48,7 @@
     "folder": "demo-company-it",
     "name": "Tarnwell Group IT",
     "plays": "the IT department of the same group: service desk, identity, assets, operations and cloud",
-    "port": 8105,
+    "port": 8106,
     "date_setting": "COMPANY_TODAY",
     "date": "2026-11-30",
     "key_setting": "COMPANY_API_KEY"
@@ -48,7 +57,7 @@
     "folder": "demo-company-risk-compliance",
     "name": "Tarnwell Group risk and compliance",
     "plays": "the risk and compliance department of the same group: compliance, risk, control testing, third-party risk, internal audit, and privacy and AI governance",
-    "port": 8106,
+    "port": 8107,
     "date_setting": "COMPANY_TODAY",
     "date": "2026-11-30",
     "key_setting": "COMPANY_API_KEY"
@@ -57,7 +66,7 @@
     "folder": "demo-company-security",
     "name": "Tarnwell Group security",
     "plays": "the security department of the same group: monitoring, incidents, mail protection, exposure, access and assurance",
-    "port": 8107,
+    "port": 8108,
     "date_setting": "COMPANY_TODAY",
     "date": "2026-11-30",
     "key_setting": "COMPANY_API_KEY"
@@ -66,7 +75,7 @@
     "folder": "demo-energy",
     "name": "Varrowby Energy",
     "plays": "an oil, gas and energy company",
-    "port": 8108,
+    "port": 8109,
     "date_setting": "ENERGY_TODAY",
     "date": "2026-11-30",
     "key_setting": "ENERGY_API_KEY"
@@ -75,7 +84,7 @@
     "folder": "demo-health",
     "name": "Halverne Health",
     "plays": "a hospital and clinic network",
-    "port": 8109,
+    "port": 8110,
     "date_setting": "HEALTH_TODAY",
     "date": "2026-11-30",
     "key_setting": "HEALTH_API_KEY"
@@ -84,7 +93,7 @@
     "folder": "demo-insurer",
     "name": "Thornmere Mutual Insurance",
     "plays": "an insurer",
-    "port": 8110,
+    "port": 8111,
     "date_setting": "INSURER_TODAY",
     "date": "2026-11-26",
     "key_setting": "INSURER_API_KEY"
@@ -93,7 +102,7 @@
     "folder": "demo-manufacturer",
     "name": "Tessmoor Components",
     "plays": "a maker of pumps and valves",
-    "port": 8111,
+    "port": 8112,
     "date_setting": "PLANT_TODAY",
     "date": "2026-11-30",
     "key_setting": "PLANT_API_KEY"
@@ -102,7 +111,7 @@
     "folder": "demo-municipality",
     "name": "Port Ilvane Municipality",
     "plays": "a city authority",
-    "port": 8112,
+    "port": 8113,
     "date_setting": "MUNICIPALITY_TODAY",
     "date": "2026-11-30",
     "key_setting": "MUNICIPALITY_API_KEY"
@@ -111,7 +120,7 @@
     "folder": "demo-operator",
     "name": "Larkstone Telecom",
     "plays": "a telecom operator",
-    "port": 8113,
+    "port": 8114,
     "date_setting": "OPERATOR_TODAY",
     "date": "2026-11-28",
     "key_setting": "OPERATOR_API_KEY"
@@ -120,7 +129,7 @@
     "folder": "demo-port",
     "name": "Ilvane Ports and Logistics",
     "plays": "a port and logistics operator",
-    "port": 8114,
+    "port": 8115,
     "date_setting": "PORT_TODAY",
     "date": "2026-11-30",
     "key_setting": "PORT_API_KEY"
@@ -129,16 +138,25 @@
     "folder": "demo-retailer",
     "name": "Rowanmere Group",
     "plays": "a retailer and restaurant operator",
-    "port": 8115,
+    "port": 8116,
     "date_setting": "RETAILER_TODAY",
     "date": "2026-11-24",
     "key_setting": "RETAILER_API_KEY"
   },
   {
+    "folder": "demo-taiwan-company",
+    "name": "Rongxi Group (\u6995\u6c50\u96c6\u5718)",
+    "plays": "a manufacturing and trading group in Taiwan, in Traditional Chinese: contracts, expense claims with \u7d71\u4e00\u767c\u7968 and official documents (\u516c\u6587), with its legal, finance and office systems",
+    "port": 8117,
+    "date_setting": "TAIWAN_TODAY",
+    "date": "2026-11-30",
+    "key_setting": "TAIWAN_API_KEY"
+  },
+  {
     "folder": "demo-university",
     "name": "Corrowdale University",
     "plays": "a university",
-    "port": 8116,
+    "port": 8118,
     "date_setting": "UNI_TODAY",
     "date": "2026-11-30",
     "key_setting": "UNI_API_KEY"
@@ -147,7 +165,7 @@
     "folder": "demo-utility",
     "name": "Quillmoor Utilities",
     "plays": "an electricity, water and gas utility",
-    "port": 8117,
+    "port": 8119,
     "date_setting": "UTILITY_TODAY",
     "date": "2026-11-30",
     "key_setting": "UTILITY_API_KEY"

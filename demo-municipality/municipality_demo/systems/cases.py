@@ -1,6 +1,7 @@
 """Cases, part 1: residents' service requests and complaints in Open311 words, the service definitions, the routing rules
 RR-1 to RR-9 with their service levels, and the triage of a request. The other parts register their operations on the same
-app: replies (cases_replies) and the service guide (cases_guide). Group 3 adds information requests as a part of its own.
+app: replies (cases_replies), the service guide (cases_guide) and the inbox of messages residents send in their own words
+(cases_inbox). Group 3 adds information requests as a part of its own.
 
 For a request the system works out the required attributes it lacks, each routing rule that matches with its team, service
 level and due date, the day the clock counts from with the reason when it moved, the other open requests from the same
@@ -19,7 +20,17 @@ from ..common import Ctx, ForgivingModel, listing, make_subapp, not_found, reg
 from ..seed_cases import CLOCK_RULE, NONE_MATCH, TWO_MATCH, day_counted_from, route
 from ..seed_common import long_date, long_time
 from ..seed_registry import premises_of, resident_of, vulnerability_of
-from . import cases_complaints, cases_guide, cases_information, cases_ombudsman, cases_release, cases_replies
+from . import (cases_complaints, cases_guide, cases_inbox, cases_information, cases_ombudsman, cases_release,
+               cases_replies)
+from . import cases_post  # the post room's items, the search of the authority's cases and the post triage
+from . import cases_rulings  # the legislation, policies and rulings
+from . import cases_review  # the review files a reviewing officer reads (RVF-)
+from . import cases_portal  # the resident portal: a signed-in resident's requests and new request drafts
+from . import cases_visits  # the visits an officer records (VIS-), the note standard and the note drafts
+from . import cases_redaction  # the records in scope of a saved review, page by page, for redaction
+from . import cases_member_enquiries  # the councillors' enquiries, the protocol and the briefing drafts
+from . import cases_notices  # the notices about to be sent (ONT-), the languages on record and the plain drafts
+from . import cases_contact  # the contact centre: the resident found, the requests, the handbook and the notes
 from .licensing_shared import clean_proposal, flat, join, words
 
 KEY = "cases"
@@ -340,4 +351,14 @@ def build(ctx: Ctx):
     cases_release.register(app, ctx)
     cases_complaints.register(app, ctx)
     cases_ombudsman.register(app, ctx)
+    cases_inbox.register(app, ctx)
+    cases_post.register(app, ctx)
+    cases_rulings.register(app, ctx)
+    cases_review.register(app, ctx)
+    cases_portal.register(app, ctx)
+    cases_visits.register(app, ctx)
+    cases_redaction.register(app, ctx)
+    cases_member_enquiries.register(app, ctx)
+    cases_notices.register(app, ctx)
+    cases_contact.register(app, ctx)
     return app
