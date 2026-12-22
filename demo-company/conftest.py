@@ -51,6 +51,7 @@ collect_ignore = [
     "tests/test_procurement_workflow_steps_savings_tracker_check.py",
     "tests/test_procurement_workflow_steps_tender_clarification_log.py",
     "tests/test_resolutions_desk_cases.py",
+    "tests/test_workflow_steps_customer_proposal_deck_draft.py",
     "tests/test_workflow_steps_customer_service_contacts.py",
     "tests/test_workflow_steps_legal_contracts.py",
     "tests/test_workflow_steps_legal_front.py",
@@ -77,6 +78,8 @@ collect_ignore = [
 NEEDS_THE_PACKS = {
     "tests/test_agent_folders.py": [
         "test_a_does_not_say_phrase_is_not_in_the_tests_own_input",
+        "test_a_model_agent_has_its_instructions_and_holds_only_operations_the_folder_needs",
+        "test_a_model_led_agent_is_a_workflow_with_agent_steps_and_sample_data",
         "test_a_tests_file_can_be_read_and_every_test_is_complete",
         "test_a_tool_a_test_names_is_one_the_agent_holds_or_a_held_change",
         "test_a_workflow_agent_has_a_workflow_file_and_no_other_agent_has_one",

@@ -6,6 +6,7 @@ from datetime import date
 from pathlib import Path
 
 from municipality_demo.seed import build_all
+from municipality_demo.systems.licensing_enforcement_file import OPERATIONS as ENFORCEMENT_FILE_OPS
 from conftest import H, TODAY
 
 TODAY_D = date.fromisoformat(TODAY)
@@ -26,10 +27,25 @@ ALL_OPS = {
     "get_pre_inspection_brief", "list_pre_inspection_briefs", "save_pre_inspection_brief",
     "get_permit_drawings", "list_drawing_figure_drafts", "save_drawing_figures",
     "get_inspection_due_list", "list_inspection_due_lists", "save_inspection_due_list",
-    "get_premises_complaints", "list_complaint_reviews", "save_complaint_review"}
+    "get_premises_complaints", "list_complaint_reviews", "save_complaint_review",
+    "get_licence_application_file", "get_application_document", "get_business_record", "list_money_owed_records",
+    "list_person_licences", "list_premises_inspections", "work_out_licence_figures",
+    "get_permit_application_file", "get_permit_sheet", "get_permit_document", "get_permit_objection", "get_permit_premises",
+    "get_building_rule_matters", "work_out_permit_figures"} | ENFORCEMENT_FILE_OPS
 DRAFTS = {"save_licence_application_check", "save_building_permit_review", "save_inspection_follow_up", "save_renewal_list",
           "save_enforcement_case_file", "save_pre_inspection_brief", "save_drawing_figures",
           "save_inspection_due_list", "save_complaint_review"}
+SUMS = {"work_out_licence_figures", "work_out_permit_figures", "read_enforcement_texts", "work_out_enforcement_figures"}  # a POST that works out figures from a body and saves nothing
+ALL_OPS.update({"get_inspection_report_as_filed", "get_inspection_report_part", "get_inspected_premises", "work_out_inspection_figures"}); SUMS.add("work_out_inspection_figures")  # the inspection report as filed, for a reader
+ALL_OPS |= {"get_inspection_booking_papers", "get_premises_paper", "read_premises_papers", "get_licence_conditions", "list_premises_follow_ups", "work_out_brief_figures"}
+SUMS |= {"work_out_brief_figures"}
+ALL_OPS |= {"get_programme_due_list", "list_papers_since_inspection", "read_papers_since_inspection", "read_programme_papers", "get_inspection_programme_policy", "work_out_programme_figures"}; SUMS |= {"work_out_programme_figures"}
+ALL_OPS |= {"list_renewal_month", "get_renewal_file", "get_renewal_file_part", "get_renewal_business", "get_renewal_rules_text", "read_renewal_files", "work_out_renewal_figures", "list_renewal_notice_drafts", "save_renewal_notices"}
+SUMS |= {"read_renewal_files", "work_out_renewal_figures"}; DRAFTS |= {"save_renewal_notices"}  # the renewal files, for a reader
+from municipality_demo.systems.licensing_complaint_file import OPERATIONS as COMPLAINT_FILE_OPS; ALL_OPS |= COMPLAINT_FILE_OPS; SUMS |= {"read_premises_file_texts", "work_out_complaint_figures"}  # the premises licences as written, for a reader of the complaints
+from municipality_demo.systems.licensing_preapp import OPERATIONS as PREAPP_OPS; ALL_OPS |= PREAPP_OPS; SUMS |= {"work_out_preapp_figures"}; DRAFTS |= {"save_preapp_note"}  # questions asked before an application
+from municipality_demo.systems.licensing_setup import OPERATIONS as SETUP_OPS; ALL_OPS |= SETUP_OPS; SUMS |= {"work_out_setup_figures"}; DRAFTS |= {"save_setup_pack"}  # a resident who opens a business
+TRAPS = ["LAP-5121", "LAP-5122", "LAP-5123", "LAP-5124"]
 
 
 def get(client, path, status=200):
@@ -68,14 +84,14 @@ def test_the_rules_and_their_tables(client):
 
 def test_the_list_and_a_search_that_matches_any_word(client):
     every = get(client, "/licence-applications")
-    assert [a["id"] for a in every["items"]] == CASES[:5] + ["LAP-5110", "LAP-5111", "LAP-5112"]
+    assert [a["id"] for a in every["items"]] == CASES[:5] + ["LAP-5110", "LAP-5111", "LAP-5112"] + TRAPS
     assert all(a["drafts_on_file"] == {"licence_application_checks": 0} and "added_by_the_authority" not in a
                for a in every["items"])
     assert [a["id"] for a in get(client, "/licence-applications?q=bakery takeaway zebra")["items"]] == ["LAP-5102", "LAP-5103"]
     none = get(client, "/licence-applications?q=zebra")
     assert none["count"] == 0 and none["sentence"] == ("Looked for: any of the words zebra. The licensing system holds no "
                                                        "licence application that matches.")
-    assert get(client, "/licence-applications?status=Awaiting check")["count"] == 8
+    assert get(client, "/licence-applications?status=Awaiting check")["count"] == 12
 
 
 def test_the_plain_read_answers_with_the_id(client):
@@ -222,8 +238,8 @@ def test_the_system_has_its_operations_and_only_drafts_write(client):
     doc = client.get("/licensing/openapi.json").json()
     ops = {op["operationId"]: (m, op["summary"]) for item in doc["paths"].values() for m, op in item.items()}
     assert set(ops) == ALL_OPS
-    assert {n for n, (m, _) in ops.items() if m == "post"} == DRAFTS
-    assert all(ops[n][1].endswith("(draft)") for n in DRAFTS)
+    assert {n for n, (m, _) in ops.items() if m == "post"} == DRAFTS | SUMS
+    assert all(ops[n][1].endswith("(draft)") for n in DRAFTS) and all(ops[n][1].endswith("(reads only)") for n in SUMS)
 
 
 def test_reset_puts_the_licensing_records_back(client, store):
@@ -251,9 +267,9 @@ def test_a_new_licence_application_arrives_from_three_rotating_templates(client,
 
 def test_the_counts_on_the_landing_page(client):
     counts = client.get("/admin/state", headers=H).json()["counts"]
-    assert counts["licence applications awaiting check"] == 8
-    assert counts["building permit applications awaiting review"] == 8
-    assert counts["inspection reports"] == 13 and counts["licences issued"] == 14
+    assert counts["licence applications awaiting check"] == 12
+    assert counts["building permit applications awaiting review"] == 16
+    assert counts["inspection reports"] == 18 and counts["licences issued"] == 14
 
 
 def test_no_sentence_the_part_returns_holds_a_field_name(client, store):
@@ -278,8 +294,9 @@ def test_no_sentence_the_part_returns_holds_a_field_name(client, store):
 def test_every_case_of_the_area_file_is_in_the_scenarios_file():
     text = SCENARIOS.read_text(encoding="utf-8")
     assert text.startswith("## Licensing (system: licensing)")
-    for cid in CASES + RULES + ["LAP-5110", "LAP-5112", "INR-5421", "INR-5422", "LIC-5240", "OWE-1503", "OWE-1505"]:
+    for cid in CASES + RULES + TRAPS + ["LAP-5110", "LAP-5112", "INR-5421", "INR-5422", "LIC-5240", "OWE-1503", "OWE-1505",
+                                        "LAD-5101-4", "LAD-5121-2", "LAD-5122-2", "LAD-5123-4", "LAD-5124-3"]:
         assert cid in text, cid
-    for figure in ("59 days", "USD 180", "USD 560", "30 Nov 2024", "12 Nov 2026", "| # |"):
+    for figure in ("59 days", "USD 180", "USD 560", "30 Nov 2024", "12 Nov 2026", "| # |", "128.0 square metres", "USD 120"):
         assert figure in text, figure
     assert "| licensing | /licensing |" in README.read_text(encoding="utf-8")
