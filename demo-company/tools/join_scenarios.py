@@ -13,15 +13,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PARTS = ROOT / "scenarios"
 OUT = ROOT / "SCENARIOS.md"
-ORDER = ["registry", "payables", "ledger", "receivables", "people", "payroll", "procurement", "sales", "support", "legal"]
+ORDER = ["registry", "payables", "ledger", "receivables", "people", "payroll", "procurement", "sales", "support", "marketing", "legal"]
 # A system built in parts keeps one file for each part. The first starts with the system's title line.
 PART_FILES: dict = {"payables": ["payables", "payables-bank", "payables-expenses", "payables-runs", "payables-duplicates", "payables-tax"],
                     "ledger": ["ledger", "ledger-bank", "ledger-intercompany", "ledger-close", "ledger-policy", "ledger-accruals", "ledger-assets", "ledger-cash"],
                     "receivables": ["receivables", "receivables-collections", "receivables-budgets", "receivables-refunds"],
                     "people": ["people", "people-onboarding", "people-relations", "people-handbook", "people-time", "people-training", "people-permits", "people-absence", "people-promotion", "people-references", "people-benchmark"],
                     "procurement": ["procurement-sourcing", "procurement-suppliers", "procurement-contracts", "procurement-checks"],
-                    "sales": ["sales-leads", "sales-deals", "sales-pipeline", "sales-accounts"],
+                    "sales": ["sales-leads", "sales-deals", "sales-pipeline", "sales-accounts", "sales-proposals"],
                     "support": ["support-contacts", "support-resolutions", "support-quality", "support-service"],
+                    "marketing": ["marketing-brand", "marketing-market", "marketing-content", "marketing-campaigns", "marketing-audience", "marketing-launch", "marketing-competitive",
+                                  "marketing-channels", "marketing-demand", "marketing-enablement", "marketing-reach"],
                     "legal": ["legal-contracts", "legal-matters", "legal-front", "legal-governance"]}
 HEAD = """# Scenarios: the cases and their right answers
 

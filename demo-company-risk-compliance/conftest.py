@@ -13,6 +13,7 @@ collect_ignore = [
     "tests/test_agent_compliance_policy_qa.py",
     "tests/test_scenarios_page.py",
     "tests/test_workflow_steps.py",
+    "tests/test_workflow_steps_ai_agent_run_quality_review.py",
     "tests/test_workflow_steps_ai_system_inventory_record.py",
     "tests/test_workflow_steps_ai_system_risk_classification_preparation.py",
     "tests/test_workflow_steps_ai_system_technical_file_check.py",

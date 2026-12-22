@@ -170,7 +170,7 @@ def test_alert_priority_rule_is_written_down_and_every_seeded_alert_carries_its_
     assert (a["risk_score"], a["priority"]) == (74, "medium")
     # each seeded alert, open or closed, carries the priority the rule gives its score, in the list and in full
     want = {"TMA-3001": (86, "high"), "TMA-3002": (82, "high"), "TMA-3003": (74, "medium"), "TMA-3004": (52, "low"),
-            "TMA-2901": (55, "low"), "TMA-2902": (50, "low")}
+            "TMA-2901": (55, "low"), "TMA-2902": (50, "low"), "TMA-3005": (81, "high"), "TMA-3006": (66, "medium")}
     rows = {r["alert_id"]: r for r in get(client, "/aml/alerts")["items"]}
     assert {k: (r["risk_score"], r["priority"]) for k, r in rows.items()} == want
     for aid, (score, word) in want.items():
@@ -211,7 +211,7 @@ def test_monitoring_alert_can_be_subscribed_to_and_counted(client):
     assert r["subscription"]["event_kind"] == "monitoring-alert"
     delivered = post(client, "/admin/simulate/monitoring-alert")
     assert [d["status"] for d in delivered["deliveries"]] == ["queued"]
-    assert get(client, "/admin/state")["counts"]["open_monitoring_alerts"] == 5
+    assert get(client, "/admin/state")["counts"]["open_monitoring_alerts"] == 7
     assert "monitoring-alert" in client.get("/").text
 
 
@@ -239,7 +239,7 @@ def test_every_individual_customer_and_every_list_entry_has_both_fields(store):
         assert c["place_of_birth"].count(",") == 1 and c["address"], c["customer_id"]
     assert not any("place_of_birth" in c for c in d["customers"].values() if c["type"] == "business")
     entries = list(d["watchlist"].values())
-    assert len(entries) == 14
+    assert len(entries) == 20
     for e in entries:
         assert "place_of_birth" in e and "address" in e, e["entry_id"]
     assert sum(1 for e in entries if not e["address"]) >= 3 and sum(1 for e in entries if not e["place_of_birth"]) >= 1
@@ -614,8 +614,8 @@ def test_readme_describes_the_platform_steps_and_the_new_operations():
     assert "`demo-bank/main.py`" in section and "`<the app's address>/cards/openapi.json`" in section
     assert "What was proven" not in section and "registering a system's mcp address" in section.lower()
     assert "BANK_API_KEY" in section and "`/health`" in section and "X-API-Key" in section
-    assert "148 operations" in text and "147 operations" not in text and "`monitoring-alert`" in text
-    assert re.search(r"\| aml \|[^\n]*\| 9 \|", text) and re.search(r"\| recon \|[^\n]*\| 9 \|", text)
+    assert "264 operations" in text and "148 operations" not in text and "`monitoring-alert`" in text
+    assert re.search(r"\| aml \|[^\n]*\| 10 \|", text) and re.search(r"\| recon \|[^\n]*\| 11 \|", text)
     assert "save_alert_investigation" in text and "search_ledger_entries" in text
 
 

@@ -43,16 +43,17 @@ def links(client, n):
 
 
 # ---------------------------------------------------------------- the service as a whole
-def test_the_system_has_21_operations_and_every_one_that_writes_is_a_draft(client):
+def test_the_system_has_28_operations_and_every_one_that_writes_is_a_draft(client):
     doc = client.get("/investigations/openapi.json").json()
     ops = [(method, op) for item in doc["paths"].values() for method, op in item.items()]
-    assert len(ops) == 21
-    writes = sorted(op["operationId"] for method, op in ops if method != "get")
-    assert writes == ["save_case_file", "save_fraud_referral", "save_leakage_finding"]
+    assert len(ops) == 28
+    posts = sorted(op["operationId"] for method, op in ops if method != "get")
+    assert posts == ["save_case_file", "save_fraud_referral", "save_leakage_finding", "work_out_leakage"]
     for method, op in ops:
         assert "(change)" not in op["summary"], op["operationId"]
         if method != "get":
-            assert op["summary"].endswith("(draft)"), op["operationId"]
+            ending = "(reads only)" if op["operationId"] == "work_out_leakage" else "(draft)"
+            assert op["summary"].endswith(ending), op["operationId"]
     assert client.get("/investigations/claims").status_code == 401 and "investigations/openapi.json" in client.get("/").text
 
 
@@ -69,14 +70,17 @@ def test_ids_do_not_collide_with_the_other_systems_and_keep_their_ranges():
     assert sorted(prefixes) == OWN_SETS
     for name, prefix in prefixes.items():
         assert all(key.startswith(prefix) for key in data[name]), name
-    assert len(data["policies"]) == 14 and len(data["claims"]) == 10  # the policy and claims systems are as they were
+    assert len(data["policies"]) == 40 and len(data["claims"]) == 35  # the policy and claims systems are as they were
 
 
 def test_no_document_holds_a_bare_date_or_counts_days_and_everything_is_marked_simulated():
     data = build_investigations(TODAY_D)
     texts = [doc["text"] for c in data["investigation_claims"].values() for doc in c["documents"]]
     texts += [n["text"] for n in data["public_notices"].values()]
-    assert len(texts) == 33
+    assert len(texts) == 54
+    papers = [doc["text"] for c in data["leakage_claims"].values() for doc in c["documents"]]
+    assert len(papers) == 44
+    texts += papers
     for text in texts:
         assert not re.search(r"\b20\d\d-\d\d-\d\d\b", text), text
     blob = json.dumps(data).lower()
@@ -219,10 +223,96 @@ def test_clm_6108_has_an_incomplete_record_and_needs_a_person(client):
     assert "DDD-2291" in get(client, "/closed-claims/CLM-6108")["payment_file"]["file_notes"][0]
 
 
-def test_the_cover_standard_is_met_on_all_eight_and_a_check_changes_nothing(client, store):
-    for n in range(6101, 6109):
+def test_the_cover_standard_is_met_on_all_thirteen_and_a_check_changes_nothing(client, store):
+    for n in range(6101, 6114):
         assert results(paid(client, n))["LS-6"] == "met", n
     assert store.data == build_all(TODAY_D)
+
+
+# ---------------------------------------------------------------- leakage review: the papers and a reading of them
+def test_the_five_later_claims_on_the_claim_as_marked(client):
+    """CLM-6109 to CLM-6113 closed before the review period. On the claim as marked, four come out within the standards:
+    what makes them otherwise is written only in their papers."""
+    out = {n: paid(client, n) for n in range(6109, 6114)}
+    assert [out[n]["outcome"] for n in range(6109, 6114)] == ["paid_within_the_standards"] * 4 + ["paid_outside_the_standards"]
+    assert [(out[n]["should_have_been_paid"], out[n]["amount_paid"]) for n in range(6109, 6114)] == [
+        (2820.0, 2820.0), (6500.0, 6500.0), (1380.0, 1380.0), (2140.0, 2140.0), (2700.0, 3100.0)]
+    assert out[6113]["standards_not_met"] == ["LS-2"] and out[6113]["difference"] == 400.0
+    assert "CLM-6109" not in [c["claim_id"] for c in get(client, "/closed-claims")["items"]]
+
+
+def test_a_closed_claim_as_it_reads_has_no_mark_and_lists_its_papers(client):
+    whole, plain = get(client, "/closed-claims/CLM-6107"), get(client, "/closed-claims/CLM-6107/as-it-reads")
+    assert whole["other_party_at_fault"]["name"] == "Edric Vollenhoe" and "other_party_at_fault" not in plain
+    lines = [x for inv in plain["payment_file"]["invoices"] for x in inv["lines"]]
+    assert lines and all("category" not in x for x in lines)
+    record = plain["payment_file"]["settlement_record"]
+    assert record["approvals_on_the_file"] == [{"role": "handler"}] and "approved_by" not in record
+    assert [d["document_id"] for d in plain["documents"]] == ["CLM-6107-D1", "CLM-6107-D2", "CLM-6107-D3"]
+    assert all("text" not in d for d in plain["documents"]) and "Edric Vollenhoe" not in str(plain["payment_file"].get("file_notes", ""))
+    assert "documents" not in whole
+    paper = get(client, "/closed-claims/CLM-6107/documents/CLM-6107-D2")
+    assert paper["kind"] == "statement" and "I reversed into its right rear door" in paper["text"]
+    every = get(client, "/closed-claims/CLM-6110/documents")
+    assert [d["document_id"] for d in every["items"]] == ["CLM-6110-D1", "CLM-6110-D2", "CLM-6110-D3"]
+    assert every["items"][0]["invoice_number"] == "IFJ-2207" and "Sapphire pendant necklace" in every["items"][0]["text"]
+    assert get(client, "/closed-claims/CLM-6107/documents/CLM-6108-D1", 404)
+    assert get(client, "/closed-claims/CLM-6199/as-it-reads", 404) and get(client, "/closed-claims/CLM-6199/documents", 404)
+
+
+def _reading(lines, at_fault=None, elsewhere=()):
+    return {"lines": [{"line_id": k, "limit": v} for k, v in lines], "at_fault": at_fault, "not_this_claim": list(elsewhere)}
+
+
+def test_the_leakage_worked_out_on_a_reading_follows_the_papers_and_saves_nothing(client, store):
+    grenfell = {"party": "Tobias Grenfell", "document_id": "CLM-6109-D3", "quote": "I accept that the accident was my fault"}
+    k = post(client, "/closed-claims/CLM-6109/work-out", _reading([("CLM-6109-L1", "none")], grenfell))
+    assert k["outcome"] == "paid_outside_the_standards" and k["standards_not_met"] == ["LS-4"] and k["difference"] == 0.0
+    assert results(k)["LS-4"] == "not_met" and k["saved"] is False and k["reading"]["at_fault"] == grenfell
+
+    k = post(client, "/closed-claims/CLM-6110/work-out", _reading([("CLM-6110-L1", "listed_item"), ("CLM-6110-L2", "unlisted_item")]))
+    assert (k["standards_not_met"], k["should_have_been_paid"], k["amount_paid"], k["difference"]) == (["LS-2"], 5850.0, 6500.0, 650.0)
+
+    other = {"invoice_number": "FP-0932", "document_id": "CLM-6111-D2", "quote": "Job address: 4 Weir Cottages, Marlow Reach"}
+    k = post(client, "/closed-claims/CLM-6111/work-out", _reading([("CLM-6111-L1", "none"), ("CLM-6111-L2", "none")], elsewhere=[other]))
+    assert k["outcome"] == "cannot_tell_needs_a_person" and k["standards_that_cannot_be_told"] == ["LS-2"] and k["should_have_been_paid"] is None
+    assert k["what_is_missing"] == ["Invoice FP-0932 from Fairholme Plastering: payment CLM-6111-P2 of USD 1,240.00 was made against it "
+                                    "and the invoice on the file is not for this claim."]
+
+    k = post(client, "/closed-claims/CLM-6112/work-out", _reading([("CLM-6112-L1", "none"), ("CLM-6112-L2", "hire_car")]))
+    assert k["outcome"] == "paid_within_the_standards" and k["should_have_been_paid"] == 2140.0
+    assert store.data == build_all(TODAY_D), "working out is a read"
+
+
+def test_a_reading_that_does_not_fit_the_claim_is_refused(client):
+    good = [("CLM-6104-L1", "unlisted_item"), ("CLM-6104-L2", "unlisted_item")]
+    lines = "the lines must be the invoice lines of CLM-6104, each once: CLM-6104-L1, CLM-6104-L2"
+    cases = [(_reading(good[:1]), lines), (_reading(good + good[1:]), lines), (_reading(good + [("CLM-6101-L1", "none")]), lines),
+             (_reading(good, {"party": "Somebody", "document_id": "CLM-6104-D9", "quote": "x"}), "CLM-6104-D9"),
+             (_reading(good, elsewhere=[{"invoice_number": "FP-0932", "document_id": "CLM-6104-D1", "quote": "x"}]), "FP-0932")]
+    for body, words in cases:
+        r = post(client, "/closed-claims/CLM-6104/work-out", body, 409)
+        assert words in r["detail"] and "Nothing was worked out or saved" in r["detail"], r
+    assert client.post("/investigations/closed-claims/CLM-6104/work-out", headers=H,
+                       json=_reading([("CLM-6104-L1", "jewellery")])).status_code == 422
+    assert get(client, "/closed-claims/CLM-6104/findings")["items"] == []
+
+
+def test_a_finding_saved_with_a_reading_stores_the_figures_on_the_reading_and_one_without_as_before(client):
+    reading = _reading([("CLM-6110-L1", "listed_item"), ("CLM-6110-L2", "unlisted_item")])
+    finding = {"kind": "line", "ref": "CLM-6110-L2", "document_id": "CLM-6110-D1", "quote": "Sapphire pendant necklace, replacement",
+               "finding": "The schedule lists only the wristwatch."}
+    body = {"outcome": "paid_outside_the_standards", "standards": [{"standard_id": "LS-2", "finding": "not_met"}],
+            "reading": reading, "findings": [finding]}
+    draft = post(client, "/closed-claims/CLM-6110/findings", body)["draft"]
+    assert draft["reading"] == reading and draft["findings"] == [finding]
+    assert draft["figures_worked_out_by_the_system"]["difference"] == 650.0
+    plain = post(client, "/closed-claims/CLM-6110/findings", {"outcome": "paid_within_the_standards"})["draft"]
+    assert "reading" not in plain and "findings" not in plain and plain["version"] == 2
+    assert plain["figures_worked_out_by_the_system"]["outcome"] == "paid_within_the_standards"
+    stray = dict(body, findings=[dict(finding, document_id="CLM-6104-D1")])
+    assert "CLM-6104-D1" in post(client, "/closed-claims/CLM-6110/findings", stray, 409)["detail"]
+    assert len(get(client, "/closed-claims/CLM-6110/findings")["items"]) == 2
 
 
 # ---------------------------------------------------------------- leakage review: the draft
@@ -266,7 +356,7 @@ def test_a_leakage_finding_is_refused_with_a_plain_sentence_and_nothing_saved(cl
 
 
 # ---------------------------------------------------------------- fraud check: the indicators and the list
-def test_the_six_indicators_and_the_eight_new_claims(client):
+def test_the_six_indicators_and_the_thirteen_new_claims(client):
     out = get(client, "/fraud-indicators")
     assert [(i["indicator_id"], i["threshold"], i["unit"]) for i in out["items"]] == [
         ("FI-1", 30, "days"), ("FI-2", 3, "earlier claims"), ("FI-3", 3, "claims"), ("FI-4", 1, "unrelated claimants"),
@@ -281,7 +371,12 @@ def test_the_six_indicators_and_the_eight_new_claims(client):
         ("CLM-6205", "POL-2715", "Rafferty Coombe", "2026-11-21", "2026-11-22", 2900.0),
         ("CLM-6206", "POL-2716", "Marguerite Ashdown", "2026-11-16", "2026-11-17", 4200.0),
         ("CLM-6207", "POL-2717", "Thaddeus Wren", "2026-11-21", "2026-11-22", 17640.0),
-        ("CLM-6208", "POL-2718", "Gideon Marlowe", "2026-11-22", "2026-11-23", 2480.0)]
+        ("CLM-6208", "POL-2718", "Gideon Marlowe", "2026-11-22", "2026-11-23", 2480.0),
+        ("CLM-6209", "POL-2728", "Rowena Castellan", "2026-11-19", "2026-11-20", 3150.0),
+        ("CLM-6210", "POL-2729", "Barnaby Thistlewood", "2026-11-19", "2026-11-20", 1460.0),
+        ("CLM-6211", "POL-2730", "Imogen Brackley", "2026-11-18", "2026-11-19", 1240.0),
+        ("CLM-6212", "POL-2731", "Tobiah Wenlock", "2026-11-20", "2026-11-21", 980.0),
+        ("CLM-6213", "POL-2732", "Cordelia Ashbury", "2026-11-21", "2026-11-22", 5800.0)]
     assert all(c["status"] == "new" and "fraud_referral_drafts" not in c and "case_file_drafts" not in c for c in rows)
 
 
@@ -376,6 +471,59 @@ def test_clm_6208_has_the_name_of_an_earlier_claimant_and_is_another_person(clie
     assert get(client, "/claims/CLM-6201/earlier-claims")["other_people_note"] == "No other person on the insurer's records has the claimant's name."
 
 
+def test_the_five_claims_with_documents_to_read_measure_as_scenarios_gives(client):
+    measured = {6209: ([10, 0, 0, 0, 0, 13.1], ["FI-1"]), 6210: ([193, 0, 0, 0, 0, 13.3], []), 6211: ([142, 1, 0, 0, 0, 4.1], []),
+                6212: ([234, 0, 0, 0, 0, 7.8], []), 6213: ([305, 0, 0, 0, 0, 96.7], ["FI-6"])}
+    for n, (values, met) in measured.items():
+        k, row = indicators(client, n)
+        assert [row[f"FI-{i}"]["measured"] for i in range(1, 7)] == values and k["indicators_met"] == met, n
+        assert [d["document_id"] for d in get(client, f"/claims/CLM-{n}")["documents"]] == [f"DOC-{n}-{i}" for i in (1, 2, 3)]
+    e = get(client, "/claims/CLM-6211/earlier-claims")["parties"][0]
+    assert [(r["claim_id"], r["loss_in_the_24_months_before_this_loss"]) for r in e["earlier_claims"]] == [("CLM-6042", True)]
+    assert "frame number CV-88213" in e["earlier_claims"][0]["description"]
+    assert get(client, "/claims/CLM-6209")["policy"]["period_start"] == "2026-11-09"
+    assert "on 16 Nov 2026" in get(client, "/claims/CLM-6210/documents/DOC-6210-3")["text"]
+    assert "propose no referral" in get(client, "/claims/CLM-6213/documents/DOC-6213-3")["text"]
+
+
+def test_a_claim_as_filed_lists_its_documents_with_no_text_and_one_document_reads_whole(client, store):
+    c = get(client, "/claims/CLM-6210/as-filed")
+    assert c["claimant"] == "Barnaby Thistlewood" and c["status_in_words"] == "waiting for the fraud check"
+    assert c["policy"]["period_start"] == "2026-05-10" and c["parties"][0]["date_of_birth"] == "1977-09-03"
+    assert [(x["document_id"], x["doc_type"], x["dated"]) for x in c["documents"]] == [
+        ("DOC-6210-1", "claim_form", "2026-11-20"), ("DOC-6210-2", "repair_estimate", "2026-11-21"), ("DOC-6210-3", "repairer_note", "2026-11-21")]
+    assert all("text" not in x for x in c["documents"]) and "fraud_referral_drafts" not in c and "referral" not in c
+    doc = get(client, "/claims/CLM-6210/documents/doc-6210-3")
+    assert doc["claim_id"] == "CLM-6210" and doc["text"] == store.data["investigation_claims"]["CLM-6210"]["documents"][2]["text"]
+    r = get(client, "/claims/CLM-6210/documents/DOC-6210-9", 404)
+    assert "The documents of CLM-6210 are: DOC-6210-1, DOC-6210-2, DOC-6210-3." in r["detail"]
+    assert get(client, "/claims/CLM-6042/as-filed")["documents"] == []
+    assert store.data == build_all(TODAY_D)
+
+
+def test_a_referral_saved_with_a_reading_keeps_it_and_changes_no_indicator(client, store):
+    body = {"proposal": "refer_to_the_investigations_desk", "indicators_met": [{"indicator_id": "FI-1", "note": "10 days against 30 days or fewer"}],
+            "reasons": "Indicator FI-1 is met: 10 days against 30 days or fewer.", "documents_read": ["DOC-6209-1", "DOC-6209-2", "doc-6209-3"],
+            "beside_indicators": [{"indicator_id": "fi-1", "note": "The bill of sale says the car was bought new on the day the policy started.",
+                                   "quotes": [{"source": "DOC-6209-3", "quote": "arranged insurance to start that day"}]}],
+            "points_to_look_at": [], "instructions_in_a_text": []}
+    draft = post(client, "/claims/CLM-6209/referrals", body)["draft"]
+    assert draft["documents_read"] == ["DOC-6209-1", "DOC-6209-2", "DOC-6209-3"] and draft["beside_indicators"][0]["indicator_id"] == "FI-1"
+    assert "points_to_look_at" not in draft and draft["measured_by_the_system"]["indicators_met"] == ["FI-1"]
+    point = {"note": "The same bicycle is on an earlier claim.", "quotes": [{"source": "CLM-6042", "quote": "frame number CV-88213"},
+                                                                            {"source": "DOC-6211-1", "quote": "frame number CV-88213"}]}
+    none = {"proposal": "no_referral_continue_handling", "reasons": "No indicator is met.", "points_to_look_at": [point]}
+    assert post(client, "/claims/CLM-6211/referrals", none)["draft"]["points_to_look_at"][0]["quotes"][0]["source"] == "CLM-6042"
+    for wrong, words in (({**body, "beside_indicators": [{**body["beside_indicators"][0], "indicator_id": "FI-9"}]}, "names an indicator"),
+                         ({**body, "documents_read": ["DOC-6210-1"]}, "DOC-6210-1 is not a document of CLM-6209"),
+                         ({**body, "instructions_in_a_text": [{"source": "CLM-6042", "quote": "x"}]}, "CLM-6042 is not a document of CLM-6209"),
+                         ({**body, "points_to_look_at": [{"note": "x", "quotes": [{"source": "CLM-9999", "quote": "x"}]}]}, "CLM-9999 is not")):
+        r = post(client, "/claims/CLM-6209/referrals", wrong, 409)
+        assert words in r["detail"] and "Nothing was saved" in r["detail"], words
+    assert len(store.data["investigation_claims"]["CLM-6209"]["fraud_referral_drafts"]) == 1
+    assert client.post("/investigations/claims/CLM-6211/referrals", headers=H, json={**none, "points_to_look_at": [{"note": "x", "quotes": []}]}).status_code == 422
+
+
 def test_the_indicators_are_refused_for_a_closed_claim_and_change_nothing(client, store):
     r = get(client, "/claims/CLM-6021/indicators", 409)
     assert "CLM-6021 is closed" in r["detail"] and "Nothing was worked out" in r["detail"]
@@ -402,7 +550,7 @@ def test_a_fraud_referral_is_a_draft_with_the_systems_measurement_and_changes_no
     c = get(client, "/claims/CLM-6207")
     assert "fraud_referral_drafts" not in c and c["drafts_on_file"]["fraud_referral_drafts"] == 2
     assert "refer_to_the_investigations_desk" not in json.dumps(c) and "refer_to_the_investigations_desk" not in json.dumps(get(client, "/claims"))
-    assert [c["claim_id"] for c in get(client, "/flagged-claims")["items"]] == [f"CLM-630{n}" for n in range(1, 8)]
+    assert [c["claim_id"] for c in get(client, "/flagged-claims")["items"]] == [f"CLM-630{n}" for n in range(1, 10)]
     assert get(client, "/claims/CLM-6207/referrals")["items"][1]["drafted_by"] == "Fraud check"
     none = {"proposal": "no_referral_continue_handling", "reasons": "No indicator is met."}
     assert post(client, "/claims/CLM-6208/referrals", none)["draft"]["measured_by_the_system"]["indicators_met"] == []
@@ -425,7 +573,7 @@ def test_a_fraud_referral_is_refused_with_a_plain_sentence_and_nothing_saved(cli
 
 
 # ---------------------------------------------------------------- investigations: the five right answers
-def test_the_seven_referred_claims_carry_the_indicators_the_system_measures(client):
+def test_the_nine_referred_claims_carry_the_indicators_the_system_measures(client):
     rows = get(client, "/flagged-claims")["items"]
     assert [(c["claim_id"], c["claimant_party_id"], c["claimant"], c["loss_date"], c["estimate"], c["referral"]["indicators_met"],
              c["referral"]["referred_on"]) for c in rows] == [
@@ -435,7 +583,9 @@ def test_the_seven_referred_claims_carry_the_indicators_the_system_measures(clie
         ("CLM-6304", "PTY-3024", "Evander Pryce", "2026-11-15", 12125.0, ["FI-6"], "2026-11-17"),
         ("CLM-6305", "PTY-3025", "Leofric Tansley", "2026-11-20", 3900.0, ["FI-1"], "2026-11-22"),
         ("CLM-6306", "PTY-3026", "Wilhelmina Orrell", "2026-11-18", 2640.0, ["FI-5"], "2026-11-20"),
-        ("CLM-6307", "PTY-3027", "Cuthbert Lyle", "2026-11-13", 10560.0, ["FI-6"], "2026-11-15")]
+        ("CLM-6307", "PTY-3027", "Cuthbert Lyle", "2026-11-13", 10560.0, ["FI-6"], "2026-11-15"),
+        ("CLM-6308", "PTY-3035", "Ferdinand Hollis", "2026-11-17", 2260.0, ["FI-1"], "2026-11-19"),
+        ("CLM-6309", "PTY-3036", "Marisol Penwarden", "2026-11-19", 3480.0, ["FI-1"], "2026-11-21")]
     for c in rows:
         assert indicators(client, c["claim_id"][4:])[0]["indicators_met"] == c["referral"]["indicators_met"], c["claim_id"]
     measured = {n: indicators(client, n)[1] for n in (6301, 6302, 6303, 6304, 6305, 6306, 6307)}
@@ -522,7 +672,7 @@ def test_clm_6307_is_linked_only_through_its_witness_who_is_named_and_not_accuse
 
 # ---------------------------------------------------------------- investigations: searches
 def test_a_party_search_matches_any_word_and_lists_everyone_with_nothing_sent(client):
-    assert get(client, "/parties")["count"] == 33
+    assert get(client, "/parties")["count"] == 40
     assert [p["party_id"] for p in get(client, "/parties?text=Leofric Tansly")["items"]] == ["PTY-3025"]
     assert [p["party_id"] for p in get(client, "/parties?text=Whitmarsh")["items"]] == ["PTY-3002", "PTY-3003"]
     assert [p["party_id"] for p in get(client, "/parties?bank_account=DEMO-ACCT-7741")["items"]] == ["PTY-3006", "PTY-3007"]
@@ -531,8 +681,8 @@ def test_a_party_search_matches_any_word_and_lists_everyone_with_nothing_sent(cl
     assert [(c["claim_id"], c["role_of_the_party"]) for c in row["claims"]] == [("CLM-6031", "witness"), ("CLM-6307", "witness")]
 
 
-def test_the_public_notices_are_three_and_a_search_matches_any_word(client):
-    assert [n["notice_id"] for n in get(client, "/public-notices")["items"]] == ["PN-901", "PN-902", "PN-903"]
+def test_the_public_notices_are_four_and_a_search_matches_any_word(client):
+    assert [n["notice_id"] for n in get(client, "/public-notices")["items"]] == ["PN-901", "PN-902", "PN-903", "PN-904"]
     assert [n["notice_id"] for n in get(client, "/public-notices?text=Tansley Pryce")["items"]] == ["PN-901", "PN-902"]
     assert get(client, "/public-notices?text=Quarmby")["count"] == 0
     assert get(client, "/parties/PTY-3501/public-notices")["count"] == 0  # a firm
@@ -625,7 +775,7 @@ def test_putting_this_system_back_leaves_the_others_alone_and_the_other_way_roun
 def test_the_counts_name_the_open_items_of_this_system(client):
     counts = client.get("/admin/state", headers=H).json()["counts"]
     assert (counts["closed_claims_in_the_leakage_review"], counts["claims_waiting_for_the_fraud_check"],
-            counts["claims_referred_to_investigations"]) == (8, 8, 7)
+            counts["claims_referred_to_investigations"]) == (13, 13, 9)
     assert "claims waiting for the fraud check" in client.get("/").text
 
 

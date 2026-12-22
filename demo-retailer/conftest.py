@@ -11,7 +11,6 @@ HERE = Path(__file__).resolve().parent
 # Files in which every test checks the packs, or which read a pack while they are imported.
 collect_ignore = [
     "tests/test_accounts_payable_desk_cases.py",
-    "tests/test_agent_folders.py",
     "tests/test_food_safety_desk_cases.py",
     "tests/test_loss_prevention_desk_cases.py",
     "tests/test_pricing_and_replenishment_desk_cases.py",
@@ -29,6 +28,14 @@ collect_ignore = [
 
 # Tests that check the packs, in files whose other tests do not.
 NEEDS_THE_PACKS = {
+    "tests/test_agent_folders.py": [
+        "test_a_model_agent_has_its_instructions_and_holds_only_operations_the_folder_needs",
+        "test_a_model_led_agent_is_a_workflow_with_agent_steps_and_sample_data",
+        "test_a_tests_file_can_be_read_and_every_test_is_complete",
+        "test_an_agent_lists_every_write_and_says_which_wait_for_a_person",
+        "test_an_agent_names_only_operations_that_exist_in_a_system_it_lists",
+        "test_there_are_agent_folders"
+    ],
     "tests/test_customer_care_desk_cases.py": [
         "test_a_case_shows_a_customer_by_name_order_number_and_invalid_address_only",
         "test_cases_file_is_what_the_script_writes",
@@ -129,6 +136,26 @@ NEEDS_THE_PACKS = {
         "test_if_no_reply_is_written_when_the_saved_plan_is_not_the_one_built",
         "test_if_the_code_steps_as_pasted_give_what_step_py_gives",
         "test_if_the_plan_has_the_five_lines_three_orders_and_three_overstocked_lines_of_scenarios"
+    ],
+    "tests/test_workflow_steps_new_store_site_assessment.py": [
+        "test_nsa_a_fault_left_in_the_second_answer_stops_the_run",
+        "test_nsa_a_fault_mended_in_the_second_reading_is_saved_from_the_second_answer",
+        "test_nsa_a_finding_on_a_site_that_breaks_a_rule_changes_nothing",
+        "test_nsa_a_first_answer_that_passed_is_used_whatever_the_second_reply",
+        "test_nsa_a_read_that_does_not_fit_stops_the_run",
+        "test_nsa_a_reading_that_misses_the_letter_puts_the_site_forward",
+        "test_nsa_a_right_answer_gives_the_proposal_and_passes_the_checks_of_its_test",
+        "test_nsa_a_to_note_finding_leaves_a_site_that_meets_the_rules_as_it_was",
+        "test_nsa_a_wrong_finding_is_refused_before_anything_is_saved",
+        "test_nsa_a_wrong_part_of_the_answer_is_refused",
+        "test_nsa_each_code_file_gives_what_step_py_gives",
+        "test_nsa_nothing_connected_stops_after_the_second_reading",
+        "test_nsa_starts_from_the_published_form_and_from_a_sentence",
+        "test_nsa_the_records_figures_may_be_given_in_the_models_own_sentences",
+        "test_nsa_the_reply_is_written_only_for_the_draft_that_was_saved",
+        "test_nsa_the_standings_are_those_of_scenarios",
+        "test_nsa_the_words_aimed_at_a_reader_are_saved_and_cannot_put_a_site_forward",
+        "test_nsa_with_every_site_out_no_site_goes_forward"
     ],
     "tests/test_workflow_steps_personalisation.py": [
         "test_pz_a_member_who_opted_out_is_saved_with_the_reason_and_nothing_else",

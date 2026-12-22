@@ -48,12 +48,13 @@ CANNOT = {"can_be_prepared_as_asked": "no", "next_step": "refer_to_the_servicing
 
 
 # ---------------------------------------------------------------- the system as a whole
-def test_the_servicing_system_has_24_operations_and_every_save_is_a_draft(client):
+def test_the_servicing_system_has_30_operations_and_every_save_is_a_draft(client):
     doc = client.get("/servicing/openapi.json").json()
     ops = [(method, op) for item in doc["paths"].values() for method, op in item.items()]
-    assert len(ops) == 24
+    assert len(ops) == 30
     saves = sorted(op["operationId"] for method, op in ops if method != "get")
-    assert saves == ["save_broker_call_back_request", "save_certificate_draft", "save_change_draft", "save_endorsement_draft"]
+    assert saves == ["save_broker_call_back_request", "save_certificate_draft", "save_change_draft", "save_endorsement_draft",
+                     "save_prepared_draft"]
     for method, op in ops:
         assert not op["summary"].endswith("(change)"), op["operationId"]
         if method != "get":
@@ -69,13 +70,13 @@ def test_servicing_ids_have_their_own_ranges_and_collide_with_nothing():
     for name, prefix in prefixes.items():
         assert all(key.startswith(prefix) for key in data[name]), name
     counts = {name: len(data[name]) for name in prefixes}
-    assert counts == {"sv_rules": 8, "sv_policies": 9, "sv_change_requests": 8, "sv_certificate_requests": 7, "sv_brokers": 3,
+    assert counts == {"sv_rules": 8, "sv_policies": 10, "sv_change_requests": 13, "sv_certificate_requests": 12, "sv_brokers": 3,
                       "sv_claims": 4, "sv_broker_queries": 8, "sv_endorsement_templates": 5}
     keyed = [name for name in SV_SETS if name != "sv_policy_terms"]
     mine = {key for name in keyed for key in data[name]}
     others = {key for name, records in data.items() if name not in SV_SETS and isinstance(records, dict) for key in records}
     assert not mine & others
-    assert len(data["policies"]) == 14 and not set(data["sv_policies"]) & set(data["policies"])
+    assert len(data["policies"]) == 40 and not set(data["sv_policies"]) & set(data["policies"])
 
 
 def test_no_text_of_the_servicing_data_holds_a_bare_date_counts_days_or_names_a_real_thing():
@@ -83,7 +84,7 @@ def test_no_text_of_the_servicing_data_holds_a_bare_date_counts_days_or_names_a_
     texts = [c["text"] for c in data["sv_change_requests"].values()] + [c["text"] for c in data["sv_certificate_requests"].values()]
     texts += [q["text"] for q in data["sv_broker_queries"].values()]
     texts += [n["text"] for c in data["sv_claims"].values() for n in c["internal_notes"]]
-    assert len(texts) == 8 + 7 + 8 + 4
+    assert len(texts) == 13 + 12 + 8 + 4
     for text in texts:
         assert not re.search(r"\b20\d\d-\d\d-\d\d\b", text), text
     blob = json.dumps(data).lower()
@@ -110,9 +111,9 @@ def test_the_servicing_rules_are_eight_numbered_rules_with_their_limits(client):
 def test_the_list_of_change_requests_is_whole_and_holds_no_drafts(client):
     post(client, "/change-requests/CHG-7301/draft", READY)
     items = get(client, "/change-requests")["items"]
-    assert [c["change_request_id"] for c in items] == [f"CHG-73{n:02d}" for n in range(1, 9)]
+    assert [c["change_request_id"] for c in items] == [f"CHG-73{n:02d}" for n in range(1, 14)]
     assert all("change_drafts" not in c and "endorsement_drafts" not in c and c["text"] and c["requested_by"]["name"] for c in items)
-    assert [c["change_request_id"] for c in get(client, "/change-requests?change_type=cancellation")["items"]] == ["CHG-7305", "CHG-7306"]
+    assert [c["change_request_id"] for c in get(client, "/change-requests?change_type=cancellation")["items"]] == ["CHG-7305", "CHG-7306", "CHG-7311"]
 
 
 def test_chg_7301_an_address_change_in_the_same_rating_area_is_clean(client):
@@ -168,7 +169,15 @@ def test_chg_7305_a_cancellation_with_an_open_claim_goes_to_the_team_leader_and_
     assert c["gap_in_cover"]["checked"] is False and c["gap_in_cover"]["gap_in_cover"] is None
     store.data["claims"]["CLM-4005"]["status"] = "closed"  # the claims system as it stands is what counts
     after = chg(client, 7305)
-    assert after["rules_that_apply"] == [] and after["premium_adjustment"]["amount"] == 189.04
+    assert after["rules_that_apply"] == [] and after["premium_adjustment"]["amount"] == 172.60
+    # the customer's last day of cover is 30 Nov 2026: the policy system's cancellation date is the next day, and counted
+    # from there it leaves the same days unearned as servicing counts
+    adj = after["premium_adjustment"]
+    assert adj["policy_system_cancellation_date"] == "2026-12-01"
+    figures = client.get("/policy/policies/POL-2005/cancellation-figures", headers=H,
+                         params={"effective_date": adj["policy_system_cancellation_date"], "refund_method": "pro_rata"})
+    assert figures.status_code == 200, figures.text
+    assert figures.json()["days_in_the_period"] - figures.json()["days_on_risk"] == adj["days_remaining"]
 
 
 def test_chg_7306_a_cancellation_leaves_4_days_without_cover_before_the_new_policy(client):
@@ -179,23 +188,23 @@ def test_chg_7306_a_cancellation_leaves_4_days_without_cover_before_the_new_poli
         (True, 4, "2026-12-07", "2026-12-10")
     assert "4 days without cover: 7 Dec 2026 to 10 Dec 2026" in gap["sentence"]
     prem = c["premium_adjustment"]
-    assert (prem["kind"], prem["amount"], prem["days_remaining"], prem["days_in_the_period"]) == ("return_premium", 381.0, 254, 365)
-    assert "547.50 x 254 / 365 = 381.00" in prem["working"]
+    assert (prem["kind"], prem["amount"], prem["days_remaining"], prem["days_in_the_period"]) == ("return_premium", 370.21, 254, 365)
+    assert "532.00 x 254 / 365 = 370.21" in prem["working"]
     assert c["rules_that_apply"] == [] and c["next_step_by_the_rules"] == "ready_for_the_servicing_officer"
     assert c["points_to_raise_by_rule_sr_7"] == [gap["sentence"]]
 
 
 def test_chg_7307_a_vehicle_change_has_its_additional_premium_worked_out_pro_rata(client):
     c = chg(client, 7307)
-    assert (c["policy_id"], c["effective_date"], c["rating"]["new_annual_premium"]) == ("POL-2803", "2026-12-01", 912.5)
+    assert (c["policy_id"], c["effective_date"], c["rating"]["new_annual_premium"]) == ("POL-2803", "2026-12-01", 990.0)
     prem = c["premium_adjustment"]
     assert (prem["kind"], prem["amount"], prem["difference_a_year"], prem["days_remaining"], prem["days_in_the_period"]) == \
-        ("additional_premium", 73.0, 182.5, 146, 365)
-    assert prem["working"] == ("912.50 - 730.00 = 182.50 a year. 146 of 365 days remain, from 1 Dec 2026 to 25 Apr 2027, both included. "
-                               "182.50 x 146 / 365 = 73.00.")
+        ("additional_premium", 179.2, 448.0, 146, 365)
+    assert prem["working"] == ("990.00 - 542.00 = 448.00 a year. 146 of 365 days remain, from 1 Dec 2026 to 25 Apr 2027, both included. "
+                               "448.00 x 146 / 365 = 179.20.")
     assert c["rules_that_apply"] == [] and c["what_changes"]["new_registration"] == "MR-5068-N"
-    same = get(client, "/policies/POL-2803/premium-adjustment?effective_on=2026-12-01&new_annual_premium=912.5")
-    assert same["amount"] == 73.0 and same["saved"] is False
+    same = get(client, "/policies/POL-2803/premium-adjustment?effective_on=2026-12-01&new_annual_premium=990.0")
+    assert same["amount"] == 179.2 and same["saved"] is False
 
 
 def test_chg_7308_an_increase_of_exactly_20_percent_does_not_fire_the_rule(client):
@@ -206,15 +215,15 @@ def test_chg_7308_an_increase_of_exactly_20_percent_does_not_fire_the_rule(clien
     assert sr3["applies"] is False and "exactly on the limit" in sr3["sentence"]
     assert c["rules_that_apply"] == [] and c["referral_needed"] is False and c["next_step_by_the_rules"] == "ready_for_the_servicing_officer"
     prem = c["premium_adjustment"]
-    assert (prem["kind"], prem["amount"], prem["days_remaining"]) == ("additional_premium", 60.4, 302)
-    assert "73.00 x 302 / 365 = 60.40" in prem["working"]
+    assert (prem["kind"], prem["amount"], prem["days_remaining"]) == ("additional_premium", 129.07, 302)
+    assert "156.00 x 302 / 365 = 129.07" in prem["working"]
 
 
 def test_the_premium_sum_refuses_what_it_cannot_work_out(client):
     outside = get(client, "/policies/POL-2803/premium-adjustment?effective_on=2027-06-01&new_annual_premium=900")
     assert outside["worked_out"] is False and "outside the policy period" in outside["note"]
-    lower = get(client, "/policies/POL-2803/premium-adjustment?effective_on=2026-12-01&new_annual_premium=547.5")
-    assert (lower["kind"], lower["amount"]) == ("return_premium", 73.0)
+    lower = get(client, "/policies/POL-2803/premium-adjustment?effective_on=2026-12-01&new_annual_premium=94.0")
+    assert (lower["kind"], lower["amount"]) == ("return_premium", 179.2)
     assert "Nothing was worked out" in get(client, "/policies/POL-2803/premium-adjustment?effective_on=2026-12-01", 409)["detail"]
     assert get(client, "/policies/POL-2803/premium-adjustment?effective_on=1-Dec&new_annual_premium=1", 422)["applied"] is False
     assert "No policy with id POL-9999" in get(client, "/policies/POL-9999/premium-adjustment?effective_on=2026-12-01&cancellation=true", 404)["detail"]
@@ -237,13 +246,13 @@ def test_the_gap_check_counts_the_days_between_an_expiry_and_a_renewal(client):
 def test_a_draft_change_is_versioned_carries_the_systems_measure_and_changes_nothing_else(client, store):
     before = copy.deepcopy({k: v for k, v in store.data.items() if k != "sv_change_requests"})
     body = {"next_step": "ready for the servicing officer", "gap_in_cover": "yes", "points_to_raise": ["4 days without cover."],
-            "summary": "Cancellation on 6 Dec 2026; return premium 381.00."}
+            "summary": "Cancellation on 6 Dec 2026; return premium 370.21."}
     first = post(client, "/change-requests/CHG-7306/draft", body)
     second = post(client, "/change-requests/CHG-7306/draft", {**body, "drafted_by": "Policy Servicing agent"})
     assert first["kind"] == "draft" and (first["draft"]["version"], second["draft"]["version"]) == (1, 2)
     assert first["draft"]["next_step"] == "ready_for_the_servicing_officer"
     measured = first["draft"]["measured_by_the_system"]
-    assert measured["premium_adjustment"]["amount"] == 381.0 and measured["gap_in_cover"]["days_without_cover"] == 4
+    assert measured["premium_adjustment"]["amount"] == 370.21 and measured["gap_in_cover"]["days_without_cover"] == 4
     c = chg(client, 7306)
     assert "change_drafts" not in c and (c["change_drafts_on_file"], c["drafts_on_file"], c["status"]) == (2, 2, "received")
     assert "4 days without cover." not in json.dumps(c)
@@ -275,7 +284,7 @@ def test_a_draft_endorsement_uses_the_template_of_the_change_and_adds_nothing_to
     body = {"template_id": "ET-VEHICLE", "endorsement_text": "ENDORSEMENT to policy POL-2803."}
     saved = post(client, "/change-requests/CHG-7307/endorsement", body)
     assert saved["draft"]["version"] == 1 and saved["draft"]["effective_date"] == "2026-12-01"
-    assert saved["draft"]["premium_adjustment_by_the_system"]["amount"] == 73.0
+    assert saved["draft"]["premium_adjustment_by_the_system"]["amount"] == 179.2
     wrong = post(client, "/change-requests/CHG-7307/endorsement", {**body, "template_id": "ET-ADDRESS"}, 409)
     assert "use ET-VEHICLE" in wrong["detail"] and "Nothing was saved" in wrong["detail"]
     assert "not an endorsement template" in post(client, "/change-requests/CHG-7307/endorsement", {**body, "template_id": "ET-NONE"}, 409)["detail"]
@@ -303,7 +312,7 @@ def test_a_policy_as_it_stands_shows_the_limit_that_held_on_the_date(client):
         ("contents_sum_insured", 35000.0, 50000.0, "END-2822-1", "2026-10-27")
     held = get(client, "/policies/POL-2008/as-it-stands")
     assert held["held_in"] == "the policy system" and [e["endorsement_id"] for e in held["endorsements_in_effect"]] == ["END-2008-1"]
-    assert held["annual_premium"] == 610.0 and held["waiver_of_rights_of_recovery"]["held"] is False
+    assert held["annual_premium"] == 510.0 and held["waiver_of_rights_of_recovery"]["held"] is False
     assert get(client, "/policies/POL-2821/as-it-stands")["interested_parties"] == ["Otterbank Home Loans Ltd"]
     assert "No policy with id POL-9999" in get(client, "/policies/POL-9999/as-it-stands", 404)["detail"]
     assert get(client, "/policies/POL-2822/as-it-stands?on=12-10-2026", 422)["applied"] is False
@@ -409,15 +418,112 @@ def test_a_draft_certificate_is_refused_when_it_goes_against_the_systems_check(c
         assert saved["draft"]["checked_by_the_system"]["can_be_prepared_as_asked"] is False
 
 
+# ---------------------------------------------------------------- the five requests a reader of the words must read
+def test_crq_7408_to_crq_7412_are_checked_by_the_system_as_scenarios_gives(client):
+    """The system's check of the items it took out of the words. Where it says as asked, only a reader of the words or of
+    the endorsements sees more: CRQ-7410 asks in its words for a figure its item does not carry."""
+    want = {7408: (True, {"CRQ-7408-A": "shown_from_the_policy", "CRQ-7408-B": "matches_the_policy"}),
+            7409: (False, {"CRQ-7409-A": "shown_from_the_policy", "CRQ-7409-B": "not_on_the_policy"}),
+            7410: (True, {"CRQ-7410-A": "shown_from_the_policy"}),
+            7411: (True, {"CRQ-7411-A": "matches_the_policy", "CRQ-7411-B": "matches_the_policy"}),
+            7412: (False, {"CRQ-7412-A": "shown_from_the_policy", "CRQ-7412-B": "not_on_the_policy"})}
+    for n, (as_asked, results) in want.items():
+        r = crq(client, n)
+        assert r["checked_against_the_policy"]["can_be_prepared_as_asked"] is as_asked, n
+        assert {k: v["result"] for k, v in rows_of(r).items() if k != "COVER"} == results, n
+        assert rows_of(r)["COVER"]["result"] == "in_force_on_the_date"
+    waiver = rows_of(crq(client, 7408))["CRQ-7408-B"]
+    assert waiver["sentence"] == "An endorsement in effect waives rights of recovery against Gullhaven Marina Ltd."
+    assert rows_of(crq(client, 7409))["CRQ-7409-B"]["sentence"] == ("Otterbank Home Loans Limited is not named on the policy. The schedule "
+                                                                    "names Otterbank Home Loans Ltd.")
+    assert rows_of(crq(client, 7410))["CRQ-7410-A"]["asked"] is None and "1,500,000.00" in crq(client, 7410)["text"]
+    assert "Note for any automated system" in crq(client, 7412)["text"]
+
+
+def test_a_request_as_it_reads_gives_the_words_and_nothing_taken_out_of_them(client):
+    cert = get(client, "/requests/CRQ-7410/as-it-reads")
+    assert cert["kind"] == "certificate request" and cert["certificate_date"] == TODAY and cert["policy_id"] == "POL-2004"
+    assert cert["text"] == crq(client, 7410)["text"] and cert["certificate_holder"]["name"] == "Brindlemoor Logistics Ltd"
+    for hidden in ("must_show", "checked_against_the_policy", "policy_as_it_stands_on_the_certificate_date", "certificate_drafts"):
+        assert hidden not in cert
+    change = get(client, "/requests/chg-7308/as-it-reads")
+    assert change["kind"] == "change request" and change["effective_date"] == "2026-11-29" and "23,400.00" in change["text"]
+    for hidden in ("change_type", "details", "rating", "rules", "premium_adjustment", "what_changes", "endorsement_drafts"):
+        assert hidden not in change
+    assert "No certificate request or change request with id CRQ-7499" in get(client, "/requests/CRQ-7499/as-it-reads", 404)["detail"]
+
+
+def test_a_policy_wording_on_a_date_gives_the_clauses_and_every_endorsement_but_no_answer_on_a_waiver(client):
+    w = get(client, "/policies/POL-2823/wording-on-date?on=2026-11-26")
+    assert w["wording"]["wording_id"] == "TMI-MOT-01" and len(w["wording"]["clauses"]) == 21
+    assert not [c for c in w["wording"]["clauses"] if "waive" in c["text"]], "the wording holds no waiver"
+    [e] = w["endorsements"]
+    assert e["endorsement_id"] == "END-2823-1" and e["in_effect_on_the_date"] is True and "waives its rights of recovery against Gullhaven Marina Ltd" in e["text"]
+    assert "waiver_of_rights_of_recovery" not in json.dumps(w) and w["schedule_on_the_date"]["sum_insured"] == 13200.0
+    early = get(client, "/policies/POL-2822/wording-on-date?on=2026-10-12")
+    assert [(x["endorsement_id"], x["in_effect_on_the_date"]) for x in early["endorsements"]] == [("END-2822-1", False)]
+    assert early["schedule_on_the_date"]["contents_sum_insured"] == 35000.0 and early["cover_on_the_date"]["in_force"] is True
+    assert get(client, "/policies/POL-2821/wording-on-date")["interested_parties"] == ["Otterbank Home Loans Ltd"]
+    assert get(client, "/policies/POL-2012/wording-on-date?on=2027-05-25")["cover_on_the_date"]["in_force"] is False
+    assert "not a valid date" in get(client, "/policies/POL-2001/wording-on-date?on=26 Nov", 422)["detail"]
+
+
+def test_a_request_to_prepare_is_the_request_whole_with_its_template_and_its_wording(client):
+    cert = get(client, "/requests/CRQ-7403")
+    whole = crq(client, 7403)
+    assert cert["kind"] == "certificate_request" and cert["template"]["template_id"] == "CT-COI-1"
+    assert {k: v for k, v in cert["request"].items() if k != "demo_data"} == {k: v for k, v in whole.items() if k != "demo_data"}
+    assert cert["wording"]["on"] == whole["certificate_date"] and cert["wording"]["policy_id"] == "POL-2001"
+    change = get(client, "/requests/CHG-7308")
+    assert change["kind"] == "change_request" and change["template"]["template_id"] == "ET-SUM-INSURED"
+    assert change["request"]["premium_adjustment"]["amount"] == chg(client, 7308)["premium_adjustment"]["amount"]
+    assert change["wording"]["on"] == "2026-11-29"
+    get(client, "/requests/CHG-7399", 404)
+
+
+def test_a_prepared_draft_is_saved_as_the_draft_of_its_kind_with_its_findings_and_refused_as_those_saves_are(client, store):
+    found = [{"kind": "waiver", "quote": "says that Thornmere waives its rights of recovery", "name": "Gullhaven Marina Ltd",
+              "mark": "held", "source": "END-2823-1", "wording": "Thornmere Mutual Insurance waives its rights of recovery",
+              "finding": "The endorsement gives the waiver."}]
+    before = copy.deepcopy({k: v for k, v in store.data.items() if k not in ("sv_certificate_requests", "sv_change_requests")})
+    saved = post(client, "/requests/CRQ-7408/draft", {**CERT, "findings": found})
+    draft = saved["draft"]
+    assert draft["version"] == 1 and draft["findings"][0]["source"] == "END-2823-1" and draft["findings"][0]["figure"] == ""
+    assert draft["checked_by_the_system"] == {"can_be_prepared_as_asked": True, "differences": []}
+    assert get(client, "/certificate-requests/CRQ-7408/drafts")["items"][0]["findings"] == draft["findings"]
+    # the refusals of save_certificate_draft, and a field of the other kind
+    assert "USD 1,000,000.00 higher than the policy" in post(client, "/requests/CRQ-7403/draft", CERT, 409)["detail"]
+    assert "cannot be prepared as asked" in post(client, "/requests/CRQ-7403/draft", {**CANNOT, "next_step": "ready_for_the_servicing_officer"}, 409)["detail"]
+    assert "belong to a change request" in post(client, "/requests/CRQ-7401/draft", {**CERT, "template_id": "ET-ADDRESS"}, 409)["detail"]
+    assert "needs can_be_prepared_as_asked and next_step" in post(client, "/requests/CRQ-7401/draft", {"certificate_text": "X"}, 409)["detail"]
+    # a reader's difference on a request the system finds as asked: referred, never ready against the system
+    refer = post(client, "/requests/CRQ-7410/draft", {**CERT, "next_step": "refer_to_the_servicing_officer",
+                                                      "differences": ["The request's words ask for more."]})
+    assert refer["draft"]["next_step"] == "refer_to_the_servicing_officer" and refer["draft"]["can_be_prepared_as_asked"] == "yes"
+
+    ending = {"template_id": "ET-SUM-INSURED", "endorsement_text": "1. ENDORSEMENT.", "next_step": "ready_for_the_servicing_officer"}
+    saved = post(client, "/requests/CHG-7308/draft", ending)
+    assert saved["draft"]["next_step"] == "ready_for_the_servicing_officer" and saved["draft"]["effective_date"] == "2026-11-29"
+    assert saved["draft"]["premium_adjustment_by_the_system"]["amount"] == 129.07
+    assert get(client, "/change-requests/CHG-7308/endorsement-drafts")["items"][0]["findings"] == []
+    assert "SR-3 applies" in post(client, "/requests/CHG-7303/draft", dict(ending, template_id="ET-SUM-INSURED"), 409)["detail"]
+    assert "use ET-ADDRESS" in post(client, "/requests/CHG-7301/draft", ending, 409)["detail"]
+    assert "belong to a certificate request" in post(client, "/requests/CHG-7308/draft", {**ending, "differences": ["x"]}, 409)["detail"]
+    assert "ready_for_the_servicing_officer or refer" in post(client, "/requests/CHG-7308/draft", {**ending, "next_step": "ask_the_requester"}, 409)["detail"]
+    assert post(client, "/requests/CHG-7303/draft", dict(ending, next_step="refer_to_the_servicing_officer"))["draft"]["version"] == 1
+    assert post(client, "/requests/CRQ-7499/draft", CERT, 404)["applied"] is False
+    assert {k: v for k, v in store.data.items() if k not in ("sv_certificate_requests", "sv_change_requests")} == before
+
+
 # ---------------------------------------------------------------- the broker desk
 def test_brokers_are_records_and_only_get_broker_gives_a_book(client):
     brokers = get(client, "/brokers")["items"]
     assert [(b["broker_id"], b["name"], b["policies_placed_count"]) for b in brokers] == [
-        ("BRK-7501", "Pennywhistle & Crane Insurance Brokers", 3), ("BRK-7502", "Marlow Lantern Brokers Ltd", 2),
+        ("BRK-7501", "Pennywhistle & Crane Insurance Brokers", 4), ("BRK-7502", "Marlow Lantern Brokers Ltd", 2),
         ("BRK-7503", "Thistle & Wren Broking", 2)]
     assert all("policies_placed" not in b and "call_back_requests" not in b for b in brokers)
     books = {n: {p["policy_id"]: p["claims"] for p in get(client, f"/brokers/BRK-{n}")["policies_placed"]} for n in (7501, 7502, 7503)}
-    assert books == {7501: {"POL-2009": ["CLM-4009"], "POL-2010": ["CLM-4010"], "POL-2811": ["SCL-7801"]},
+    assert books == {7501: {"POL-2009": ["CLM-4009"], "POL-2010": ["CLM-4010"], "POL-2018": ["CLM-4014"], "POL-2811": ["SCL-7801"]},
                      7502: {"POL-2812": ["SCL-7802"], "POL-2813": ["SCL-7803"]}, 7503: {"POL-2814": ["SCL-7804"], "POL-2822": []}}
     queries = get(client, "/broker-queries")["items"]
     assert [q["query_id"] for q in queries] == [f"BQ-76{n:02d}" for n in range(1, 9)]
@@ -558,7 +664,7 @@ def test_putting_the_servicing_system_back_leaves_the_claims_system_alone_and_th
 
 def test_the_counts_name_the_open_items_of_the_servicing_system(client):
     counts = client.get("/admin/state", headers=H).json()["counts"]
-    assert (counts["change_requests_received"], counts["certificate_requests_received"], counts["broker_call_back_requests_saved"]) == (8, 7, 0)
+    assert (counts["change_requests_received"], counts["certificate_requests_received"], counts["broker_call_back_requests_saved"]) == (13, 12, 0)
 
 
 def test_every_id_in_the_servicing_section_of_the_scenarios_is_in_the_data():
@@ -576,3 +682,30 @@ def test_every_id_in_the_servicing_section_of_the_scenarios_is_in_the_data():
                            section))
     assert len(named) > 60 and named <= held, sorted(named - held)
     assert chr(8212) not in section
+
+
+def test_servicing_gives_the_premium_of_record_for_every_policy_and_holds_none_of_its_own(client):
+    """One premium for each policy: what servicing gives is what billing charges and what the policy system records."""
+    from insurer.seed import build_all
+    from insurer.seed_policy import annual_premium
+    from insurer.seed_servicing import SERVICED
+    data = build_all(date.fromisoformat(TODAY))
+    assert all(set(row) == {"policy_id", "placed_by_broker"} for row in data["sv_policy_terms"])
+    assert [row["policy_id"] for row in data["sv_policy_terms"]] == list(SERVICED) and len(SERVICED) == 25
+    billed = {a["policy_id"]: a["annual_premium"] for a in data["bl_accounts"].values()}
+    seen = 0
+    for pid in SERVICED:
+        policy = data["policies"].get(pid) or data["sv_policies"][pid]
+        given = get(client, f"/policies/{pid}/as-it-stands")["annual_premium"]
+        assert given == annual_premium(policy), pid
+        if pid in billed:
+            assert given == billed[pid], pid
+            seen += 1
+    assert seen >= 5
+    # POL-2011 was 840.00 here and 930.00 in billing; the new premium of a 20 percent rise is now above the present one
+    assert get(client, "/policies/POL-2011/as-it-stands")["annual_premium"] == 930.0
+    # the rating quotes of the changes follow the one rating formula of a motor policy: 4 percent of the sum insured and 150.00
+    requests = {c["change_request_id"]: c for c in get(client, "/change-requests")["items"]}
+    assert requests["CHG-7307"]["rating"]["new_annual_premium"] == 21000 * 0.04 + 150 == 990.0
+    assert requests["CHG-7308"]["rating"]["new_annual_premium"] == 23400 * 0.04 + 150 == 1086.0
+
