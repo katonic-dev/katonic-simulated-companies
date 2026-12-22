@@ -29,6 +29,7 @@ collect_ignore = [
     "tests/test_workflow_steps_module_registration_prerequisite_check.py",
     "tests/test_workflow_steps_offer_conditions_results_check.py",
     "tests/test_workflow_steps_programme_monitoring_pack.py",
+    "tests/test_workflow_steps_research_literature_map.py",
     "tests/test_workflow_steps_research_proposal_costing.py",
     "tests/test_workflow_steps_safeguarding_concern_triage.py",
     "tests/test_workflow_steps_scholarship_eligibility_assessment.py",
@@ -47,6 +48,8 @@ collect_ignore = [
 NEEDS_THE_PACKS = {
     "tests/test_agent_folders.py": [
         "test_a_does_not_say_phrase_is_not_in_the_tests_own_input",
+        "test_a_model_agent_has_its_instructions_and_holds_only_operations_the_folder_needs",
+        "test_a_model_led_agent_is_a_workflow_with_agent_steps_and_sample_data",
         "test_a_tests_file_can_be_read_and_every_test_is_complete",
         "test_a_tool_a_test_names_is_one_the_agent_holds_or_a_held_change",
         "test_a_workflow_agent_has_a_workflow_file_and_no_other_agent_has_one",

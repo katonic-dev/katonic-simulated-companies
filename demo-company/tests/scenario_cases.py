@@ -63,6 +63,8 @@ CASES: list[str] = [
     'FCS-EMP-3040-2026-Q4', 'FCS-EMP-3041-2026-Q4', 'FCS-EMP-3351-2026-Q4', 'FCS-EMP-3352-2026-Q4',
     'FCS-EMP-3353-2026-Q4', 'FCS-EMP-3399-2026-Q4', 'SUB-2301', 'SUB-2302', 'SUB-2303', 'SUB-2304', 'SUB-2305',
     'SUB-2399', 'SLP-2', 'SLP-10', 'SLP-12', 'SLP-16', 'SLP-18', 'SLP-31', 'SLP-38',
+    # sales part 5, proposal decks (sales/agents/customer-proposal-deck-draft)
+    'OPP-1661', 'OPP-1662', 'OPP-1663', 'OPP-1664', 'OPP-1665', 'OPP-1666', 'OPP-1667', 'OPP-1689',
     # customer service groups 1 to 3, support (customer-service/spec/01-contacts.md, 02-resolutions.md, 03-quality-and-knowledge.md)
     'EML-4201', 'EML-4202', 'EML-4203', 'EML-4204', 'EML-4205', 'EML-4206', 'EML-4207', 'EML-4299', 'TKT-4101',
     'TKT-4102', 'TKT-4103', 'TKT-4104', 'TKT-4105', 'TKT-4106', 'TKT-4199', 'CUS-607', 'CUS-610', 'CUS-612', 'CUS-614',
@@ -88,6 +90,33 @@ CASES: list[str] = [
     'LRQ-9501', 'LRQ-9502', 'LRQ-9503', 'LRQ-9504', 'LRQ-9505', 'LRQ-9599', 'DSR-4801', 'DSR-4802', 'DSR-4803',
     'DSR-4804', 'DSR-4805', 'DSR-4806', 'DSR-4807', 'DSR-4899', 'IPR-4901', 'IPR-4902', 'IPR-4903', 'IPR-4904',
     'IPR-4905', 'IPR-4906', 'IPR-4907', 'IPR-4999', 'LGP-2', 'LGP-6', 'LGP-9', 'LGP-10', 'LGP-25', 'LGP-27',
+    # marketing: the brand, the market, the content, the campaigns and the audience
+    'BNR-7101', 'BNR-7104', 'BNR-7105', 'BNR-7106', 'BNR-7108', 'MCL-7206', 'MCL-7208', 'MCL-7213', 'MCL-7214',
+    'MCL-7216', 'MCL-7218', 'MCL-7223', 'MCL-7299', 'PMS-1701', 'PMS-1709', 'MNT-7402', 'MNT-7409', 'MNT-7420',
+    'MNT-7425', 'MNT-7428', 'CPT-7303', 'CPT-7399', 'RRS-7501', 'RRS-7502', 'RRS-7503', 'RRS-7504', 'RRS-7505',
+    'RRS-7506', 'CLB-7604', 'CLB-7615', 'CBF-7801', 'CBF-7802', 'CBF-7803', 'CBF-7804', 'CBF-7805', 'CBF-7806',
+    'CBF-7899', 'CMP-7901', 'CMP-7902', 'CMP-7903', 'CMP-7904', 'CMP-7905', 'CMP-7906', 'CMP-7907', 'CMP-7908',
+    'CMP-7999', 'ASR-8002', 'SEG-8101', 'SEG-8104', 'SEG-8107', 'SEG-8199', 'CLB-7618', 'CLB-7629', 'ACC-1238',
+    'ACC-1253', 'ACC-1261', 'ACC-1999',
+    # marketing: the launch part and the competitive part
+    'DAS-8801', 'DAS-8802', 'DAS-8803', 'DAS-8804', 'DAS-8805', 'DAS-8806', 'DAS-8807', 'DAS-8808', 'DAS-8899',
+    'CRQ-8901', 'CRQ-8902', 'CRQ-8903', 'CRQ-8904', 'CRQ-8905', 'CRQ-8906', 'CRQ-8999', 'LCH-9001', 'LCH-9002',
+    'LCH-9003', 'LCH-9004', 'LCH-9005', 'LCH-9099', 'PFT-9104', 'PFT-9109', 'PFT-9110', 'TQN-8601', 'TQN-8602',
+    'TQN-8603', 'TQN-8604', 'TQN-8605', 'TQN-8606', 'TQN-8607', 'TQN-8608', 'TQN-8699', 'BCD-9201', 'BCD-9202',
+    'BCD-9203', 'BCD-9204', 'BCD-9205', 'BCD-9299', 'CPT-7305', 'CCN-9306',
+    # marketing: the channels part and the demand part
+    'CMP-7901', 'CMP-7906', 'CMP-7910', 'CMP-7902', 'CMP-7999', 'ADG-9402', 'ADG-9404', 'ADG-9405', 'ADG-9406',
+    'STM-9501', 'STM-9503', 'STM-9504', 'STM-9507', 'STM-9508', 'STM-9509', 'STM-9510', 'STM-9515', 'NGT-9601',
+    'SAS-9701', 'SAS-9702', 'SAS-9703', 'SAS-9704', 'SAS-9705', 'SAS-9799', 'SQR-9801', 'SQR-9802', 'SQR-9803',
+    'SQR-9804', 'SQR-9805', 'SQR-9806', 'SQR-9899', 'ESQ-9901', 'ESQ-9903', 'SQY-6101', 'SQY-6102', 'SQY-6103',
+    'SQY-6104', 'SQY-6105', 'SQY-6106', 'SQY-6107', 'SQY-6108', 'SQY-6199', 'ACC-1266', 'ACC-1231', 'ACC-1239',
+    'ACC-1238', 'ACC-1241', 'ACC-1204', 'ACC-1252', 'TAC-6299',
+    # marketing: the enablement part and the reach part
+    'RFP-6401', 'RFP-6402', 'RFP-6403', 'RFP-6499', 'APA-6505', 'APA-6506', 'APA-6507', 'APA-6508', 'APA-6599',
+    'CSQ-6601', 'CSQ-6602', 'CSQ-6603', 'CSQ-6699', 'OCF-6801', 'OCF-6804', 'OCF-6807', 'QTN-6903', 'QTN-6904',
+    'QTN-6905', 'FQR-6001', 'FQR-6002', 'FQR-6003', 'FQR-6004', 'FQR-6099', 'BQN-5903', 'BQN-5906', 'BQN-5907',
+    'BQN-5913', 'MKT-1', 'MKT-2', 'MKT-3', 'MKC-5701', 'MKC-5703', 'LOC-5801', 'LOC-5802', 'LOC-5803', 'LOC-5804',
+    'LOC-5805', 'LOC-5899', 'EVN-5601', 'EVN-5602', 'EVN-5603', 'EVN-5699', 'ABS-5502',
 ]
 
 # The area files whose systems are built, as paths from the repository root (finance/spec/... or hr/spec/...).

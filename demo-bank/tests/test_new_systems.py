@@ -25,17 +25,21 @@ ROOT = Path(__file__).resolve().parent.parent
 
 EXPECTED = {
     "itops": {"list_incidents", "get_incident", "get_service_metrics", "get_dashboard_snapshot", "list_recent_changes", "get_runbook",
-              "save_incident_assessment", "save_post_incident_review"},
+              "save_incident_assessment", "save_post_incident_review", "list_matching_changes", "work_out_incident_figures", "work_out_review_durations"},
     "legacy": {"list_legacy_tables", "get_legacy_table", "list_stored_procedures", "get_stored_procedure", "list_legacy_programs",
-               "get_legacy_program", "save_legacy_documentation", "save_converted_program"},
+               "get_legacy_program", "save_legacy_documentation", "save_converted_program", "read_legacy_program",
+               "get_legacy_copybook", "get_legacy_job_runs", "run_legacy_quote_check", "run_conversion_tests"},
     "funds": {"list_funds", "get_fund_fact_sheet", "get_member", "get_member_holdings", "list_contribution_batches", "get_contribution_batch",
-              "get_transfer_form", "get_processing_procedure", "save_batch_result", "post_contribution_batch"},
-    "crm": {"list_client_meetings", "get_client_meeting", "get_client_holdings", "list_client_interactions", "save_meeting_brief"},
+              "get_transfer_form", "get_processing_procedure", "save_batch_result", "post_contribution_batch", "get_funds_case",
+              "list_scheme_members", "get_funds_case_checks", "save_funds_case_check"},
+    "crm": {"list_client_meetings", "get_client_meeting", "get_client_holdings", "list_client_interactions", "save_meeting_brief",
+            "read_client_meeting", "work_out_meeting_figures"},
     "finance": {"list_finance_tables", "describe_finance_table", "run_finance_query", "save_finance_commentary"},
     "research": {"list_research_companies", "list_company_filings", "get_company_filing", "get_price_history", "get_consensus_estimates",
-                 "save_research_report"},
+                 "save_research_report", "work_out_research_ratios", "get_rate_decision", "get_statement_comparison",
+                 "get_treasury_rate_file", "work_out_decision_figures", "save_decision_brief"},
 }
-VERBS = {"list", "get", "save", "post", "describe", "run"}
+VERBS = {"list", "get", "save", "post", "describe", "run", "read", "work"}
 
 GET_PATHS = ["/itops/incidents", "/itops/incidents/INC-7001", "/itops/metrics?service=payment-service", "/itops/dashboards/DASH-1001",
              "/itops/changes", "/itops/runbooks/payment-service", "/legacy/tables", "/legacy/tables/ACMAST", "/legacy/procedures",
@@ -115,15 +119,17 @@ def test_operations_per_system_and_unique_across_all_nineteen(client):
         seen += ids
         if s in EXPECTED:
             assert set(ids) == EXPECTED[s], s
-    assert {s: counts[s] for s in NEW} == {"itops": 8, "legacy": 8, "funds": 10, "crm": 5, "finance": 4, "research": 6}
-    assert sum(counts[s] for s in NEW) == 41
-    assert len(seen) == len(set(seen)) == 148
+    assert {s: counts[s] for s in NEW} == {"itops": 11, "legacy": 13, "funds": 14, "crm": 7, "finance": 4, "research": 12}
+    assert sum(counts[s] for s in NEW) == 61
+    assert len(seen) == len(set(seen)) == 224
 
 
 def test_itops_and_legacy_have_no_operation_that_changes_a_system(client):
+    # Two POSTs of the legacy system only read: the quote check and the restricted test run of a conversion.
+    legacy_reads = {"run_legacy_quote_check", "run_conversion_tests"}
     for s, saves in (("itops", {"save_incident_assessment", "save_post_incident_review"}), ("legacy", {"save_legacy_documentation", "save_converted_program"})):
         doc = client.get(f"/{s}/openapi.json").json()
-        writes = {op["operationId"] for item in doc["paths"].values() for m, op in item.items() if m != "get"}
+        writes = {op["operationId"] for item in doc["paths"].values() for m, op in item.items() if m != "get"} - legacy_reads
         assert writes == saves, s
     for name in ("run_runbook_step", "restart_service", "rollback_release", "execute_runbook", "run_conversion", "update_legacy_table"):
         assert not any(name in ids for ids in EXPECTED.values())
@@ -158,16 +164,16 @@ def test_mcp_tool_calls_read_and_write_through(client, store):
     assert json.loads(r["content"][0]["text"])["rows"] == [[11]]
 
 
-def test_landing_page_lists_all_nineteen_systems(client):
+def test_landing_page_lists_all_twenty_two_systems(client):
     text = client.get("/").text
-    assert "The nineteen systems" in text and "The nine systems" not in text and "Four more systems" not in text
+    assert "The twenty-two systems" in text and "The nine systems" not in text and "Four more systems" not in text
     for s in OLD + NEW:
         assert f"/{s}/openapi.json" in text and f"/{s}/mcp" in text and f"/{s}/docs" in text, s
-    assert text.count("<tr><td><b>") == 19 and "http://" not in text.replace("http://testserver", "") and "https://" not in text
+    assert text.count("<tr><td><b>") == 22 and "http://" not in text.replace("http://testserver", "") and "https://" not in text
     assert "incident, contribution-batch, client-meeting" in text
     counts = get(client, "/admin/state")["counts"]
-    assert counts["open_incidents"] == 3 and counts["legacy_programs"] == 4 and counts["received_contribution_batches"] == 2
-    assert counts["upcoming_client_meetings"] == 4 and counts["finance_tables"] == 5 and counts["research_companies"] == 3
+    assert counts["open_incidents"] == 5 and counts["legacy_programs"] == 6 and counts["received_contribution_batches"] == 6
+    assert counts["upcoming_client_meetings"] == 9 and counts["finance_tables"] == 5 and counts["research_companies"] == 5
 
 
 # ---------------------------------------------------------------- itops
@@ -178,9 +184,9 @@ def metric(client, service, name, **params):
 
 def test_incident_list_and_filter(client):
     rows = get(client, "/itops/incidents")["items"]
-    assert [r["incident_id"] for r in rows][-1] == "INC-7004" and len(rows) == 4
-    assert {r["incident_id"] for r in get(client, "/itops/incidents?status=open")["items"]} == {"INC-7001", "INC-7002", "INC-7003"}
-    assert [r["incident_id"] for r in get(client, "/itops/incidents?status=closed")["items"]] == ["INC-7004"]
+    assert [r["incident_id"] for r in rows][-1] == "INC-7004" and len(rows) == 8
+    assert {r["incident_id"] for r in get(client, "/itops/incidents?status=open")["items"]} == {"INC-7001", "INC-7002", "INC-7003", "INC-7005", "INC-7006"}
+    assert [r["incident_id"] for r in get(client, "/itops/incidents?status=closed")["items"]] == ["INC-7008", "INC-7007", "INC-7004"]
     assert client.get("/itops/incidents/INC-1", headers=H).status_code == 404
 
 
@@ -341,7 +347,7 @@ def test_legacy_lists_and_reads(client):
     assert src["source"].startswith("CREATE PROCEDURE SP_POST_TXN") and len(src["source"].splitlines()) == src["line_count"]
     assert client.get("/legacy/procedures/NOPE", headers=H).status_code == 404
     progs = get(client, "/legacy/programs")["items"]
-    assert [p["program_name"] for p in progs] == ["INTACCR", "STMTEXT", "DORMSWP", "SORUN"]
+    assert [p["program_name"] for p in progs] == ["INTACCR", "STMTEXT", "DORMSWP", "SORUN", "LATEFEE", "CHQDATE"]
     for p in progs:
         full = get(client, f"/legacy/programs/{p['program_name']}")
         assert 60 <= full["line_count"] <= 150 and len(full["source"].splitlines()) == full["line_count"]
@@ -527,8 +533,10 @@ def test_members_who_are_customers_agree_with_the_core(client):
 
 def test_batches_clean_and_faulty(client):
     rows = get(client, "/funds/batches")["items"]
-    assert [(r["batch_id"], r["status"], r["row_count"]) for r in rows] == [("BAT-4001", "received", 5), ("BAT-4002", "received", 6), ("BAT-4003", "posted", 2)]
-    assert [r["batch_id"] for r in get(client, "/funds/batches?status=received")["items"]] == ["BAT-4001", "BAT-4002"]
+    assert [(r["batch_id"], r["status"], r["row_count"]) for r in rows] == [("BAT-4001", "received", 5), ("BAT-4002", "received", 6), ("BAT-4003", "posted", 2),
+                                                                         ("BAT-4004", "received", 5), ("BAT-4005", "received", 2), ("BAT-4006", "received", 3),
+                                                                         ("BAT-4007", "received", 2)]
+    assert [r["batch_id"] for r in get(client, "/funds/batches?status=received")["items"]] == ["BAT-4001", "BAT-4002", "BAT-4004", "BAT-4005", "BAT-4006", "BAT-4007"]
     assert [r["batch_id"] for r in get(client, "/funds/batches?status=posted")["items"]] == ["BAT-4003"]
     members = {mid: 1 for mid in ("MEM-5001", "MEM-5002", "MEM-5003", "MEM-5004", "MEM-5005", "MEM-5006", "MEM-5007", "MEM-5008", "MEM-5009")}
     clean = get(client, "/funds/batches/BAT-4001")
@@ -647,7 +655,7 @@ def test_tomorrows_meetings_for_one_manager(client):
     assert all(r["date"] == TOMORROW and r["status"] == "scheduled" for r in rows)
     assert len(get(client, "/crm/meetings", params={"date": TOMORROW})["items"]) == 4
     assert [r["meeting_id"] for r in get(client, "/crm/meetings", params={"relationship_manager": "bertil ashgrove-nye"})["items"]] == ["MTG-1004"]
-    assert len(get(client, "/crm/meetings")["items"]) == 6 and get(client, "/crm/meetings", params={"date": "2030-01-01"})["count"] == 0
+    assert len(get(client, "/crm/meetings")["items"]) == 14 and get(client, "/crm/meetings", params={"date": "2030-01-01"})["count"] == 0
     one = get(client, "/crm/meetings/MTG-1001")
     assert one["client"]["name"] == "Valdis Orrenmoor" and one["relationship_manager"] == "Sunniva Haldane-Rook" and one["briefs"] == []
     assert client.get("/crm/meetings/MTG-9", headers=H).status_code == 404
@@ -868,7 +876,7 @@ def test_finance_commentary_is_a_draft_with_versions(client, store):
 
 def test_companies_and_filings(client):
     rows = get(client, "/research/companies")["items"]
-    assert [r["company_id"] for r in rows] == ["RSC-6001", "RSC-6002", "RSC-6003"] and all(r["exchange"].endswith("(simulated)") for r in rows)
+    assert [r["company_id"] for r in rows] == ["RSC-6001", "RSC-6002", "RSC-6003", "RSC-6004", "RSC-6005"] and all(r["exchange"].endswith("(simulated)") for r in rows)
     assert all(r["latest_filing_date"] == "2026-08-21" for r in rows)
     fl = get(client, "/research/companies/RSC-6002/filings")["items"]
     assert [(f["filing_id"], f["type"]) for f in fl] == [("FIL-6103", "annual"), ("FIL-6104", "half_year")] and fl[0]["published"] < fl[1]["published"]
@@ -1026,12 +1034,12 @@ def test_reset_restores_the_new_data(client, store):
     post(client, "/research/companies/RSC-6001/report", {"title": "t", "report": "r", "points_to_check": ["p"]})
     for kind in ("incident", "contribution-batch", "client-meeting"):
         post(client, f"/admin/simulate/{kind}", {})
-    assert len(store.data["itops_incidents"]) == 5
+    assert len(store.data["itops_incidents"]) == 9
     assert post(client, "/admin/reset", {})["applied"] is True
     assert store.data == build_all(TODAY_D)
     assert get(client, "/itops/incidents/INC-7001")["assessments"] == [] and get(client, "/funds/batches/BAT-4001")["status"] == "received"
     assert get(client, "/funds/members/MEM-5001/holdings")["total_value"] == 29676.74 and store.data["finance_commentaries"] == {}
-    assert get(client, "/admin/state")["counts"]["open_incidents"] == 3
+    assert get(client, "/admin/state")["counts"]["open_incidents"] == 5
 
 
 # ---------------------------------------------------------------- the data itself
@@ -1094,6 +1102,6 @@ def test_scenarios_file_has_a_section_per_new_system_with_every_right_answer():
                    "MTG-1003", "2,743,079", "2,666,664", "338,325", "1,348,295", "1,388,881", "headcount", "FIL-6104", "398.9", "RSC-6003", "incident, contribution-batch"):
         assert needle in text, needle
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert "nineteen systems" in readme and "148 operations" in readme and "thirteen" not in readme.lower()
+    assert "twenty-two systems" in readme and "264 operations" in readme and "thirteen" not in readme.lower()
     for s in NEW:
         assert f"`/{s}`" in readme

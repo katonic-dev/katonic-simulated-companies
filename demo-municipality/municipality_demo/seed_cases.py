@@ -16,8 +16,17 @@ from __future__ import annotations
 
 from datetime import date, datetime, timedelta
 
-from . import (seed_cases_complaints, seed_cases_guide, seed_cases_information, seed_cases_ombudsman, seed_cases_release,
-               seed_registry)
+from . import (seed_cases_complaints, seed_cases_guide, seed_cases_inbox, seed_cases_information, seed_cases_ombudsman,
+               seed_cases_release, seed_registry)
+from . import seed_cases_post  # the post room's items, the kinds of paper and the urgency rules
+from . import seed_cases_rulings  # the legislation, policies and rulings
+from . import seed_cases_review  # the review files a reviewing officer reads (RVF-)
+from . import seed_cases_portal  # the resident portal's sessions (PSN-) and its residents' requests
+from . import seed_cases_visits  # the visits an officer records on a case (VIS-) and the case note standard
+from . import seed_cases_redaction  # the redaction part read page by page, and three requests with a saved review
+from . import seed_cases_member_enquiries  # the councillors' enquiries (MEQ-), the consents on file and the protocol
+from . import seed_cases_notices  # the notices about to be sent (ONT-), the languages on record, the plain standard
+from . import seed_cases_contact  # the contact centre's handbook (CCH-) and the people on file to speak for a resident
 from .seed_common import MERIDIA_HOLIDAYS, add_working_days, at, d_ago, is_working_day, long_date, long_time
 
 # ------------------------------------------------------------------ services (Open311 service definitions)
@@ -248,7 +257,8 @@ def _work(entry, recorded, what, by, outcome, *, reason=None, booked_from=None, 
 def request_records(today: date) -> list[dict]:
     a = lambda n, hm="09:00": at(today, n, hm)  # noqa: E731
     r = lambda *args, **kw: _request(today, *args, **kw)  # noqa: E731
-    return [
+    from . import seed_cases_replies
+    return seed_cases_replies.with_letters(today, [  # the residents' letters, and REQ-6127 and REQ-6128
         # Agent 1, Citizen Case Triage: new requests awaiting triage
         r("REQ-6101", "MISSED-BIN", a(0, "08:40"), "RES-3197", "PRM-1197",
           {"collection_day": d_ago(today, 3), "bin_type": "general"},
@@ -348,7 +358,7 @@ def request_records(today: date) -> list[dict]:
                       booked_from=a(18, "18:00"), booked_to=a(18, "20:00")),
                 _work(3, a(14, "14:40"), "a new visit booked", "the noise team", "booked",
                       booked_from=a(-3, "18:00"), booked_to=a(-3, "20:00"))]),
-    ]
+    ], _request, _note, _work)
 
 
 def reply_records(today: date) -> list[dict]:
@@ -392,10 +402,11 @@ def _routed(d: dict, req: dict) -> None:
 def build_cases(today: date) -> dict:
     register = seed_registry.build_registry(today)
     requests = {r["id"]: r for r in request_records(today)}
+    requests.update(seed_cases_portal.portal_requests(today))  # the portal residents' requests, routed below
     view = {**register, "cs_requests": requests}
     for req in requests.values():
         _routed(view, req)
-    return {
+    data = {
         "cs_services": {code: {"service_code": code, "service_name": name, "group": group, "type": "realtime",
                                "metadata": True, "keywords": [],
                                "description": f"{name}, in the {group.lower()} group.",
@@ -413,7 +424,19 @@ def build_cases(today: date) -> dict:
         **seed_cases_release.build_release(today),  # the text of records marked for release
         **seed_cases_complaints.build_complaints(today),  # the complaints register, by year
         **seed_cases_ombudsman.build_ombudsman(today),  # the ombudsman's enquiries, with the complaint files
+        **seed_cases_inbox.build_inbox(today),  # the messages residents send in their own words, unsorted
+        **seed_cases_post.build_post(today),  # the post items the post room scans and the shared mailboxes receive
+        **seed_cases_rulings.build_rulings(today),  # the legislation, by-laws, policies and rulings
+        **seed_cases_review.build_review(today),  # the review files, each with its pages
+        **seed_cases_portal.build_portal(today),  # the resident portal's sessions
+        **seed_cases_visits.build_visits(today),  # the visits with their transcripts, the note standard, earlier notes
+        **seed_cases_redaction.build_redaction(today),  # the exemptions by section, the redaction guidance and lists
+        **seed_cases_member_enquiries.build_member_enquiries(today),  # the member enquiries, consents and protocol
+        **seed_cases_notices.build_notices(today),  # the notices about to be sent, the languages on record, the standard
+        **seed_cases_contact.build_contact(today),  # the contact centre's handbook, the people on file and the notes
     }
+    seed_cases_redaction.add_to_information(data, today)  # three requests with their records page by page and a review
+    return data
 
 
 def counts(d: dict) -> dict:
@@ -422,7 +445,8 @@ def counts(d: dict) -> dict:
             "service requests awaiting triage": sum(1 for r in reqs if (r.get("added_by_the_authority") or {}).get("stage")
                                                     == "awaiting triage"),
             "service guide sections": len(d.get("cs_guide_sections", {})),
-            **seed_cases_information.counts(d)}
+            **seed_cases_information.counts(d), **seed_cases_inbox.counts(d), **seed_cases_post.counts(d),
+            **seed_cases_review.counts(d)}
 
 
 # ------------------------------------------------------------------ arrivals
@@ -481,4 +505,7 @@ def _ready_for_reply(store, n: int) -> tuple[str, str]:
                  f"{what} on {long_time(done)}. Draft the reply.")
 
 
-EVENTS = {"service-request": _new_request, "case-ready-for-reply": _ready_for_reply, **seed_cases_information.EVENTS}
+EVENTS = {"service-request": _new_request, "case-ready-for-reply": _ready_for_reply, **seed_cases_information.EVENTS,
+          **seed_cases_inbox.EVENTS, **seed_cases_post.EVENTS,
+          **seed_cases_review.EVENTS, **seed_cases_visits.EVENTS,
+          **seed_cases_member_enquiries.EVENTS}

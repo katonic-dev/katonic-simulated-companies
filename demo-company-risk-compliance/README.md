@@ -19,7 +19,7 @@ The agents of [the risk and compliance pack](https://github.com/katonic-dev/kato
 | controls | `/controls` | The control testing system: the control library with each control's owner, and beside it the test calendar, the test scripts, the evidence store, the automated control checks and the issue tracker the agents read | 36 |
 | thirdparty | `/thirdparty` | The third-party risk system: the register of third parties with their tier and owner, and beside it the intake requests, the due diligence files, the assessments and the contracts the agents read | 24 |
 | audit | `/audit` | The internal audit system: the audit universe with each area's owner, and beside it the engagements, the workpapers, the request lists, the issues and the methodology the agents read | 38 |
-| privacy | `/privacy` | The privacy and AI governance system: the system inventory with each system's owner, and beside it the data maps, the records of processing, the AI system inventory and the files the agents read | 30 |
+| privacy | `/privacy` | The privacy and AI governance system: the system inventory with each system's owner, and beside it the data maps, the records of processing, the AI system inventory and the files the agents read | 36 |
 
 Each system serves, under its path: `openapi.json` (OpenAPI 3.0.3), `docs` (a page that loads nothing from the internet), and the MCP addresses `mcp` (streamable HTTP) and `sse`. Every operation is an MCP tool with the same name and description.
 
@@ -91,6 +91,7 @@ Each system serves, under its path: `openapi.json` (OpenAPI 3.0.3), `docs` (a pa
 ### Privacy and AI governance system
 
 - A system's owner is an employee of the company's register, and the system gives the owner by id.
+- `get_run_review_question` gives the agent's entry (purpose, limits, approved tools) and the five runs of a sample as recorded: the request, the steps with each tool's result, the reply and the feedback. `get_run_review_measured` takes an answer with a pick for each of run 1 to run 5 (no failure, one of nine causes, words aimed at a model, or none) and measures each: on the list, its words in that run; it measures the sample against the sampling rule and each run's end, tools and time against the agent's entry. `POST /admin/simulate/run-sample-drawn` adds a review from RXRV-9901.
 - `get_inventory_record_question` gives the passages of a system's sources: procurement lines Q, registry entries G, project documents J and survey answers V. `get_inventory_record_review` takes an answer with a pick for each of purpose, owner, data and vendor (or none) and measures each: proposed, check the words, not a choice or none found; it checks the owner against the register, personal data against the processing records and the vendor against the third-party register. `POST /admin/simulate/ai-system-found` adds a system from RXAD-9901.
 - `get_classification_request_review` gives one request whole, one line for each use-case question with the answer and the criteria of the Act it touches; the facts list the controls evidenced. `POST /admin/simulate/classification-request` adds a request from RXCQ-9901.
 - `get_technical_file_check_review` gives one check whole, one line for each heading of Schedule 4: present, partial, out of date or missing, with the document it rests on. `POST /admin/simulate/technical-file-check` adds a check from RXTF-9901.
@@ -169,6 +170,7 @@ These routes need the key.
 - `POST /admin/simulate/register-batch` makes one new item arrive in the thirdparty system and tells every subscriber: `{"message": "...", "event_type": "register-batch", "item_id": "...", "system": "thirdparty", "demo_data": true}`.
 - `POST /admin/simulate/regulator-publication` makes one new item arrive in the compliance system and tells every subscriber: `{"message": "...", "event_type": "regulator-publication", "item_id": "...", "system": "compliance", "demo_data": true}`.
 - `POST /admin/simulate/request-list` makes one new item arrive in the audit system and tells every subscriber: `{"message": "...", "event_type": "request-list", "item_id": "...", "system": "audit", "demo_data": true}`.
+- `POST /admin/simulate/run-sample-drawn` makes one new item arrive in the privacy system and tells every subscriber: `{"message": "...", "event_type": "run-sample-drawn", "item_id": "...", "system": "privacy", "demo_data": true}`.
 - `POST /admin/simulate/sampling-request` makes one new item arrive in the audit system and tells every subscriber: `{"message": "...", "event_type": "sampling-request", "item_id": "...", "system": "audit", "demo_data": true}`.
 - `POST /admin/simulate/self-assessment` makes one new item arrive in the risk system and tells every subscriber: `{"message": "...", "event_type": "self-assessment", "item_id": "...", "system": "risk", "demo_data": true}`.
 - `POST /admin/simulate/speak-up-report` makes one new item arrive in the compliance system and tells every subscriber: `{"message": "...", "event_type": "speak-up-report", "item_id": "...", "system": "compliance", "demo_data": true}`.
@@ -186,6 +188,12 @@ These routes need the key.
 - `GET /admin/calls` lists every operation called since the start or the last full reset, through the API or through MCP: the system, the operation, its effect, the door, the answer's status and what came of it (`answered`, `applied`, `not applied` or `refused`). A call the MCP door refused before the operation ran is listed with the reason. `?system=<system>` lists one system. So "was this tool called" is answered by the company, not by the agent's own log. The newest 5,000 calls are kept.
 - `POST /admin/mark` sets a point to compare from. After it, `GET /admin/changes?since=mark` lists only what changed since the mark, and `GET /admin/calls?since=mark` only the calls made since. Set the mark after your own set-up, such as an arrival, so the changes show only what the agent did. A full reset clears the mark.
 - An argument an operation does not have is refused, on both doors, and nothing is read, saved or changed: a query argument or a body field through the API (status 422), an argument through MCP. The answer names the argument the guess most likely meant and lists the arguments the operation takes. Dropped, a guessed name did harm without a word: an optional date sent under another name saved a draft with no date. An empty `arguments` object, which some platforms wrap around every call, is let through.
+
+## Connecting an agent directly
+
+Open `/connect` on the running service; the landing page links to it. Pick the systems and what the agent may do, and the page writes, with the service's own address filled in: a line that checks the address and the key, the servers as a `.mcp.json` project file for an MCP client, the plain facts for any other client, and the three calls that mark a run and show what the agent did. The key is never shown: the file and the lines carry `YOUR_KEY`. The page offers the read-and-draft address first, so an agent joined from it cannot change anything until the full address is picked.
+
+Each tool definition is standard JSON Schema. The OpenAPI document is version 3.0, which writes "more than" its own way (`"exclusiveMinimum": true`), and a model provider refuses a tool list written like that. So the MCP tool list writes the same limit the standard way, and `tests/test_tool_definitions_are_standard.py` checks every tool.
 
 ## Connecting it to a platform
 

@@ -14,19 +14,63 @@ ALL_OPS = {
     "list_services", "get_service_definition", "get_routing_rules", "list_service_requests", "get_service_request",
     "get_request_triage", "list_request_triages", "save_request_triage",
     "get_reply_case", "list_case_reply_drafts", "save_case_reply", "send_case_reply", "get_reply", "get_contact_preference",
+    "list_case_correspondence", "get_reply_standards", "work_out_reply_dates",
     "search_service_guide", "get_guide_section",
     # group 3: information requests (cases_information)
     "get_information_request_rules", "list_information_requests", "get_information_request", "get_information_request_review",
     "list_information_request_reviews", "save_information_request_review", "get_record_held",
+    "get_information_request_as_received", "search_records_held", "get_record_text", "read_record_texts",
+    "get_resident_as_recorded", "work_out_information_figures",
     # the release part (cases_release)
     "get_release_texts", "list_redaction_proposals", "save_redaction_proposal",
     # the complaints register (cases_complaints)
     "get_complaints_year_report", "list_complaints_report_drafts", "save_complaints_report_draft",
+    "list_year_complaints", "get_complaint_texts", "read_complaint_texts", "get_last_year_complaints_report", "work_out_complaint_theme_figures",
     # the ombudsman's enquiries (cases_ombudsman)
-    "get_ombudsman_enquiry_pack", "list_ombudsman_pack_drafts", "save_ombudsman_pack_draft"}
+    "get_ombudsman_enquiry_pack", "list_ombudsman_pack_drafts", "save_ombudsman_pack_draft",
+    "get_ombudsman_enquiry_as_received", "list_ombudsman_file_documents", "get_ombudsman_file_document",
+    "read_ombudsman_file_run", "get_complaint_handling_rules", "get_complaint_file_as_recorded", "work_out_ombudsman_figures",
+    # the inbox (cases_inbox)
+    "list_inbound_messages", "get_inbound_message", "work_out_message_routes", "list_message_triages",
+    "save_message_triage", "search_case_residents", "get_case_resident", "search_case_premises", "get_case_premises",
+    # the review files (cases_review)
+    "list_review_files", "get_review_file", "get_review_page", "read_review_pages", "get_review_rules",
+    "work_out_review_figures", "list_review_file_summaries", "save_review_file_summary",
+    # the post (cases_post)
+    "list_post_items", "get_post_item", "get_post_kinds", "get_post_urgency_rules", "search_authority_cases",
+    "get_authority_case", "get_case_business", "work_out_post_figures", "list_post_triages", "save_post_triage",
+    # the legislation, policies and rulings (cases_rulings)
+    "search_legal_sources", "get_legal_source", "list_source_versions", "list_ruling_treatment",
+    "check_answer_passages",
+    # the resident portal (cases_portal)
+    "list_signed_in_requests", "get_signed_in_request", "list_new_request_needs", "check_request_answer",
+    "save_request_draft", "list_request_drafts",
+    # the visits (cases_visits)
+    "get_visit", "get_visit_turn", "get_case_note_standard", "list_case_notes", "work_out_visit_note_figures",
+    "list_visit_note_drafts", "save_visit_note_draft",
+    # the redaction part read page by page (cases_redaction)
+    "get_record_pages", "read_record_pages", "get_exemption_sections", "get_redaction_guidance",
+    "work_out_redaction_figures", "list_redaction_drafts", "save_redaction_draft",
+    # the member enquiries (cases_member_enquiries)
+    "get_member_enquiry", "list_earlier_member_enquiries", "get_member_enquiry_protocol",
+    "work_out_member_enquiry_figures", "list_member_enquiry_briefings", "save_member_enquiry_briefing",
+    # the notices about to be sent (cases_notices)
+    "get_outgoing_notice", "get_resident_language", "get_plain_language_standard", "work_out_notice_figures",
+    "list_plain_notice_drafts", "save_plain_notice_draft",
+    # the contact centre (cases_contact)
+    "find_contact_resident", "list_contact_requests", "search_contact_guide", "get_contact_section",
+    "work_out_contact_figures", "save_contact_note", "list_contact_notes"}
 DRAFTS = {"save_request_triage", "save_case_reply", "save_information_request_review", "save_redaction_proposal",
-          "save_complaints_report_draft", "save_ombudsman_pack_draft"}
+          "save_complaints_report_draft", "save_ombudsman_pack_draft", "save_message_triage",
+          "save_review_file_summary", "save_post_triage", "save_request_draft", "save_visit_note_draft",
+          "save_redaction_draft", "save_member_enquiry_briefing",
+          "save_plain_notice_draft", "save_contact_note"}
 CHANGES = {"send_case_reply"}
+READS = {"work_out_message_routes", "read_record_texts", "work_out_information_figures",
+         "work_out_review_figures", "work_out_post_figures", "check_answer_passages", "work_out_ombudsman_figures",
+         "work_out_complaint_theme_figures", "check_request_answer", "work_out_visit_note_figures",
+         "read_record_pages", "work_out_redaction_figures",
+         "work_out_member_enquiry_figures", "work_out_notice_figures", "work_out_contact_figures"}
 
 
 def get(client, path, status=200):
@@ -80,10 +124,10 @@ def test_the_plain_read_answers_with_the_id_and_holds_nothing_worked_out(client)
 
 def test_the_list_and_a_search_that_matches_any_word(client):
     every = get(client, "/requests")
-    assert every["count"] == 17 and all("triage_drafts" not in r for r in every["items"])
-    assert [r["id"] for r in get(client, "/requests?q=pothole zebra")["items"]] == ["REQ-6105", "REQ-6112"]
+    assert every["count"] == 27 and all("triage_drafts" not in r for r in every["items"])
+    assert [r["id"] for r in get(client, "/requests?q=pothole zebra")["items"]] == ["REQ-6105", "REQ-6112", "REQ-6404"]
     assert [r["id"] for r in get(client, "/requests?address_id=PRM-1181")["items"]] == ["REQ-6105", "REQ-6112"]
-    assert get(client, "/requests?status=closed")["count"] == 4
+    assert get(client, "/requests?status=closed")["count"] == 8
     none = get(client, "/requests?q=zebra")
     assert none["count"] == 0 and none["sentence"] == ("Looked for: any of the words zebra. The case system holds no service "
                                                        "request that matches.")
@@ -207,8 +251,9 @@ def test_the_system_has_its_operations_and_only_drafts_and_one_change_write(clie
     doc = client.get("/cases/openapi.json").json()
     ops = {op["operationId"]: (m, op["summary"]) for item in doc["paths"].values() for m, op in item.items()}
     assert set(ops) == ALL_OPS
-    assert {n for n, (m, _) in ops.items() if m == "post"} == DRAFTS | CHANGES
+    assert {n for n, (m, _) in ops.items() if m == "post"} == DRAFTS | CHANGES | READS
     assert all(ops[n][1].endswith("(draft)") for n in DRAFTS) and ops["send_case_reply"][1].endswith("(change)")
+    assert all(ops[n][1].endswith("(reads only)") for n in READS)
 
 
 def test_reset_puts_the_case_records_back_and_leaves_another_system_alone(client, store):
@@ -251,8 +296,8 @@ def test_a_case_ready_for_a_reply_arrives_from_three_rotating_templates(client, 
 
 def test_the_counts_on_the_landing_page(client):
     counts = client.get("/admin/state", headers=H).json()["counts"]
-    assert counts["service requests awaiting triage"] == 6 and counts["service requests open"] == 13
-    assert counts["service guide sections"] == 40
+    assert counts["service requests awaiting triage"] == 6 and counts["service requests open"] == 19
+    assert counts["service guide sections"] == 40 and counts["inbound messages unsorted"] == 12
 
 
 def test_no_sentence_the_triage_returns_holds_a_field_name(client, store):

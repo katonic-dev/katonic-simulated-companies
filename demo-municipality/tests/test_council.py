@@ -5,6 +5,7 @@ from conftest import H
 
 RULES = [f"CP-{n}" for n in range(1, 8)]
 ITEMS = ["AGI-4101", "AGI-4102", "AGI-4103", "AGI-4104", "AGI-4105"]
+ALL_ITEMS = ITEMS + ["AGI-4106", "AGI-4107", "AGI-4108", "AGI-4109", "AGI-4110"]
 
 
 def get(client, path, status=200):
@@ -40,7 +41,7 @@ def test_the_rules_and_the_committees(client):
 
 
 def test_the_list_the_plain_read_and_not_held(client):
-    assert [r["id"] for r in get(client, "/agenda-items")["items"]] == ITEMS
+    assert [r["id"] for r in get(client, "/agenda-items")["items"]] == ALL_ITEMS
     assert [r["id"] for r in get(client, "/agenda-items?q=youth zebra")["items"]] == ["AGI-4103"]
     assert get(client, "/agenda-items?q=zebra")["items"] == []
     a = get(client, "/agenda-items/agi-4105")
@@ -116,7 +117,7 @@ def for_summary(client, cid):
 
 def test_the_consultations_and_not_held(client):
     items = get(client, "/consultations")["items"]
-    assert [c["id"] for c in items] == ["CST-4401", "CST-4402", "CST-4403", "CST-4404"]
+    assert [c["id"] for c in items] == ["CST-4401", "CST-4402", "CST-4403", "CST-4404", "CST-4405", "CST-4406"]
     assert items[1]["responses_received"] == 6 and "responses" not in items[1]
     c = get(client, "/consultations/cst-4401")
     assert len(c["responses"]) == 5 and c["drafts_on_file"] == {"consultation_summaries": 0}
