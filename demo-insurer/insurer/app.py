@@ -25,6 +25,12 @@ from .systems import servicing
 from .systems import conduct
 from .systems import reinsurance
 from .systems import portfolio
+from .systems import billing
+from .systems import data
+from .systems import customers
+from .systems import documents
+from .systems import ledger
+from .systems import producers, quotes, reserving, returns
 
 log = logging.getLogger("demo-insurer")
 SYSTEMS = [policy, claims, health]
@@ -34,6 +40,12 @@ SYSTEMS.append(servicing)
 SYSTEMS.append(conduct)
 SYSTEMS.append(reinsurance)
 SYSTEMS.append(portfolio)
+SYSTEMS.append(billing)
+SYSTEMS.append(data)
+SYSTEMS.append(customers)
+SYSTEMS.append(documents)
+SYSTEMS.append(ledger)
+SYSTEMS.extend([producers, reserving, returns, quotes])
 
 
 class DemoHeaderMiddleware:
@@ -84,7 +96,7 @@ class WriteNotes:
 
 
 class SubscriptionBody(BaseModel):
-    event_kind: Literal["*", "loss-report", "pre-authorisation-request"] = Field(
+    event_kind: Literal["*", "loss-report", "pre-authorisation-request", "returned-payment"] = Field(
         "*", description="Which events to send. * means all.")
     url: str = Field(..., description="Where to POST the event.")
     header_name: str = Field("", description="Name of the header that carries the secret.")
