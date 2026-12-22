@@ -180,7 +180,7 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-5,202 test functions travel with this copy. The tests that check the catalogue's agent packs against a company stay in the catalogue, because the packs are not here.
+5,203 test functions travel with this copy. The tests that check the catalogue's agent packs against a company stay in the catalogue, because the packs are not here.
 
 ## Licence
 
