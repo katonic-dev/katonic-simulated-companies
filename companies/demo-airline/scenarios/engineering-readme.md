@@ -1,0 +1,16 @@
+## Table row
+
+| engineering | /engineering | Maintenance and safety: the deferred defects of each aircraft with the deferral categories, any extension and any closure, each aircraft's open deferrals measured against their last days, the maintenance programme with each aircraft's hours, cycles and task history measured against the due window, the planned checks with the job cards, stores and directives that make up each work package, the technical log entries checked for the fields each needs, the defects of the last 60 days on each aircraft grouped by system chapter against the repeat rule, the monthly tally of occurrences by event category measured against the alert level of the twelve months before, the ground damage events checked for the steps that follow damage, the new airworthiness directives with their text and the parts installed on the fleet with their serial numbers and modifications, the safety reports with the triage criteria measured from their fixed fields and any filing with the authority, and the rules for extending a deferral, closing a defect and filing a report | 4 |
+
+## Things to know
+
+- A deferral on its last day is due and not yet overdue; a deferral with no category cannot be told; a closed deferral is not counted. An extension moves the last day.
+- A deferral is extended once, up to and including its last day, by at most half its category's interval (B 1 day, C 5, D 60). A deferred defect is closed with a rectification and a certifying signature, and its job card's parts are taken from stores; with a part short or no job card it stays open.
+- Only a safety report to which SRT-3 applies is filed with the authority, once, by the safety manager. A filing after the third day is recorded as late.
+- A maintenance task is due when it falls due within 100 flight hours, 100 cycles or 30 days, and overdue once that point has passed; a task with two measures falls due at whichever comes first, and a task with no accomplishment recorded cannot be told.
+- A planned check's work package draws in the tasks overdue, due or cannot tell on the due list, the open deferred defects and the directives still open on the aircraft. A part is short when stores hold fewer than the job card needs, and a line with no job card cannot be told.
+- A technical log entry needs a defect description and a certifying signature; a rectified one also the rectification and the number of a part replaced, a deferred one a deferral reference the system holds.
+- A system chapter is repetitive on an aircraft when three or more defects fall on it within 15 days, first to last; exactly 15 days is within, and defects with no chapter recorded cannot be told.
+- A category's alert level is the average of the twelve months before plus two standard deviations; a month's count more than it is above, a count exactly on it is within, and a count not recorded cannot be told.
+- A ground damage event needs an inspection by a certifying engineer before release and a safety report by the third day after it, exactly the third day in time; a structural one also a repair reference.
+- A directive's serial range includes both ends; a part with the excluding modification embodied is left out; a serial or a modification record not held cannot be told.

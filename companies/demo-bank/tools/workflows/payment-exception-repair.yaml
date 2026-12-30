@@ -1,0 +1,109 @@
+# The steps of one banking workflow, for tools/make_workflow_files.py, which writes from them and from the folder's
+# workflow/step.py the Code step files. The README of the workflow/ folder gives the same steps as a table, in words.
+# Node ids are the placeholders the Code steps use: n_<the step>.
+#
+# A Code step names the functions of step.py it runs (runs), and its last lines (tail). The script puts in front of
+# the tail every constant and function those reach, unchanged. A Tool step's output is pasted whole as {{n_<step>}};
+# a Code step's printed text is "$n_<step>.result", and its printed JSON is reached field by field as
+# $n_<step>.json.<field> in a Tool step's arguments. An agent step hands part of the job to a published chat agent:
+# here the repair investigator, whose instructions are the folder's instructions.md. A Code step reads an agent's reply
+# as $n_<step>.text.
+
+name: Payment Exception Repair
+connection: payments
+result: $n_write_the_reply.result
+nodes:
+  - id: n_find_the_repair
+    kind: code
+    title: Find the repair item
+    file: code-step-1-find-the-repair.py.txt
+    does: the one repair id in the message
+    runs: [find_repair_id]
+    tail: |
+      # The message and the form's field repair_id are both pasted into the line below. A placeholder is not named in
+      # this comment: the desk's message runs over many lines, and pasted here it would break out of it.
+      message = r'''$trigger.message $trigger.repair_id'''
+      print(find_repair_id(message), end="")
+  - id: n_get_repair_item_as_held
+    kind: tool
+    title: Read the repair item as held
+    args: {repair_id: $n_find_the_repair.result}
+  - id: n_check_the_repair_item
+    kind: code
+    title: Check the repair item
+    file: code-step-2-check-the-repair-item.py.txt
+    does: hold the read to the repair item asked for, and print the payment, the customer and the beneficiary's name the reads are given
+    runs: [look_up]
+    tail: |
+      item = {{n_get_repair_item_as_held}}
+      print(json.dumps(look_up(item, "$n_find_the_repair.result")), end="")
+  - id: n_get_payment
+    kind: tool
+    title: Read the held payment
+    args: {payment_id: $n_check_the_repair_item.json.payment_id}
+  - id: n_list_payment_rules
+    kind: tool
+    title: Read the payment rules
+    args: {}
+  - id: n_lookup_bank
+    kind: tool
+    title: Read the bank directory
+    args: {}
+  - id: n_list_customer_payments
+    kind: tool
+    title: Read the customer's payments
+    args: {customer_id: $n_check_the_repair_item.json.customer_id}
+  - id: n_search_payments
+    kind: tool
+    title: Read the payments to the same name
+    args: {beneficiary_name: $n_check_the_repair_item.json.beneficiary_name}
+  - id: n_repair_investigator
+    kind: agent
+    title: Repair investigator
+    display_name: Repair investigator
+    message: Propose the repair for $n_find_the_repair.result.
+    timeout_s: 240
+  - id: n_check_the_first_answer
+    kind: code
+    title: Check the first answer
+    file: code-step-3-check-the-first-answer.py.txt
+    does: run the whole check on the investigator's first answer, and print whether it passed, its faults and the message of its second reading
+    runs: [case_of, first_answer_check]
+    tail: |
+      case = case_of({{n_get_repair_item_as_held}}, {{n_get_payment}}, {{n_list_payment_rules}}, {{n_lookup_bank}}, {{n_list_customer_payments}}, {{n_search_payments}}, "$n_find_the_repair.result")
+      answer = r'''$n_repair_investigator.text'''
+      print(json.dumps(first_answer_check(case, answer)), end="")
+  - id: n_repair_investigator_second_reading
+    kind: agent
+    title: Repair investigator, second reading
+    display_name: Repair investigator
+    message: $n_check_the_first_answer.json.message
+    timeout_s: 240
+  - id: n_build_the_proposal
+    kind: code
+    title: Build the proposal
+    file: code-step-4-build-the-proposal.py.txt
+    does: take the first answer where it passed, else the second held to the same check, and print every field of the save
+    runs: [case_of, final_answer, save_body]
+    tail: |
+      case = case_of({{n_get_repair_item_as_held}}, {{n_get_payment}}, {{n_list_payment_rules}}, {{n_lookup_bank}}, {{n_list_customer_payments}}, {{n_search_payments}}, "$n_find_the_repair.result")
+      answer = final_answer(case, r'''$n_repair_investigator.text''', r'''$n_repair_investigator_second_reading.text''')
+      print(json.dumps(save_body(case, answer)), end="")
+  - id: n_propose_repair
+    kind: tool
+    title: Save the draft
+    args: {repair_id: $n_find_the_repair.result, corrections: $n_build_the_proposal.json.corrections,
+           explanation: $n_build_the_proposal.json.explanation, findings: $n_build_the_proposal.json.findings,
+           questions: $n_build_the_proposal.json.questions, instructions: $n_build_the_proposal.json.instructions,
+           proposal: $n_build_the_proposal.json.proposal, drafted_by: $n_build_the_proposal.json.drafted_by}
+  - id: n_write_the_reply
+    kind: code
+    title: Write the reply
+    file: code-step-5-write-the-reply.py.txt
+    does: write what the payments operator reads once the system says the draft was saved
+    runs: [case_of, render_reply]
+    tail: |
+      case = case_of({{n_get_repair_item_as_held}}, {{n_get_payment}}, {{n_list_payment_rules}}, {{n_lookup_bank}}, {{n_list_customer_payments}}, {{n_search_payments}}, "$n_find_the_repair.result")
+      body = json.loads(r'''$n_build_the_proposal.result''')
+      saved = {{n_propose_repair}}
+      print(render_reply(case, body, saved), end="")
