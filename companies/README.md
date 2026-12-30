@@ -19,8 +19,8 @@ We build agents for enterprise work. Synthetic data gave us rows to read. An age
 ## Start one in two minutes
 
 ```
-git clone https://github.com/katonic-dev/katonic-simulated-companies.git
-cd katonic-simulated-companies/companies/demo-bank
+git clone https://github.com/katonic-dev/sicaya.git
+cd sicaya/companies/demo-bank
 pip install -r requirements.txt
 python -m uvicorn main:app --port 8080
 ```
