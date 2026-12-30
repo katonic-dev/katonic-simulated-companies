@@ -1,0 +1,80 @@
+# The steps of one government workflow, for tools/make_workflow_files.py, which writes from them and from the
+# folder's workflow/step.py the Code step files. The README of each workflow/ folder gives the same steps as a table,
+# in words. Node ids are the placeholders the Code steps use: n_<the step>.
+#
+# A Code step names the functions of step.py it runs (runs), and its last lines (tail). The script puts in front of
+# the tail every constant and function those reach, unchanged. A Tool step's output is pasted whole as {{n_<step>}};
+# a Code step's printed text is "$n_<step>.result", and its printed JSON is reached field by field as
+# $n_<step>.json.<field> in a Tool step's arguments. An agent step hands part of the job to a published chat agent:
+# the drawings reader, whose instructions are the folder's agents/drawings-reader.md, the same agent and the same
+# words as in Building Permit Review. A Code step reads its reply as $n_<step>.text.
+
+name: Permit Drawing Figures Extraction
+connection: licensing system
+result: $n_write_the_reply.result
+nodes:
+  - id: n_find_the_application
+    kind: code
+    title: Find the application
+    file: code-step-1-find-the-application.py.txt
+    does: the one building permit application id in the message
+    runs: [find_application_id]
+    tail: |
+      # A typed message reaches the step as $trigger.message, the form's field as $trigger.application_id: read both.
+      message = r'''$trigger.message $trigger.application_id'''
+      print(find_application_id(message), end="")
+  - id: n_get_permit_application_file
+    kind: tool
+    title: Read the application
+    args: {application_id: $n_find_the_application.result, with_text: true}
+  - id: n_drawings_reader
+    kind: agent
+    title: Drawings reader
+    display_name: Drawings reader
+    message: Read the figures off the drawing sheets of building permit application $n_find_the_application.result.
+    timeout_s: 240
+  - id: n_check_the_first_figures
+    kind: code
+    title: Check the first figures
+    file: code-step-2-check-the-first-figures.py.txt
+    does: run the whole check of the figures on the reader's first answer, and print whether it passed, its faults and the message of the reader's second reading
+    runs: [checked_file, first_figures_check]
+    tail: |
+      file = checked_file({{n_get_permit_application_file}}, "$n_find_the_application.result")
+      answer = r'''$n_drawings_reader.text'''
+      print(json.dumps(first_figures_check(file, answer)), end="")
+  - id: n_drawings_reader_second_reading
+    kind: agent
+    title: Drawings reader, second reading
+    display_name: Drawings reader
+    message: $n_check_the_first_figures.json.message
+    timeout_s: 240
+  - id: n_build_the_draft
+    kind: code
+    title: Build the draft
+    file: code-step-3-build-the-draft.py.txt
+    does: take the reader's first answer where it passed, else the second held to the same check, set each figure beside the form's and print every field of the save
+    runs: [checked_file, final_figures, save_body]
+    tail: |
+      file = checked_file({{n_get_permit_application_file}}, "$n_find_the_application.result")
+      first = r'''$n_drawings_reader.text'''
+      second = r'''$n_drawings_reader_second_reading.text'''
+      print(json.dumps(save_body(file, final_figures(file, first, second))), end="")
+  - id: n_save_drawing_figures
+    kind: tool
+    title: Save the draft
+    args: {application_id: $n_find_the_application.result, rows: $n_build_the_draft.json.rows,
+           proposal: $n_build_the_draft.json.proposal, summary: $n_build_the_draft.json.summary,
+           drafted_by: $n_build_the_draft.json.drafted_by}
+  - id: n_write_the_reply
+    kind: code
+    title: Write the reply
+    file: code-step-4-write-the-reply.py.txt
+    does: write the reply once the system says the draft was saved
+    runs: [checked_file, final_figures, render_reply]
+    tail: |
+      file = checked_file({{n_get_permit_application_file}}, "$n_find_the_application.result")
+      first = r'''$n_drawings_reader.text'''
+      second = r'''$n_drawings_reader_second_reading.text'''
+      saved = {{n_save_drawing_figures}}
+      print(render_reply(file, final_figures(file, first, second), saved), end="")

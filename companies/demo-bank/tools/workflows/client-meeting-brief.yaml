@@ -1,0 +1,186 @@
+# The steps of one banking workflow, for tools/make_workflow_files.py, which writes from them and from the folder's
+# workflow/step.py the Code step files. The README of the workflow/ folder gives the same steps as a table, in words.
+# Node ids are the placeholders the Code steps use: n_<the step>.
+#
+# A Code step names the functions of step.py it runs (runs), and its last lines (tail). The script puts in front of
+# the tail every constant and function those reach, unchanged. A Tool step's output is pasted whole as {{n_<step>}};
+# a Code step's printed text is "$n_<step>.result", and its printed JSON is reached field by field as
+# $n_<step>.json.<field> in a Tool step's arguments. An agent step hands the reading to the published chat agent whose
+# instructions are the folder's instructions.md; a Code step reads its reply as $n_<step>.text.
+#
+# The Tool steps are on the bank's crm connection but the exposure (connection: core) and the press archive
+# (connection: news). read_news_articles is called by two steps: the second carries the tool's name (tool:) beside an
+# id of its own.
+
+name: Client Meeting Brief
+connection: crm
+result: $n_write_the_reply.result
+nodes:
+  - id: n_find_the_meeting
+    kind: code
+    title: Find the meeting
+    file: code-step-1-find-the-meeting.py.txt
+    does: the one meeting id in the message
+    runs: [find_meeting_id]
+    tail: |
+      # The run's message and the form's field reach the step on the next line: both are read. A message of many lines
+      # is held whole by the three quotes, so this comment names neither placeholder.
+      message = r'''$trigger.message $trigger.meeting_id'''
+      print(find_meeting_id(message), end="")
+  - id: n_get_client_meeting
+    kind: tool
+    title: Read the meeting
+    args: {meeting_id: $n_find_the_meeting.result}
+  - id: n_check_the_meeting
+    kind: code
+    title: Check the meeting
+    file: code-step-2-check-the-meeting.py.txt
+    does: hold the read to the meeting asked for, stop for a meeting held or past, and print the client's id and the search word
+    runs: [checked_meeting]
+    tail: |
+      meeting = {{n_get_client_meeting}}
+      print(json.dumps(checked_meeting(meeting, "$n_find_the_meeting.result")), end="")
+  - id: n_get_client_holdings
+    kind: tool
+    title: Read what the client holds
+    args: {customer_id: $n_check_the_meeting.json.customer_id}
+  - id: n_get_customer_exposure
+    kind: tool
+    title: Read the credit exposure
+    connection: core
+    args: {customer_id: $n_check_the_meeting.json.customer_id}
+  - id: n_list_client_interactions
+    kind: tool
+    title: Read the recorded contact
+    args: {customer_id: $n_check_the_meeting.json.customer_id}
+  - id: n_search_news
+    kind: tool
+    title: Search the press archive for the client's name
+    connection: news
+    args: {text: $n_check_the_meeting.json.search_text, limit: 10}
+  - id: n_work_out_meeting_figures
+    kind: tool
+    title: Work out the figures of the meeting
+    args: {meeting_id: $n_find_the_meeting.result}
+  - id: n_brief_writer
+    kind: agent
+    title: Brief writer
+    display_name: Brief writer
+    message: Prepare the brief for meeting $n_find_the_meeting.result.
+    timeout_s: 300
+  - id: n_list_the_articles
+    kind: code
+    title: List the articles to read
+    file: code-step-3-list-the-articles.py.txt
+    does: print the ids of the articles the search found and the first answer names
+    runs: [articles_to_read]
+    tail: |
+      found = {{n_search_news}}
+      first = r'''$n_brief_writer.text'''
+      print(json.dumps(articles_to_read(found, first)), end="")
+  - id: n_read_news_articles
+    kind: tool
+    title: Read the articles
+    connection: news
+    args: {ids: $n_list_the_articles.json.ids}
+  - id: n_check_the_first_answer
+    kind: code
+    title: Check the first answer
+    file: code-step-4-check-the-first-answer.py.txt
+    does: run the whole check on the agent's first answer, and print whether it passed, its faults and the message of the second reading
+    runs: [first_check]
+    tail: |
+      meeting = {{n_get_client_meeting}}
+      holdings = {{n_get_client_holdings}}
+      exposure = {{n_get_customer_exposure}}
+      contacts = {{n_list_client_interactions}}
+      found = {{n_search_news}}
+      figures = {{n_work_out_meeting_figures}}
+      articles = {{n_read_news_articles}}
+      answer = r'''$n_brief_writer.text'''
+      print(json.dumps(first_check(answer, meeting, holdings, exposure, contacts, found, figures, articles,
+                                   "$n_find_the_meeting.result")), end="")
+  - id: n_brief_writer_second_reading
+    kind: agent
+    title: Brief writer, second reading
+    display_name: Brief writer
+    message: $n_check_the_first_answer.json.message
+    timeout_s: 300
+  - id: n_list_the_articles_again
+    kind: code
+    title: List the articles to read again
+    file: code-step-5-list-the-articles-again.py.txt
+    does: print the ids of the articles the search found and either answer names
+    runs: [articles_to_read]
+    tail: |
+      found = {{n_search_news}}
+      first = r'''$n_brief_writer.text'''
+      second = r'''$n_brief_writer_second_reading.text'''
+      print(json.dumps(articles_to_read(found, first, second)), end="")
+  - id: n_read_news_articles_again
+    kind: tool
+    tool: read_news_articles
+    title: Read the articles again
+    connection: news
+    args: {ids: $n_list_the_articles_again.json.ids}
+  - id: n_check_the_answer
+    kind: code
+    title: Check the answer
+    file: code-step-6-check-the-answer.py.txt
+    does: take the first answer where it passed, else the second held to the same check, and print what was checked
+    runs: [final_answer, checked_summary]
+    tail: |
+      meeting = {{n_get_client_meeting}}
+      holdings = {{n_get_client_holdings}}
+      exposure = {{n_get_customer_exposure}}
+      contacts = {{n_list_client_interactions}}
+      found = {{n_search_news}}
+      figures = {{n_work_out_meeting_figures}}
+      articles = {{n_read_news_articles}}
+      articles_again = {{n_read_news_articles_again}}
+      first = r'''$n_brief_writer.text'''
+      second = r'''$n_brief_writer_second_reading.text'''
+      checked = final_answer(first, second, meeting, holdings, exposure, contacts, found, figures, articles, articles_again,
+                             "$n_find_the_meeting.result")
+      print(json.dumps(checked_summary(checked)), end="")
+  - id: n_build_the_draft
+    kind: code
+    title: Build the draft
+    file: code-step-7-build-the-draft.py.txt
+    does: take the same checked answer again, write the lines that rest on fields and print every field of the save
+    runs: [final_answer, save_body]
+    tail: |
+      meeting = {{n_get_client_meeting}}
+      holdings = {{n_get_client_holdings}}
+      exposure = {{n_get_customer_exposure}}
+      contacts = {{n_list_client_interactions}}
+      found = {{n_search_news}}
+      figures = {{n_work_out_meeting_figures}}
+      articles = {{n_read_news_articles}}
+      articles_again = {{n_read_news_articles_again}}
+      first = r'''$n_brief_writer.text'''
+      second = r'''$n_brief_writer_second_reading.text'''
+      checked = final_answer(first, second, meeting, holdings, exposure, contacts, found, figures, articles, articles_again,
+                             "$n_find_the_meeting.result")
+      print(json.dumps(save_body(checked, meeting, holdings, exposure, contacts, found, figures, articles, articles_again)),
+            end="")
+  - id: n_save_meeting_brief
+    kind: tool
+    title: Save the draft
+    args: {meeting_id: $n_find_the_meeting.result, summary: $n_build_the_draft.json.summary,
+           client_position: $n_build_the_draft.json.client_position, talking_points: $n_build_the_draft.json.talking_points,
+           points_to_raise_with_care: $n_build_the_draft.json.points_to_raise_with_care,
+           questions_to_ask: $n_build_the_draft.json.questions_to_ask, sources: $n_build_the_draft.json.sources,
+           points: $n_build_the_draft.json.points, figures: $n_build_the_draft.json.figures,
+           drafted_by: $n_build_the_draft.json.drafted_by}
+  - id: n_write_the_reply
+    kind: code
+    title: Write the reply
+    file: code-step-8-write-the-reply.py.txt
+    does: write the reply once the system says the draft was saved
+    runs: [render_reply]
+    tail: |
+      meeting = {{n_get_client_meeting}}
+      body = json.loads(r'''$n_build_the_draft.result''')
+      saved = {{n_save_meeting_brief}}
+      print(render_reply(meeting, body, saved), end="")

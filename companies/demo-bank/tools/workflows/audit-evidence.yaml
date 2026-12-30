@@ -1,0 +1,119 @@
+# The steps of one banking workflow, for tools/make_workflow_files.py, which writes from them and from the folder's
+# workflow/step.py the Code step files. The README of the workflow/ folder gives the same steps as a table, in words.
+# Node ids are the placeholders the Code steps use: n_<the step>.
+#
+# A Code step names the functions of step.py it runs (runs), and its last lines (tail). The script puts in front of
+# the tail every constant and function those reach, unchanged. A Tool step's output is pasted whole as {{n_<step>}};
+# a Code step's printed text is "$n_<step>.result", and its printed JSON is reached field by field as
+# $n_<step>.json.<field> in a Tool step's arguments. The read of the records is given the systems in scope and no
+# words, so every record of those systems comes back; the bank's dates are given no record ids, so every record of the
+# test's systems in scope is dated. An agent step hands the reading to the published chat agent whose instructions are
+# the folder's instructions.md; a Code step reads its reply as $n_<step>.text.
+
+name: Audit Evidence
+connection: audit
+result: $n_write_the_reply.result
+nodes:
+  - id: n_find_the_test
+    kind: code
+    title: Find the control test
+    file: code-step-1-find-the-test.py.txt
+    does: the one control test id in the message
+    runs: [find_test_id]
+    tail: |
+      # The message and the form's field reach the step on the next line: both are read. A message of many lines is
+      # held whole by the three quotes, so this comment names neither placeholder.
+      message = r'''$trigger.message $trigger.test_id'''
+      print(find_test_id(message), end="")
+  - id: n_get_control_test
+    kind: tool
+    title: Read the control test
+    args: {test_id: $n_find_the_test.result}
+  - id: n_plan_the_reads
+    kind: code
+    title: Plan the reads
+    file: code-step-2-plan-the-reads.py.txt
+    does: check the read of the test and print the systems in scope
+    runs: [checked_test, plan]
+    tail: |
+      test = {{n_get_control_test}}
+      print(json.dumps(plan(checked_test(test, "$n_find_the_test.result"))), end="")
+  - id: n_search_audit_records
+    kind: tool
+    title: Read the records of the systems in scope
+    args: {system: $n_plan_the_reads.json.systems}
+  - id: n_work_out_audit_dates
+    kind: tool
+    title: Work out the dates of the records
+    args: {test_id: $n_find_the_test.result}
+  - id: n_evidence_reader
+    kind: agent
+    title: Evidence reader
+    display_name: Evidence reader
+    message: Read the evidence for control test $n_find_the_test.result.
+    timeout_s: 300
+  - id: n_check_the_first_answer
+    kind: code
+    title: Check the first answer
+    file: code-step-3-check-the-first-answer.py.txt
+    does: run the whole check on the reader's first answer, and print whether it passed, its faults and the message of the second reading
+    runs: [first_check]
+    tail: |
+      test = {{n_get_control_test}}
+      records = {{n_search_audit_records}}
+      dates = {{n_work_out_audit_dates}}
+      answer = r'''$n_evidence_reader.text'''
+      print(json.dumps(first_check(answer, test, records, dates, "$n_find_the_test.result")), end="")
+  - id: n_evidence_reader_second_reading
+    kind: agent
+    title: Evidence reader, second reading
+    display_name: Evidence reader
+    message: $n_check_the_first_answer.json.message
+    timeout_s: 300
+  - id: n_check_the_answer
+    kind: code
+    title: Check the answer
+    file: code-step-4-check-the-answer.py.txt
+    does: take the first answer where it passed, else the second held to the same check, and print what was checked
+    runs: [final_answer, checked_summary]
+    tail: |
+      test = {{n_get_control_test}}
+      records = {{n_search_audit_records}}
+      dates = {{n_work_out_audit_dates}}
+      first = r'''$n_evidence_reader.text'''
+      second = r'''$n_evidence_reader_second_reading.text'''
+      checked = final_answer(first, second, test, records, dates, "$n_find_the_test.result")
+      print(json.dumps(checked_summary(checked)), end="")
+  - id: n_build_the_pack
+    kind: code
+    title: Build the evidence pack
+    file: code-step-5-build-the-pack.py.txt
+    does: take the same checked answer again, keep found and missing and the exceptions, and print every field of the save
+    runs: [final_answer, save_body]
+    tail: |
+      test = {{n_get_control_test}}
+      records = {{n_search_audit_records}}
+      dates = {{n_work_out_audit_dates}}
+      first = r'''$n_evidence_reader.text'''
+      second = r'''$n_evidence_reader_second_reading.text'''
+      checked = final_answer(first, second, test, records, dates, "$n_find_the_test.result")
+      print(json.dumps(save_body(test, records, dates, checked)), end="")
+  - id: n_save_evidence_pack
+    kind: tool
+    title: Save the draft
+    args: {test_id: $n_find_the_test.result, evidence_found: $n_build_the_pack.json.evidence_found,
+           evidence_missing: $n_build_the_pack.json.evidence_missing, exceptions: $n_build_the_pack.json.exceptions,
+           points: $n_build_the_pack.json.points, questions: $n_build_the_pack.json.questions,
+           instructions: $n_build_the_pack.json.instructions, notes: $n_build_the_pack.json.notes,
+           drafted_by: $n_build_the_pack.json.drafted_by}
+  - id: n_write_the_reply
+    kind: code
+    title: Write the reply
+    file: code-step-6-write-the-reply.py.txt
+    does: write the reply once the system says the pack was saved
+    runs: [render_reply]
+    tail: |
+      test = {{n_get_control_test}}
+      body = json.loads(r'''$n_build_the_pack.result''')
+      saved = {{n_save_evidence_pack}}
+      print(render_reply(test, body, saved), end="")
