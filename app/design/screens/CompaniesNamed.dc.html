@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Companies, found by product</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B1E3B}a:hover{color:#152D4A}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th,.t td{text-align:left;padding:12px 14px;border-bottom:1px solid #E8E6E1;vertical-align:top;overflow-wrap:break-word}
+.t thead th{font-family:'Space Mono',monospace;font-size:12px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:#55657A;background:#F8F7F4;white-space:nowrap}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.t .n{text-align:right;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid #0B1E3B;outline-offset:2px}header :focus-visible{outline-color:#FFFFFF}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F8F7F4; color: #0B1E3B; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+
+<header style="background: #0B1E3B">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 0 40px; min-height: 64px">
+<a href="Company.dc.html" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; min-height: 44px">
+<img src="/_blob/ac43343b32714ccf1e88f9c65d2445c7" alt="" style="width: 26px; height: 26px">
+<span style="font-family: 'Libre Baskerville', Georgia, serif; font-size: 20px; font-weight: 700">Sicaya</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px; font-size: 14px; font-weight: 500">
+<a href="Companies.dc.html" aria-current="page" style="color: #FFFFFF; text-decoration: none; padding: 20px 14px; border-bottom: 2px solid #D4AF37">Companies</a>
+<a href="Templates.dc.html" style="color: #C9D3E0; text-decoration: none; padding: 20px 14px; border-bottom: 2px solid transparent">Templates</a>
+<a href="Run.dc.html" style="color: #C9D3E0; text-decoration: none; padding: 20px 14px; border-bottom: 2px solid transparent">Runs</a>
+</nav>
+</div>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 28px 32px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: #55657A">
+<span>Companies</span>
+</nav>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #55657A">Companies</div>
+<h1 style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: 30px; line-height: 1.25; font-weight: 700">Simulated companies</h1>
+<p style="margin: 0; font-size: 15px; color: #55657A; max-width: 680px; text-wrap: pretty">19 simulated companies. Every system of every company can be reached through MCP and OpenAPI.</p>
+</section>
+
+<section aria-label="Facts" style="background: #FFFFFF; border: 1px solid #E8E6E1; border-radius: 8px; padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 16px 32px">
+<div style="flex: 1 1 150px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #55657A">Companies</span><span style="font-family: 'Libre Baskerville', Georgia, serif; font-size: 24px; font-weight: 700">19</span></div>
+<div style="flex: 1 1 150px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #55657A">Systems</span><span style="font-family: 'Libre Baskerville', Georgia, serif; font-size: 24px; font-weight: 700">158</span></div>
+<div style="flex: 1 1 150px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #55657A">Operations</span><span style="font-family: 'Libre Baskerville', Georgia, serif; font-size: 24px; font-weight: 700">3,724</span></div>
+<div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #55657A">Reachable through</span><span style="font-size: 18px; font-weight: 600; padding-top: 4px">MCP and OpenAPI</span></div>
+</section>
+
+<section aria-label="Find a company" style="display: flex; flex-wrap: wrap; gap: 16px 20px; align-items: flex-end">
+<div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<label for="find-company" style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #55657A">Find a company</label>
+<input id="find-company" type="search" style="font: inherit; font-size: 15px; min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #948F84; border-radius: 6px; background: #FFFFFF; color: #0B1E3B; width: 100%">
+</div>
+<div style="flex: 0 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<label for="industry" style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #55657A">Industry</label>
+<select id="industry" style="font: inherit; font-size: 15px; min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #948F84; border-radius: 6px; background: #FFFFFF; color: #0B1E3B">
+<option selected="selected">All industries</option>
+<option>Banking</option>
+<option>Insurance</option>
+<option>Telecom</option>
+<option>Healthcare</option>
+<option>Government and public sector</option>
+<option>Retail and restaurants</option>
+<option>Manufacturing</option>
+<option>Oil, gas and energy</option>
+<option>Utilities</option>
+<option>Logistics and ports</option>
+<option>Airlines and airports</option>
+<option>Education</option>
+</select>
+</div>
+<div style="flex: 0 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<label for="shaped-like" style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #55657A">Has a system shaped like</label>
+<select id="shaped-like" style="font: inherit; font-size: 15px; min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #948F84; border-radius: 6px; background: #FFFFFF; color: #0B1E3B; border-color: #0B1E3B; background: #F6EDCB">
+<option>Any product</option>
+<optgroup label="Sales and customer service"><option>Salesforce</option><option>HubSpot</option><option selected="selected">Zendesk</option><option>Intercom</option><option>ZoomInfo</option><option>Gong</option><option>Nooks</option><option>Onfire</option></optgroup>
+<optgroup label="People, pay and identity"><option>Workday</option><option>HiBob</option><option>Deel</option><option>Okta</option><option>Entra</option></optgroup>
+<optgroup label="Finance"><option>SAP</option><option>Stripe</option></optgroup>
+<optgroup label="Marketing and web"><option>Google Ads</option><option>Google Analytics</option><option>Search Console</option><option>Semrush</option><option>Reddit Ads</option><option>YouTube Analytics</option><option>Webflow</option><option>LinkedIn</option></optgroup>
+<optgroup label="Work tools"><option>Jira/Confluence</option><option>Asana</option><option>monday.com</option><option>ClickUp</option><option>Linear</option><option>Shortcut</option><option>Airtable</option><option>Notion</option></optgroup>
+<optgroup label="Chat, mail, calls and meetings"><option>Slack</option><option>Microsoft Teams</option><option>Gmail</option><option>Google Calendar</option><option>Zoom</option><option>Twilio</option></optgroup>
+<optgroup label="Files"><option>Google Drive</option><option>Box</option><option>Dropbox</option><option>SharePoint</option><option>S3</option></optgroup>
+<optgroup label="Engineering"><option>GitHub</option><option>GitLab</option><option>Bitbucket</option><option>CircleCI</option><option>LaunchDarkly</option><option>Temporal</option><option>Figma</option></optgroup>
+<optgroup label="Operations and monitoring"><option>Datadog</option><option>Grafana</option><option>Groundcover</option><option>Sentry</option><option>PagerDuty</option><option>Elasticsearch</option><option>Wiz</option></optgroup>
+<optgroup label="Cloud and infrastructure"><option>AWS</option><option>Azure</option><option>GCP</option><option>Cloudflare</option><option>Nutanix</option><option>vSphere</option></optgroup>
+<optgroup label="Data"><option>Snowflake</option><option>ClickHouse</option><option>Postgres</option><option>MySQL</option></optgroup>
+</select>
+</div>
+<div style="flex: 0 0 auto; display: flex; align-items: center; min-height: 44px"><a href="NamedSystems.dc.html" style="font-size: 14px; font-weight: 600; padding: 12px 0">All 66 products</a></div>
+<div style="flex: 1 1 auto; display: flex; justify-content: flex-end">
+<a href="YourCompany.dc.html" style="display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 18px; box-sizing: border-box; border-radius: 6px; border: 1px solid #C9C5BB; background: #FFFFFF; color: #0B1E3B; text-decoration: none">A company of your own</a>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E8E6E1; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: 19px; font-weight: 700; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center"><span>Companies with a system shaped like Zendesk</span></h2>
+<div style="overflow-x: auto; border: 1px solid #E8E6E1; border-radius: 6px">
+<table class="t" style="min-width: 1080px">
+<thead>
+<tr><th scope="col" style="width: 15%">Company</th><th scope="col" style="width: 14%">What it is</th><th scope="col" class="n" style="width: 8%; white-space: nowrap">Systems</th><th scope="col" class="n" style="width: 10%; white-space: nowrap">Operations</th><th scope="col" style="width: 16%">Templates</th><th scope="col" style="width: 25%; white-space: nowrap">Named systems</th><th scope="col" style="width: 12%; white-space: nowrap">Status</th></tr>
+</thead>
+<tbody>
+<tr><td><div style="display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center"><a href="CompanyNamed.dc.html" style="font-weight: 600">Tarnwell Group</a><span style="display: inline-block; background: #F6EDCB; color: #5F4A0A; font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px">Simulated</span></div></td><td>The systems of a company&#x27;s finance and HR departments</td><td class="n">11</td><td class="n">529</td><td style="white-space: nowrap">Finance, 18<br>HR, 18<br>Procurement, 18<br>Sales, 19<br>Customer service, 18<br>Legal, 18<br>Marketing, 29</td><td><div style="display: flex; flex-direction: column; gap: 6px"><span><span style="font-family: 'Space Mono', monospace; font-size: 13px">support</span> as Zendesk or Intercom,</span><span><span style="font-family: 'Space Mono', monospace; font-size: 13px">sales</span> as Salesforce or HubSpot,</span><span><span style="font-family: 'Space Mono', monospace; font-size: 13px">people</span> as Workday or HiBob,</span><span><span style="font-family: 'Space Mono', monospace; font-size: 13px">ledger</span>, <span style="font-family: 'Space Mono', monospace; font-size: 13px">payables</span>, <span style="font-family: 'Space Mono', monospace; font-size: 13px">receivables</span> and <span style="font-family: 'Space Mono', monospace; font-size: 13px">procurement</span> as SAP</span></div></td><td><div style="display: flex; flex-wrap: nowrap; white-space: nowrap; gap: 6px 12px; align-items: center; margin: -6px 0"><span style="color: #55657A">Not started</span><button type="button" style="font: inherit; font-size: 13px; font-weight: 600; min-height: 32px; padding: 0 12px; border-radius: 6px; border: 1px solid #C9C5BB; background: #FFFFFF; color: #0B1E3B; cursor: pointer">Start</button></div></td></tr>
+</tbody>
+</table>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; font-size: 14px"><span style="font-weight: 500">1 of 19 companies</span><a href="Companies.dc.html" style="font-weight: 600; padding: 12px 0">Clear the filter</a></div>
+<p style="margin: 0; font-size: 14px; color: #55657A; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center"><span style="display: inline-block; background: #0B1E3B; color: #FFFFFF; font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; white-space: nowrap">Proposal</span><span>Which system answers as which product is a proposal. No named door is built.</span></p>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1050}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

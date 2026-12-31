@@ -1,0 +1,142 @@
+{
+  "_source": "Related tables: policies of the policy system and claims of the claims system in The seed of katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, demo-insurer/insurer/seed*.py, called with the company date 2026-11-26 by tools/seed-connect.ts, grouped by system as seed.py composes them. Columns of call_back_requests and the sentences: screen 11 (design/spec/LookInside.json).",
+  "related": {
+    "servicing/sv_brokers/BRK-7501": [
+      {
+        "title": "Policies in this broker's book",
+        "columns": [
+          "policy_id",
+          "holder",
+          "product",
+          "status",
+          "period_start",
+          "period_end",
+          "claims"
+        ],
+        "rows": [
+          [
+            "POL-2009",
+            "Teodor Brackwell",
+            "home",
+            "in_force",
+            "2026-03-31",
+            "2027-03-30",
+            "CLM-4009"
+          ],
+          [
+            "POL-2010",
+            "Yvaine Corrimond",
+            "home",
+            "in_force",
+            "2026-02-09",
+            "2027-02-08",
+            "CLM-4010"
+          ],
+          [
+            "POL-2018",
+            "Rufus Tregarth",
+            "private_motor",
+            "in_force",
+            "2026-07-09",
+            "2027-07-08",
+            "CLM-4014"
+          ],
+          [
+            "POL-2811",
+            "Jocasta Wimberry",
+            "private_motor",
+            "in_force",
+            "2026-06-09",
+            "2027-06-08",
+            "SCL-7801"
+          ]
+        ]
+      }
+    ],
+    "servicing/sv_brokers/BRK-7502": [
+      {
+        "title": "Policies in this broker's book",
+        "columns": [
+          "policy_id",
+          "holder",
+          "product",
+          "status",
+          "period_start",
+          "period_end",
+          "claims"
+        ],
+        "rows": [
+          [
+            "POL-2812",
+            "Leopold Quenningbrook",
+            "home",
+            "in_force",
+            "2026-10-13",
+            "2027-10-12",
+            "SCL-7802"
+          ],
+          [
+            "POL-2813",
+            "Philomena Ashcombe",
+            "home",
+            "in_force",
+            "2026-05-05",
+            "2027-05-04",
+            "SCL-7803"
+          ]
+        ],
+        "note": "Both policies are held in the policy system. Servicing reads them from there."
+      }
+    ],
+    "servicing/sv_brokers/BRK-7503": [
+      {
+        "title": "Policies in this broker's book",
+        "columns": [
+          "policy_id",
+          "holder",
+          "product",
+          "status",
+          "period_start",
+          "period_end",
+          "claims"
+        ],
+        "rows": [
+          [
+            "POL-2814",
+            "Wystan Harcastle",
+            "home",
+            "in_force",
+            "2026-06-19",
+            "2027-06-18",
+            "SCL-7804"
+          ],
+          [
+            "POL-2822",
+            "Barnabas Thrupp",
+            "home",
+            "in_force",
+            "2026-07-29",
+            "2027-07-28",
+            "No claim"
+          ]
+        ],
+        "note": "Both policies are held in the policy system. Servicing reads them from there."
+      }
+    ]
+  },
+  "arrayColumns": {
+    "servicing/sv_brokers/call_back_requests": [
+      "call_back_id",
+      "status",
+      "claim_id",
+      "question",
+      "drafted_by"
+    ]
+  },
+  "arrayTitles": {
+    "servicing/sv_brokers/call_back_requests": "Call-back requests"
+  },
+  "beforeRun": {
+    "servicing/sv_brokers/call_back_requests": "Before the run: no request on file."
+  }
+}

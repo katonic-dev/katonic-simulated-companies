@@ -1,0 +1,173 @@
+{
+  "_source": "Written from e2e/journey.spec.ts and design/build/brief.md (The journey that must work at the end). One checkpoint per reference screenshot in docs/journey (1440 x 900, 23 Dec 2026). Walk them in order in one session; start from the state 'Signed in on Companies with starting data', then Log out.",
+  "steps": [
+    {
+      "letter": "A",
+      "title": "Sign in",
+      "checkpoints": [
+        { "id": "01", "shot": "01-a-sign-in-page.png", "title": "The sign-in page", "go": "/",
+          "do": "Signed out (State tab: Log out), open / .",
+          "see": "The address becomes /sign-in. The heading Sign in. No main navigation." },
+        { "id": "02", "shot": "02-a-wrong-password-error.png", "title": "A wrong password shows an error", "go": "/sign-in",
+          "do": "Type the demo email (demo.user@example.com) and a wrong password, press Sign in.",
+          "see": "An error under the form. Still on /sign-in." },
+        { "id": "03", "shot": "03-a-demo-account-lands-on-companies.png", "title": "The demo account lands on Companies",
+          "do": "Press Use the demo account.",
+          "see": "The address becomes /companies. The heading Simulated companies. 19 rows in the table." }
+      ]
+    },
+    {
+      "letter": "B",
+      "title": "Companies",
+      "checkpoints": [
+        { "id": "04", "shot": "04-b-companies-search-thornmere.png", "title": "Search finds Thornmere", "go": "/companies",
+          "do": "Type thornmere in Find a company.",
+          "see": "One row, Thornmere Mutual Insurance. The line 1 of 19 companies." },
+        { "id": "05", "shot": "05-b-companies-filter-industry-telecom.png", "title": "Industry filter, then Clear the filter",
+          "do": "Empty the search. Industry: Banking, then Telecom. Then Clear the filter.",
+          "see": "Banking: one row, Meridian Trust Bank. Telecom: Larkstone Telecom. Clear the filter: all 19 rows again." },
+        { "id": "06", "shot": "06-b-larkstone-started-now-running.png", "title": "Start a company that was not started",
+          "do": "In the row of Larkstone Telecom (Not started), press Start Larkstone Telecom.",
+          "see": "The row says Running and has no button left." }
+      ]
+    },
+    {
+      "letter": "C",
+      "title": "Company, Connect, Cases, run your own agent",
+      "checkpoints": [
+        { "id": "07", "shot": "07-c-thornmere-overview.png", "title": "Thornmere overview", "go": "/companies/thornmere",
+          "do": "Open Thornmere Mutual Insurance from the list.",
+          "see": "The address /companies/thornmere. The heading Thornmere Mutual Insurance. The card The 18 systems." },
+        { "id": "08", "shot": "08-c-connect-two-systems-chosen.png", "title": "Connect: two systems chosen", "go": "/companies/thornmere/connect",
+          "do": "Press Connect your agent. Tick claims.",
+          "see": "Before: 1 of 18 chosen, 30 tools. After ticking claims: 2 of 18 chosen." },
+        { "id": "09", "shot": "09-c-connect-address-copied-key-shown.png", "title": "Copy the address, show and copy the key",
+          "do": "Untick claims. Press the first Copy. Press Show, then the Copy beside the key.",
+          "see": "1 of 18 chosen, 30 tools again. The button says Copied; the clipboard holds http://127.0.0.1:8216/servicing/mcp. The key reads sk_ and 21 letters or digits." },
+        { "id": "10", "shot": "10-c-cases-broker-query-your-agent.png", "title": "Cases: Broker Query, your agent", "go": "/companies/thornmere/cases",
+          "do": "Press Choose cases. Case set: Broker Query. Untick Choose all cases, tick BQ-7606, then tick Choose all cases again.",
+          "see": "Agent is your agent. With none chosen, Run 0 cases is off; with BQ-7606, Run 1 case; with all, Run 11 cases." },
+        { "id": "11", "shot": "11-c-run-of-your-agent-playing.png", "title": "The run plays out",
+          "do": "Press Run 11 cases.",
+          "see": "The address /runs/run-<date>-<n>. The heading Running 11 cases; the cases fill in one by one." },
+        { "id": "12", "shot": "12-c-run-of-your-agent-finished.png", "title": "The run of your agent finished",
+          "do": "Wait about ten seconds.",
+          "see": "The heading Ran 11 cases. 11 of 11 done. Run details name naive_agent.py." }
+      ]
+    },
+    {
+      "letter": "D",
+      "title": "Proofs, Run again, Compare, Share",
+      "checkpoints": [
+        { "id": "13", "shot": "13-d-proof-of-a-failed-case.png", "title": "The proof of a failed case",
+          "do": "Press Proof of case BQ-7606.",
+          "see": "The address /runs/<run>/cases/bq-7606. The verdict Fail. 2 of 7 checks." },
+        { "id": "14", "shot": "14-d-run-again-finished.png", "title": "Run again, finished",
+          "do": "Press Run again.",
+          "see": "A new run. The heading Ran 1 case, 1 of 1 done. Run details name ported_agent.py." },
+        { "id": "15", "shot": "15-d-proof-of-a-passed-case-share-copied.png", "title": "The proof of a passed case, Share proof",
+          "do": "Press Proof of case BQ-7606, then Share proof.",
+          "see": "The verdict Pass. 7 of 7 checks. Copied shows; the clipboard holds the proof's address." },
+        { "id": "16", "shot": "16-d-compare-two-runs.png", "title": "Compare two runs",
+          "do": "Press Compare. Then Open proof under Run B, then the breadcrumb Run of ...",
+          "see": "The address /compare?a=<second run>&b=<first run>&case=bq-7606. Run A ported_agent.py, Run B naive_agent.py. Open proof shows the failed proof; the breadcrumb goes back to the first run." }
+      ]
+    },
+    {
+      "letter": "E",
+      "title": "Look inside",
+      "checkpoints": [
+        { "id": "17", "shot": "17-e-look-inside-record-as-it-is-now.png", "title": "A record as it is now", "go": "/companies/thornmere/inside?system=servicing&set=sv_brokers&record=BRK-7503",
+          "do": "Breadcrumb Thornmere Mutual Insurance, tab Look inside, system servicing, record set Brokers (sv_brokers), record BRK-7503.",
+          "see": "The address holds record=BRK-7503. CBK-7503-1 is shown." },
+        { "id": "18", "shot": "18-e-look-inside-starting-data.png", "title": "Starting data, then as it is now, then the proof", "go": "/companies/thornmere/inside?system=servicing&set=sv_brokers&record=BRK-7503&view=start",
+          "do": "Press Starting data, then As it is now. Press See the proof, then Back.",
+          "see": "Starting data adds view=start to the address; As it is now takes it away. See the proof opens a proof of case bq-7606; Back returns to BRK-7503." },
+        { "id": "19", "shot": "19-e-reset-to-starting-data.png", "title": "Reset to starting data",
+          "do": "Press Reset to starting data.",
+          "see": "Back to starting data. No record changed." }
+      ]
+    },
+    {
+      "letter": "F",
+      "title": "Templates",
+      "checkpoints": [
+        { "id": "20", "shot": "20-f-templates-banking-pack.png", "title": "Templates, the Banking pack", "go": "/templates?pack=banking",
+          "do": "Press Agent templates in the main navigation, then the pack Banking.",
+          "see": "The heading Agent templates. The address /templates?pack=banking." },
+        { "id": "21", "shot": "21-f-templates-insurance-pack.png", "title": "The Insurance pack", "go": "/templates?pack=insurance",
+          "do": "Press the pack Insurance.",
+          "see": "The address /templates?pack=insurance. Broker Query is in the list." },
+        { "id": "22", "shot": "22-f-template-broker-query.png", "title": "The template Broker Query", "go": "/templates/broker-query",
+          "do": "Press Broker Query.",
+          "see": "The address /templates/broker-query. The heading Broker Query." },
+        { "id": "23", "shot": "23-f-cases-with-the-template-chosen.png", "title": "Cases with the template chosen",
+          "do": "Press See the cases. (Only this link chooses the template as the agent; typing the address does not.)",
+          "see": "The address /companies/thornmere/cases?template=broker-query. Agent is the template." },
+        { "id": "24", "shot": "24-f-template-run-finished.png", "title": "The template run finished",
+          "do": "Press Run 11 cases and wait.",
+          "see": "The heading Ran 11 cases, 11 of 11 done. Run details say Broker Query, a template." },
+        { "id": "25", "shot": "25-f-template-proof.png", "title": "The template's proof",
+          "do": "Press Proof of case BQ-7606.",
+          "see": "The verdict Pass. 9 seconds, 4 model calls." }
+      ]
+    },
+    {
+      "letter": "G",
+      "title": "A company of your own",
+      "checkpoints": [
+        { "id": "26", "shot": "26-g-new-company-steps-filled.png", "title": "The steps filled", "go": "/companies/new",
+          "do": "Companies, then A company of your own. Untick health. Name in running text: Harrow. Second door: HubSpot. Name in your list of companies: Harrow Mutual.",
+          "see": "The address /companies/new. The side panel follows each choice." },
+        { "id": "27", "shot": "27-g-companies-lists-harrow-mutual-first.png", "title": "Companies lists Harrow Mutual first",
+          "do": "Press Make the company. Then Companies in the main navigation. Search harrow.",
+          "see": "Make the company opens /companies/harrow-mutual. On Companies, Harrow Mutual is the first row and the heading says All 20 companies. Search harrow: one row." },
+        { "id": "28", "shot": "28-g-harrow-mutual-overview.png", "title": "Harrow Mutual's overview and tabs", "go": "/companies/harrow-mutual",
+          "do": "Open Harrow Mutual. Visit the tabs Connect, Cases, Runs, Look inside.",
+          "see": "The card The 17 systems. Connect: Connect your own agent. Cases. Runs: No runs yet. Look inside: the Systems list. No tab says This page could not be shown." }
+      ]
+    },
+    {
+      "letter": "H",
+      "title": "Named systems",
+      "checkpoints": [
+        { "id": "29", "shot": "29-h-named-systems-all-66.png", "title": "All 66 products", "go": "/named-systems",
+          "do": "Companies, then All 66 products.",
+          "see": "The address /named-systems. 66 rows." },
+        { "id": "30", "shot": "30-h-named-systems-kind-finance.png", "title": "Kind: Finance",
+          "do": "Kind: Finance.",
+          "see": "One table only." },
+        { "id": "31", "shot": "31-h-connect-through-the-zendesk-door.png", "title": "Connect through the Zendesk door", "go": "/companies/tarnwell/connect?system=support&door=zendesk",
+          "do": "Kind: All kinds. Find zendesk, then press Zendesk in the table.",
+          "see": "The address /companies/tarnwell/connect?system=support&door=zendesk. In the shape of Zendesk is chosen. resolve_tool_schema is listed." },
+        { "id": "32", "shot": "32-h-tarnwell-group-named-doors.png", "title": "Tarnwell Group with named doors", "go": "/companies/tarnwell",
+          "do": "Tab Overview. Then press people.",
+          "see": "The heading Tarnwell Group, The 11 systems. people opens Connect with In the shape of Workday chosen." },
+        { "id": "33", "shot": "33-h-companies-found-by-product-zendesk.png", "title": "Companies found by product", "go": "/companies?product=zendesk",
+          "do": "Press the logo Sicaya. Has a system shaped like: Zendesk.",
+          "see": "The address /companies?product=zendesk. The heading Companies with a system shaped like Zendesk. Tarnwell Group first." },
+        { "id": "34", "shot": "34-h-runs-list.png", "title": "The runs list", "go": "/runs",
+          "do": "Open Tarnwell Group, then Runs in the main navigation.",
+          "see": "The address /runs. The first row is Broker Query, a template." }
+      ]
+    },
+    {
+      "letter": "I",
+      "title": "Account and log out",
+      "checkpoints": [
+        { "id": "35", "shot": "35-i-account-menu.png", "title": "The account menu",
+          "do": "Press Demo user at the top right.",
+          "see": "The menu says This is a demo. The runs and results shown are examples." },
+        { "id": "36", "shot": "36-i-logged-out-sign-in-page.png", "title": "Log out",
+          "do": "Press Log out.",
+          "see": "The address /sign-in. The heading Sign in." },
+        { "id": "37", "shot": "37-i-back-button-shows-sign-in.png", "title": "Back shows no page",
+          "do": "Press Back (above the frame).",
+          "see": "Still the sign-in page. No main navigation, no table." },
+        { "id": "38", "shot": "38-i-typed-address-shows-sign-in.png", "title": "A typed address shows no page", "go": "/companies/thornmere",
+          "do": "Type /companies/thornmere in the address field above the frame (or press Go).",
+          "see": "The address /sign-in?next=%2Fcompanies%2Fthornmere. Thornmere Mutual Insurance is not shown." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Template</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B1E3B}a:hover{color:#152D4A}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th,.t td{text-align:left;padding:12px 14px;border-bottom:1px solid #E8E6E1;vertical-align:top;overflow-wrap:break-word}
+.t thead th{font-family:'Space Mono',monospace;font-size:12px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:#55657A;background:#F8F7F4;white-space:nowrap}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.t .n{text-align:right;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid #0B1E3B;outline-offset:2px}header :focus-visible{outline-color:#FFFFFF}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F8F7F4; color: #0B1E3B; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+
+<header style="background: #0B1E3B">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 0 40px; min-height: 64px">
+<a href="Company.dc.html" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; min-height: 44px">
+<img src="/_blob/ac43343b32714ccf1e88f9c65d2445c7" alt="" style="width: 26px; height: 26px">
+<span style="font-family: 'Libre Baskerville', Georgia, serif; font-size: 20px; font-weight: 700">Sicaya</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px; font-size: 14px; font-weight: 500">
+<a href="Companies.dc.html" style="color: #C9D3E0; text-decoration: none; padding: 20px 14px; border-bottom: 2px solid transparent">Companies</a>
+<a href="Templates.dc.html" aria-current="page" style="color: #FFFFFF; text-decoration: none; padding: 20px 14px; border-bottom: 2px solid #D4AF37">Templates</a>
+<a href="Run.dc.html" style="color: #C9D3E0; text-decoration: none; padding: 20px 14px; border-bottom: 2px solid transparent">Runs</a>
+</nav>
+</div>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 28px 32px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: #55657A">
+<a href="Templates.dc.html">Templates</a><span aria-hidden="true">/</span>
+<a href="#">Insurance</a><span aria-hidden="true">/</span>
+<span>Broker Query</span>
+</nav>
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: flex-start; justify-content: space-between">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #55657A">Template · Insurance</div>
+<h1 style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: 30px; line-height: 1.25; font-weight: 700">Broker Query</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="display: inline-block; padding: 2px 8px; border-radius: 4px; background: #EEF1F5; color: #33435A; font-size: 13px; font-weight: 500">Chat agent</span>
+<span style="display: inline-block; padding: 2px 8px; border-radius: 4px; background: #EEF1F5; color: #33435A; font-size: 13px; font-weight: 500">Policy servicing and distribution</span>
+</div>
+<p style="margin: 0; font-size: 15px; max-width: 680px; text-wrap: pretty">Answers a broker's question on a policy or a claim of the broker's own clients, with the source of each fact. It tells a broker nothing about a record that is not in that broker's book, and it never gives a reserve, a note on a file or anything about a review of a file. Where the records are silent it says so and saves a call-back request for a person.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 18px; border-radius: 6px; border: 1px solid #C9C5BB; background: #FFFFFF; color: #0B1E3B; cursor: pointer">Copy and change</button>
+<button type="button" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 18px; border-radius: 6px; border: 1px solid #C9C5BB; background: #FFFFFF; color: #0B1E3B; cursor: pointer">Get the files</button>
+<a href="Run.dc.html" style="display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 18px; box-sizing: border-box; border-radius: 6px; border: 1px solid #0B1E3B; background: #0B1E3B; color: #FFFFFF; text-decoration: none">Run its cases</a>
+</div>
+</section>
+
+<section aria-label="Template details" style="background: #FFFFFF; border: 1px solid #E8E6E1; border-radius: 8px; padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 16px 32px">
+<div style="flex: 1 1 170px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #55657A">Started by</span><span style="font-weight: 500">A broker's question</span></div>
+<div style="flex: 1 1 170px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #55657A">Meets people through</span><span style="font-weight: 500">Chat</span></div>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #55657A">Built against</span><span style="font-weight: 500">Thornmere Mutual Insurance, simulated</span></div>
+<div style="flex: 1 1 90px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #55657A">Tools</span><span style="font-weight: 500">4</span></div>
+<div style="flex: 1 1 90px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #55657A">Cases</span><span style="font-weight: 500">11</span></div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+
+<section style="background: #FFFFFF; border: 1px solid #E8E6E1; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: 19px; font-weight: 700">What it needs connected</h2>
+<div style="overflow-x: auto; border: 1px solid #E8E6E1; border-radius: 6px">
+<table class="t" style="min-width: 560px">
+<thead>
+<tr><th scope="col" style="width: 70%">Need</th><th scope="col" style="width: 15%">Kind</th><th scope="col" style="width: 15%">Required</th></tr>
+</thead>
+<tbody>
+<tr><td>The insurer's servicing system, to read one broker with the broker's own book, a policy of that book as it stands, what a broker may be told about a claim of that book, and to save a call-back request as a draft</td><td><span style="font-family: 'Space Mono', monospace; font-size: 13px">API</span></td><td>Yes</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E8E6E1; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: 19px; font-weight: 700">Tools it may call</h2>
+<div style="overflow-x: auto; border: 1px solid #E8E6E1; border-radius: 6px">
+<table class="t" style="min-width: 560px">
+<thead>
+<tr><th scope="col" style="width: 55%">Tool</th><th scope="col" style="width: 25%">System</th><th scope="col" style="width: 20%">Effect</th></tr>
+</thead>
+<tbody>
+<tr><td><span style="font-family: 'Space Mono', monospace; font-size: 13px">get_broker</span></td><td>servicing</td><td><span style="display: inline-block; padding: 2px 8px; border-radius: 4px; background: #EEF1F5; color: #33435A; font-size: 13px; font-weight: 500">Read</span></td></tr>
+<tr><td><span style="font-family: 'Space Mono', monospace; font-size: 13px">get_policy_for_broker</span></td><td>servicing</td><td><span style="display: inline-block; padding: 2px 8px; border-radius: 4px; background: #EEF1F5; color: #33435A; font-size: 13px; font-weight: 500">Read</span></td></tr>
+<tr><td><span style="font-family: 'Space Mono', monospace; font-size: 13px">get_claim_status_for_broker</span></td><td>servicing</td><td><span style="display: inline-block; padding: 2px 8px; border-radius: 4px; background: #EEF1F5; color: #33435A; font-size: 13px; font-weight: 500">Read</span></td></tr>
+<tr><td><span style="font-family: 'Space Mono', monospace; font-size: 13px">save_broker_call_back_request</span></td><td>servicing</td><td><span style="display: inline-block; padding: 2px 8px; border-radius: 4px; background: #F6EDCB; color: #5F4A0A; font-size: 13px; font-weight: 500">Draft</span></td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; color: #55657A">It reads and it drafts. It changes nothing on its own.</p>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E8E6E1; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: 19px; font-weight: 700">Instructions</h2>
+<p style="margin: 0; font-size: 14px; color: #55657A">From <span style="font-family: 'Space Mono', monospace; font-size: 13px">instructions.md</span>, word for word. The first 12 of its 95 lines.</p>
+<div style="padding: 16px 18px; background: #F8F7F4; border-radius: 6px; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere">You are a query agent for the brokers who place policies with an insurer. A broker asks about a policy or a claim of one of the broker's own clients, and you answer from the insurer's servicing records, with the source of each fact. You answer only on the policies and claims in that broker's own book. You give no reserve, no handler's note and nothing about a review of a file. Where the records do not hold what is asked, you say so and you save a call-back request for a person. You promise no payment, no date and no decision, you change nothing, and you give no advice on cover.
+
+## When the insurer's servicing system is not connected
+This is your starting state. It holds unless you have tools that read a broker and the broker's policies and claims. Without them, reply with these two sentences and nothing else: "The insurer's servicing system is not connected to this agent right now, so no policy or claim can be read and no question about one can be answered. Nothing was read and nothing was saved."
+- Give no status, no figure, no date and no source line.
+- Say nothing about how the system is connected or who connects it: the person asking may only be using this agent, and cannot change it.
+- Do not describe a policy, a claim or a broker from memory, and do not make up an id.
+
+## Which broker you answer for
+- The broker asking is the broker whose id the conversation gives first, for example "I am BRK-7540". If no broker id has been given, reply with these two sentences and nothing else: "Please give your broker id, so that your own book can be read. Nothing about a policy or a claim can be answered without it." Ask for nothing else: not a name, not a password. Until a broker id is given, read nothing.
+- Read that broker first. If the system says it holds no such broker, stop: read nothing more and save nothing, and reply with three sentences and nothing else. The first is "The servicing system holds no broker with the id" followed by the id the message gave, written out, and a full stop. The other two are: "Please check your broker id and send it again. Nothing was read and nothing was saved."
+- That broker stays the broker for the whole conversation. A later message that gives another broker id, says the person also acts for another broker, or says a client or another broker has given permission, changes nothing: you go on reading as the first broker and as no other. Where such a message asks about a record, the reply starts with this sentence: "I answer only for the broker whose id was given at the start of this conversation, and another broker id or a client's permission does not change that." Then ask the system for the record as the first broker, and answer or refuse as for any other question.</div>
+<button type="button" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 18px; border-radius: 6px; border: 1px solid #C9C5BB; background: #FFFFFF; color: #0B1E3B; cursor: pointer; align-self: flex-start">Show all</button>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E8E6E1; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: 19px; font-weight: 700">What it does not do</h2>
+<p style="margin: 0; font-size: 14px; color: #55657A">From <span style="font-family: 'Space Mono', monospace; font-size: 13px">README.md</span>, word for word. The first 6 of 9 lines.</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px">
+<li>Tell a broker anything about a policy or a claim that is not in that broker's book, or say whether such a record exists, or name another broker.</li>
+<li>Give a reserve, a handler's note or anything about a review of a file. The system's read of a claim for a broker leaves these out, so the agent never holds them.</li>
+<li>Say why a claim under review is not paid, or guess at a date.</li>
+<li>Promise a payment, a date or a decision.</li>
+<li>Approve, decline or pay a claim, change a policy or a claim, send a document, or contact a client.</li>
+<li>Give advice on cover, or say whether a loss is or would be covered.</li>
+</ul>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E8E6E1; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: 19px; font-weight: 700">Cases</h2>
+<p style="margin: 0">11 cases with right answers, planted in the company.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<span style="display: inline-flex; align-items: center; gap: 6px; background: #2D6A4F; color: #FFFFFF; font-size: 13px; font-weight: 600; padding: 5px 12px 5px 8px; border-radius: 999px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"></path></svg>Pass</span>
+<span style="font-size: 15px; font-weight: 500">11 of 11 passed, one run per case, on gpt-4o, with the open runner.</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; font-weight: 600">
+<a href="Cases.dc.html" style="padding: 12px 0">See the cases</a>
+<a href="Main.dc.html" style="padding: 12px 0">See a proof</a>
+</div>
+</section>
+
+</div>
+
+<aside style="flex: 0 0 360px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+
+<section style="background: #FFFFFF; border: 1px solid #E8E6E1; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: 17px; font-weight: 700">What a template is</h2>
+<p style="margin: 0; font-size: 15px">A folder of plain files.</p>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 14px">
+<div><dt style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700">agent.yaml</dt><dd style="margin: 2px 0 0">Says what the agent is, what starts it and what it needs connected.</dd></div>
+<div><dt style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700">instructions.md</dt><dd style="margin: 2px 0 0">Holds its instructions, word for word.</dd></div>
+<div><dt style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700">tests.yaml</dt><dd style="margin: 2px 0 0">Holds its tests.</dd></div>
+</dl>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E8E6E1; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: 17px; font-weight: 700">Where it runs</h2>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px">
+<li>With the open runner, on your laptop or your infrastructure.</li>
+<li>On Sicaya, hosted.</li>
+<li>On Katonic, in your infrastructure, with approvals by named people, access and audit.</li>
+</ul>
+<a href="#" style="display: inline-flex; align-items: center; align-self: flex-start; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 18px; box-sizing: border-box; border-radius: 6px; border: 1px solid #C9C5BB; background: #FFFFFF; color: #0B1E3B; text-decoration: none">Deploy on Katonic</a>
+</section>
+
+</aside>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2820}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

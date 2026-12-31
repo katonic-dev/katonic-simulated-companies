@@ -1,0 +1,29 @@
+/* Styles of area catalog. Owned by builder C2 (Templates, Template).
+   Loaded on every page after app.css (src/main.tsx picks up every file in src/styles/areas/).
+   Prefix every class with .catalog- so areas never clash. Parts used by two or more areas go in app.css. */
+
+/* A control and its "Not part of this demo build." note beside it. */
+.catalog-note-pair { display: inline-flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; align-self: flex-start; }
+
+/* Screen 8: the Packs nav card (a block, not a flex column: the h2, then the nav 6 px below). */
+.catalog-packs { flex: 0 0 280px; min-width: 0; background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 20px; box-sizing: border-box; }
+.catalog-packs-nav { display: flex; flex-direction: column; gap: 2px; padding-top: 6px; }
+.catalog-pack-head { display: flex; flex-direction: column; gap: 4px; }
+.catalog-pack-line { margin: 0; font-size: 15px; color: var(--muted); }
+.catalog-name { font-weight: 600; }
+
+/* Screen 9 */
+.catalog-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.catalog-desc { margin: 0; font-size: 15px; max-width: 680px; text-wrap: pretty; }
+.catalog-actions-note { flex-basis: 100%; }
+.catalog-code { padding: 16px 18px; background: var(--ground); border-radius: 6px; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.catalog-list-14 { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.catalog-p { margin: 0; }
+.catalog-p-15 { margin: 0; font-size: 15px; }
+.catalog-result { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.catalog-result-text { font-size: 15px; font-weight: 500; }
+.catalog-links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; font-weight: 600; }
+.catalog-links a { padding: 12px 0; }
+.catalog-files { margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+.catalog-files dt { font-family: var(--mono); font-size: 13px; font-weight: 700; }
+.catalog-files dd { margin: 2px 0 0; }

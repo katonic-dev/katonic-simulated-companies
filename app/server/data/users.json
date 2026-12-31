@@ -1,0 +1,9 @@
+[
+  {
+    "id": "demo",
+    "name": "Demo user",
+    "email": "demo.user@example.com",
+    "password": "sicaya-demo-2026",
+    "demo": true
+  }
+]

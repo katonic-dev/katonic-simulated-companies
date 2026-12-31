@@ -1,0 +1,750 @@
+{
+  "screen": "Companies",
+  "number": 7,
+  "route": "/companies",
+  "shows": {
+    "summary": "The Companies list in its starting state: no filter, every one of the 19 companies, Thornmere Mutual Insurance running and the other 18 not started.",
+    "company": "",
+    "tab": "Companies (main nav)",
+    "chosen": [
+      "Find a company: empty",
+      "Industry: All industries",
+      "No product filter (no ?product in the URL)"
+    ],
+    "run": "",
+    "case": "",
+    "template": "",
+    "system": ""
+  },
+  "regions": [
+    {
+      "id": "header",
+      "heading": "",
+      "kind": "header"
+    },
+    {
+      "id": "breadcrumb",
+      "heading": "",
+      "kind": "nav"
+    },
+    {
+      "id": "intro",
+      "heading": "Simulated companies",
+      "kind": "header"
+    },
+    {
+      "id": "facts",
+      "heading": "",
+      "kind": "card"
+    },
+    {
+      "id": "find",
+      "heading": "",
+      "kind": "filters"
+    },
+    {
+      "id": "companies",
+      "heading": "All 19 companies",
+      "kind": "table"
+    },
+    {
+      "id": "where-runs",
+      "heading": "Where a company runs",
+      "kind": "card"
+    }
+  ],
+  "controls": [
+    {
+      "id": "logo",
+      "kind": "link",
+      "label": "Sicaya",
+      "region": "header",
+      "state": "",
+      "options": [],
+      "designTarget": "Company.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "The Sicaya mark and name go to the home page of the app, the Companies list."
+      },
+      "why": "The design points it at Company.dc.html, a stand-in on the canvas; in the app the brand mark goes home, and home is Companies (journey A lands there)."
+    },
+    {
+      "id": "nav-companies",
+      "kind": "link",
+      "label": "Companies",
+      "region": "header",
+      "state": "on (aria-current=page)",
+      "options": [],
+      "designTarget": "Companies.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "Main nav tab, current page (white text, gold underline). Clicking it reloads Companies with no filters."
+      },
+      "why": "Design target Companies.dc.html is this page."
+    },
+    {
+      "id": "nav-templates",
+      "kind": "link",
+      "label": "Templates",
+      "region": "header",
+      "state": "",
+      "options": [],
+      "designTarget": "Templates.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/templates",
+        "detail": "Opens the Templates page (screen 8)."
+      },
+      "why": "Design target Templates.dc.html maps to /templates."
+    },
+    {
+      "id": "nav-runs",
+      "kind": "link",
+      "label": "Runs",
+      "region": "header",
+      "state": "",
+      "options": [],
+      "designTarget": "Run.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/runs",
+        "detail": "Opens the list of runs (new page)."
+      },
+      "why": "Design target Run.dc.html is one run; the brief gives the Runs nav its own list at /runs."
+    },
+    {
+      "id": "find-company",
+      "kind": "input",
+      "label": "Find a company",
+      "region": "find",
+      "state": "empty, no placeholder",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "filter",
+        "route": "",
+        "detail": "Narrows the table as you type to companies whose name or What it is contains the text, ignoring case. The other filters still apply."
+      },
+      "why": "A search field over the list (journey B: search)."
+    },
+    {
+      "id": "industry",
+      "kind": "select",
+      "label": "Industry",
+      "region": "find",
+      "state": "All industries",
+      "options": [
+        "All industries",
+        "Banking",
+        "Insurance",
+        "Telecom",
+        "Healthcare",
+        "Government and public sector",
+        "Retail and restaurants",
+        "Manufacturing",
+        "Oil, gas and energy",
+        "Utilities",
+        "Logistics and ports",
+        "Airlines and airports",
+        "Education"
+      ],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "filter",
+        "route": "",
+        "detail": "Narrows the table to companies whose industry is the chosen option; All industries removes the narrowing. Companies with no industry (the five Tarnwell Group companies, Lanchuan Group, Rongxi Group) show only under All industries."
+      },
+      "why": "The options match the industry field the back end holds for each company."
+    },
+    {
+      "id": "own-company",
+      "kind": "link",
+      "label": "A company of your own",
+      "region": "find",
+      "state": "",
+      "options": [],
+      "designTarget": "YourCompany.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/new",
+        "detail": "Opens the steps to make a company of your own (screen 12)."
+      },
+      "why": "Design target YourCompany.dc.html maps to /companies/new."
+    },
+    {
+      "id": "company-link",
+      "kind": "link",
+      "label": "Thornmere Mutual Insurance",
+      "region": "companies",
+      "state": "",
+      "options": [],
+      "designTarget": "Company.dc.html",
+      "rows": "All 19 rows, on the company name. Only the first row (Thornmere Mutual Insurance) has a design target (Company.dc.html); the other 18 are href=# on the canvas.",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/thornmere",
+        "detail": "Opens that company on its Overview tab, at /companies/:id for its row. Ids: thornmere = Thornmere Mutual Insurance, meridian = Meridian Trust Bank, larkstone = Larkstone Telecom, halverne = Halverne Health, port-ilvane = Port Ilvane Municipality, rowanmere = Rowanmere Group, tessmoor = Tessmoor Components, varrowby = Varrowby Energy, quillmoor = Quillmoor Utilities, ilvane-ports = Ilvane Ports and Logistics, wrenmoor = Wrenmoor Airways, corrowdale = Corrowdale University, tarnwell = Tarnwell Group, tarnwell-it = Tarnwell Group IT systems, tarnwell-security = Tarnwell Group security systems, tarnwell-data = Tarnwell Group data and analytics systems, tarnwell-risk = Tarnwell Group risk and compliance systems, lanchuan = Lanchuan Group (澜川集团), rongxi = Rongxi Group (榕汐集團). Tarnwell Group opens with its named doors (screen 13)."
+      },
+      "why": "Journey B opens Thornmere Mutual Insurance from here; every company has a page."
+    },
+    {
+      "id": "start-company",
+      "kind": "button",
+      "label": "Start",
+      "region": "companies",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "18 rows, every row whose status is Not started (all but Thornmere Mutual Insurance, which shows the Running chip and no button).",
+      "behaviour": {
+        "type": "api",
+        "route": "",
+        "detail": "POST /api/companies/:id/start. The row's status cell then shows the green Running chip (with the dot) in place of Not started and the button; the change holds while the server runs and shows on the company page too. The page stays where it is."
+      },
+      "why": "Journey B: start a company that is not started and its status changes."
+    },
+    {
+      "id": "get-files",
+      "kind": "link",
+      "label": "Get the files",
+      "region": "where-runs",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "notInDemo",
+        "route": "",
+        "detail": "Shows the shared small note \"Not part of this demo build.\" beside the button and nothing else."
+      },
+      "why": "The open source files are not served by the demo and no address for them is on any screen or in the brief, so there is nowhere true to send it."
+    }
+  ],
+  "data": {
+    "tables": [
+      {
+        "id": "companies",
+        "region": "companies",
+        "columns": [
+          "Company",
+          "What it is",
+          "Systems",
+          "Operations",
+          "Templates",
+          "Status"
+        ],
+        "rows": [
+          [
+            "Thornmere Mutual Insurance\nSimulated",
+            "The back-office systems of an insurer",
+            "18",
+            "330",
+            "Insurance, 31",
+            "Running"
+          ],
+          [
+            "Meridian Trust Bank\nSimulated",
+            "The back-office systems of a bank",
+            "22",
+            "264",
+            "Banking, 31",
+            "Not started\nStart"
+          ],
+          [
+            "Larkstone Telecom\nSimulated",
+            "The systems of a telecom operator",
+            "14",
+            "281",
+            "Telecom, 32",
+            "Not started\nStart"
+          ],
+          [
+            "Halverne Health\nSimulated",
+            "The systems of a hospital and clinic network",
+            "5",
+            "126",
+            "Healthcare, 19",
+            "Not started\nStart"
+          ],
+          [
+            "Port Ilvane Municipality\nSimulated",
+            "The systems of a city authority",
+            "11",
+            "418",
+            "Government and public sector, 41",
+            "Not started\nStart"
+          ],
+          [
+            "Rowanmere Group\nSimulated",
+            "The back-office systems of a retailer",
+            "14",
+            "151",
+            "Retail and restaurants, 37",
+            "Not started\nStart"
+          ],
+          [
+            "Tessmoor Components\nSimulated",
+            "The systems of a discrete manufacturer",
+            "5",
+            "195",
+            "Manufacturing, 30",
+            "Not started\nStart"
+          ],
+          [
+            "Varrowby Energy\nSimulated",
+            "The systems of an oil, gas and energy company",
+            "5",
+            "133",
+            "Oil, gas and energy, 30",
+            "Not started\nStart"
+          ],
+          [
+            "Quillmoor Utilities\nSimulated",
+            "The systems of an electricity, water and gas utility",
+            "5",
+            "93",
+            "Utilities, 18",
+            "Not started\nStart"
+          ],
+          [
+            "Ilvane Ports and Logistics\nSimulated",
+            "The systems of a port and logistics operator",
+            "4",
+            "122",
+            "Logistics and ports, 18",
+            "Not started\nStart"
+          ],
+          [
+            "Wrenmoor Airways\nSimulated",
+            "The systems of an airline and the airport that is its home base",
+            "5",
+            "128",
+            "Airlines and airports, 30",
+            "Not started\nStart"
+          ],
+          [
+            "Corrowdale University\nSimulated",
+            "The systems of a university",
+            "5",
+            "130",
+            "Education, 31",
+            "Not started\nStart"
+          ],
+          [
+            "Tarnwell Group\nSimulated",
+            "The systems of a company's finance and HR departments",
+            "11",
+            "529",
+            "Finance, 18\nHR, 18\nProcurement, 18\nSales, 19\nCustomer service, 18\nLegal, 18\nMarketing, 29",
+            "Not started\nStart"
+          ],
+          [
+            "Tarnwell Group IT systems\nSimulated",
+            "The IT systems of Tarnwell Group",
+            "5",
+            "190",
+            "IT, 37",
+            "Not started\nStart"
+          ],
+          [
+            "Tarnwell Group security systems\nSimulated",
+            "The security systems of Tarnwell Group",
+            "6",
+            "166",
+            "Security, 36",
+            "Not started\nStart"
+          ],
+          [
+            "Tarnwell Group data and analytics systems\nSimulated",
+            "The data and analytics systems of Tarnwell Group",
+            "6",
+            "180",
+            "Data and analytics, 34",
+            "Not started\nStart"
+          ],
+          [
+            "Tarnwell Group risk and compliance systems\nSimulated",
+            "The risk and compliance systems of Tarnwell Group",
+            "6",
+            "205",
+            "Risk and compliance, 36",
+            "Not started\nStart"
+          ],
+          [
+            "Lanchuan Group (澜川集团)\nSimulated",
+            "A manufacturing and trading group in eastern China",
+            "7",
+            "53",
+            "China (Simplified Chinese), 6",
+            "Not started\nStart"
+          ],
+          [
+            "Rongxi Group (榕汐集團)\nSimulated",
+            "A manufacturing and trading group in Taiwan",
+            "4",
+            "30",
+            "Taiwan (Traditional Chinese), 4",
+            "Not started\nStart"
+          ]
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "label": "Companies",
+        "value": "19",
+        "region": "facts"
+      },
+      {
+        "label": "Systems",
+        "value": "158",
+        "region": "facts"
+      },
+      {
+        "label": "Operations",
+        "value": "3,724",
+        "region": "facts"
+      },
+      {
+        "label": "Reachable through",
+        "value": "MCP and OpenAPI",
+        "region": "facts"
+      }
+    ],
+    "lists": [
+      {
+        "id": "where-runs",
+        "region": "where-runs",
+        "items": [
+          "On your laptop or your infrastructure, from the open source files.",
+          "On Sicaya, hosted (coming soon).",
+          "On Katonic, in your infrastructure."
+        ]
+      },
+      {
+        "id": "industry-options",
+        "region": "find",
+        "items": [
+          "All industries",
+          "Banking",
+          "Insurance",
+          "Telecom",
+          "Healthcare",
+          "Government and public sector",
+          "Retail and restaurants",
+          "Manufacturing",
+          "Oil, gas and energy",
+          "Utilities",
+          "Logistics and ports",
+          "Airlines and airports",
+          "Education"
+        ]
+      }
+    ],
+    "codes": [
+      {
+        "label": "company ids in table order (server/data/companies.json)",
+        "value": "thornmere, meridian, larkstone, halverne, port-ilvane, rowanmere, tessmoor, varrowby, quillmoor, ilvane-ports, wrenmoor, corrowdale, tarnwell, tarnwell-it, tarnwell-security, tarnwell-data, tarnwell-risk, lanchuan, rongxi"
+      }
+    ],
+    "marks": [
+      {
+        "text": "Simulated",
+        "where": "the company Thornmere Mutual Insurance in the table"
+      },
+      {
+        "text": "Running",
+        "where": "the company Thornmere Mutual Insurance in the table"
+      },
+      {
+        "text": "Simulated",
+        "where": "the company Meridian Trust Bank in the table"
+      },
+      {
+        "text": "Simulated",
+        "where": "the company Larkstone Telecom in the table"
+      },
+      {
+        "text": "Simulated",
+        "where": "the company Halverne Health in the table"
+      },
+      {
+        "text": "Simulated",
+        "where": "the company Port Ilvane Municipality in the table"
+      },
+      {
+        "text": "Simulated",
+        "where": "the company Rowanmere Group in the table"
+      },
+      {
+        "text": "Simulated",
+        "where": "the company Tessmoor Components in the table"
+      },
+      {
+        "text": "Simulated",
+        "where": "the company Varrowby Energy in the table"
+      },
+      {
+        "text": "Simulated",
+        "where": "the company Quillmoor Utilities in the table"
+      },
+      {
+        "text": "Simulated",
+        "where": "the company Ilvane Ports and Logistics in the table"
+      },
+      {
+        "text": "Simulated",
+        "where": "the company Wrenmoor Airways in the table"
+      },
+      {
+        "text": "Simulated",
+        "where": "the company Corrowdale University in the table"
+      },
+      {
+        "text": "Simulated",
+        "where": "the company Tarnwell Group in the table"
+      },
+      {
+        "text": "Simulated",
+        "where": "the company Tarnwell Group IT systems in the table"
+      },
+      {
+        "text": "Simulated",
+        "where": "the company Tarnwell Group security systems in the table"
+      },
+      {
+        "text": "Simulated",
+        "where": "the company Tarnwell Group data and analytics systems in the table"
+      },
+      {
+        "text": "Simulated",
+        "where": "the company Tarnwell Group risk and compliance systems in the table"
+      },
+      {
+        "text": "Simulated",
+        "where": "the company Lanchuan Group (澜川集团) in the table"
+      },
+      {
+        "text": "Simulated",
+        "where": "the company Rongxi Group (榕汐集團) in the table"
+      }
+    ]
+  },
+  "text": [
+    "Sicaya",
+    "Companies",
+    "Agent templates",
+    "Runs",
+    "Companies",
+    "Companies",
+    "Simulated companies",
+    "19 simulated companies. Every system of every company can be reached through MCP and OpenAPI.",
+    "Companies",
+    "19",
+    "Systems",
+    "158",
+    "Operations",
+    "3,724",
+    "Reachable through",
+    "MCP and OpenAPI",
+    "Find a company",
+    "Industry",
+    "All industries",
+    "A company of your own",
+    "All 19 companies",
+    "Company",
+    "What it is",
+    "Systems",
+    "Operations",
+    "Templates",
+    "Status",
+    "Thornmere Mutual Insurance",
+    "Simulated",
+    "The back-office systems of an insurer",
+    "18",
+    "330",
+    "Insurance, 31",
+    "Running",
+    "Meridian Trust Bank",
+    "Simulated",
+    "The back-office systems of a bank",
+    "22",
+    "264",
+    "Banking, 31",
+    "Not started",
+    "Start",
+    "Larkstone Telecom",
+    "Simulated",
+    "The systems of a telecom operator",
+    "14",
+    "281",
+    "Telecom, 32",
+    "Not started",
+    "Start",
+    "Halverne Health",
+    "Simulated",
+    "The systems of a hospital and clinic network",
+    "5",
+    "126",
+    "Healthcare, 19",
+    "Not started",
+    "Start",
+    "Port Ilvane Municipality",
+    "Simulated",
+    "The systems of a city authority",
+    "11",
+    "418",
+    "Government and public sector, 41",
+    "Not started",
+    "Start",
+    "Rowanmere Group",
+    "Simulated",
+    "The back-office systems of a retailer",
+    "14",
+    "151",
+    "Retail and restaurants, 37",
+    "Not started",
+    "Start",
+    "Tessmoor Components",
+    "Simulated",
+    "The systems of a discrete manufacturer",
+    "5",
+    "195",
+    "Manufacturing, 30",
+    "Not started",
+    "Start",
+    "Varrowby Energy",
+    "Simulated",
+    "The systems of an oil, gas and energy company",
+    "5",
+    "133",
+    "Oil, gas and energy, 30",
+    "Not started",
+    "Start",
+    "Quillmoor Utilities",
+    "Simulated",
+    "The systems of an electricity, water and gas utility",
+    "5",
+    "93",
+    "Utilities, 18",
+    "Not started",
+    "Start",
+    "Ilvane Ports and Logistics",
+    "Simulated",
+    "The systems of a port and logistics operator",
+    "4",
+    "122",
+    "Logistics and ports, 18",
+    "Not started",
+    "Start",
+    "Wrenmoor Airways",
+    "Simulated",
+    "The systems of an airline and the airport that is its home base",
+    "5",
+    "128",
+    "Airlines and airports, 30",
+    "Not started",
+    "Start",
+    "Corrowdale University",
+    "Simulated",
+    "The systems of a university",
+    "5",
+    "130",
+    "Education, 31",
+    "Not started",
+    "Start",
+    "Tarnwell Group",
+    "Simulated",
+    "The systems of a company's finance and HR departments",
+    "11",
+    "529",
+    "Finance, 18",
+    "HR, 18",
+    "Procurement, 18",
+    "Sales, 19",
+    "Customer service, 18",
+    "Legal, 18",
+    "Marketing, 29",
+    "Not started",
+    "Start",
+    "Tarnwell Group IT systems",
+    "Simulated",
+    "The IT systems of Tarnwell Group",
+    "5",
+    "190",
+    "IT, 37",
+    "Not started",
+    "Start",
+    "Tarnwell Group security systems",
+    "Simulated",
+    "The security systems of Tarnwell Group",
+    "6",
+    "166",
+    "Security, 36",
+    "Not started",
+    "Start",
+    "Tarnwell Group data and analytics systems",
+    "Simulated",
+    "The data and analytics systems of Tarnwell Group",
+    "6",
+    "180",
+    "Data and analytics, 34",
+    "Not started",
+    "Start",
+    "Tarnwell Group risk and compliance systems",
+    "Simulated",
+    "The risk and compliance systems of Tarnwell Group",
+    "6",
+    "205",
+    "Risk and compliance, 36",
+    "Not started",
+    "Start",
+    "Lanchuan Group (澜川集团)",
+    "Simulated",
+    "A manufacturing and trading group in eastern China",
+    "7",
+    "53",
+    "China (Simplified Chinese), 6",
+    "Not started",
+    "Start",
+    "Rongxi Group (榕汐集團)",
+    "Simulated",
+    "A manufacturing and trading group in Taiwan",
+    "4",
+    "30",
+    "Taiwan (Traditional Chinese), 4",
+    "Not started",
+    "Start",
+    "Where a company runs",
+    "On your laptop or your infrastructure, from the open source files.",
+    "On Sicaya, hosted (coming soon).",
+    "On Katonic, in your infrastructure.",
+    "Get the files"
+  ],
+  "apiNeeds": [
+    "GET /api/companies: every company row in the screen's order with name, What it is, systems, operations, packs (Templates column lines), status, industry and the Simulated mark.",
+    "The page intro count, the four facts (Companies 19, Systems 158, Operations 3,724, Reachable through MCP and OpenAPI) and the heading count All 19 companies: served or worked out from the rows (158 and 3,724 are the sums of the rows).",
+    "The Industry options in the screen's order, served as data.",
+    "POST /api/companies/:id/start: marks a not started company running and returns the new status; later reads of the list and of the company show Running.",
+    "Reset to starting data puts every status back to the seed (only Thornmere Mutual Insurance running).",
+    "401 without a session; the page then goes to /sign-in and comes back after sign-in."
+  ],
+  "openQuestions": [
+    "When Find a company or Industry narrows the list, the design does not show the result line. Proposed: reuse screen 15's line \"N of 19 companies\" with Clear the filter under the table, and an empty state when nothing matches.",
+    "A company of your own saved in journey G must be found here: does it join the table (status, Simulated mark?) and do the counts 19, 158 and 3,724 then go up?",
+    "Get the files has no target on the canvas; marked not in demo. If it should point at the public catalogue repository, give the address.",
+    "The Sicaya mark points at Company.dc.html on the canvas; taken as home (/companies)."
+  ],
+  "leadNotes": [
+    "Ids, routes and contracts: README.md wins over this spec where they differ."
+  ]
+}

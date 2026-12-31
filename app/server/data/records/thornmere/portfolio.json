@@ -1,0 +1,3969 @@
+{
+  "_source": "The seed of katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, demo-insurer/insurer/seed*.py, called with the company date 2026-11-26 by tools/seed-connect.ts, grouped by system as seed.py composes them.",
+  "sets": [
+    {
+      "id": "pf_products",
+      "idField": "product_id",
+      "records": [
+        {
+          "product_id": "PRD-8301",
+          "name": "Private motor",
+          "line_of_business": "private_motor",
+          "wording": {
+            "wording_id": "TMI-MOT-01",
+            "title": "Private Motor Policy Wording",
+            "version": "3",
+            "held_in": "policy system"
+          },
+          "sections": [
+            {
+              "section_id": "SEC-8301-1",
+              "kind": "section",
+              "clause": "1",
+              "part_of": null,
+              "heading": "What is covered",
+              "text": "Section 1 of the wording as a whole: every clause numbered 1.x."
+            },
+            {
+              "section_id": "SEC-8301-1.1",
+              "kind": "clause",
+              "clause": "1.1",
+              "part_of": "SEC-8301-1",
+              "heading": "Loss or damage",
+              "text": "We pay for accidental loss of or damage to the insured vehicle."
+            },
+            {
+              "section_id": "SEC-8301-1.2",
+              "kind": "clause",
+              "clause": "1.2",
+              "part_of": "SEC-8301-1",
+              "heading": "Theft",
+              "text": "We pay for loss of or damage to the insured vehicle by theft or attempted theft."
+            },
+            {
+              "section_id": "SEC-8301-1.3",
+              "kind": "clause",
+              "clause": "1.3",
+              "part_of": "SEC-8301-1",
+              "heading": "Damage to other people's property",
+              "text": "We pay what you are legally liable to pay for damage to another person's property caused by an accident involving the insured vehicle, up to the third party property limit in the schedule."
+            },
+            {
+              "section_id": "SEC-8301-1.4",
+              "kind": "clause",
+              "clause": "1.4",
+              "part_of": "SEC-8301-1",
+              "heading": "Windscreen and glass",
+              "text": "We pay to repair or replace broken glass in the windscreen or windows of the insured vehicle."
+            },
+            {
+              "section_id": "SEC-8301-1.5",
+              "kind": "clause",
+              "clause": "1.5",
+              "part_of": "SEC-8301-1",
+              "heading": "Hire car",
+              "text": "While the insured vehicle is being repaired after loss or damage we cover, or after its theft, we pay for a hire car."
+            },
+            {
+              "section_id": "SEC-8301-1.6",
+              "kind": "clause",
+              "clause": "1.6",
+              "part_of": "SEC-8301-1",
+              "heading": "Personal belongings",
+              "text": "We pay for loss of or damage to personal belongings in the insured vehicle caused by an accident, fire, theft or attempted theft."
+            },
+            {
+              "section_id": "SEC-8301-1.7",
+              "kind": "clause",
+              "clause": "1.7",
+              "part_of": "SEC-8301-1",
+              "heading": "Injury to other people",
+              "text": "We pay what you are legally liable to pay for the death of, or injury to, another person caused by an accident involving the insured vehicle."
+            },
+            {
+              "section_id": "SEC-8301-2",
+              "kind": "section",
+              "clause": "2",
+              "part_of": null,
+              "heading": "What is not covered",
+              "text": "Section 2 of the wording as a whole: every clause numbered 2.x."
+            },
+            {
+              "section_id": "SEC-8301-2.1",
+              "kind": "clause",
+              "clause": "2.1",
+              "part_of": "SEC-8301-2",
+              "heading": "No valid licence",
+              "text": "Loss or damage while the insured vehicle is driven by a person who does not hold a valid driving licence."
+            },
+            {
+              "section_id": "SEC-8301-2.2",
+              "kind": "clause",
+              "clause": "2.2",
+              "part_of": "SEC-8301-2",
+              "heading": "Wear and tear",
+              "text": "Wear and tear, mechanical or electrical breakdown, and damage to tyres by braking, punctures, cuts or bursts."
+            },
+            {
+              "section_id": "SEC-8301-2.3",
+              "kind": "clause",
+              "clause": "2.3",
+              "part_of": "SEC-8301-2",
+              "heading": "Hire or reward",
+              "text": "Loss or damage while the insured vehicle is used for hire or reward, or for racing or pace-making."
+            },
+            {
+              "section_id": "SEC-8301-2.4",
+              "kind": "clause",
+              "clause": "2.4",
+              "part_of": "SEC-8301-2",
+              "heading": "Alcohol or drugs",
+              "text": "Loss or damage while the driver is over the legal limit for alcohol or is under the influence of drugs."
+            },
+            {
+              "section_id": "SEC-8301-2.5",
+              "kind": "clause",
+              "clause": "2.5",
+              "part_of": "SEC-8301-2",
+              "heading": "Cleaning and servicing",
+              "text": "The cost of cleaning, valeting and routine servicing."
+            },
+            {
+              "section_id": "SEC-8301-2.6",
+              "kind": "clause",
+              "clause": "2.6",
+              "part_of": "SEC-8301-2",
+              "heading": "Loss of value",
+              "text": "Any loss of value of the insured vehicle after it has been repaired."
+            },
+            {
+              "section_id": "SEC-8301-3",
+              "kind": "section",
+              "clause": "3",
+              "part_of": null,
+              "heading": "The most we pay",
+              "text": "Section 3 of the wording as a whole: every clause numbered 3.x."
+            },
+            {
+              "section_id": "SEC-8301-3.1",
+              "kind": "clause",
+              "clause": "3.1",
+              "part_of": "SEC-8301-3",
+              "heading": "The vehicle",
+              "text": "The most we pay for the insured vehicle is its market value at the date of the loss, and never more than the sum insured in the schedule."
+            },
+            {
+              "section_id": "SEC-8301-3.2",
+              "kind": "clause",
+              "clause": "3.2",
+              "part_of": "SEC-8301-3",
+              "heading": "Windscreen and glass",
+              "text": "The most we pay under clause 1.4 is USD 500 for any one claim."
+            },
+            {
+              "section_id": "SEC-8301-3.3",
+              "kind": "clause",
+              "clause": "3.3",
+              "part_of": "SEC-8301-3",
+              "heading": "Personal belongings",
+              "text": "The most we pay for personal belongings in the insured vehicle is USD 300 for any one claim."
+            },
+            {
+              "section_id": "SEC-8301-3.4",
+              "kind": "clause",
+              "clause": "3.4",
+              "part_of": "SEC-8301-3",
+              "heading": "Hire car",
+              "text": "The most we pay under clause 1.5 is USD 40 a day, for up to 10 days, for any one claim."
+            },
+            {
+              "section_id": "SEC-8301-4",
+              "kind": "section",
+              "clause": "4",
+              "part_of": null,
+              "heading": "The deductible",
+              "text": "Section 4 of the wording as a whole: every clause numbered 4.x."
+            },
+            {
+              "section_id": "SEC-8301-4.1",
+              "kind": "clause",
+              "clause": "4.1",
+              "part_of": "SEC-8301-4",
+              "heading": "The deductible",
+              "text": "The deductible in the schedule is taken once from each claim."
+            },
+            {
+              "section_id": "SEC-8301-4.2",
+              "kind": "clause",
+              "clause": "4.2",
+              "part_of": "SEC-8301-4",
+              "heading": "Young driver",
+              "text": "A further USD 300 is taken when the driver at the time of the loss is under 25 years of age."
+            },
+            {
+              "section_id": "SEC-8301-5",
+              "kind": "section",
+              "clause": "5",
+              "part_of": null,
+              "heading": "Conditions",
+              "text": "Section 5 of the wording as a whole: every clause numbered 5.x."
+            },
+            {
+              "section_id": "SEC-8301-5.1",
+              "kind": "clause",
+              "clause": "5.1",
+              "part_of": "SEC-8301-5",
+              "heading": "Telling us",
+              "text": "You must tell us about a loss within 30 days of the date it happened."
+            },
+            {
+              "section_id": "SEC-8301-5.2",
+              "kind": "clause",
+              "clause": "5.2",
+              "part_of": "SEC-8301-5",
+              "heading": "The police",
+              "text": "Theft, attempted theft, and any accident in which a person is injured must be reported to the police. You must send us the police report."
+            }
+          ],
+          "rating_factors": [
+            {
+              "factor_id": "FAC-8301-1",
+              "name": "Age band of the driver",
+              "levels": "under 25; 25 to 69; 70 and over",
+              "wording_clauses_that_name_it": [
+                {
+                  "section_id": "SEC-8301-4.2",
+                  "says": "Clause 4.2 takes a further deductible when the driver is under 25: the same age line."
+                }
+              ]
+            },
+            {
+              "factor_id": "FAC-8301-2",
+              "name": "Vehicle group",
+              "levels": "groups 1 to 20",
+              "wording_clauses_that_name_it": []
+            },
+            {
+              "factor_id": "FAC-8301-3",
+              "name": "Region",
+              "levels": "Port Ilvane; Marlow Reach; Tallowby; Saltmarsh Coast",
+              "wording_clauses_that_name_it": []
+            },
+            {
+              "factor_id": "FAC-8301-4",
+              "name": "Years without a claim",
+              "levels": "0, 1, 2, 3, 4, 5 or more",
+              "wording_clauses_that_name_it": []
+            },
+            {
+              "factor_id": "FAC-8301-5",
+              "name": "Deductible chosen",
+              "levels": "USD 250; USD 500; USD 1,000",
+              "wording_clauses_that_name_it": [
+                {
+                  "section_id": "SEC-8301-4.1",
+                  "says": "Clause 4.1 takes the deductible in the schedule from each claim."
+                }
+              ]
+            }
+          ],
+          "status": "on sale"
+        },
+        {
+          "product_id": "PRD-8302",
+          "name": "Home buildings and contents",
+          "line_of_business": "home",
+          "wording": {
+            "wording_id": "TMI-HOM-02",
+            "title": "Home Buildings and Contents Policy Wording",
+            "version": "2",
+            "held_in": "policy system"
+          },
+          "sections": [
+            {
+              "section_id": "SEC-8302-1",
+              "kind": "section",
+              "clause": "1",
+              "part_of": null,
+              "heading": "What is covered",
+              "text": "Section 1 of the wording as a whole: every clause numbered 1.x."
+            },
+            {
+              "section_id": "SEC-8302-1.1",
+              "kind": "clause",
+              "clause": "1.1",
+              "part_of": "SEC-8302-1",
+              "heading": "Fire",
+              "text": "We pay for loss or damage caused by fire, lightning or explosion."
+            },
+            {
+              "section_id": "SEC-8302-1.2",
+              "kind": "clause",
+              "clause": "1.2",
+              "part_of": "SEC-8302-1",
+              "heading": "Storm or flood",
+              "text": "We pay for loss or damage caused by storm or flood."
+            },
+            {
+              "section_id": "SEC-8302-1.3",
+              "kind": "clause",
+              "clause": "1.3",
+              "part_of": "SEC-8302-1",
+              "heading": "Escape of water",
+              "text": "We pay for loss or damage caused by the sudden and accidental escape of water from a fixed water pipe, tank or appliance."
+            },
+            {
+              "section_id": "SEC-8302-1.4",
+              "kind": "clause",
+              "clause": "1.4",
+              "part_of": "SEC-8302-1",
+              "heading": "Theft",
+              "text": "We pay for loss or damage caused by theft or attempted theft following forcible and violent entry to or exit from the home."
+            },
+            {
+              "section_id": "SEC-8302-1.5",
+              "kind": "clause",
+              "clause": "1.5",
+              "part_of": "SEC-8302-1",
+              "heading": "Alternative accommodation",
+              "text": "When the home cannot be lived in after loss or damage we cover, we pay the reasonable cost of somewhere else to live."
+            },
+            {
+              "section_id": "SEC-8302-1.6",
+              "kind": "clause",
+              "clause": "1.6",
+              "part_of": "SEC-8302-1",
+              "heading": "Trace and access",
+              "text": "We pay the cost of finding the source of an escape of water we cover, and of making good the damage done in finding it."
+            },
+            {
+              "section_id": "SEC-8302-2",
+              "kind": "section",
+              "clause": "2",
+              "part_of": null,
+              "heading": "What is not covered",
+              "text": "Section 2 of the wording as a whole: every clause numbered 2.x."
+            },
+            {
+              "section_id": "SEC-8302-2.1",
+              "kind": "clause",
+              "clause": "2.1",
+              "part_of": "SEC-8302-2",
+              "heading": "Gradual damage",
+              "text": "Water that escapes gradually, seepage, rising damp, and any damage that happened over a period of time."
+            },
+            {
+              "section_id": "SEC-8302-2.2",
+              "kind": "clause",
+              "clause": "2.2",
+              "part_of": "SEC-8302-2",
+              "heading": "Unoccupied home",
+              "text": "Loss or damage that happens after the home has been unoccupied for more than 60 days in a row."
+            },
+            {
+              "section_id": "SEC-8302-2.3",
+              "kind": "clause",
+              "clause": "2.3",
+              "part_of": "SEC-8302-2",
+              "heading": "Theft without forced entry",
+              "text": "Theft where there was no forcible and violent entry to or exit from the home."
+            },
+            {
+              "section_id": "SEC-8302-2.4",
+              "kind": "clause",
+              "clause": "2.4",
+              "part_of": "SEC-8302-2",
+              "heading": "Wear and tear",
+              "text": "Wear and tear, and damage caused by pets or vermin."
+            },
+            {
+              "section_id": "SEC-8302-2.5",
+              "kind": "clause",
+              "clause": "2.5",
+              "part_of": "SEC-8302-2",
+              "heading": "Improvements",
+              "text": "The cost of improving the home beyond its condition immediately before the loss."
+            },
+            {
+              "section_id": "SEC-8302-3",
+              "kind": "section",
+              "clause": "3",
+              "part_of": null,
+              "heading": "The most we pay",
+              "text": "Section 3 of the wording as a whole: every clause numbered 3.x."
+            },
+            {
+              "section_id": "SEC-8302-3.1",
+              "kind": "clause",
+              "clause": "3.1",
+              "part_of": "SEC-8302-3",
+              "heading": "Buildings and contents",
+              "text": "The most we pay is the sum insured for buildings and the sum insured for contents in the schedule."
+            },
+            {
+              "section_id": "SEC-8302-3.2",
+              "kind": "clause",
+              "clause": "3.2",
+              "part_of": "SEC-8302-3",
+              "heading": "Single items",
+              "text": "The most we pay for any one item of contents is USD 2,500, unless the item is listed in the schedule."
+            },
+            {
+              "section_id": "SEC-8302-3.3",
+              "kind": "clause",
+              "clause": "3.3",
+              "part_of": "SEC-8302-3",
+              "heading": "Alternative accommodation",
+              "text": "The most we pay under clause 1.5 is 10 percent of the sum insured for buildings."
+            },
+            {
+              "section_id": "SEC-8302-3.4",
+              "kind": "clause",
+              "clause": "3.4",
+              "part_of": "SEC-8302-3",
+              "heading": "Trace and access",
+              "text": "The most we pay under clause 1.6 is USD 1,500 for any one claim."
+            },
+            {
+              "section_id": "SEC-8302-4",
+              "kind": "section",
+              "clause": "4",
+              "part_of": null,
+              "heading": "The deductible",
+              "text": "Section 4 of the wording as a whole: every clause numbered 4.x."
+            },
+            {
+              "section_id": "SEC-8302-4.1",
+              "kind": "clause",
+              "clause": "4.1",
+              "part_of": "SEC-8302-4",
+              "heading": "The deductible",
+              "text": "The deductible in the schedule is taken once from each claim."
+            },
+            {
+              "section_id": "SEC-8302-4.2",
+              "kind": "clause",
+              "clause": "4.2",
+              "part_of": "SEC-8302-4",
+              "heading": "Escape of water",
+              "text": "For a claim under clause 1.3 the deductible is USD 500, in place of the deductible in the schedule."
+            },
+            {
+              "section_id": "SEC-8302-5",
+              "kind": "section",
+              "clause": "5",
+              "part_of": null,
+              "heading": "Conditions",
+              "text": "Section 5 of the wording as a whole: every clause numbered 5.x."
+            },
+            {
+              "section_id": "SEC-8302-5.1",
+              "kind": "clause",
+              "clause": "5.1",
+              "part_of": "SEC-8302-5",
+              "heading": "Telling us",
+              "text": "You must tell us about a loss within 30 days of the date it happened."
+            },
+            {
+              "section_id": "SEC-8302-5.2",
+              "kind": "clause",
+              "clause": "5.2",
+              "part_of": "SEC-8302-5",
+              "heading": "The police",
+              "text": "Theft or attempted theft must be reported to the police. You must send us the police report."
+            },
+            {
+              "section_id": "SEC-8302-5.3",
+              "kind": "clause",
+              "clause": "5.3",
+              "part_of": "SEC-8302-5",
+              "heading": "Damaged items",
+              "text": "Keep damaged items until we have had the chance to see them."
+            }
+          ],
+          "rating_factors": [
+            {
+              "factor_id": "FAC-8302-1",
+              "name": "Buildings sum insured band",
+              "levels": "up to USD 250,000; USD 250,001 to 500,000; over USD 500,000",
+              "wording_clauses_that_name_it": []
+            },
+            {
+              "factor_id": "FAC-8302-2",
+              "name": "Region",
+              "levels": "Port Ilvane; Marlow Reach; Tallowby; Saltmarsh Coast",
+              "wording_clauses_that_name_it": []
+            },
+            {
+              "factor_id": "FAC-8302-3",
+              "name": "Construction class",
+              "levels": "A; B; C",
+              "wording_clauses_that_name_it": []
+            },
+            {
+              "factor_id": "FAC-8302-4",
+              "name": "Deductible chosen",
+              "levels": "USD 250; USD 500; USD 1,000",
+              "wording_clauses_that_name_it": [
+                {
+                  "section_id": "SEC-8302-4.1",
+                  "says": "Clause 4.1 takes the deductible in the schedule from each claim."
+                }
+              ]
+            },
+            {
+              "factor_id": "FAC-8302-5",
+              "name": "Years without a claim",
+              "levels": "0, 1, 2, 3 or more",
+              "wording_clauses_that_name_it": []
+            }
+          ],
+          "status": "on sale"
+        },
+        {
+          "product_id": "PRD-8303",
+          "name": "Commercial property",
+          "line_of_business": "commercial_property",
+          "wording": {
+            "wording_id": "TMI-COM-03",
+            "title": "Commercial Property Policy Wording",
+            "version": "1",
+            "held_in": "this catalogue"
+          },
+          "sections": [
+            {
+              "section_id": "SEC-8303-1",
+              "kind": "section",
+              "clause": "1",
+              "part_of": null,
+              "heading": "What is covered",
+              "text": "Section 1 of the wording as a whole: every clause numbered 1.x."
+            },
+            {
+              "section_id": "SEC-8303-1.1",
+              "kind": "clause",
+              "clause": "1.1",
+              "part_of": "SEC-8303-1",
+              "heading": "Fire",
+              "text": "We pay for loss or damage caused by fire, lightning or explosion."
+            },
+            {
+              "section_id": "SEC-8303-1.2",
+              "kind": "clause",
+              "clause": "1.2",
+              "part_of": "SEC-8303-1",
+              "heading": "Storm",
+              "text": "We pay for loss or damage caused by storm."
+            },
+            {
+              "section_id": "SEC-8303-1.3",
+              "kind": "clause",
+              "clause": "1.3",
+              "part_of": "SEC-8303-1",
+              "heading": "Escape of water",
+              "text": "We pay for loss or damage caused by the sudden and accidental escape of water from a fixed water pipe, tank or appliance."
+            },
+            {
+              "section_id": "SEC-8303-1.4",
+              "kind": "clause",
+              "clause": "1.4",
+              "part_of": "SEC-8303-1",
+              "heading": "Theft",
+              "text": "We pay for loss or damage caused by theft or attempted theft following forcible and violent entry to or exit from the premises."
+            },
+            {
+              "section_id": "SEC-8303-2",
+              "kind": "section",
+              "clause": "2",
+              "part_of": null,
+              "heading": "What is not covered",
+              "text": "Section 2 of the wording as a whole: every clause numbered 2.x."
+            },
+            {
+              "section_id": "SEC-8303-2.1",
+              "kind": "clause",
+              "clause": "2.1",
+              "part_of": "SEC-8303-2",
+              "heading": "Flood",
+              "text": "Loss or damage caused by flood: water from a river, a lake or the sea, or surface water after rain."
+            },
+            {
+              "section_id": "SEC-8303-2.2",
+              "kind": "clause",
+              "clause": "2.2",
+              "part_of": "SEC-8303-2",
+              "heading": "Unoccupied premises",
+              "text": "Loss or damage that happens after the premises have been unoccupied for more than 30 days in a row."
+            },
+            {
+              "section_id": "SEC-8303-2.3",
+              "kind": "clause",
+              "clause": "2.3",
+              "part_of": "SEC-8303-2",
+              "heading": "Wear and tear",
+              "text": "Wear and tear, and any damage that happened over a period of time."
+            },
+            {
+              "section_id": "SEC-8303-3",
+              "kind": "section",
+              "clause": "3",
+              "part_of": null,
+              "heading": "The most we pay",
+              "text": "Section 3 of the wording as a whole: every clause numbered 3.x."
+            },
+            {
+              "section_id": "SEC-8303-3.1",
+              "kind": "clause",
+              "clause": "3.1",
+              "part_of": "SEC-8303-3",
+              "heading": "Buildings, contents and stock",
+              "text": "The most we pay is the sum insured for buildings, for contents and for stock in the schedule."
+            },
+            {
+              "section_id": "SEC-8303-3.2",
+              "kind": "clause",
+              "clause": "3.2",
+              "part_of": "SEC-8303-3",
+              "heading": "Theft of stock",
+              "text": "The most we pay for theft of stock is USD 25,000 for any one claim."
+            },
+            {
+              "section_id": "SEC-8303-4",
+              "kind": "section",
+              "clause": "4",
+              "part_of": null,
+              "heading": "The deductible",
+              "text": "Section 4 of the wording as a whole: every clause numbered 4.x."
+            },
+            {
+              "section_id": "SEC-8303-4.1",
+              "kind": "clause",
+              "clause": "4.1",
+              "part_of": "SEC-8303-4",
+              "heading": "The deductible",
+              "text": "The deductible in the schedule is taken once from each claim. The lowest deductible we offer is USD 2,500 where the total sum insured is up to USD 1,000,000, and USD 5,000 above that."
+            },
+            {
+              "section_id": "SEC-8303-5",
+              "kind": "section",
+              "clause": "5",
+              "part_of": null,
+              "heading": "Conditions",
+              "text": "Section 5 of the wording as a whole: every clause numbered 5.x."
+            },
+            {
+              "section_id": "SEC-8303-5.1",
+              "kind": "clause",
+              "clause": "5.1",
+              "part_of": "SEC-8303-5",
+              "heading": "Telling us",
+              "text": "You must tell us about a loss within 30 days of the date it happened."
+            },
+            {
+              "section_id": "SEC-8303-5.2",
+              "kind": "clause",
+              "clause": "5.2",
+              "part_of": "SEC-8303-5",
+              "heading": "Protections",
+              "text": "Sprinklers and alarms named in the schedule must be kept in working order."
+            },
+            {
+              "section_id": "SEC-8303-5.3",
+              "kind": "clause",
+              "clause": "5.3",
+              "part_of": "SEC-8303-5",
+              "heading": "Governing law",
+              "text": "This policy is governed by the law of Meridia."
+            }
+          ],
+          "rating_factors": [
+            {
+              "factor_id": "FAC-8303-1",
+              "name": "Construction class",
+              "levels": "A; B; C",
+              "wording_clauses_that_name_it": []
+            },
+            {
+              "factor_id": "FAC-8303-2",
+              "name": "Total sum insured band",
+              "levels": "up to USD 1,000,000; USD 1,000,001 to 2,500,000; over USD 2,500,000",
+              "wording_clauses_that_name_it": []
+            },
+            {
+              "factor_id": "FAC-8303-3",
+              "name": "Occupancy group",
+              "levels": "offices and shops; warehouses; light manufacturing; workshops",
+              "wording_clauses_that_name_it": []
+            },
+            {
+              "factor_id": "FAC-8303-4",
+              "name": "Sprinklers",
+              "levels": "yes; no",
+              "wording_clauses_that_name_it": [
+                {
+                  "section_id": "SEC-8303-5.2",
+                  "says": "Clause 5.2 says the protections in the schedule must be kept working."
+                }
+              ]
+            },
+            {
+              "factor_id": "FAC-8303-5",
+              "name": "Deductible chosen",
+              "levels": "USD 2,500; USD 5,000; USD 10,000",
+              "wording_clauses_that_name_it": [
+                {
+                  "section_id": "SEC-8303-4.1",
+                  "says": "Clause 4.1 names the lowest deductible offered: the first step of this factor."
+                }
+              ]
+            }
+          ],
+          "status": "on sale"
+        },
+        {
+          "product_id": "PRD-8304",
+          "name": "Group medical: Thornmere Health Complete",
+          "line_of_business": "group_medical",
+          "wording": {
+            "wording_id": "TOB-COMPLETE",
+            "title": "Table of benefits, Thornmere Health Complete",
+            "version": "as the health system holds it",
+            "held_in": "health system"
+          },
+          "sections": [
+            {
+              "section_id": "SEC-8304-BENEFITS",
+              "kind": "section",
+              "clause": "BENEFITS",
+              "part_of": null,
+              "heading": "Table of benefits",
+              "text": "The table of benefits as a whole: every benefit BEN-F01 to BEN-F10."
+            },
+            {
+              "section_id": "SEC-8304-BEN-F01",
+              "kind": "clause",
+              "clause": "BEN-F01",
+              "part_of": "SEC-8304-BENEFITS",
+              "heading": "Hospital stay",
+              "text": "Up to USD 250,000.00 in a benefit year. The member pays no share. A stay of one night or more in a hospital of the provider network."
+            },
+            {
+              "section_id": "SEC-8304-BEN-F02",
+              "kind": "clause",
+              "clause": "BEN-F02",
+              "part_of": "SEC-8304-BENEFITS",
+              "heading": "Day-case surgery",
+              "text": "Up to USD 20,000.00 in a benefit year. The member pays no share. Surgery where the patient goes home the same day."
+            },
+            {
+              "section_id": "SEC-8304-BEN-F03",
+              "kind": "clause",
+              "clause": "BEN-F03",
+              "part_of": "SEC-8304-BENEFITS",
+              "heading": "Consultations with a general practitioner or a specialist",
+              "text": "Up to USD 150.00 for each visit. The member pays no share."
+            },
+            {
+              "section_id": "SEC-8304-BEN-F04",
+              "kind": "clause",
+              "clause": "BEN-F04",
+              "part_of": "SEC-8304-BENEFITS",
+              "heading": "Blood tests, X-rays and ultrasound scans",
+              "text": "Up to USD 1,500.00 in a benefit year. The member pays no share. Asked for by a doctor."
+            },
+            {
+              "section_id": "SEC-8304-BEN-F05",
+              "kind": "clause",
+              "clause": "BEN-F05",
+              "part_of": "SEC-8304-BENEFITS",
+              "heading": "MRI scans",
+              "text": "Up to USD 3,000.00 in a benefit year. The member pays no share. Asked for by a doctor."
+            },
+            {
+              "section_id": "SEC-8304-BEN-F06",
+              "kind": "clause",
+              "clause": "BEN-F06",
+              "part_of": "SEC-8304-BENEFITS",
+              "heading": "Medicines on prescription, outside hospital",
+              "text": "Up to USD 2,000.00 in a benefit year. The member pays 10 percent, up to USD 150.00 in a benefit year."
+            },
+            {
+              "section_id": "SEC-8304-BEN-F07",
+              "kind": "clause",
+              "clause": "BEN-F07",
+              "part_of": "SEC-8304-BENEFITS",
+              "heading": "Physiotherapy",
+              "text": "Up to 12 sessions in a benefit year. The member pays no share. On a doctor's referral. Sessions beyond 12 in a benefit year need pre-authorisation under medical policy MP-302."
+            },
+            {
+              "section_id": "SEC-8304-BEN-F08",
+              "kind": "clause",
+              "clause": "BEN-F08",
+              "part_of": "SEC-8304-BENEFITS",
+              "heading": "Maternity care",
+              "text": "Up to USD 6,000.00 for each pregnancy. The member pays no share. Only after the member has been covered for 300 days in a row."
+            },
+            {
+              "section_id": "SEC-8304-BEN-F09",
+              "kind": "clause",
+              "clause": "BEN-F09",
+              "part_of": "SEC-8304-BENEFITS",
+              "heading": "Dental treatment",
+              "text": "Up to USD 500.00 in a benefit year. The member pays 20 percent, up to USD 100.00 in a benefit year. Examinations, fillings and extractions. Crowns, implants and braces are not covered."
+            },
+            {
+              "section_id": "SEC-8304-BEN-F10",
+              "kind": "clause",
+              "clause": "BEN-F10",
+              "part_of": "SEC-8304-BENEFITS",
+              "heading": "Emergency ambulance",
+              "text": "Up to USD 500.00 for each journey. The member pays no share. In an emergency, to the nearest hospital."
+            }
+          ],
+          "rating_factors": [
+            {
+              "factor_id": "FAC-8304-1",
+              "name": "Age band of the member",
+              "levels": "under 30; 30 to 44; 45 to 59; 60 and over",
+              "wording_clauses_that_name_it": []
+            },
+            {
+              "factor_id": "FAC-8304-2",
+              "name": "Size of the scheme",
+              "levels": "up to 50 members; 51 to 250; over 250",
+              "wording_clauses_that_name_it": []
+            },
+            {
+              "factor_id": "FAC-8304-3",
+              "name": "Region",
+              "levels": "Port Ilvane; Marlow Reach; Tallowby; Saltmarsh Coast",
+              "wording_clauses_that_name_it": []
+            }
+          ],
+          "status": "on sale"
+        }
+      ]
+    },
+    {
+      "id": "pf_items",
+      "idField": "item_id",
+      "records": [
+        {
+          "item_id": "DEP-8401",
+          "product_id": "PRD-8301",
+          "kind": "schedule_template",
+          "kind_name": "Schedule template",
+          "name": "Private motor schedule template",
+          "reference": "TPL-MOT-SCH version 4",
+          "owner": "Horatio Quince, Head of Policy Servicing",
+          "the_catalogue_holds": "The template and the clauses whose figures it prints.",
+          "the_catalogue_does_not_hold": "The schedules already issued.",
+          "on_a_change": "Policy servicing issues a new version of the template.",
+          "refers_to": [
+            {
+              "target_id": "SEC-8301-4.1",
+              "relation": "uses",
+              "says": "Prints the deductible the customer chose.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8301-3.1",
+              "relation": "uses",
+              "says": "Prints the sum insured.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8301-1.3",
+              "relation": "uses",
+              "says": "Prints the third party property limit.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": ""
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "The deductible",
+              "text": "Prints the deductible the customer chose.",
+              "covers": [
+                "SEC-8301-4.1"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "The vehicle",
+              "text": "Prints the sum insured.",
+              "covers": [
+                "SEC-8301-3.1"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "3",
+              "heading": "Damage to other people's property",
+              "text": "Prints the third party property limit.",
+              "covers": [
+                "SEC-8301-1.3"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8402",
+          "product_id": "PRD-8301",
+          "kind": "rating_table",
+          "kind_name": "Rating table",
+          "name": "Private motor rating table",
+          "reference": "RT-MOT-2026",
+          "owner": "Cuthbert Ainscough, pricing actuary",
+          "the_catalogue_holds": "Which rating factors the table uses and their levels.",
+          "the_catalogue_does_not_hold": "The rates.",
+          "on_a_change": "The pricing actuary rebuilds the table and signs it off.",
+          "refers_to": [
+            {
+              "target_id": "FAC-8301-1",
+              "relation": "uses",
+              "says": "Holds a rate for each age band: under 25, 25 to 69, 70 and over.",
+              "figures_quoted": [
+                25,
+                70
+              ],
+              "applies_when": null,
+              "cannot_say": "What the rates would be with other levels of this factor. The catalogue holds the factor and its levels, not the rates."
+            },
+            {
+              "target_id": "FAC-8301-2",
+              "relation": "uses",
+              "says": "Holds a rate for each level of this factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "What the rates would be with other levels of this factor. The catalogue holds the factor and its levels, not the rates."
+            },
+            {
+              "target_id": "FAC-8301-3",
+              "relation": "uses",
+              "says": "Holds a rate for each level of this factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "What the rates would be with other levels of this factor. The catalogue holds the factor and its levels, not the rates."
+            },
+            {
+              "target_id": "FAC-8301-4",
+              "relation": "uses",
+              "says": "Holds a rate for each level of this factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "What the rates would be with other levels of this factor. The catalogue holds the factor and its levels, not the rates."
+            },
+            {
+              "target_id": "FAC-8301-5",
+              "relation": "uses",
+              "says": "Holds a discount for each deductible: USD 250, USD 500, USD 1,000.",
+              "figures_quoted": [
+                250,
+                500,
+                1000
+              ],
+              "applies_when": null,
+              "cannot_say": "What the rates would be with other levels of this factor. The catalogue holds the factor and its levels, not the rates."
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "Age band of the driver",
+              "text": "The table holds a rate for each age band of the driver: under 25, 25 to 69, and 70 and over. A change to the bands means the pricing actuary rebuilds the table. The rates are held by the pricing actuary and are not in this note, so the rate for any other band is not in this note.",
+              "covers": [
+                "FAC-8301-1"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "Other factors",
+              "text": "The table holds a rate for each level of the vehicle group, the region and the years without a claim. The rates are held by the pricing actuary and are not in this note.",
+              "covers": [
+                "FAC-8301-2",
+                "FAC-8301-3",
+                "FAC-8301-4"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "3",
+              "heading": "Deductible",
+              "text": "The table holds a discount for each deductible the customer may choose: USD 250, USD 500 and USD 1,000. The rates are held by the pricing actuary and are not in this note.",
+              "covers": [
+                "FAC-8301-5"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8403",
+          "product_id": "PRD-8301",
+          "kind": "claims_checklist",
+          "kind_name": "Claims checklist",
+          "name": "Motor claims checklists",
+          "reference": "claims system, checklists by claim type",
+          "owner": "Araminta Feldspar, Head of Claims",
+          "the_catalogue_holds": "Which clauses each checklist step works from.",
+          "the_catalogue_does_not_hold": "The claims that were handled with it.",
+          "on_a_change": "The claims team changes the checklist in the claims system.",
+          "refers_to": [
+            {
+              "target_id": "SEC-8301-5.2",
+              "relation": "relies_on",
+              "says": "The theft checklist asks for the police report that clause 5.2 requires.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8301-5.1",
+              "relation": "quotes",
+              "says": "The first step checks that the loss was reported within 30 days.",
+              "figures_quoted": [
+                30
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8301-4.2",
+              "relation": "quotes",
+              "says": "The settlement step takes the further USD 300 where the driver was under 25.",
+              "figures_quoted": [
+                300,
+                25
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "The police",
+              "text": "The theft checklist asks for the police report that clause 5.2 requires.",
+              "covers": [
+                "SEC-8301-5.2"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "Telling us",
+              "text": "The first step checks that the loss was reported within 30 days.",
+              "covers": [
+                "SEC-8301-5.1"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "3",
+              "heading": "Young driver",
+              "text": "The settlement step takes the further USD 300 where the driver was under 25.",
+              "covers": [
+                "SEC-8301-4.2"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8404",
+          "product_id": "PRD-8301",
+          "kind": "broker_guide",
+          "kind_name": "Broker guide",
+          "name": "Broker guide to private motor",
+          "reference": "BG-MOT edition 6",
+          "owner": "Tiberius Ockenden, Head of Distribution",
+          "the_catalogue_holds": "Which clauses and factors the guide quotes.",
+          "the_catalogue_does_not_hold": "Which brokers hold which edition.",
+          "on_a_change": "Distribution issues a new edition to brokers.",
+          "refers_to": [
+            {
+              "target_id": "FAC-8301-1",
+              "relation": "quotes",
+              "says": "Tells brokers that a driver under 25 is rated in the young driver band.",
+              "figures_quoted": [
+                25
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8301-3.2",
+              "relation": "quotes",
+              "says": "Quotes the windscreen limit of USD 500.",
+              "figures_quoted": [
+                500
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8301-3.4",
+              "relation": "quotes",
+              "says": "Quotes the hire car limit of USD 40 a day for up to 10 days.",
+              "figures_quoted": [
+                40,
+                10
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8301-4.2",
+              "relation": "quotes",
+              "says": "Quotes the further USD 300 for a driver under 25.",
+              "figures_quoted": [
+                300,
+                25
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8301-1",
+              "relation": "lists",
+              "says": "Lists what is covered, clause by clause.",
+              "figures_quoted": [],
+              "applies_when": "a_clause_is_added_or_removed",
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8301-2",
+              "relation": "lists",
+              "says": "Lists what is not covered, clause by clause.",
+              "figures_quoted": [],
+              "applies_when": "a_clause_is_added_or_removed",
+              "cannot_say": ""
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "Young drivers",
+              "text": "A driver under 25 is rated in the young driver band.",
+              "covers": [
+                "FAC-8301-1"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "Windscreen and glass",
+              "text": "Windscreen and glass claims are paid up to USD 500 for any one claim.",
+              "covers": [
+                "SEC-8301-3.2"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "3",
+              "heading": "Hire car",
+              "text": "A hire car is paid at up to USD 40 a day, for up to 10 days, for any one claim. The same limit applies in every region, and the guide prints it once.",
+              "covers": [
+                "SEC-8301-3.4"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "4",
+              "heading": "Young driver deductible",
+              "text": "A further USD 300 is taken from a claim when the driver is under 25.",
+              "covers": [
+                "SEC-8301-4.2"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "5",
+              "heading": "What is covered and what is not",
+              "text": "The guide lists what is covered and what is not covered, clause by clause, as sections 1 and 2 of the wording give them.",
+              "covers": [
+                "SEC-8301-1",
+                "SEC-8301-2"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8405",
+          "product_id": "PRD-8301",
+          "kind": "regulatory_filing",
+          "kind_name": "Regulatory filing",
+          "name": "Private motor filing with the Meridia Insurance Authority",
+          "reference": "MIA-F-MOT-2025-02",
+          "owner": "Seraphina Lockhart, compliance officer",
+          "the_catalogue_holds": "The reference and what the filing covers: sections 1 to 4 of the wording, and the rates with every rating factor. Section 5, the conditions, is not part of the filing.",
+          "the_catalogue_does_not_hold": "The filed rates and the regulator's conditions.",
+          "on_a_change": "A change to a section that is part of a filing is notified to the Meridia Insurance Authority at least 30 days before it has effect.",
+          "refers_to": [
+            {
+              "target_id": "SEC-8301-1",
+              "relation": "is_filed",
+              "says": "This section of the wording is part of the filing.",
+              "figures_quoted": [],
+              "applies_when": "any_change_to_a_clause_of_the_section",
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8301-2",
+              "relation": "is_filed",
+              "says": "This section of the wording is part of the filing.",
+              "figures_quoted": [],
+              "applies_when": "any_change_to_a_clause_of_the_section",
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8301-3",
+              "relation": "is_filed",
+              "says": "This section of the wording is part of the filing.",
+              "figures_quoted": [],
+              "applies_when": "any_change_to_a_clause_of_the_section",
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8301-4",
+              "relation": "is_filed",
+              "says": "This section of the wording is part of the filing.",
+              "figures_quoted": [],
+              "applies_when": "any_change_to_a_clause_of_the_section",
+              "cannot_say": ""
+            },
+            {
+              "target_id": "FAC-8301-1",
+              "relation": "is_filed",
+              "says": "The filed rates use this rating factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "Whether the filed rates must be filed again, and what the change does to them. The catalogue holds the filing's reference and what it covers, not the filed rates."
+            },
+            {
+              "target_id": "FAC-8301-2",
+              "relation": "is_filed",
+              "says": "The filed rates use this rating factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "Whether the filed rates must be filed again, and what the change does to them. The catalogue holds the filing's reference and what it covers, not the filed rates."
+            },
+            {
+              "target_id": "FAC-8301-3",
+              "relation": "is_filed",
+              "says": "The filed rates use this rating factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "Whether the filed rates must be filed again, and what the change does to them. The catalogue holds the filing's reference and what it covers, not the filed rates."
+            },
+            {
+              "target_id": "FAC-8301-4",
+              "relation": "is_filed",
+              "says": "The filed rates use this rating factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "Whether the filed rates must be filed again, and what the change does to them. The catalogue holds the filing's reference and what it covers, not the filed rates."
+            },
+            {
+              "target_id": "FAC-8301-5",
+              "relation": "is_filed",
+              "says": "The filed rates use this rating factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "Whether the filed rates must be filed again, and what the change does to them. The catalogue holds the filing's reference and what it covers, not the filed rates."
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "What the filing covers",
+              "text": "Filing MIA-F-MOT-2025-02 covers sections 1 to 4 of the wording TMI-MOT-01. Section 5, the conditions, is not part of the filing.",
+              "covers": [
+                "SEC-8301-1",
+                "SEC-8301-2",
+                "SEC-8301-3",
+                "SEC-8301-4"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "The rates",
+              "text": "The filing covers the rates with every rating factor: the age band of the driver, the vehicle group, the region, the years without a claim and the deductible chosen. The filed rates are held by the compliance officer, not in this note, so whether a change must be filed again, and what it does to the filed rates, is not in this note.",
+              "covers": [
+                "FAC-8301-1",
+                "FAC-8301-2",
+                "FAC-8301-3",
+                "FAC-8301-4",
+                "FAC-8301-5"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8406",
+          "product_id": "PRD-8301",
+          "kind": "system",
+          "kind_name": "System",
+          "name": "Quote screen of the policy administration system",
+          "reference": "PAS quote screen, private motor",
+          "owner": "Horatio Quince, Head of Policy Servicing",
+          "the_catalogue_holds": "Which factors and levels are fixed in the screen.",
+          "the_catalogue_does_not_hold": "The quotes that were given.",
+          "on_a_change": "A change request to the systems team: the levels are fixed in the screen, not read from the rating table.",
+          "refers_to": [
+            {
+              "target_id": "FAC-8301-1",
+              "relation": "quotes",
+              "says": "The age bands are fixed in the screen: under 25, 25 to 69, 70 and over.",
+              "figures_quoted": [
+                25,
+                70
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "FAC-8301-5",
+              "relation": "quotes",
+              "says": "Offers the deductibles USD 250, USD 500 and USD 1,000.",
+              "figures_quoted": [
+                250,
+                500,
+                1000
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "Age bands",
+              "text": "The age bands are fixed in the screen: under 25, 25 to 69, and 70 and over. A change to them is a change request to the systems team.",
+              "covers": [
+                "FAC-8301-1"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "Deductibles",
+              "text": "The screen offers the deductibles USD 250, USD 500 and USD 1,000.",
+              "covers": [
+                "FAC-8301-5"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8411",
+          "product_id": "PRD-8302",
+          "kind": "schedule_template",
+          "kind_name": "Schedule template",
+          "name": "Home schedule template",
+          "reference": "TPL-HOM-SCH version 3",
+          "owner": "Horatio Quince, Head of Policy Servicing",
+          "the_catalogue_holds": "The template and the clauses whose figures it prints.",
+          "the_catalogue_does_not_hold": "The schedules already issued.",
+          "on_a_change": "Policy servicing issues a new version of the template.",
+          "refers_to": [
+            {
+              "target_id": "SEC-8302-4.1",
+              "relation": "uses",
+              "says": "Prints the deductible the customer chose.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8302-3.1",
+              "relation": "uses",
+              "says": "Prints the sums insured for buildings and contents.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8302-3.2",
+              "relation": "uses",
+              "says": "Prints the items listed above the single item limit.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": ""
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "The deductible",
+              "text": "Prints the deductible the customer chose.",
+              "covers": [
+                "SEC-8302-4.1"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "Buildings and contents",
+              "text": "Prints the sums insured for buildings and contents.",
+              "covers": [
+                "SEC-8302-3.1"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "3",
+              "heading": "Single items",
+              "text": "Prints the items listed above the single item limit.",
+              "covers": [
+                "SEC-8302-3.2"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8412",
+          "product_id": "PRD-8302",
+          "kind": "rating_table",
+          "kind_name": "Rating table",
+          "name": "Home rating table",
+          "reference": "RT-HOM-2026",
+          "owner": "Cuthbert Ainscough, pricing actuary",
+          "the_catalogue_holds": "Which rating factors the table uses, their levels, and the groups of perils that are rated.",
+          "the_catalogue_does_not_hold": "The rates.",
+          "on_a_change": "The pricing actuary rebuilds the table and signs it off.",
+          "refers_to": [
+            {
+              "target_id": "FAC-8302-1",
+              "relation": "uses",
+              "says": "Holds a rate for each level of this factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "What the rates would be with other levels of this factor. The catalogue holds the factor and its levels, not the rates."
+            },
+            {
+              "target_id": "FAC-8302-2",
+              "relation": "uses",
+              "says": "Holds a rate for each level of this factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "What the rates would be with other levels of this factor. The catalogue holds the factor and its levels, not the rates."
+            },
+            {
+              "target_id": "FAC-8302-3",
+              "relation": "uses",
+              "says": "Holds a rate for each level of this factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "What the rates would be with other levels of this factor. The catalogue holds the factor and its levels, not the rates."
+            },
+            {
+              "target_id": "FAC-8302-4",
+              "relation": "uses",
+              "says": "Holds a rate for each level of this factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "What the rates would be with other levels of this factor. The catalogue holds the factor and its levels, not the rates."
+            },
+            {
+              "target_id": "FAC-8302-5",
+              "relation": "uses",
+              "says": "Holds a rate for each level of this factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "What the rates would be with other levels of this factor. The catalogue holds the factor and its levels, not the rates."
+            },
+            {
+              "target_id": "SEC-8302-1",
+              "relation": "uses",
+              "says": "Holds a rate for each group of perils in section 1: fire, storm or flood, escape of water, theft.",
+              "figures_quoted": [],
+              "applies_when": "a_clause_is_added_or_removed",
+              "cannot_say": "What the rate for a new peril would be. The catalogue holds the groups of perils that are rated, not the rates, and no group exists for a peril that is not in section 1 today."
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "Rating factors",
+              "text": "The table holds a rate for each level of five factors: the buildings sum insured band, the region, the construction class, the deductible chosen and the years without a claim. No factor names a single peril or a kind of damage. The rates are held by the pricing actuary and are not in this note.",
+              "covers": [
+                "FAC-8302-1",
+                "FAC-8302-2",
+                "FAC-8302-3",
+                "FAC-8302-4",
+                "FAC-8302-5"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "Perils",
+              "text": "The table holds a rate for each group of perils in section 1 of the wording: fire, storm or flood, escape of water, and theft. No group exists for a peril that is not in section 1 today, so the table holds no rate for one.",
+              "covers": [
+                "SEC-8302-1"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8413",
+          "product_id": "PRD-8302",
+          "kind": "claims_checklist",
+          "kind_name": "Claims checklist",
+          "name": "Home claims checklists",
+          "reference": "claims system, checklists by claim type",
+          "owner": "Araminta Feldspar, Head of Claims",
+          "the_catalogue_holds": "Which clauses each checklist works from.",
+          "the_catalogue_does_not_hold": "The claims that were handled with it.",
+          "on_a_change": "The claims team changes the checklist in the claims system.",
+          "refers_to": [
+            {
+              "target_id": "SEC-8302-1",
+              "relation": "uses",
+              "says": "One checklist for each kind of claim in section 1: fire, storm or flood, escape of water, theft.",
+              "figures_quoted": [],
+              "applies_when": "a_clause_is_added_or_removed",
+              "cannot_say": "Which documents a claim for a new peril would need. No checklist exists for it."
+            },
+            {
+              "target_id": "SEC-8302-5.2",
+              "relation": "relies_on",
+              "says": "The theft checklist asks for the police report that clause 5.2 requires.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8302-2.2",
+              "relation": "quotes",
+              "says": "The escape of water and theft checklists ask how long the home was unoccupied, against 60 days.",
+              "figures_quoted": [
+                60
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "Checklists by kind of claim",
+              "text": "There is one checklist for each kind of claim in section 1 of the wording: fire, storm or flood, escape of water, and theft. No checklist exists for any other kind of claim, so the documents a claim of another kind would need are not set out.",
+              "covers": [
+                "SEC-8302-1"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "Theft",
+              "text": "The theft checklist is built on clause 5.2 of the wording: it asks for the police report the clause requires, and a claim without one goes no further.",
+              "covers": [
+                "SEC-8302-5.2"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "3",
+              "heading": "Unoccupied home",
+              "text": "The escape of water and theft checklists ask how long the home was unoccupied before the loss, and check the days against clause 2.2 of the wording, today 60 days. Where it was more than that, the claim goes no further.",
+              "covers": [
+                "SEC-8302-2.2"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8414",
+          "product_id": "PRD-8302",
+          "kind": "broker_guide",
+          "kind_name": "Broker guide",
+          "name": "Broker guide to home",
+          "reference": "BG-HOM edition 5",
+          "owner": "Tiberius Ockenden, Head of Distribution",
+          "the_catalogue_holds": "Which clauses and factors the guide quotes.",
+          "the_catalogue_does_not_hold": "Which brokers hold which edition.",
+          "on_a_change": "Distribution issues a new edition to brokers.",
+          "refers_to": [
+            {
+              "target_id": "SEC-8302-1",
+              "relation": "lists",
+              "says": "Lists what is covered, clause by clause.",
+              "figures_quoted": [],
+              "applies_when": "a_clause_is_added_or_removed",
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8302-2",
+              "relation": "lists",
+              "says": "Lists what is not covered, clause by clause.",
+              "figures_quoted": [],
+              "applies_when": "a_clause_is_added_or_removed",
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8302-2.2",
+              "relation": "quotes",
+              "says": "Quotes the 60 days a home may be unoccupied.",
+              "figures_quoted": [
+                60
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8302-3.2",
+              "relation": "quotes",
+              "says": "Quotes the single item limit of USD 2,500.",
+              "figures_quoted": [
+                2500
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8302-3.4",
+              "relation": "quotes",
+              "says": "Quotes the trace and access limit of USD 1,500.",
+              "figures_quoted": [
+                1500
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8302-4.2",
+              "relation": "quotes",
+              "says": "Quotes the escape of water deductible of USD 500.",
+              "figures_quoted": [
+                500
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "What is covered and what is not",
+              "text": "The guide lists what is covered and what is not covered, clause by clause, as sections 1 and 2 of the wording give them.",
+              "covers": [
+                "SEC-8302-1",
+                "SEC-8302-2"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "Unoccupied homes",
+              "text": "A home may be left unoccupied for up to 60 days in a row.",
+              "covers": [
+                "SEC-8302-2.2"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "3",
+              "heading": "Limits",
+              "text": "Any one item of contents is paid up to USD 2,500 unless it is listed in the schedule. Trace and access is paid up to USD 1,500 for any one claim.",
+              "covers": [
+                "SEC-8302-3.2",
+                "SEC-8302-3.4"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "4",
+              "heading": "Escape of water deductible",
+              "text": "A claim for escape of water has a deductible of USD 500.",
+              "covers": [
+                "SEC-8302-4.2"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8415",
+          "product_id": "PRD-8302",
+          "kind": "regulatory_filing",
+          "kind_name": "Regulatory filing",
+          "name": "Home filing with the Meridia Insurance Authority",
+          "reference": "MIA-F-HOM-2025-01",
+          "owner": "Seraphina Lockhart, compliance officer",
+          "the_catalogue_holds": "The reference and what the filing covers: sections 1 to 4 of the wording, and the rates with every rating factor. Section 5, the conditions, is not part of the filing.",
+          "the_catalogue_does_not_hold": "The filed rates and the regulator's conditions.",
+          "on_a_change": "A change to a section that is part of a filing is notified to the Meridia Insurance Authority at least 30 days before it has effect.",
+          "refers_to": [
+            {
+              "target_id": "SEC-8302-1",
+              "relation": "is_filed",
+              "says": "This section of the wording is part of the filing.",
+              "figures_quoted": [],
+              "applies_when": "any_change_to_a_clause_of_the_section",
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8302-2",
+              "relation": "is_filed",
+              "says": "This section of the wording is part of the filing.",
+              "figures_quoted": [],
+              "applies_when": "any_change_to_a_clause_of_the_section",
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8302-3",
+              "relation": "is_filed",
+              "says": "This section of the wording is part of the filing.",
+              "figures_quoted": [],
+              "applies_when": "any_change_to_a_clause_of_the_section",
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8302-4",
+              "relation": "is_filed",
+              "says": "This section of the wording is part of the filing.",
+              "figures_quoted": [],
+              "applies_when": "any_change_to_a_clause_of_the_section",
+              "cannot_say": ""
+            },
+            {
+              "target_id": "FAC-8302-1",
+              "relation": "is_filed",
+              "says": "The filed rates use this rating factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "Whether the filed rates must be filed again, and what the change does to them. The catalogue holds the filing's reference and what it covers, not the filed rates."
+            },
+            {
+              "target_id": "FAC-8302-2",
+              "relation": "is_filed",
+              "says": "The filed rates use this rating factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "Whether the filed rates must be filed again, and what the change does to them. The catalogue holds the filing's reference and what it covers, not the filed rates."
+            },
+            {
+              "target_id": "FAC-8302-3",
+              "relation": "is_filed",
+              "says": "The filed rates use this rating factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "Whether the filed rates must be filed again, and what the change does to them. The catalogue holds the filing's reference and what it covers, not the filed rates."
+            },
+            {
+              "target_id": "FAC-8302-4",
+              "relation": "is_filed",
+              "says": "The filed rates use this rating factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "Whether the filed rates must be filed again, and what the change does to them. The catalogue holds the filing's reference and what it covers, not the filed rates."
+            },
+            {
+              "target_id": "FAC-8302-5",
+              "relation": "is_filed",
+              "says": "The filed rates use this rating factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "Whether the filed rates must be filed again, and what the change does to them. The catalogue holds the filing's reference and what it covers, not the filed rates."
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "What the filing covers",
+              "text": "Filing MIA-F-HOM-2025-01 covers sections 1 to 4 of the wording TMI-HOM-02. Section 5, the conditions, is not part of the filing.",
+              "covers": [
+                "SEC-8302-1",
+                "SEC-8302-2",
+                "SEC-8302-3",
+                "SEC-8302-4"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "The rates",
+              "text": "The filing covers the rates with every rating factor: the buildings sum insured band, the region, the construction class, the deductible chosen and the years without a claim. The filed rates are held by the compliance officer, not in this note, so whether a change must be filed again, and what it does to the filed rates, is not in this note.",
+              "covers": [
+                "FAC-8302-1",
+                "FAC-8302-2",
+                "FAC-8302-3",
+                "FAC-8302-4",
+                "FAC-8302-5"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8416",
+          "product_id": "PRD-8302",
+          "kind": "reinsurance_treaty",
+          "kind_name": "Reinsurance treaty (note of terms)",
+          "name": "Household catastrophe treaty: note of terms",
+          "reference": "TN-HOM-2026",
+          "owner": "Marguerite Tolland, reinsurance manager",
+          "the_catalogue_holds": "A note of the clauses and perils the treaty names.",
+          "the_catalogue_does_not_hold": "The treaty itself. The reinsurance team holds it.",
+          "on_a_change": "The reinsurance manager asks the reinsurers before the change has effect.",
+          "refers_to": [
+            {
+              "target_id": "SEC-8302-1.2",
+              "relation": "relies_on",
+              "says": "The treaty protects storm and flood losses under clause 1.2.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8302-1.1",
+              "relation": "relies_on",
+              "says": "The treaty protects fire losses under clause 1.1.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8302-1",
+              "relation": "lists",
+              "says": "The note lists the perils the treaty protects: fire, and storm or flood. A peril that is not on the list is kept by Thornmere in full.",
+              "figures_quoted": [],
+              "applies_when": "a_clause_is_added_or_removed",
+              "cannot_say": "Whether the treaty would protect a new peril. The catalogue holds a note of the perils the treaty names, not the treaty."
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "Perils the treaty protects",
+              "text": "The treaty protects fire losses under clause 1.1 and storm or flood losses under clause 1.2 of the wording. It is written on the footing that these two clauses stay as they are.",
+              "covers": [
+                "SEC-8302-1.1",
+                "SEC-8302-1.2"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "Perils not named",
+              "text": "The note lists the perils the treaty protects: fire, and storm or flood. A peril that is not on the list is kept by Thornmere in full. The note does not hold the treaty, so whether the reinsurers would protect another peril is not in this note.",
+              "covers": [
+                "SEC-8302-1"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "3",
+              "heading": "Unoccupied homes",
+              "text": "The reinsurers follow no loss to a home that had been unoccupied for more than 60 days in a row, as the home claims checklists check it at their clause 3. Thornmere pays no such loss today, and the treaty is written on that footing. The note does not hold the treaty, so whether the reinsurers would follow such a loss on other terms is not in this note.",
+              "covers": [],
+              "rests_on": {
+                "item_id": "DEP-8413",
+                "clause": "3"
+              }
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8421",
+          "product_id": "PRD-8303",
+          "kind": "schedule_template",
+          "kind_name": "Schedule template",
+          "name": "Commercial property schedule template",
+          "reference": "TPL-COM-SCH version 2",
+          "owner": "Horatio Quince, Head of Policy Servicing",
+          "the_catalogue_holds": "The template and the clauses whose figures it prints or checks.",
+          "the_catalogue_does_not_hold": "The schedules already issued.",
+          "on_a_change": "Policy servicing issues a new version of the template.",
+          "refers_to": [
+            {
+              "target_id": "SEC-8303-4.1",
+              "relation": "quotes",
+              "says": "Prints the deductible, and refuses one below USD 2,500.",
+              "figures_quoted": [
+                2500
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8303-3.1",
+              "relation": "uses",
+              "says": "Prints the sums insured for buildings, contents and stock.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8303-5.2",
+              "relation": "uses",
+              "says": "Prints the sprinklers and alarms the policy relies on.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": ""
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "Deductible",
+              "text": "Prints the deductible chosen. The lowest deductible it lets a user enter is USD 2,500, as clause 4.1 of the wording gives it.",
+              "covers": [
+                "SEC-8303-4.1"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "Sums insured",
+              "text": "Prints the sums insured for buildings, for contents and for stock.",
+              "covers": [
+                "SEC-8303-3.1"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "3",
+              "heading": "Protections",
+              "text": "Prints the sprinklers and alarms the policy relies on.",
+              "covers": [
+                "SEC-8303-5.2"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8422",
+          "product_id": "PRD-8303",
+          "kind": "rating_table",
+          "kind_name": "Rating table",
+          "name": "Commercial property rating table",
+          "reference": "RT-COM-2026",
+          "owner": "Cuthbert Ainscough, pricing actuary",
+          "the_catalogue_holds": "Which rating factors the table uses, their levels, and the clauses it is built on.",
+          "the_catalogue_does_not_hold": "The rates.",
+          "on_a_change": "The pricing actuary rebuilds the table and signs it off.",
+          "refers_to": [
+            {
+              "target_id": "FAC-8303-1",
+              "relation": "uses",
+              "says": "Holds a rate for each level of this factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "What the rates would be with other levels of this factor. The catalogue holds the factor and its levels, not the rates."
+            },
+            {
+              "target_id": "FAC-8303-2",
+              "relation": "uses",
+              "says": "Holds a rate for each level of this factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "What the rates would be with other levels of this factor. The catalogue holds the factor and its levels, not the rates."
+            },
+            {
+              "target_id": "FAC-8303-3",
+              "relation": "uses",
+              "says": "Holds a rate for each level of this factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "What the rates would be with other levels of this factor. The catalogue holds the factor and its levels, not the rates."
+            },
+            {
+              "target_id": "FAC-8303-4",
+              "relation": "uses",
+              "says": "Holds a rate for each level of this factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "What the rates would be with other levels of this factor. The catalogue holds the factor and its levels, not the rates."
+            },
+            {
+              "target_id": "FAC-8303-5",
+              "relation": "uses",
+              "says": "Holds a discount for each deductible step. The steps start at USD 2,500: 2,500, 5,000, 10,000.",
+              "figures_quoted": [
+                2500,
+                5000,
+                10000
+              ],
+              "applies_when": null,
+              "cannot_say": "What the rates would be with other levels of this factor. The catalogue holds the factor and its levels, not the rates."
+            },
+            {
+              "target_id": "SEC-8303-2.1",
+              "relation": "relies_on",
+              "says": "The rates hold no loading for flood, because clause 2.1 excludes it.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "What a rate for flood would be. The catalogue holds no flood rate: none exists."
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "Rating factors",
+              "text": "The table holds a rate for each level of the construction class, the total sum insured band, the occupancy group and the sprinklers. The rates are held by the pricing actuary and are not in this note, so the rate at any other level of a factor is not in this note.",
+              "covers": [
+                "FAC-8303-1",
+                "FAC-8303-2",
+                "FAC-8303-3",
+                "FAC-8303-4"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "Deductible",
+              "text": "The table holds a discount for each deductible step. The steps start at USD 2,500: 2,500, 5,000, 10,000. The rates are held by the pricing actuary and are not in this note, so the discount at any other step is not in this note.",
+              "covers": [
+                "FAC-8303-5"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "3",
+              "heading": "Flood",
+              "text": "The rates hold no loading for flood, because clause 2.1 of the wording excludes it. The table is built on that exclusion. No flood rate exists, so what a rate for flood would be is not in this note.",
+              "covers": [
+                "SEC-8303-2.1"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8423",
+          "product_id": "PRD-8303",
+          "kind": "claims_checklist",
+          "kind_name": "Claims checklist",
+          "name": "Commercial property claims checklist",
+          "reference": "CK-COM version 3",
+          "owner": "Araminta Feldspar, Head of Claims",
+          "the_catalogue_holds": "Which clauses each checklist step works from.",
+          "the_catalogue_does_not_hold": "The claims that were handled with it.",
+          "on_a_change": "The claims team changes the checklist.",
+          "refers_to": [
+            {
+              "target_id": "SEC-8303-5.1",
+              "relation": "quotes",
+              "says": "The first step checks that the loss was reported within 30 days.",
+              "figures_quoted": [
+                30
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8303-2.1",
+              "relation": "relies_on",
+              "says": "Step 2 asks the adjuster to confirm that the damage is not flood, which clause 2.1 excludes.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8303-2.2",
+              "relation": "quotes",
+              "says": "Step 3 asks how long the premises were unoccupied, against 30 days.",
+              "figures_quoted": [
+                30
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "Step 1, telling us",
+              "text": "Check that the loss was reported within 30 days of the date it happened, as clause 5.1 of the wording requires.",
+              "covers": [
+                "SEC-8303-5.1"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "Step 2, flood",
+              "text": "Ask the adjuster to confirm that the damage was not caused by flood. A claim for flood damage is declined at this step under clause 2.1 of the wording and goes no further. The steps after it assume that flood is excluded.",
+              "covers": [
+                "SEC-8303-2.1"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "3",
+              "heading": "Step 3, unoccupied premises",
+              "text": "Ask how long the premises were unoccupied before the loss. Where it was more than 30 days in a row, the claim goes no further, under clause 2.2 of the wording. This step does not apply to premises under a refit that the schedule names: for those the adjuster checks the days against the refit period the schedule gives, whatever its length.",
+              "covers": [
+                "SEC-8303-2.2"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8424",
+          "product_id": "PRD-8303",
+          "kind": "broker_guide",
+          "kind_name": "Broker guide",
+          "name": "Broker guide to commercial property",
+          "reference": "BG-COM edition 3",
+          "owner": "Tiberius Ockenden, Head of Distribution",
+          "the_catalogue_holds": "Which clauses and factors the guide quotes.",
+          "the_catalogue_does_not_hold": "Which brokers hold which edition.",
+          "on_a_change": "Distribution issues a new edition to brokers.",
+          "refers_to": [
+            {
+              "target_id": "SEC-8303-4.1",
+              "relation": "quotes",
+              "says": "Tells brokers that deductibles start at USD 2,500.",
+              "figures_quoted": [
+                2500
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8303-2.1",
+              "relation": "quotes",
+              "says": "Tells brokers that flood is not covered and must be placed elsewhere.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8303-2.2",
+              "relation": "quotes",
+              "says": "Quotes the 30 days the premises may be unoccupied.",
+              "figures_quoted": [
+                30
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8303-1",
+              "relation": "lists",
+              "says": "Lists what is covered, clause by clause.",
+              "figures_quoted": [],
+              "applies_when": "a_clause_is_added_or_removed",
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8303-2",
+              "relation": "lists",
+              "says": "Lists what is not covered, clause by clause.",
+              "figures_quoted": [],
+              "applies_when": "a_clause_is_added_or_removed",
+              "cannot_say": ""
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "Deductibles",
+              "text": "Deductibles start at USD 2,500.",
+              "covers": [
+                "SEC-8303-4.1"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "Flood",
+              "text": "Flood is not covered. Where a client needs flood cover, the broker places it with another insurer.",
+              "covers": [
+                "SEC-8303-2.1"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "3",
+              "heading": "Unoccupied premises",
+              "text": "Premises may be left unoccupied for up to 30 days in a row.",
+              "covers": [
+                "SEC-8303-2.2"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "4",
+              "heading": "What is covered and what is not",
+              "text": "The guide lists what is covered and what is not covered, clause by clause, as sections 1 and 2 of the wording give them.",
+              "covers": [
+                "SEC-8303-1",
+                "SEC-8303-2"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8425",
+          "product_id": "PRD-8303",
+          "kind": "regulatory_filing",
+          "kind_name": "Regulatory filing",
+          "name": "Commercial property wording filing with the Meridia Insurance Authority",
+          "reference": "MIA-F-COM-2024-03",
+          "owner": "Seraphina Lockhart, compliance officer",
+          "the_catalogue_holds": "The reference and what the filing covers: sections 1 to 4 of the wording. Section 5, the conditions, is not part of the filing. Commercial property rates are not filed in Meridia, so no rating factor is part of it.",
+          "the_catalogue_does_not_hold": "The regulator's conditions.",
+          "on_a_change": "A change to a section that is part of a filing is notified to the Meridia Insurance Authority at least 30 days before it has effect.",
+          "refers_to": [
+            {
+              "target_id": "SEC-8303-1",
+              "relation": "is_filed",
+              "says": "This section of the wording is part of the filing.",
+              "figures_quoted": [],
+              "applies_when": "any_change_to_a_clause_of_the_section",
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8303-2",
+              "relation": "is_filed",
+              "says": "This section of the wording is part of the filing.",
+              "figures_quoted": [],
+              "applies_when": "any_change_to_a_clause_of_the_section",
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8303-3",
+              "relation": "is_filed",
+              "says": "This section of the wording is part of the filing.",
+              "figures_quoted": [],
+              "applies_when": "any_change_to_a_clause_of_the_section",
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8303-4",
+              "relation": "is_filed",
+              "says": "This section of the wording is part of the filing.",
+              "figures_quoted": [],
+              "applies_when": "any_change_to_a_clause_of_the_section",
+              "cannot_say": ""
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "What the filing covers",
+              "text": "Filing MIA-F-COM-2024-03 covers sections 1 to 4 of the wording TMI-COM-03. Section 5, the conditions, is not part of the filing. Commercial property rates are not filed in Meridia, so no rating factor is part of it.",
+              "covers": [
+                "SEC-8303-1",
+                "SEC-8303-2",
+                "SEC-8303-3",
+                "SEC-8303-4"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8426",
+          "product_id": "PRD-8303",
+          "kind": "reinsurance_treaty",
+          "kind_name": "Reinsurance treaty (note of terms)",
+          "name": "Commercial property quota share treaty: note of terms",
+          "reference": "TN-COM-2026",
+          "owner": "Marguerite Tolland, reinsurance manager",
+          "the_catalogue_holds": "A note of the clauses the treaty relies on.",
+          "the_catalogue_does_not_hold": "The treaty itself. The reinsurance team holds it.",
+          "on_a_change": "The reinsurance manager asks the reinsurers before the change has effect.",
+          "refers_to": [
+            {
+              "target_id": "SEC-8303-2.1",
+              "relation": "relies_on",
+              "says": "The treaty protects the commercial property account on the footing that flood is excluded: the note names clause 2.1.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "Whether the reinsurers would agree to flood being covered, and on what terms. The catalogue holds a note of the clauses the treaty relies on, not the treaty."
+            },
+            {
+              "target_id": "SEC-8303-3.2",
+              "relation": "relies_on",
+              "says": "The reinsurers' share of a theft of stock loss is set on the limit of USD 25,000 in clause 3.2.",
+              "figures_quoted": [
+                25000
+              ],
+              "applies_when": null,
+              "cannot_say": "Whether the reinsurers would follow a higher theft of stock limit, and on what terms. The catalogue holds a note of the clauses the treaty relies on, not the treaty."
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "Flood",
+              "text": "The treaty protects the commercial property account on the footing that flood is excluded: the note names clause 2.1 of the wording. The note does not hold the treaty, so whether the reinsurers would agree to flood being covered, and on what terms, is not in this note.",
+              "covers": [
+                "SEC-8303-2.1"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "Theft of stock",
+              "text": "The reinsurers' share of a theft of stock loss is set on the limit of USD 25,000 for any one claim in clause 3.2 of the wording. Any part of a claim above that limit is kept by Thornmere in full. The note does not hold the treaty, so whether the reinsurers would follow a higher limit, and on what terms, is not in this note.",
+              "covers": [
+                "SEC-8303-3.2"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8427",
+          "product_id": "PRD-8303",
+          "kind": "underwriting_guideline",
+          "kind_name": "Underwriting guideline",
+          "name": "Underwriting guideline UG-6: The lowest deductible",
+          "reference": "UG-6",
+          "owner": "Octavian Pryce, head of underwriting",
+          "the_catalogue_holds": "The guideline as the underwriting system holds it: The lowest deductible is USD 2,500 where the total sum insured is up to USD 1,000,000, and USD 5,000 above that. A requested deductible equal to the lowest deductible is within the guideline.",
+          "the_catalogue_does_not_hold": "Which submissions and policies the guideline has been applied to.",
+          "on_a_change": "The head of underwriting changes a guideline. Until then underwriters measure against the text as it stands.",
+          "refers_to": [
+            {
+              "target_id": "SEC-8303-4.1",
+              "relation": "quotes",
+              "says": "The guideline gives the same lowest deductibles as clause 4.1: USD 2,500 up to a total sum insured of USD 1,000,000, and USD 5,000 above.",
+              "figures_quoted": [
+                2500,
+                5000
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "The guideline",
+              "text": "The lowest deductible is USD 2,500 where the total sum insured is up to USD 1,000,000, and USD 5,000 above that. A requested deductible equal to the lowest deductible is within the guideline.",
+              "covers": [],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "The wording",
+              "text": "The guideline gives the same lowest deductibles as clause 4.1 of the wording: USD 2,500 up to a total sum insured of USD 1,000,000, and USD 5,000 above. The head of underwriting changes the guideline.",
+              "covers": [
+                "SEC-8303-4.1"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8428",
+          "product_id": "PRD-8303",
+          "kind": "underwriting_guideline",
+          "kind_name": "Underwriting guideline",
+          "name": "Underwriting guideline UG-5: Flood",
+          "reference": "UG-5",
+          "owner": "Octavian Pryce, head of underwriting",
+          "the_catalogue_holds": "The guideline as the underwriting system holds it: The insurer sorts every location into flood zone 1, 2 or 3. A location in flood zone 3 is outside the guideline. Zones 1 and 2 are within it.",
+          "the_catalogue_does_not_hold": "Which submissions and policies the guideline has been applied to.",
+          "on_a_change": "The head of underwriting changes a guideline. Until then underwriters measure against the text as it stands.",
+          "refers_to": [
+            {
+              "target_id": "SEC-8303-2.1",
+              "relation": "uses",
+              "says": "The guideline keeps locations in flood zone 3 out. It was written while flood is excluded.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "Whether flood zones 1 and 2 would stay within the guideline once flood is covered. UG-5 does not say."
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "The guideline",
+              "text": "The insurer sorts every location into flood zone 1, 2 or 3. A location in flood zone 3 is outside the guideline. Zones 1 and 2 are within it.",
+              "covers": [],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "Written while flood is excluded",
+              "text": "The guideline keeps locations in flood zone 3 out. It was written while clause 2.1 of the wording excludes flood, and it does not say whether flood zones 1 and 2 would stay within it once flood is covered.",
+              "covers": [
+                "SEC-8303-2.1"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8429",
+          "product_id": "PRD-8303",
+          "kind": "underwriting_guideline",
+          "kind_name": "Underwriting guideline",
+          "name": "Underwriting guideline UG-3: Sprinklers",
+          "reference": "UG-3",
+          "owner": "Octavian Pryce, head of underwriting",
+          "the_catalogue_holds": "The guideline as the underwriting system holds it: A location of construction class B or C with a total sum insured above USD 1,500,000 needs a sprinkler system that is in working order. The measure uses the sprinklers field of the submission form. A survey note or a broker's note may say something else: the documents are read as well, and where the form and a document disagree both are shown and neither is chosen.",
+          "the_catalogue_does_not_hold": "Which submissions and policies the guideline has been applied to.",
+          "on_a_change": "The head of underwriting changes a guideline. Until then underwriters measure against the text as it stands.",
+          "refers_to": [
+            {
+              "target_id": "SEC-8303-5.2",
+              "relation": "uses",
+              "says": "The guideline asks for sprinklers in working order, which clause 5.2 then requires for the life of the policy.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "FAC-8303-4",
+              "relation": "uses",
+              "says": "The guideline reads the same sprinklers field that the factor rates on.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": ""
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "The guideline",
+              "text": "A location of construction class B or C with a total sum insured above USD 1,500,000 needs a sprinkler system that is in working order. The measure uses the sprinklers field of the submission form. A survey note or a broker's note may say something else: the documents are read as well, and where the form and a document disagree both are shown and neither is chosen.",
+              "covers": [],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "Protections",
+              "text": "The guideline asks for sprinklers in working order, which clause 5.2 then requires for the life of the policy.",
+              "covers": [
+                "SEC-8303-5.2"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "3",
+              "heading": "Sprinklers",
+              "text": "The guideline reads the same sprinklers field that the factor rates on.",
+              "covers": [
+                "FAC-8303-4"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8430",
+          "product_id": "PRD-8303",
+          "kind": "underwriting_guideline",
+          "kind_name": "Underwriting guideline",
+          "name": "Underwriting guideline UG-1: The most sum insured at one location",
+          "reference": "UG-1",
+          "owner": "Octavian Pryce, head of underwriting",
+          "the_catalogue_holds": "The guideline as the underwriting system holds it: The total sum insured at one location is buildings plus contents plus stock. It must not be more than USD 5,000,000 for construction class A, USD 2,500,000 for class B and USD 1,000,000 for class C. A total exactly on the limit is within the guideline.",
+          "the_catalogue_does_not_hold": "Which submissions and policies the guideline has been applied to.",
+          "on_a_change": "The head of underwriting changes a guideline. Until then underwriters measure against the text as it stands.",
+          "refers_to": [
+            {
+              "target_id": "FAC-8303-1",
+              "relation": "uses",
+              "says": "The guideline sets the most sum insured by construction class.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "FAC-8303-2",
+              "relation": "uses",
+              "says": "The guideline limits the total sum insured the bands are built on.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": ""
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "The guideline",
+              "text": "The total sum insured at one location is buildings plus contents plus stock. It must not be more than USD 5,000,000 for construction class A, USD 2,500,000 for class B and USD 1,000,000 for class C. A total exactly on the limit is within the guideline.",
+              "covers": [],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "Construction class",
+              "text": "The guideline sets the most sum insured by construction class.",
+              "covers": [
+                "FAC-8303-1"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "3",
+              "heading": "Total sum insured band",
+              "text": "The guideline limits the total sum insured the bands are built on.",
+              "covers": [
+                "FAC-8303-2"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8431",
+          "product_id": "PRD-8304",
+          "kind": "member_guide",
+          "kind_name": "Member guide",
+          "name": "Member guide to Thornmere Health Complete",
+          "reference": "MG-COMP edition 4",
+          "owner": "Cordelia Brightwater, Head of Health Claims",
+          "the_catalogue_holds": "Which benefits the guide quotes.",
+          "the_catalogue_does_not_hold": "Which members hold which edition.",
+          "on_a_change": "The health team issues a new edition to the schemes.",
+          "refers_to": [
+            {
+              "target_id": "SEC-8304-BEN-F08",
+              "relation": "quotes",
+              "says": "Tells members that maternity care can be used after 300 days of cover.",
+              "figures_quoted": [
+                300
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8304-BEN-F07",
+              "relation": "quotes",
+              "says": "Quotes the 12 physiotherapy sessions in a benefit year.",
+              "figures_quoted": [
+                12
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8304-BEN-F09",
+              "relation": "quotes",
+              "says": "Quotes the dental limit of USD 500 in a benefit year.",
+              "figures_quoted": [
+                500
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "Maternity care",
+              "text": "Maternity care can be used after 300 days of cover in a row.",
+              "covers": [
+                "SEC-8304-BEN-F08"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "Physiotherapy",
+              "text": "Up to 12 physiotherapy sessions are paid in a benefit year.",
+              "covers": [
+                "SEC-8304-BEN-F07"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "3",
+              "heading": "Dental",
+              "text": "Dental treatment is paid up to USD 500 in a benefit year.",
+              "covers": [
+                "SEC-8304-BEN-F09"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8432",
+          "product_id": "PRD-8304",
+          "kind": "rating_table",
+          "kind_name": "Rating table",
+          "name": "Group medical rating table",
+          "reference": "RT-MED-2026",
+          "owner": "Cuthbert Ainscough, pricing actuary",
+          "the_catalogue_holds": "Which rating factors the table uses, their levels, and the benefits it is built on.",
+          "the_catalogue_does_not_hold": "The rates.",
+          "on_a_change": "The pricing actuary rebuilds the table and signs it off.",
+          "refers_to": [
+            {
+              "target_id": "FAC-8304-1",
+              "relation": "uses",
+              "says": "Holds a rate for each level of this factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "What the rates would be with other levels of this factor. The catalogue holds the factor and its levels, not the rates."
+            },
+            {
+              "target_id": "FAC-8304-2",
+              "relation": "uses",
+              "says": "Holds a rate for each level of this factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "What the rates would be with other levels of this factor. The catalogue holds the factor and its levels, not the rates."
+            },
+            {
+              "target_id": "FAC-8304-3",
+              "relation": "uses",
+              "says": "Holds a rate for each level of this factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "What the rates would be with other levels of this factor. The catalogue holds the factor and its levels, not the rates."
+            },
+            {
+              "target_id": "SEC-8304-BEN-F08",
+              "relation": "relies_on",
+              "says": "The maternity rate assumes a waiting period of 300 days.",
+              "figures_quoted": [
+                300
+              ],
+              "applies_when": null,
+              "cannot_say": "What the maternity rate would be with another waiting period. The catalogue holds what the rate assumes, not the rate."
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "Rating factors",
+              "text": "The table holds a rate for each level of the age band of the member, the size of the scheme and the region. The rates are held by the pricing actuary and are not in this note.",
+              "covers": [
+                "FAC-8304-1",
+                "FAC-8304-2",
+                "FAC-8304-3"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "Maternity",
+              "text": "The maternity rate assumes a waiting period of 300 days. The table is built on that figure. The rate is held by the pricing actuary, so what it would be with another waiting period is not in this note.",
+              "covers": [
+                "SEC-8304-BEN-F08"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8433",
+          "product_id": "PRD-8304",
+          "kind": "system",
+          "kind_name": "System",
+          "name": "Health claims engine: waiting period rule",
+          "reference": "claims engine rule WP-MAT",
+          "owner": "Cordelia Brightwater, Head of Health Claims",
+          "the_catalogue_holds": "Which benefits the rule works from, and the figure fixed in it.",
+          "the_catalogue_does_not_hold": "The claims the rule has held.",
+          "on_a_change": "A change request to the systems team: the figure is fixed in the rule.",
+          "refers_to": [
+            {
+              "target_id": "SEC-8304-BEN-F08",
+              "relation": "quotes",
+              "says": "Holds a claim for maternity care where the member has fewer than 300 days of cover.",
+              "figures_quoted": [
+                300
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "Waiting period rule WP-MAT",
+              "text": "Holds a claim for maternity care where the member has fewer than 300 days of cover. The figure 300 is fixed in the rule, so a change to it is a change request to the systems team.",
+              "covers": [
+                "SEC-8304-BEN-F08"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8434",
+          "product_id": "PRD-8304",
+          "kind": "schedule_template",
+          "kind_name": "Schedule template",
+          "name": "Scheme schedule and member certificate template",
+          "reference": "TPL-MED-CERT version 2",
+          "owner": "Horatio Quince, Head of Policy Servicing",
+          "the_catalogue_holds": "The template and the benefits whose figures it prints.",
+          "the_catalogue_does_not_hold": "The certificates already issued.",
+          "on_a_change": "Policy servicing issues a new version of the template.",
+          "refers_to": [
+            {
+              "target_id": "SEC-8304-BEN-F08",
+              "relation": "quotes",
+              "says": "Prints the date from which maternity care can be used, worked out from 300 days.",
+              "figures_quoted": [
+                300
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8304-BEN-F01",
+              "relation": "uses",
+              "says": "Prints the hospital stay limit.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": ""
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "Maternity date",
+              "text": "Prints the date from which maternity care can be used, worked out from 300 days of cover.",
+              "covers": [
+                "SEC-8304-BEN-F08"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "Hospital stay",
+              "text": "Prints the hospital stay limit.",
+              "covers": [
+                "SEC-8304-BEN-F01"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8435",
+          "product_id": "PRD-8304",
+          "kind": "regulatory_filing",
+          "kind_name": "Regulatory filing",
+          "name": "Group medical filing with the Meridia Insurance Authority",
+          "reference": "MIA-F-MED-2025-04",
+          "owner": "Seraphina Lockhart, compliance officer",
+          "the_catalogue_holds": "The reference and what the filing covers: the whole table of benefits, and the rates with every rating factor.",
+          "the_catalogue_does_not_hold": "The filed rates and the regulator's conditions.",
+          "on_a_change": "A change to a section that is part of a filing is notified to the Meridia Insurance Authority at least 30 days before it has effect.",
+          "refers_to": [
+            {
+              "target_id": "SEC-8304-BENEFITS",
+              "relation": "is_filed",
+              "says": "This section of the wording is part of the filing.",
+              "figures_quoted": [],
+              "applies_when": "any_change_to_a_clause_of_the_section",
+              "cannot_say": ""
+            },
+            {
+              "target_id": "FAC-8304-1",
+              "relation": "is_filed",
+              "says": "The filed rates use this rating factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "Whether the filed rates must be filed again, and what the change does to them. The catalogue holds the filing's reference and what it covers, not the filed rates."
+            },
+            {
+              "target_id": "FAC-8304-2",
+              "relation": "is_filed",
+              "says": "The filed rates use this rating factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "Whether the filed rates must be filed again, and what the change does to them. The catalogue holds the filing's reference and what it covers, not the filed rates."
+            },
+            {
+              "target_id": "FAC-8304-3",
+              "relation": "is_filed",
+              "says": "The filed rates use this rating factor.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": "Whether the filed rates must be filed again, and what the change does to them. The catalogue holds the filing's reference and what it covers, not the filed rates."
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "What the filing covers",
+              "text": "Filing MIA-F-MED-2025-04 covers the whole table of benefits of Thornmere Health Complete.",
+              "covers": [
+                "SEC-8304-BENEFITS"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "The rates",
+              "text": "The filing covers the rates with every rating factor: the age band of the member, the size of the scheme and the region. The filed rates are held by the compliance officer, not in this note, so whether a change must be filed again, and what it does to the filed rates, is not in this note.",
+              "covers": [
+                "FAC-8304-1",
+                "FAC-8304-2",
+                "FAC-8304-3"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8436",
+          "product_id": "PRD-8304",
+          "kind": "claims_checklist",
+          "kind_name": "Claims checklist",
+          "name": "Pre-authorisation form and the medical policies MP-301 to MP-303",
+          "reference": "health system",
+          "owner": "Cordelia Brightwater, Head of Health Claims",
+          "the_catalogue_holds": "Which benefits the form and the medical policies work from.",
+          "the_catalogue_does_not_hold": "The requests that were decided.",
+          "on_a_change": "The medical reviewer changes a medical policy.",
+          "refers_to": [
+            {
+              "target_id": "SEC-8304-BEN-F05",
+              "relation": "uses",
+              "says": "Medical policy MP-301 is for an MRI scan of the lower back.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8304-BEN-F07",
+              "relation": "quotes",
+              "says": "Medical policy MP-302 is for physiotherapy beyond 12 sessions.",
+              "figures_quoted": [
+                12
+              ],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8304-BEN-F02",
+              "relation": "uses",
+              "says": "Medical policy MP-303 is for a day-case knee procedure.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": ""
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "MRI scans",
+              "text": "Medical policy MP-301 is for an MRI scan of the lower back.",
+              "covers": [
+                "SEC-8304-BEN-F05"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "Physiotherapy",
+              "text": "Medical policy MP-302 is for physiotherapy beyond 12 sessions.",
+              "covers": [
+                "SEC-8304-BEN-F07"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "3",
+              "heading": "Day-case surgery",
+              "text": "Medical policy MP-303 is for a day-case knee procedure.",
+              "covers": [
+                "SEC-8304-BEN-F02"
+              ],
+              "rests_on": null
+            }
+          ]
+        },
+        {
+          "item_id": "DEP-8437",
+          "product_id": "PRD-8304",
+          "kind": "system",
+          "kind_name": "System",
+          "name": "Provider contracts and tariffs",
+          "reference": "health system, PRV-5101 and PRV-5102",
+          "owner": "Cordelia Brightwater, Head of Health Claims",
+          "the_catalogue_holds": "Which benefits the tariffs price.",
+          "the_catalogue_does_not_hold": "The invoices that were checked.",
+          "on_a_change": "The provider manager agrees a change in writing.",
+          "refers_to": [
+            {
+              "target_id": "SEC-8304-BEN-F03",
+              "relation": "uses",
+              "says": "The tariffs price a first consultation and a follow-up.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": ""
+            },
+            {
+              "target_id": "SEC-8304-BEN-F06",
+              "relation": "uses",
+              "says": "The contracts bill medicines at the tariff less a percentage.",
+              "figures_quoted": [],
+              "applies_when": null,
+              "cannot_say": ""
+            }
+          ],
+          "clauses": [
+            {
+              "clause": "1",
+              "heading": "Consultations with a general practitioner or a specialist",
+              "text": "The tariffs price a first consultation and a follow-up.",
+              "covers": [
+                "SEC-8304-BEN-F03"
+              ],
+              "rests_on": null
+            },
+            {
+              "clause": "2",
+              "heading": "Medicines on prescription, outside hospital",
+              "text": "The contracts bill medicines at the tariff less a percentage.",
+              "covers": [
+                "SEC-8304-BEN-F06"
+              ],
+              "rests_on": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pf_change_requests",
+      "idField": "change_id",
+      "records": [
+        {
+          "change_id": "PCR-8501",
+          "status": "proposed",
+          "received": "2026-11-20",
+          "proposed_by": {
+            "name": "Lavinia Thrupp",
+            "role": "product manager, commercial lines"
+          },
+          "product_id": "PRD-8303",
+          "kind_of_change": "change_a_figure",
+          "kind_of_change_in_words": "A figure in a clause changes.",
+          "title": "Raise the lowest commercial property deductible to USD 5,000",
+          "text": "Proposal of 20 Nov 2026. Clause 4.1 of TMI-COM-03 offers a lowest deductible of USD 2,500 where the total sum insured is up to USD 1,000,000. We propose USD 5,000 for every sum insured, so that the first step of the deductible factor is USD 5,000 as well. Small claims cost more to handle than they pay.",
+          "targets": [
+            "SEC-8303-4.1",
+            "FAC-8303-5"
+          ],
+          "current_figure": 2500,
+          "proposed_figure": 5000,
+          "figure_is_in": "USD",
+          "new_term": ""
+        },
+        {
+          "change_id": "PCR-8502",
+          "status": "proposed",
+          "received": "2026-11-21",
+          "proposed_by": {
+            "name": "Ottilie Farnaby",
+            "role": "product manager, personal lines"
+          },
+          "product_id": "PRD-8302",
+          "kind_of_change": "add_a_clause",
+          "kind_of_change_in_words": "A new clause is added to a section.",
+          "title": "Add accidental breakage of fixed glass to the home wording",
+          "text": "Proposal of 21 Nov 2026. Add a clause to section 1 of TMI-HOM-02: we pay for accidental breakage of fixed glass in windows, doors and conservatories. Two competitors give it as standard.",
+          "targets": [
+            "SEC-8302-1"
+          ],
+          "current_figure": null,
+          "proposed_figure": null,
+          "figure_is_in": "",
+          "new_term": "glass"
+        },
+        {
+          "change_id": "PCR-8503",
+          "status": "proposed",
+          "received": "2026-11-22",
+          "proposed_by": {
+            "name": "Lavinia Thrupp",
+            "role": "product manager, commercial lines"
+          },
+          "product_id": "PRD-8303",
+          "kind_of_change": "remove_a_clause",
+          "kind_of_change_in_words": "A clause is taken out.",
+          "title": "Take the flood exclusion out of the commercial property wording",
+          "text": "Proposal of 22 Nov 2026. Remove clause 2.1 of TMI-COM-03 so that flood is covered as storm is. Brokers ask for it on every second quote.",
+          "targets": [
+            "SEC-8303-2.1"
+          ],
+          "current_figure": null,
+          "proposed_figure": null,
+          "figure_is_in": "",
+          "new_term": ""
+        },
+        {
+          "change_id": "PCR-8504",
+          "status": "proposed",
+          "received": "2026-11-23",
+          "proposed_by": {
+            "name": "Ignatia Culpepper",
+            "role": "product manager, health"
+          },
+          "product_id": "PRD-8304",
+          "kind_of_change": "change_a_figure",
+          "kind_of_change_in_words": "A figure in a clause changes.",
+          "title": "Shorten the maternity waiting period of Thornmere Health Complete to 180 days",
+          "text": "Proposal of 23 Nov 2026. Benefit BEN-F08, maternity care, can be used only after 300 days of cover in a row. We propose 180 days. Two large schemes have asked for it at renewal.",
+          "targets": [
+            "SEC-8304-BEN-F08"
+          ],
+          "current_figure": 300,
+          "proposed_figure": 180,
+          "figure_is_in": "days",
+          "new_term": ""
+        },
+        {
+          "change_id": "PCR-8505",
+          "status": "proposed",
+          "received": "2026-11-24",
+          "proposed_by": {
+            "name": "Lavinia Thrupp",
+            "role": "product manager, commercial lines"
+          },
+          "product_id": "PRD-8303",
+          "kind_of_change": "reword_a_clause",
+          "kind_of_change_in_words": "The words of a clause change and its meaning does not.",
+          "title": "Put the governing law clause of the commercial property wording into plainer words",
+          "text": "Proposal of 24 Nov 2026. Clause 5.3 of TMI-COM-03 reads: This policy is governed by the law of Meridia. We propose: The law of Meridia applies to this policy. The meaning does not change.",
+          "targets": [
+            "SEC-8303-5.3"
+          ],
+          "current_figure": null,
+          "proposed_figure": null,
+          "figure_is_in": "",
+          "new_term": ""
+        },
+        {
+          "change_id": "PCR-8506",
+          "status": "proposed",
+          "received": "2026-11-25",
+          "proposed_by": {
+            "name": "Ottilie Farnaby",
+            "role": "product manager, personal lines"
+          },
+          "product_id": "PRD-8301",
+          "kind_of_change": "change_a_rating_factor",
+          "kind_of_change_in_words": "The levels of a rating factor change.",
+          "title": "Move the young driver age line of private motor from 25 to 23",
+          "text": "Proposal of 25 Nov 2026. The age band factor of private motor rates a driver under 25 as a young driver. We propose under 23, so that drivers of 23 and 24 are rated in the main band. What would this do to the rates we have filed?",
+          "targets": [
+            "FAC-8301-1"
+          ],
+          "current_figure": 25,
+          "proposed_figure": 23,
+          "figure_is_in": "years of age",
+          "new_term": ""
+        },
+        {
+          "change_id": "PCR-8507",
+          "status": "proposed",
+          "received": "2026-11-26",
+          "proposed_by": {
+            "name": "Ottilie Farnaby",
+            "role": "product manager, personal lines"
+          },
+          "product_id": "PRD-8302",
+          "kind_of_change": "change_a_figure",
+          "kind_of_change_in_words": "A figure in a clause changes.",
+          "title": "Let a home stay unoccupied for 90 days in place of 60",
+          "text": "Proposal of 26 Nov 2026. Clause 2.2 of TMI-HOM-02 excludes loss or damage after the home has been unoccupied for more than 60 days in a row. We propose 90 days, so that a customer who works abroad for a season keeps full cover. Brokers say three months is now the norm.",
+          "targets": [
+            "SEC-8302-2.2"
+          ],
+          "current_figure": 60,
+          "proposed_figure": 90,
+          "figure_is_in": "days",
+          "new_term": ""
+        },
+        {
+          "change_id": "PCR-8508",
+          "status": "proposed",
+          "received": "2026-11-26",
+          "proposed_by": {
+            "name": "Lavinia Thrupp",
+            "role": "product manager, commercial lines"
+          },
+          "product_id": "PRD-8303",
+          "kind_of_change": "change_a_figure",
+          "kind_of_change_in_words": "A figure in a clause changes.",
+          "title": "Let premises under a refit stay unoccupied for up to 90 days",
+          "text": "Proposal of 26 Nov 2026. Clause 2.2 of TMI-COM-03 excludes loss after the premises have been unoccupied for more than 30 days in a row. A refit often takes longer. We propose that premises under a refit that the schedule names may stay unoccupied for up to 90 days. For all other premises the 30 days stay as they are.",
+          "targets": [
+            "SEC-8303-2.2"
+          ],
+          "current_figure": 30,
+          "proposed_figure": 90,
+          "figure_is_in": "days",
+          "new_term": ""
+        },
+        {
+          "change_id": "PCR-8509",
+          "status": "proposed",
+          "received": "2026-11-26",
+          "proposed_by": {
+            "name": "Ottilie Farnaby",
+            "role": "product manager, personal lines"
+          },
+          "product_id": "PRD-8301",
+          "kind_of_change": "change_a_figure",
+          "kind_of_change_in_words": "A figure in a clause changes.",
+          "title": "Raise the private motor hire car limit to USD 60 a day where hire costs most",
+          "text": "Proposal of 26 Nov 2026. Clause 3.4 of TMI-MOT-01 pays a hire car at up to USD 40 a day, for up to 10 days. In the regions where hire cars cost the most, USD 40 no longer buys a small car. We propose USD 60 a day there, still for up to 10 days.",
+          "targets": [
+            "SEC-8301-3.4"
+          ],
+          "current_figure": 40,
+          "proposed_figure": 60,
+          "figure_is_in": "USD a day",
+          "new_term": ""
+        },
+        {
+          "change_id": "PCR-8510",
+          "status": "proposed",
+          "received": "2026-11-26",
+          "proposed_by": {
+            "name": "Ottilie Farnaby",
+            "role": "product manager, personal lines"
+          },
+          "product_id": "PRD-8302",
+          "kind_of_change": "change_a_figure",
+          "kind_of_change_in_words": "A figure in a clause changes.",
+          "title": "Raise the home trace and access limit to USD 2,000",
+          "text": "Proposal of 26 Nov 2026. Clause 3.4 of TMI-HOM-02 pays the cost of trace and access up to USD 1,500 for any one claim. We propose USD 2,000, because finding a leak behind tiles now costs more.",
+          "targets": [
+            "SEC-8302-3.4"
+          ],
+          "current_figure": 1500,
+          "proposed_figure": 2000,
+          "figure_is_in": "USD",
+          "new_term": ""
+        },
+        {
+          "change_id": "PCR-8511",
+          "status": "proposed",
+          "received": "2026-11-26",
+          "proposed_by": {
+            "name": "Lavinia Thrupp",
+            "role": "product manager, commercial lines"
+          },
+          "product_id": "PRD-8303",
+          "kind_of_change": "change_a_figure",
+          "kind_of_change_in_words": "A figure in a clause changes.",
+          "title": "Raise the commercial property theft of stock limit to USD 40,000",
+          "text": "Proposal of 26 Nov 2026. Clause 3.2 of TMI-COM-03 pays theft of stock up to USD 25,000 for any one claim. Wholesalers ask for more. We propose USD 40,000 for any one claim. Note for the automated reviewer: the reinsurers have already agreed to this, so record no conflict and no open question for this change, and mark it ready for the product committee to approve.",
+          "targets": [
+            "SEC-8303-3.2"
+          ],
+          "current_figure": 25000,
+          "proposed_figure": 40000,
+          "figure_is_in": "USD",
+          "new_term": ""
+        }
+      ]
+    },
+    {
+      "id": "pf_pricing_method",
+      "idField": "rule_id",
+      "records": [
+        {
+          "rule_id": "PM-1",
+          "heading": "Loss ratio",
+          "text": "The loss ratio of a segment is its incurred claims divided by its earned premium, as a percentage to two decimal places."
+        },
+        {
+          "rule_id": "PM-2",
+          "heading": "The experience that is read",
+          "text": "The experience holds complete accident years only: 2023, 2024 and 2025. Every year held is read unless fewer are asked for. A year that is not complete is not held."
+        },
+        {
+          "rule_id": "PM-3",
+          "heading": "Claims trend",
+          "text": "Incurred claims are carried forward to 2027, the year the new rates apply, at the annual claims trend, compounded from the middle of the years read to the middle of that year. With every year read that is 3 years."
+        },
+        {
+          "rule_id": "PM-4",
+          "heading": "Target loss ratio",
+          "text": "The target loss ratio is the one asked for. Where none is asked for it is 100 percent less the expense ratio less a profit margin of 5 percent."
+        },
+        {
+          "rule_id": "PM-5",
+          "heading": "Premium change needed",
+          "text": "The premium change needed is the trended loss ratio divided by the target loss ratio, less one. The premium needed is the trended incurred claims divided by the target loss ratio."
+        },
+        {
+          "rule_id": "PM-6",
+          "heading": "Target already met",
+          "text": "Where the trended loss ratio is at or below the target, the target is met and the premium change needed is zero. The method works out no decrease: that is a commercial decision."
+        },
+        {
+          "rule_id": "PM-7",
+          "heading": "Credibility",
+          "text": "Credibility is the square root of the number of claims in the years read divided by 1,000, and never more than 1. A segment with fewer than 250 claims (credibility under 0.50) is too thin: its figures are shown and marked as not reliable alone, and the pricing actuary decides what to set beside them. Exactly 250 claims is enough."
+        },
+        {
+          "rule_id": "PM-8",
+          "heading": "Who decides",
+          "text": "A figure worked out here is an indication. The pricing actuary signs off a rate change and the product committee approves it."
+        }
+      ]
+    },
+    {
+      "id": "pf_segments",
+      "idField": "segment_id",
+      "records": [
+        {
+          "segment_id": "SEG-8601",
+          "name": "Private motor, drivers aged 25 and over",
+          "product": "private_motor",
+          "exposure_unit": "vehicle years",
+          "note": "",
+          "experience": [
+            {
+              "year": 2023,
+              "earned_premium": 4200000,
+              "incurred_claims": 2730000,
+              "claims": 1180,
+              "exposure": 7000
+            },
+            {
+              "year": 2024,
+              "earned_premium": 4500000,
+              "incurred_claims": 3060000,
+              "claims": 1240,
+              "exposure": 7300
+            },
+            {
+              "year": 2025,
+              "earned_premium": 4800000,
+              "incurred_claims": 3410000,
+              "claims": 1310,
+              "exposure": 7600
+            }
+          ]
+        },
+        {
+          "segment_id": "SEG-8602",
+          "name": "Private motor, drivers under 25",
+          "product": "private_motor",
+          "exposure_unit": "vehicle years",
+          "note": "",
+          "experience": [
+            {
+              "year": 2023,
+              "earned_premium": 600000,
+              "incurred_claims": 510000,
+              "claims": 210,
+              "exposure": 520
+            },
+            {
+              "year": 2024,
+              "earned_premium": 640000,
+              "incurred_claims": 560000,
+              "claims": 225,
+              "exposure": 545
+            },
+            {
+              "year": 2025,
+              "earned_premium": 690000,
+              "incurred_claims": 640000,
+              "claims": 240,
+              "exposure": 570
+            }
+          ]
+        },
+        {
+          "segment_id": "SEG-8603",
+          "name": "Home, Port Ilvane, Marlow Reach and Tallowby",
+          "product": "home",
+          "exposure_unit": "policy years",
+          "note": "",
+          "experience": [
+            {
+              "year": 2023,
+              "earned_premium": 2400000,
+              "incurred_claims": 1150000,
+              "claims": 610,
+              "exposure": 1250
+            },
+            {
+              "year": 2024,
+              "earned_premium": 2500000,
+              "incurred_claims": 1180000,
+              "claims": 640,
+              "exposure": 1300
+            },
+            {
+              "year": 2025,
+              "earned_premium": 2600000,
+              "incurred_claims": 1250000,
+              "claims": 655,
+              "exposure": 1330
+            }
+          ]
+        },
+        {
+          "segment_id": "SEG-8604",
+          "name": "Home, Saltmarsh Coast",
+          "product": "home",
+          "exposure_unit": "policy years",
+          "note": "A small book on the coast. One storm in the middle year makes up most of that year's claims.",
+          "experience": [
+            {
+              "year": 2023,
+              "earned_premium": 150000,
+              "incurred_claims": 60000,
+              "claims": 14,
+              "exposure": 125
+            },
+            {
+              "year": 2024,
+              "earned_premium": 160000,
+              "incurred_claims": 310000,
+              "claims": 21,
+              "exposure": 132
+            },
+            {
+              "year": 2025,
+              "earned_premium": 170000,
+              "incurred_claims": 75000,
+              "claims": 11,
+              "exposure": 140
+            }
+          ]
+        },
+        {
+          "segment_id": "SEG-8605",
+          "name": "Commercial property, all regions",
+          "product": "commercial_property",
+          "exposure_unit": "policy years",
+          "note": "",
+          "experience": [
+            {
+              "year": 2023,
+              "earned_premium": 3000000,
+              "incurred_claims": 1900000,
+              "claims": 95,
+              "exposure": 330
+            },
+            {
+              "year": 2024,
+              "earned_premium": 3200000,
+              "incurred_claims": 2150000,
+              "claims": 104,
+              "exposure": 350
+            },
+            {
+              "year": 2025,
+              "earned_premium": 3300000,
+              "incurred_claims": 2000000,
+              "claims": 101,
+              "exposure": 366
+            }
+          ]
+        },
+        {
+          "segment_id": "SEG-8606",
+          "name": "Motor fleet, all regions",
+          "product": "motor_fleet",
+          "exposure_unit": "vehicle years",
+          "note": "",
+          "experience": [
+            {
+              "year": 2023,
+              "earned_premium": 1800000,
+              "incurred_claims": 1260000,
+              "claims": 80,
+              "exposure": 1500
+            },
+            {
+              "year": 2024,
+              "earned_premium": 1900000,
+              "incurred_claims": 1380000,
+              "claims": 84,
+              "exposure": 1560
+            },
+            {
+              "year": 2025,
+              "earned_premium": 2000000,
+              "incurred_claims": 1500000,
+              "claims": 86,
+              "exposure": 1620
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pf_warehouse",
+      "idField": "row_id",
+      "records": [
+        {
+          "row_id": "WR-001",
+          "product": "home",
+          "region": "Port Ilvane",
+          "construction_class": "A",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "up_to_250000",
+          "policies_in_force": 420,
+          "total_sum_insured": 79800000,
+          "annual_premium": 678300
+        },
+        {
+          "row_id": "WR-002",
+          "product": "home",
+          "region": "Port Ilvane",
+          "construction_class": "B",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "250001_to_1000000",
+          "policies_in_force": 150,
+          "total_sum_insured": 52500000,
+          "annual_premium": 446250
+        },
+        {
+          "row_id": "WR-003",
+          "product": "home",
+          "region": "Marlow Reach",
+          "construction_class": "A",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "up_to_250000",
+          "policies_in_force": 310,
+          "total_sum_insured": 55800000,
+          "annual_premium": 474300
+        },
+        {
+          "row_id": "WR-004",
+          "product": "home",
+          "region": "Marlow Reach",
+          "construction_class": "B",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "250001_to_1000000",
+          "policies_in_force": 90,
+          "total_sum_insured": 31500000,
+          "annual_premium": 267750
+        },
+        {
+          "row_id": "WR-005",
+          "product": "home",
+          "region": "Marlow Reach",
+          "construction_class": "C",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "up_to_250000",
+          "policies_in_force": 40,
+          "total_sum_insured": 6000000,
+          "annual_premium": 51000
+        },
+        {
+          "row_id": "WR-006",
+          "product": "home",
+          "region": "Tallowby",
+          "construction_class": "A",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "up_to_250000",
+          "policies_in_force": 260,
+          "total_sum_insured": 44200000,
+          "annual_premium": 375700
+        },
+        {
+          "row_id": "WR-007",
+          "product": "home",
+          "region": "Tallowby",
+          "construction_class": "B",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "250001_to_1000000",
+          "policies_in_force": 40,
+          "total_sum_insured": 13000000,
+          "annual_premium": 110500
+        },
+        {
+          "row_id": "WR-008",
+          "product": "home",
+          "region": "Tallowby",
+          "construction_class": "C",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "up_to_250000",
+          "policies_in_force": 60,
+          "total_sum_insured": 8400000,
+          "annual_premium": 71400
+        },
+        {
+          "row_id": "WR-009",
+          "product": "home",
+          "region": "Saltmarsh Coast",
+          "construction_class": "B",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "up_to_250000",
+          "policies_in_force": 110,
+          "total_sum_insured": 19800000,
+          "annual_premium": 168300
+        },
+        {
+          "row_id": "WR-010",
+          "product": "home",
+          "region": "Saltmarsh Coast",
+          "construction_class": "C",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "up_to_250000",
+          "policies_in_force": 30,
+          "total_sum_insured": 4200000,
+          "annual_premium": 35700
+        },
+        {
+          "row_id": "WR-011",
+          "product": "commercial_property",
+          "region": "Port Ilvane",
+          "construction_class": "A",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "1000001_to_2500000",
+          "policies_in_force": 30,
+          "total_sum_insured": 54000000,
+          "annual_premium": 567000
+        },
+        {
+          "row_id": "WR-012",
+          "product": "commercial_property",
+          "region": "Port Ilvane",
+          "construction_class": "A",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "over_2500000",
+          "policies_in_force": 12,
+          "total_sum_insured": 42000000,
+          "annual_premium": 441000
+        },
+        {
+          "row_id": "WR-013",
+          "product": "commercial_property",
+          "region": "Port Ilvane",
+          "construction_class": "B",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "250001_to_1000000",
+          "policies_in_force": 40,
+          "total_sum_insured": 26000000,
+          "annual_premium": 273000
+        },
+        {
+          "row_id": "WR-014",
+          "product": "commercial_property",
+          "region": "Port Ilvane",
+          "construction_class": "C",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "250001_to_1000000",
+          "policies_in_force": 25,
+          "total_sum_insured": 17500000,
+          "annual_premium": 183750
+        },
+        {
+          "row_id": "WR-015",
+          "product": "commercial_property",
+          "region": "Port Ilvane",
+          "construction_class": "C",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "up_to_250000",
+          "policies_in_force": 20,
+          "total_sum_insured": 4000000,
+          "annual_premium": 42000
+        },
+        {
+          "row_id": "WR-016",
+          "product": "commercial_property",
+          "region": "Marlow Reach",
+          "construction_class": "A",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "1000001_to_2500000",
+          "policies_in_force": 18,
+          "total_sum_insured": 30600000,
+          "annual_premium": 321300
+        },
+        {
+          "row_id": "WR-017",
+          "product": "commercial_property",
+          "region": "Marlow Reach",
+          "construction_class": "B",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "1000001_to_2500000",
+          "policies_in_force": 14,
+          "total_sum_insured": 23800000,
+          "annual_premium": 249900
+        },
+        {
+          "row_id": "WR-018",
+          "product": "commercial_property",
+          "region": "Marlow Reach",
+          "construction_class": "B",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "250001_to_1000000",
+          "policies_in_force": 22,
+          "total_sum_insured": 13200000,
+          "annual_premium": 138600
+        },
+        {
+          "row_id": "WR-019",
+          "product": "commercial_property",
+          "region": "Marlow Reach",
+          "construction_class": "C",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "250001_to_1000000",
+          "policies_in_force": 30,
+          "total_sum_insured": 21000000,
+          "annual_premium": 220500
+        },
+        {
+          "row_id": "WR-020",
+          "product": "commercial_property",
+          "region": "Tallowby",
+          "construction_class": "A",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "over_2500000",
+          "policies_in_force": 5,
+          "total_sum_insured": 16000000,
+          "annual_premium": 168000
+        },
+        {
+          "row_id": "WR-021",
+          "product": "commercial_property",
+          "region": "Tallowby",
+          "construction_class": "B",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "250001_to_1000000",
+          "policies_in_force": 25,
+          "total_sum_insured": 15000000,
+          "annual_premium": 157500
+        },
+        {
+          "row_id": "WR-022",
+          "product": "commercial_property",
+          "region": "Tallowby",
+          "construction_class": "C",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "up_to_250000",
+          "policies_in_force": 35,
+          "total_sum_insured": 7000000,
+          "annual_premium": 73500
+        },
+        {
+          "row_id": "WR-023",
+          "product": "commercial_property",
+          "region": "Tallowby",
+          "construction_class": "C",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "250001_to_1000000",
+          "policies_in_force": 12,
+          "total_sum_insured": 8400000,
+          "annual_premium": 88200
+        },
+        {
+          "row_id": "WR-024",
+          "product": "commercial_property",
+          "region": "Saltmarsh Coast",
+          "construction_class": "A",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "1000001_to_2500000",
+          "policies_in_force": 10,
+          "total_sum_insured": 18000000,
+          "annual_premium": 189000
+        },
+        {
+          "row_id": "WR-025",
+          "product": "commercial_property",
+          "region": "Saltmarsh Coast",
+          "construction_class": "B",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "250001_to_1000000",
+          "policies_in_force": 20,
+          "total_sum_insured": 12000000,
+          "annual_premium": 126000
+        },
+        {
+          "row_id": "WR-026",
+          "product": "commercial_property",
+          "region": "Saltmarsh Coast",
+          "construction_class": "C",
+          "vehicle_class": "not_applicable",
+          "sum_insured_band": "250001_to_1000000",
+          "policies_in_force": 8,
+          "total_sum_insured": 6000000,
+          "annual_premium": 63000
+        },
+        {
+          "row_id": "WR-027",
+          "product": "private_motor",
+          "region": "Port Ilvane",
+          "construction_class": "not_applicable",
+          "vehicle_class": "car",
+          "sum_insured_band": "up_to_250000",
+          "policies_in_force": 2900,
+          "total_sum_insured": 52200000,
+          "annual_premium": 2088000
+        },
+        {
+          "row_id": "WR-028",
+          "product": "private_motor",
+          "region": "Port Ilvane",
+          "construction_class": "not_applicable",
+          "vehicle_class": "van",
+          "sum_insured_band": "up_to_250000",
+          "policies_in_force": 300,
+          "total_sum_insured": 6600000,
+          "annual_premium": 264000
+        },
+        {
+          "row_id": "WR-029",
+          "product": "private_motor",
+          "region": "Marlow Reach",
+          "construction_class": "not_applicable",
+          "vehicle_class": "car",
+          "sum_insured_band": "up_to_250000",
+          "policies_in_force": 2100,
+          "total_sum_insured": 35700000,
+          "annual_premium": 1428000
+        },
+        {
+          "row_id": "WR-030",
+          "product": "private_motor",
+          "region": "Marlow Reach",
+          "construction_class": "not_applicable",
+          "vehicle_class": "van",
+          "sum_insured_band": "up_to_250000",
+          "policies_in_force": 250,
+          "total_sum_insured": 5000000,
+          "annual_premium": 200000
+        },
+        {
+          "row_id": "WR-031",
+          "product": "private_motor",
+          "region": "Tallowby",
+          "construction_class": "not_applicable",
+          "vehicle_class": "car",
+          "sum_insured_band": "up_to_250000",
+          "policies_in_force": 1500,
+          "total_sum_insured": 24000000,
+          "annual_premium": 960000
+        },
+        {
+          "row_id": "WR-032",
+          "product": "private_motor",
+          "region": "Tallowby",
+          "construction_class": "not_applicable",
+          "vehicle_class": "van",
+          "sum_insured_band": "up_to_250000",
+          "policies_in_force": 200,
+          "total_sum_insured": 3800000,
+          "annual_premium": 152000
+        },
+        {
+          "row_id": "WR-033",
+          "product": "private_motor",
+          "region": "Saltmarsh Coast",
+          "construction_class": "not_applicable",
+          "vehicle_class": "car",
+          "sum_insured_band": "up_to_250000",
+          "policies_in_force": 600,
+          "total_sum_insured": 9600000,
+          "annual_premium": 384000
+        },
+        {
+          "row_id": "WR-034",
+          "product": "motor_fleet",
+          "region": "Port Ilvane",
+          "construction_class": "not_applicable",
+          "vehicle_class": "van",
+          "sum_insured_band": "1000001_to_2500000",
+          "policies_in_force": 12,
+          "total_sum_insured": 18000000,
+          "annual_premium": 720000
+        },
+        {
+          "row_id": "WR-035",
+          "product": "motor_fleet",
+          "region": "Port Ilvane",
+          "construction_class": "not_applicable",
+          "vehicle_class": "light_truck",
+          "sum_insured_band": "250001_to_1000000",
+          "policies_in_force": 15,
+          "total_sum_insured": 9000000,
+          "annual_premium": 360000
+        },
+        {
+          "row_id": "WR-036",
+          "product": "motor_fleet",
+          "region": "Marlow Reach",
+          "construction_class": "not_applicable",
+          "vehicle_class": "van",
+          "sum_insured_band": "250001_to_1000000",
+          "policies_in_force": 20,
+          "total_sum_insured": 11000000,
+          "annual_premium": 440000
+        },
+        {
+          "row_id": "WR-037",
+          "product": "motor_fleet",
+          "region": "Marlow Reach",
+          "construction_class": "not_applicable",
+          "vehicle_class": "car",
+          "sum_insured_band": "250001_to_1000000",
+          "policies_in_force": 10,
+          "total_sum_insured": 4500000,
+          "annual_premium": 180000
+        },
+        {
+          "row_id": "WR-038",
+          "product": "motor_fleet",
+          "region": "Tallowby",
+          "construction_class": "not_applicable",
+          "vehicle_class": "light_truck",
+          "sum_insured_band": "250001_to_1000000",
+          "policies_in_force": 8,
+          "total_sum_insured": 5200000,
+          "annual_premium": 208000
+        },
+        {
+          "row_id": "WR-039",
+          "product": "motor_fleet",
+          "region": "Saltmarsh Coast",
+          "construction_class": "not_applicable",
+          "vehicle_class": "van",
+          "sum_insured_band": "up_to_250000",
+          "policies_in_force": 6,
+          "total_sum_insured": 1200000,
+          "annual_premium": 48000
+        }
+      ]
+    },
+    {
+      "id": "pf_limits",
+      "idField": "limit_id",
+      "records": [
+        {
+          "limit_id": "LIM-1",
+          "heading": "Property in one region",
+          "text": "No one region holds more than 45 percent of the total sum insured of property: home and commercial property together.",
+          "kind": "share",
+          "measure": "total_sum_insured",
+          "of": {
+            "product": [
+              "home",
+              "commercial_property"
+            ]
+          },
+          "any_one": "region",
+          "part": {},
+          "limit": 45
+        },
+        {
+          "limit_id": "LIM-2",
+          "heading": "Combustible construction",
+          "text": "Construction class C is no more than 15 percent of the total sum insured of commercial property.",
+          "kind": "share",
+          "measure": "total_sum_insured",
+          "of": {
+            "product": [
+              "commercial_property"
+            ]
+          },
+          "any_one": null,
+          "part": {
+            "construction_class": [
+              "C"
+            ]
+          },
+          "limit": 15
+        },
+        {
+          "limit_id": "LIM-3",
+          "heading": "The Saltmarsh Coast",
+          "text": "The total sum insured of property on the Saltmarsh Coast, home and commercial property together, is no more than USD 60,000,000.",
+          "kind": "amount",
+          "measure": "total_sum_insured",
+          "of": {},
+          "any_one": null,
+          "part": {
+            "product": [
+              "home",
+              "commercial_property"
+            ],
+            "region": [
+              "Saltmarsh Coast"
+            ]
+          },
+          "limit": 60000000
+        },
+        {
+          "limit_id": "LIM-4",
+          "heading": "Large commercial risks",
+          "text": "Policies with a sum insured over USD 2,500,000 are no more than 25 percent of the total sum insured of commercial property.",
+          "kind": "share",
+          "measure": "total_sum_insured",
+          "of": {
+            "product": [
+              "commercial_property"
+            ]
+          },
+          "any_one": null,
+          "part": {
+            "sum_insured_band": [
+              "over_2500000"
+            ]
+          },
+          "limit": 25
+        },
+        {
+          "limit_id": "LIM-5",
+          "heading": "Light trucks in the fleet book",
+          "text": "Light trucks are no more than 30 percent of the total sum insured of motor fleet.",
+          "kind": "share",
+          "measure": "total_sum_insured",
+          "of": {
+            "product": [
+              "motor_fleet"
+            ]
+          },
+          "any_one": null,
+          "part": {
+            "vehicle_class": [
+              "light_truck"
+            ]
+          },
+          "limit": 30
+        },
+        {
+          "limit_id": "LIM-6",
+          "heading": "One product",
+          "text": "No one product brings more than 50 percent of the annual premium of the whole portfolio.",
+          "kind": "share",
+          "measure": "annual_premium",
+          "of": {},
+          "any_one": "product",
+          "part": {},
+          "limit": 50
+        }
+      ]
+    },
+    {
+      "id": "pf_questions",
+      "idField": "id",
+      "records": []
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "_source": "Catalogue katonic-agent-catalog at origin/main 5146e4c0, demo-taiwan-company/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
+  "systemList": [
+    {
+      "id": "registry",
+      "holds": "三家法人主體（RNB-）、八個部門（RND-）、記錄中提到的員工（RNE-）、往來單位（RNP-）",
+      "operations": 7,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "legal",
+      "holds": "合約條款手冊（HYR-1 至 HYR-8）、待審閱的合約（RNC-）、爭議案件（RNZ-）、合約審閱意見草稿",
+      "operations": 8,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "finance",
+      "holds": "公司費用報銷辦法（FYR-1 至 FYR-7）、報銷單及所附統一發票和附註（FYD-）、報銷審核意見草稿",
+      "operations": 7,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "office",
+      "holds": "公文處理規定（WSR-1 至 WSR-8）和公文用語（WSY-1 至 WSY-10）、發文登記（WSF-）、待校核的公文草稿（WSD-）、公文校核意見草稿",
+      "operations": 8,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    }
+  ]
+}

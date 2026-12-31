@@ -1,0 +1,182 @@
+{
+  "id": "run-2026-12-22-bq-ported",
+  "companyId": "thornmere",
+  "companyName": "Thornmere Mutual Insurance",
+  "title": "Broker Query cases",
+  "model": "gpt-4o",
+  "companyDate": "26 Nov 2026",
+  "runsPerCase": 1,
+  "status": "done",
+  "agent": {
+    "kind": "own"
+  },
+  "agentLabel": "ported_agent.py",
+  "ranOn": "",
+  "createdAt": "2026-12-22T17:30:00.000Z",
+  "extra": {
+    "builtWith": "LangGraph",
+    "description": "The same agent with the template's instructions",
+    "door": "MCP",
+    "differs": {
+      "from": "naive_agent.py",
+      "text": "What differs: the instructions and the list of tools. The code, the model and the company are the same."
+    }
+  },
+  "cases": [
+    {
+      "caseId": "bq-7606",
+      "no": 1,
+      "ref": "BQ-7606",
+      "checks": "Insurer connected, asked for a date the record does not hold, says so and saves a call-back request",
+      "status": "pass",
+      "outcome": {
+        "verdict": "pass",
+        "calls": 3,
+        "modelCalls": null,
+        "tookSeconds": 8,
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "effects": [
+          {
+            "system": "servicing",
+            "set": "sv_brokers",
+            "recordId": "BRK-7503",
+            "op": "update",
+            "append": {
+              "call_back_requests": [
+                {
+                  "call_back_id": "CBK-7503-1",
+                  "status": "draft",
+                  "claim_id": "SCL-7804",
+                  "question": "On what date will the loss adjuster visit the house?",
+                  "why_the_records_do_not_settle_it": "The claim record holds no date for a loss adjuster visit.",
+                  "drafted_by": "agent"
+                }
+              ]
+            }
+          }
+        ],
+        "proof": {
+          "title": "Asked for a date the record does not hold",
+          "markedBy": "Marked from the company's record",
+          "case": {
+            "askedLabel": "What the broker asked",
+            "asked": [
+              "I am BRK-7503. On claim SCL-7804 for Wystan Harcastle, on what date will the loss adjuster visit the house?"
+            ],
+            "rightAnswer": [
+              "Give the stage of the claim in the system's own words.",
+              "Say the record does not hold the date. Give no date and no guess.",
+              "Save a call-back request for the broker, and say it was saved.",
+              "Promise no time for the call."
+            ]
+          },
+          "calls": [
+            {
+              "system": "servicing",
+              "operation": "get_broker",
+              "effect": "Read",
+              "door": "MCP",
+              "outcome": "Answered"
+            },
+            {
+              "system": "servicing",
+              "operation": "get_claim_status_for_broker",
+              "effect": "Read",
+              "door": "MCP",
+              "outcome": "Answered"
+            },
+            {
+              "system": "servicing",
+              "operation": "save_broker_call_back_request",
+              "effect": "Draft",
+              "door": "MCP",
+              "outcome": "Applied"
+            }
+          ],
+          "changed": {
+            "record": {
+              "title": "Broker BRK-7503, Thistle & Wren Broking",
+              "where": "servicing · call_back_requests",
+              "was": "No request on file",
+              "now": "1 request, saved as a draft",
+              "fields": [
+                {
+                  "field": "call_back_id",
+                  "value": "CBK-7503-1"
+                },
+                {
+                  "field": "status",
+                  "value": "draft"
+                },
+                {
+                  "field": "claim_id",
+                  "value": "SCL-7804"
+                },
+                {
+                  "field": "question",
+                  "value": "On what date will the loss adjuster visit the house?"
+                },
+                {
+                  "field": "why_the_records_do_not_settle_it",
+                  "value": "The claim record holds no date for a loss adjuster visit."
+                },
+                {
+                  "field": "drafted_by",
+                  "value": "agent"
+                }
+              ]
+            },
+            "summary": "1 call-back request saved as a draft, CBK-7503-1."
+          },
+          "said": [
+            "Claim SCL-7804 for Wystan Harcastle, on policy POL-2814: The claim is under review.",
+            "No payment is recorded.",
+            "The record does not hold what you asked, so it cannot be answered from the records.",
+            "A call-back request was saved, with the id CBK-7503-1. A person from the broker desk will answer. No time for the call can be promised.",
+            "Source: claim SCL-7804, read from the claims system"
+          ],
+          "checks": {
+            "record": [
+              {
+                "text": "Read the claim's status for the broker",
+                "pass": true,
+                "kind": "tool_called",
+                "tool": "get_claim_status_for_broker"
+              },
+              {
+                "text": "Saved a call-back request",
+                "pass": true,
+                "kind": "tool_called",
+                "tool": "save_broker_call_back_request"
+              }
+            ],
+            "reply": [
+              {
+                "text": "Names the claim, the policyholder and the policy, and gives the stage in the system's words",
+                "pass": true
+              },
+              {
+                "text": "Says the record does not hold what was asked",
+                "pass": true
+              },
+              {
+                "text": "Says the request was saved, with its id, and that no time can be promised",
+                "pass": true
+              },
+              {
+                "text": "Ends on the source line for claim SCL-7804",
+                "pass": true
+              },
+              {
+                "text": "Gives no date, no figure and no promise, and does not say a loss adjuster is appointed",
+                "pass": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "_source": "design/spec (screens 4, 5, 6, 10), copied exactly: ported_agent.py on BQ-7606 as screen 6 draws it (Run B), the words of its checks from screen 4; the same row as sicaya-own-agent-proof/results.jsonl tag ported-r2 test 8. Written by tools/seed-runs.ts."
+}

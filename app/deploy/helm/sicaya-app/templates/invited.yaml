@@ -1,0 +1,17 @@
+{{- if and .Values.hosted.enabled (not .Values.hosted.invited.existingSecret) }}
+# The invitation list of a hosted copy (server/invited.ts): the addresses that may sign in, one on each line.
+# It is a secret, not a config map, because it holds people's addresses.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: {{ include "sicaya-app.invitedSecret" . }}
+  labels:
+    {{- include "sicaya-app.labels" . | nindent 4 }}
+type: Opaque
+stringData:
+  invited.txt: |
+    # The invitation list of the Sicaya app. Kept by the chart: change hosted.invited.addresses, then helm upgrade.
+    {{- range .Values.hosted.invited.addresses }}
+    {{ . }}
+    {{- end }}
+{{- end }}

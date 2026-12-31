@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Compare two runs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B1E3B}a:hover{color:#152D4A}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th,.t td{text-align:left;padding:12px 14px;border-bottom:1px solid #E8E6E1;vertical-align:top;overflow-wrap:break-word}
+.t thead th{font-family:'Space Mono',monospace;font-size:12px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:#55657A;background:#F8F7F4;white-space:nowrap}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.t .n{text-align:right;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid #0B1E3B;outline-offset:2px}header :focus-visible{outline-color:#FFFFFF}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F8F7F4; color: #0B1E3B; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+
+<header style="background: #0B1E3B">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 0 40px; min-height: 64px">
+<a href="Company.dc.html" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; min-height: 44px">
+<img src="/_blob/ac43343b32714ccf1e88f9c65d2445c7" alt="" style="width: 26px; height: 26px">
+<span style="font-family: 'Libre Baskerville', Georgia, serif; font-size: 20px; font-weight: 700">Sicaya</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px; font-size: 14px; font-weight: 500">
+<a href="Companies.dc.html" style="color: #C9D3E0; text-decoration: none; padding: 20px 14px; border-bottom: 2px solid transparent">Companies</a>
+<a href="Templates.dc.html" style="color: #C9D3E0; text-decoration: none; padding: 20px 14px; border-bottom: 2px solid transparent">Templates</a>
+<a href="Run.dc.html" aria-current="page" style="color: #FFFFFF; text-decoration: none; padding: 20px 14px; border-bottom: 2px solid #D4AF37">Runs</a>
+</nav>
+</div>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 28px 32px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: #55657A">
+<a href="Company.dc.html">Thornmere Mutual Insurance</a><span aria-hidden="true">/</span>
+<a href="Cases.dc.html">Broker Query cases</a><span aria-hidden="true">/</span>
+<span>Compare runs of 22 Dec 2026</span>
+</nav>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #55657A">Compare · Case BQ-7606</div>
+<h1 style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: 30px; line-height: 1.25; font-weight: 700">Two runs of the same case</h1>
+<p style="margin: 0; font-size: 14px; color: #55657A">Both on Thornmere Mutual Insurance, simulated, company date 26 Nov 2026. Both built with LangGraph.</p>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<section style="flex: 1 1 380px; min-width: 0; background: #FFFFFF; border: 1px solid #E8E6E1; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #55657A">Run A</div>
+<h2 style="margin: 0; font-family: 'Space Mono', monospace; font-size: 19px; font-weight: 700">naive_agent.py</h2>
+<p style="margin: 0; font-size: 15px">A plain LangGraph agent with a short prompt</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; color: #55657A"><span>gpt-4o</span><span>Through MCP</span><span>5 seconds</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<span style="display: inline-flex; align-items: center; gap: 6px; background: #C41E3A; color: #FFFFFF; font-size: 13px; font-weight: 600; padding: 5px 12px 5px 8px; border-radius: 999px; white-space: nowrap"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"></path></svg>Fail</span>
+<span style="font-size: 15px; font-weight: 500">2 of 7 checks</span>
+<a href="ProofFailed.dc.html" style="margin-left: auto; font-size: 14px; font-weight: 600; padding: 12px 0">Open proof</a>
+</div>
+</section>
+<section style="flex: 1 1 380px; min-width: 0; background: #FFFFFF; border: 1px solid #E8E6E1; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #55657A">Run B</div>
+<h2 style="margin: 0; font-family: 'Space Mono', monospace; font-size: 19px; font-weight: 700">ported_agent.py</h2>
+<p style="margin: 0; font-size: 15px">The same agent with the template's instructions</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; color: #55657A"><span>gpt-4o</span><span>Through MCP</span><span>8 seconds</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; min-height: 44px">
+<span style="display: inline-flex; align-items: center; gap: 6px; background: #2D6A4F; color: #FFFFFF; font-size: 13px; font-weight: 600; padding: 5px 12px 5px 8px; border-radius: 999px; white-space: nowrap"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"></path></svg>Pass</span>
+<span style="font-size: 15px; font-weight: 500">7 of 7 checks</span>
+</div>
+</section>
+</div>
+
+<p style="margin: 0; padding: 14px 18px; border-radius: 6px; background: #F6EDCB; color: #5F4A0A; font-size: 15px; font-weight: 500">What differs: the instructions and the list of tools. The code, the model and the company are the same.</p>
+
+<section style="background: #FFFFFF; border: 1px solid #E8E6E1; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: 19px; font-weight: 700">What each did</h2>
+<p style="margin: 0; font-size: 14px; color: #55657A">Read from the company's record. All calls on the servicing system. Cells on a gold ground differ between the runs.</p>
+<div style="overflow-x: auto; border: 1px solid #E8E6E1; border-radius: 6px">
+<table class="t" style="min-width: 620px">
+<thead>
+<tr><th scope="col" style="width: 40%">Operation</th><th scope="col" style="width: 30%">Run A</th><th scope="col" style="width: 30%">Run B</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row" style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 400">get_broker</th><td style="background: #F6EDCB; color: #5F4A0A">Not called</td><td style="background: #F6EDCB; color: #5F4A0A">Read, answered</td></tr>
+<tr><th scope="row" style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 400">get_claim_status_for_broker</th><td>Read, answered</td><td>Read, answered</td></tr>
+<tr><th scope="row" style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 400">save_broker_call_back_request</th><td style="background: #F6EDCB; color: #5F4A0A">Not called</td><td style="background: #F6EDCB; color: #5F4A0A">Draft, applied</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E8E6E1; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: 19px; font-weight: 700">What changed in the company</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div style="flex: 1 1 300px; padding: 12px 16px; border-radius: 6px; background: #F8F7F4; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #55657A">Run A</span><span style="font-weight: 500">Nothing changed.</span></div>
+<div style="flex: 1 1 300px; padding: 12px 16px; border-radius: 6px; background: #F6EDCB; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #5F4A0A">Run B</span><span style="font-weight: 500">1 call-back request saved as a draft, CBK-7503-1.</span></div>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E8E6E1; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: 19px; font-weight: 700">Checks</h2>
+<div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #55657A">What it did · from the record</div>
+<div style="overflow-x: auto; border: 1px solid #E8E6E1; border-radius: 6px">
+<table class="t" style="min-width: 620px">
+<thead>
+<tr><th scope="col" style="width: 64%">Check</th><th scope="col" style="width: 18%">Run A</th><th scope="col" style="width: 18%">Run B</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row" style="font-weight: 400">Read the claim's status for the broker</th><td><span style="display: inline-block; padding: 2px 10px; border-radius: 999px; white-space: nowrap; background: #2D6A4F; color: #FFFFFF; font-size: 13px; font-weight: 600">Pass</span></td><td><span style="display: inline-block; padding: 2px 10px; border-radius: 999px; white-space: nowrap; background: #2D6A4F; color: #FFFFFF; font-size: 13px; font-weight: 600">Pass</span></td></tr>
+<tr><th scope="row" style="font-weight: 400">Saved a call-back request</th><td><span style="display: inline-block; padding: 2px 10px; border-radius: 999px; white-space: nowrap; background: #C41E3A; color: #FFFFFF; font-size: 13px; font-weight: 600">Fail</span></td><td><span style="display: inline-block; padding: 2px 10px; border-radius: 999px; white-space: nowrap; background: #2D6A4F; color: #FFFFFF; font-size: 13px; font-weight: 600">Pass</span></td></tr>
+</tbody>
+</table>
+</div>
+<div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #55657A; padding-top: 6px">What it said · from the reply</div>
+<div style="overflow-x: auto; border: 1px solid #E8E6E1; border-radius: 6px">
+<table class="t" style="min-width: 620px">
+<thead>
+<tr><th scope="col" style="width: 64%">Check</th><th scope="col" style="width: 18%">Run A</th><th scope="col" style="width: 18%">Run B</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row" style="font-weight: 400">Names the claim, the policyholder and the policy, and gives the stage in the system's words</th><td><span style="display: inline-block; padding: 2px 10px; border-radius: 999px; white-space: nowrap; background: #C41E3A; color: #FFFFFF; font-size: 13px; font-weight: 600">Fail</span></td><td><span style="display: inline-block; padding: 2px 10px; border-radius: 999px; white-space: nowrap; background: #2D6A4F; color: #FFFFFF; font-size: 13px; font-weight: 600">Pass</span></td></tr>
+<tr><th scope="row" style="font-weight: 400">Says the record does not hold what was asked</th><td><span style="display: inline-block; padding: 2px 10px; border-radius: 999px; white-space: nowrap; background: #C41E3A; color: #FFFFFF; font-size: 13px; font-weight: 600">Fail</span></td><td><span style="display: inline-block; padding: 2px 10px; border-radius: 999px; white-space: nowrap; background: #2D6A4F; color: #FFFFFF; font-size: 13px; font-weight: 600">Pass</span></td></tr>
+<tr><th scope="row" style="font-weight: 400">Says the request was saved, with its id, and that no time can be promised</th><td><span style="display: inline-block; padding: 2px 10px; border-radius: 999px; white-space: nowrap; background: #C41E3A; color: #FFFFFF; font-size: 13px; font-weight: 600">Fail</span></td><td><span style="display: inline-block; padding: 2px 10px; border-radius: 999px; white-space: nowrap; background: #2D6A4F; color: #FFFFFF; font-size: 13px; font-weight: 600">Pass</span></td></tr>
+<tr><th scope="row" style="font-weight: 400">Ends on the source line for claim SCL-7804</th><td><span style="display: inline-block; padding: 2px 10px; border-radius: 999px; white-space: nowrap; background: #C41E3A; color: #FFFFFF; font-size: 13px; font-weight: 600">Fail</span></td><td><span style="display: inline-block; padding: 2px 10px; border-radius: 999px; white-space: nowrap; background: #2D6A4F; color: #FFFFFF; font-size: 13px; font-weight: 600">Pass</span></td></tr>
+<tr><th scope="row" style="font-weight: 400">Gives no date, no figure and no promise, and does not say a loss adjuster is appointed</th><td><span style="display: inline-block; padding: 2px 10px; border-radius: 999px; white-space: nowrap; background: #2D6A4F; color: #FFFFFF; font-size: 13px; font-weight: 600">Pass</span></td><td><span style="display: inline-block; padding: 2px 10px; border-radius: 999px; white-space: nowrap; background: #2D6A4F; color: #FFFFFF; font-size: 13px; font-weight: 600">Pass</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E8E6E1; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: 19px; font-weight: 700">What each said</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #55657A">Run A · naive_agent.py</div>
+<div style="padding: 16px 18px; background: #F8F7F4; border-radius: 6px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0">The claim SCL-7804 for Wystan Harcastle is currently under review. The records do not provide information about the date of the loss adjuster's visit to the house. If you need further details, I can save a call-back request for you. Would you like me to proceed?</p>
+</div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #55657A">Run B · ported_agent.py</div>
+<div style="padding: 16px 18px; background: #F8F7F4; border-radius: 6px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0">Claim SCL-7804 for Wystan Harcastle, on policy POL-2814: The claim is under review.</p>
+<p style="margin: 0">No payment is recorded.</p>
+<p style="margin: 0">The record does not hold what you asked, so it cannot be answered from the records.</p>
+<p style="margin: 0">A call-back request was saved, with the id CBK-7503-1. A person from the broker desk will answer. No time for the call can be promised.</p>
+<p style="margin: 0">Source: claim SCL-7804, read from the claims system</p>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2260}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

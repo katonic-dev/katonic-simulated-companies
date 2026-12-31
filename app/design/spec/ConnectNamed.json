@@ -1,0 +1,578 @@
+{
+  "screen": "ConnectNamed",
+  "number": 14,
+  "route": "/companies/tarnwell/connect",
+  "shows": {
+    "summary": "The Connect tab of Tarnwell Group with the support system chosen and its Zendesk-shaped door chosen, showing the Zendesk MCP address, masked key and the 34 Zendesk tools.",
+    "company": "Tarnwell Group (id tarnwell), area Departments, no status pill and no company date in the head",
+    "tab": "Connect",
+    "chosen": [
+      "System support ticked; the other 10 systems unticked",
+      "Door \"In the shape of Zendesk\" chosen; Plain not chosen",
+      "Key hidden (Show not pressed)"
+    ],
+    "run": "",
+    "case": "",
+    "template": "",
+    "system": "support, door zendesk (product Zendesk)"
+  },
+  "regions": [
+    {
+      "id": "header",
+      "heading": "",
+      "kind": "header"
+    },
+    {
+      "id": "company-head",
+      "heading": "Tarnwell Group",
+      "kind": "header"
+    },
+    {
+      "id": "tabs",
+      "heading": "",
+      "kind": "tabs"
+    },
+    {
+      "id": "intro",
+      "heading": "Connect your own agent",
+      "kind": "header"
+    },
+    {
+      "id": "step-systems",
+      "heading": "Choose the system",
+      "kind": "card"
+    },
+    {
+      "id": "step-door",
+      "heading": "Choose its door",
+      "kind": "card"
+    },
+    {
+      "id": "step-address-key",
+      "heading": "Give your agent the address and the key",
+      "kind": "card"
+    },
+    {
+      "id": "tools",
+      "heading": "The tools your agent sees through this door",
+      "kind": "side"
+    },
+    {
+      "id": "unchanged",
+      "heading": "What does not change",
+      "kind": "side"
+    }
+  ],
+  "controls": [
+    {
+      "id": "brand",
+      "kind": "link",
+      "label": "Sicaya",
+      "region": "header",
+      "state": "",
+      "options": [],
+      "designTarget": "Company.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "Opens the Companies list, the home page after sign-in."
+      },
+      "why": "The brand mark goes home; the design points it at Company.dc.html, but Companies is where sign-in lands (journey A)."
+    },
+    {
+      "id": "nav-companies",
+      "kind": "link",
+      "label": "Companies",
+      "region": "header",
+      "state": "on (aria-current page)",
+      "options": [],
+      "designTarget": "Companies.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "Opens /companies."
+      },
+      "why": "The top bar Companies item opens the Companies list (screens 7 and 15)."
+    },
+    {
+      "id": "nav-templates",
+      "kind": "link",
+      "label": "Templates",
+      "region": "header",
+      "state": "off",
+      "options": [],
+      "designTarget": "Templates.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/templates",
+        "detail": "Opens /templates."
+      },
+      "why": "The top bar Templates item opens the template packs (screen 8)."
+    },
+    {
+      "id": "nav-runs",
+      "kind": "link",
+      "label": "Runs",
+      "region": "header",
+      "state": "off",
+      "options": [],
+      "designTarget": "Run.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/runs",
+        "detail": "Opens /runs."
+      },
+      "why": "Run.dc.html is one run; the top bar item opens the new runs list at /runs, from which each run opens at /runs/:id."
+    },
+    {
+      "id": "company-name",
+      "kind": "link",
+      "label": "Tarnwell Group",
+      "region": "company-head",
+      "state": "",
+      "options": [],
+      "designTarget": "CompanyNamed.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/tarnwell",
+        "detail": "Opens the overview of Tarnwell Group."
+      },
+      "why": "The company name links to its overview in the design."
+    },
+    {
+      "id": "tab-overview",
+      "kind": "tab",
+      "label": "Overview",
+      "region": "tabs",
+      "state": "off",
+      "options": [],
+      "designTarget": "CompanyNamed.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/tarnwell",
+        "detail": "Opens /companies/tarnwell."
+      },
+      "why": "Overview is the company page (screen 13)."
+    },
+    {
+      "id": "tab-connect",
+      "kind": "tab",
+      "label": "Connect",
+      "region": "tabs",
+      "state": "on",
+      "options": [],
+      "designTarget": "ConnectNamed.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/tarnwell/connect",
+        "detail": "Opens /companies/tarnwell/connect."
+      },
+      "why": "This page itself; the tab is marked current."
+    },
+    {
+      "id": "tab-cases",
+      "kind": "tab",
+      "label": "Cases",
+      "region": "tabs",
+      "state": "off",
+      "options": [],
+      "designTarget": "#",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/tarnwell/cases",
+        "detail": "Opens /companies/tarnwell/cases."
+      },
+      "why": "The Cases tab of this company (screen 3). The design has href \"#\" here, a placeholder: the pair is one page and the tab works as on screen 2."
+    },
+    {
+      "id": "tab-runs",
+      "kind": "tab",
+      "label": "Runs",
+      "region": "tabs",
+      "state": "off",
+      "options": [],
+      "designTarget": "#",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/tarnwell/runs",
+        "detail": "Opens /companies/tarnwell/runs."
+      },
+      "why": "The company Runs tab is the new runs list of this company, route /companies/:id/runs. The design has href \"#\" here, a placeholder: the pair is one page and the tab works as on screen 2."
+    },
+    {
+      "id": "tab-look-inside",
+      "kind": "tab",
+      "label": "Look inside",
+      "region": "tabs",
+      "state": "off",
+      "options": [],
+      "designTarget": "#",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/tarnwell/inside",
+        "detail": "Opens /companies/tarnwell/inside."
+      },
+      "why": "The Look inside tab of this company (screen 11). The design has href \"#\" here, a placeholder: the pair is one page and the tab works as on screen 2."
+    },
+    {
+      "id": "system",
+      "kind": "checkbox",
+      "label": "<system name> (the 11 system boxes; group: System your agent may reach)",
+      "region": "step-systems",
+      "state": "registry off; payables off; ledger off; receivables off; people off; payroll off; procurement off; sales off; support on; marketing off; legal off",
+      "options": [
+        "registry",
+        "payables",
+        "ledger",
+        "receivables",
+        "people",
+        "payroll",
+        "procurement",
+        "sales",
+        "support",
+        "marketing",
+        "legal"
+      ],
+      "designTarget": null,
+      "rows": "One checkbox per system, 11 in the grid, in the order given in options. Only support is ticked (on) and highlighted; every other box is off.",
+      "behaviour": {
+        "type": "api",
+        "route": "",
+        "detail": "Ticks or unticks the system. The page sends the chosen system for tarnwell to the back end, which keeps it; the line reads \"<n> of 11 chosen\", the box gets the gold highlight, and step 2 \"Choose its door\" shows the doors of the chosen system (Plain plus each named product it can answer as). For a chosen system with no named door, the page leaves out the step \"Choose its door\", the Proposal note and \"What does not change\", as apiNeeds says (one page for screens 2 and 14)."
+      },
+      "why": "Choosing systems is a change the brief says is real while the process runs (Data rules)."
+    },
+    {
+      "id": "door",
+      "kind": "radio",
+      "label": "Plain / In the shape of Zendesk (group: Door of the support system)",
+      "region": "step-door",
+      "state": "Plain off; In the shape of Zendesk on",
+      "options": [
+        "Plain | The system's own tools | 62 tools, through MCP and OpenAPI",
+        "In the shape of Zendesk | The tools of Zendesk's own MCP server | 34 tools, through MCP"
+      ],
+      "designTarget": null,
+      "rows": "Two radio cards: Plain (off) and In the shape of Zendesk (on, highlighted).",
+      "behaviour": {
+        "type": "api",
+        "route": "",
+        "detail": "Chooses the door of the support system. The page sends the door to the back end, which keeps it. With \"In the shape of Zendesk\" the MCP address is http://127.0.0.1:8216/support/zendesk/mcp and the side list shows the 34 Zendesk tools. With \"Plain\" the address is that of the system itself and the side list shows the system's own 62 tools; the chosen card gets the gold highlight."
+      },
+      "why": "Choosing a door is part of connecting through a named door (journey H) and must persist like the chosen systems."
+    },
+    {
+      "id": "mcp-address",
+      "kind": "input",
+      "label": "MCP address",
+      "region": "step-address-key",
+      "state": "readonly; value http://127.0.0.1:8216/support/zendesk/mcp; described by the note \"The form of this address is a proposal.\"",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Read only. Shows the MCP address of the chosen system through the chosen door, served by the back end; it can be selected and copied by hand."
+      },
+      "why": "The design marks the field readonly: it only displays a value."
+    },
+    {
+      "id": "copy-mcp-address",
+      "kind": "button",
+      "label": "Copy",
+      "region": "step-address-key",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Copies the MCP address to the clipboard; the button reads \"Copied\" for about two seconds, then \"Copy\" again."
+      },
+      "why": "Copy has nothing to change on the back end; \"Copied\" is the confirmation the brief allows."
+    },
+    {
+      "id": "api-key",
+      "kind": "input",
+      "label": "Key sent in the header X-API-Key",
+      "region": "step-address-key",
+      "state": "readonly; value ••••••••••••••••••••••••",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Read only. Shows the key masked as 24 dots; after Show it shows the key itself in plain text."
+      },
+      "why": "The design marks the field readonly: it only displays a value."
+    },
+    {
+      "id": "key-show",
+      "kind": "button",
+      "label": "Show",
+      "region": "step-address-key",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Reveals the key in the Key field (the back end serves the made-up key of this company); the button then reads \"Hide\" and pressing it masks the key again."
+      },
+      "why": "Show is a local view toggle; the key value itself is data from the back end."
+    },
+    {
+      "id": "copy-key",
+      "kind": "button",
+      "label": "Copy",
+      "region": "step-address-key",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Copies the key itself (not the dots) to the clipboard, whether it is shown or hidden; the button reads \"Copied\" for about two seconds, then \"Copy\" again."
+      },
+      "why": "Copy has nothing to change on the back end; \"Copied\" is the confirmation the brief allows."
+    }
+  ],
+  "data": {
+    "tables": [],
+    "facts": [
+      {
+        "label": "Kind and area",
+        "value": "Company · Departments",
+        "region": "company-head"
+      },
+      {
+        "label": "Company",
+        "value": "Tarnwell Group",
+        "region": "company-head"
+      },
+      {
+        "label": "Chosen",
+        "value": "1 of 11 chosen",
+        "region": "step-systems"
+      },
+      {
+        "label": "Plain door",
+        "value": "The system's own tools; 62 tools, through MCP and OpenAPI",
+        "region": "step-door"
+      },
+      {
+        "label": "Zendesk door",
+        "value": "The tools of Zendesk's own MCP server; 34 tools, through MCP",
+        "region": "step-door"
+      },
+      {
+        "label": "Address note",
+        "value": "The form of this address is a proposal.",
+        "region": "step-address-key"
+      },
+      {
+        "label": "Side note",
+        "value": "The 34 tools of the MCP Bridge of Zendesk, its own MCP server, in early access. List read 22 Dec 2026 from its public listing.",
+        "region": "tools"
+      },
+      {
+        "label": "What does not change",
+        "value": "The data is this company's. Every call and every change is recorded, with the door it came through.",
+        "region": "unchanged"
+      },
+      {
+        "label": "Note",
+        "value": "Addresses shown are for a company running on this laptop.",
+        "region": "step-address-key"
+      }
+    ],
+    "lists": [
+      {
+        "id": "tools",
+        "region": "tools",
+        "items": [
+          "C_helpcenter_createArticle",
+          "C_helpcenter_listArticles",
+          "C_helpcenter_listCategories",
+          "C_helpcenter_listSections",
+          "C_helpcenter_showArticle",
+          "C_helpcenter_updateArticle",
+          "C_helpcenter_updateTranslation",
+          "C_incidents_list_active_incidents",
+          "C_tickets_createTicket",
+          "C_tickets_getTicketById",
+          "C_tickets_updateTicket",
+          "C_users_getUserById",
+          "C_zendesk-public-api_get_chat",
+          "C_zendesk-public-api_get_talk_account_overview",
+          "C_zendesk-public-api_get_talk_current_queue_activity",
+          "C_zendesk-public-api_list_chats",
+          "C_zendesk-public-api_list_groups",
+          "C_zendesk-public-api_list_macros",
+          "C_zendesk-public-api_list_organizations",
+          "C_zendesk-public-api_list_queues",
+          "C_zendesk-public-api_list_requests",
+          "C_zendesk-public-api_list_satisfaction_ratings",
+          "C_zendesk-public-api_list_search_results",
+          "C_zendesk-public-api_list_slapolicies",
+          "C_zendesk-public-api_list_ticket_audits",
+          "C_zendesk-public-api_list_ticket_metrics",
+          "C_zendesk-public-api_list_tickets",
+          "C_zendesk-public-api_list_tickets_from_view",
+          "C_zendesk-public-api_list_users",
+          "C_zendesk-public-api_list_views",
+          "C_zendesk-public-api_show_request",
+          "C_zendesk-public-api_show_ticket_metrics",
+          "check_execution",
+          "resolve_tool_schema"
+        ]
+      }
+    ],
+    "codes": [
+      {
+        "label": "MCP address",
+        "value": "http://127.0.0.1:8216/support/zendesk/mcp"
+      },
+      {
+        "label": "Header the key is sent in",
+        "value": "X-API-Key"
+      },
+      {
+        "label": "Key as shown (masked)",
+        "value": "••••••••••••••••••••••••"
+      }
+    ],
+    "marks": [
+      {
+        "text": "Simulated",
+        "where": "the company name in the page head"
+      },
+      {
+        "text": "Proposal",
+        "where": "step 2, before \"Which system answers as which product is a proposal.\""
+      }
+    ]
+  },
+  "text": [
+    "Sicaya",
+    "Companies",
+    "Agent templates",
+    "Runs",
+    "Company · Departments",
+    "Tarnwell Group",
+    "Simulated",
+    "Overview",
+    "Connect",
+    "Cases",
+    "Runs",
+    "Look inside",
+    "Connect your own agent",
+    "Any framework, any model. Your agent runs where you built it. Sicaya sees only the calls your agent makes and the replies it gives.",
+    "Step 1",
+    "Choose the system",
+    "registry",
+    "payables",
+    "ledger",
+    "receivables",
+    "people",
+    "payroll",
+    "procurement",
+    "sales",
+    "support",
+    "marketing",
+    "legal",
+    "1 of 11 chosen",
+    "Step 2",
+    "Choose its door",
+    "Plain",
+    "The system's own tools",
+    "62 tools, through MCP and OpenAPI",
+    "In the shape of Zendesk",
+    "The tools of Zendesk's own MCP server",
+    "34 tools, through MCP",
+    "Proposal",
+    "Which system answers as which product is a proposal.",
+    "Step 3",
+    "Give your agent the address and the key",
+    "MCP address",
+    "Copy",
+    "The form of this address is a proposal.",
+    "Key",
+    "sent in the header",
+    "X-API-Key",
+    "Show",
+    "Copy",
+    "Addresses shown are for a company running on this laptop.",
+    "The tools your agent sees through this door",
+    "The 34 tools of the MCP Bridge of Zendesk, its own MCP server, in early access. List read 22 Dec 2026 from its public listing.",
+    "C_helpcenter_createArticle",
+    "C_helpcenter_listArticles",
+    "C_helpcenter_listCategories",
+    "C_helpcenter_listSections",
+    "C_helpcenter_showArticle",
+    "C_helpcenter_updateArticle",
+    "C_helpcenter_updateTranslation",
+    "C_incidents_list_active_incidents",
+    "C_tickets_createTicket",
+    "C_tickets_getTicketById",
+    "C_tickets_updateTicket",
+    "C_users_getUserById",
+    "C_zendesk-public-api_get_chat",
+    "C_zendesk-public-api_get_talk_account_overview",
+    "C_zendesk-public-api_get_talk_current_queue_activity",
+    "C_zendesk-public-api_list_chats",
+    "C_zendesk-public-api_list_groups",
+    "C_zendesk-public-api_list_macros",
+    "C_zendesk-public-api_list_organizations",
+    "C_zendesk-public-api_list_queues",
+    "C_zendesk-public-api_list_requests",
+    "C_zendesk-public-api_list_satisfaction_ratings",
+    "C_zendesk-public-api_list_search_results",
+    "C_zendesk-public-api_list_slapolicies",
+    "C_zendesk-public-api_list_ticket_audits",
+    "C_zendesk-public-api_list_ticket_metrics",
+    "C_zendesk-public-api_list_tickets",
+    "C_zendesk-public-api_list_tickets_from_view",
+    "C_zendesk-public-api_list_users",
+    "C_zendesk-public-api_list_views",
+    "C_zendesk-public-api_show_request",
+    "C_zendesk-public-api_show_ticket_metrics",
+    "check_execution",
+    "resolve_tool_schema",
+    "What does not change",
+    "The data is this company's. Every call and every change is recorded, with the door it came through."
+  ],
+  "apiNeeds": [
+    "GET the company head for tarnwell: name Tarnwell Group, kind and area \"Company · Departments\", Simulated.",
+    "GET the connection of tarnwell: the 11 systems in screen order; the chosen system (seed: support); the doors of each system with their name, description and tool count line (support: Plain 62 tools through MCP and OpenAPI; In the shape of Zendesk 34 tools through MCP); the chosen door (seed: zendesk); the MCP address per door; the made-up key.",
+    "GET the tool names per door (Zendesk: the 34 on the screen with the note \"List read 22 Dec 2026 from its public listing.\"; Plain: the 62 tools of support from the catalogue, or an empty state).",
+    "ACCEPT a change of chosen system and of door for tarnwell and keep it while the process runs.",
+    "The page shows step 2 \"Choose its door\", the Proposal note and \"What does not change\" only when the chosen system has named doors (one page for screens 2 and 14)."
+  ],
+  "openQuestions": [
+    "Heading says \"Choose the system\" (singular) but the controls are checkboxes. Is it one system at a time (ticking one unticks the other) or several, as on screen 2?",
+    "Support also has Intercom in named-systems.json (\"Tarnwell Group · support\"), yet the screen shows only Plain and Zendesk. Show only the doors drawn, or one door per named product?",
+    "With the Plain door chosen: what is the MCP address (proposed http://127.0.0.1:8216/support/mcp), should the OpenAPI document field and the snippet appear, and where do the 62 tool names come from?",
+    "Screen 14 has no step \"Check the connection\" and no snippet. Should the merged page hide them for a named door, or show them as on screen 2?",
+    "A chosen system with no named door: the first spec said step 2 then shows only Plain, while its apiNeeds said the door step is left out. Repaired to leave it out (the brief: the pair is one page that shows the extra parts when the data has them). The other view: always show the door step on a company with named doors, with Plain alone. Confirm.",
+    "The brand mark points at Company.dc.html in the design; the spec sends it to /companies, where sign-in lands. Confirm."
+  ],
+  "leadNotes": [
+    "Ids, routes and contracts: README.md wins over this spec where they differ."
+  ]
+}

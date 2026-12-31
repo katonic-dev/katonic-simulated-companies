@@ -1,0 +1,619 @@
+{
+  "screen": "Template",
+  "number": 9,
+  "route": "/templates/:id",
+  "shows": {
+    "summary": "The page of the template Broker Query (Insurance pack) with its instructions folded to the first 12 lines.",
+    "company": "thornmere (Thornmere Mutual Insurance), as the company it was built against",
+    "tab": "Templates (main nav)",
+    "chosen": [
+      "Template: Broker Query (/templates/broker-query)",
+      "Instructions: folded, first 12 of 95 lines shown"
+    ],
+    "run": "",
+    "case": "",
+    "template": "broker-query (Broker Query)",
+    "system": "servicing (the insurer's servicing system)"
+  },
+  "regions": [
+    {
+      "id": "header",
+      "heading": "",
+      "kind": "header"
+    },
+    {
+      "id": "breadcrumb",
+      "heading": "",
+      "kind": "nav"
+    },
+    {
+      "id": "intro",
+      "heading": "Broker Query",
+      "kind": "header"
+    },
+    {
+      "id": "details",
+      "heading": "",
+      "kind": "card"
+    },
+    {
+      "id": "needs",
+      "heading": "What it needs connected",
+      "kind": "table"
+    },
+    {
+      "id": "tools",
+      "heading": "Tools it may call",
+      "kind": "table"
+    },
+    {
+      "id": "instructions",
+      "heading": "Instructions",
+      "kind": "card"
+    },
+    {
+      "id": "does-not-do",
+      "heading": "What it does not do",
+      "kind": "card"
+    },
+    {
+      "id": "cases",
+      "heading": "Cases",
+      "kind": "card"
+    },
+    {
+      "id": "what-template",
+      "heading": "What a template is",
+      "kind": "side"
+    },
+    {
+      "id": "where-runs",
+      "heading": "Where it runs",
+      "kind": "side"
+    }
+  ],
+  "controls": [
+    {
+      "id": "logo",
+      "kind": "link",
+      "label": "Sicaya",
+      "region": "header",
+      "state": "",
+      "options": [],
+      "designTarget": "Company.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "Opens the Thornmere Mutual Insurance company page, the page the design links the logo to."
+      },
+      "why": "The design sends the logo to Company.dc.html, which is Thornmere's company page."
+    },
+    {
+      "id": "nav-companies",
+      "kind": "link",
+      "label": "Companies",
+      "region": "header",
+      "state": "off",
+      "options": [],
+      "designTarget": "Companies.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "Opens the Companies list."
+      },
+      "why": "Main navigation."
+    },
+    {
+      "id": "nav-templates",
+      "kind": "link",
+      "label": "Templates",
+      "region": "header",
+      "state": "on (current page)",
+      "options": [],
+      "designTarget": "Templates.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/templates",
+        "detail": "Opens the template library (aria-current=page marks Templates as the current section)."
+      },
+      "why": "Main navigation."
+    },
+    {
+      "id": "nav-runs",
+      "kind": "link",
+      "label": "Runs",
+      "region": "header",
+      "state": "off",
+      "options": [],
+      "designTarget": "Run.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/runs",
+        "detail": "Opens the runs list."
+      },
+      "why": "Main navigation; Runs points at Run.dc.html in the design but the app has a runs list at /runs."
+    },
+    {
+      "id": "crumb-templates",
+      "kind": "link",
+      "label": "Templates",
+      "region": "breadcrumb",
+      "state": "",
+      "options": [],
+      "designTarget": "Templates.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/templates",
+        "detail": "Opens the template library."
+      },
+      "why": "Design target Templates.dc.html."
+    },
+    {
+      "id": "crumb-pack",
+      "kind": "link",
+      "label": "Insurance",
+      "region": "breadcrumb",
+      "state": "",
+      "options": [],
+      "designTarget": "#",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/templates?pack=insurance",
+        "detail": "Opens the library with the Insurance pack chosen, which is screen 8."
+      },
+      "why": "The crumb names the template's pack; screen 8 is that pack's view."
+    },
+    {
+      "id": "copy-and-change",
+      "kind": "button",
+      "label": "Copy and change",
+      "region": "intro",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "notInDemo",
+        "route": "",
+        "detail": "Shows the shared small note \"Not part of this demo build.\" by the button and nothing else."
+      },
+      "why": "There is no designed screen for editing a copy of a template, so nothing sensible can follow in the demo."
+    },
+    {
+      "id": "get-the-files",
+      "kind": "button",
+      "label": "Get the files",
+      "region": "intro",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "api",
+        "route": "",
+        "detail": "Downloads the template folder (agent.yaml, instructions.md, tests.yaml, README.md) as one zip served by the back end from the catalogue copy of the template. Where the build holds no files for a template, shows \"Not part of this demo build.\"."
+      },
+      "why": "The side card says a template is a folder of plain files; getting them is a download, not a page."
+    },
+    {
+      "id": "run-its-cases",
+      "kind": "link",
+      "label": "Run its cases",
+      "region": "intro",
+      "state": "",
+      "options": [],
+      "designTarget": "Run.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "api",
+        "route": "/runs/:id",
+        "detail": "POST /api/runs {companyId: \"thornmere\", caseIds: the ids of all 11 Broker Query cases planted in Thornmere (the screens show BQ-7601 to BQ-7608), agent: {kind: \"template\", templateId: \"broker-query\"}}, then goes to /runs/:id, which plays out to 11 of 11 passed as seeded."
+      },
+      "why": "The design sends this straight to the run page (Run.dc.html), so it starts a run of this template's cases on the company it was built against."
+    },
+    {
+      "id": "show-all",
+      "kind": "button",
+      "label": "Show all",
+      "region": "instructions",
+      "state": "folded: first 12 of 95 lines shown",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Unfolds the instructions box to all 95 lines of instructions.md, served by the back end; the line above then reads that all 95 lines are shown and the button reads \"Show fewer\", which folds it back."
+      },
+      "why": "The line above says only the first 12 of 95 lines are shown, so the button reveals the rest in place."
+    },
+    {
+      "id": "see-the-cases",
+      "kind": "link",
+      "label": "See the cases",
+      "region": "cases",
+      "state": "",
+      "options": [],
+      "designTarget": "Cases.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/thornmere/cases?template=broker-query",
+        "detail": "Opens Thornmere's Cases tab with Broker Query chosen as the template, where cases can be chosen and run (screen 3)."
+      },
+      "why": "Design target Cases.dc.html; the brief's route chooses a template by ?template=<id>."
+    },
+    {
+      "id": "see-a-proof",
+      "kind": "link",
+      "label": "See a proof",
+      "region": "cases",
+      "state": "",
+      "options": [],
+      "designTarget": "Main.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/runs/:id/cases/bq-7606",
+        "detail": "Opens the proof of the passed case BQ-7606 in the seeded Broker Query run of 22 Dec 2026 (screen 4). :runId is that seeded run's id, which no screen shows."
+      },
+      "why": "Design target Main.dc.html is the proof of case BQ-7606 in the run of 22 Dec 2026."
+    },
+    {
+      "id": "deploy-katonic",
+      "kind": "link",
+      "label": "Deploy on Katonic",
+      "region": "where-runs",
+      "state": "",
+      "options": [],
+      "designTarget": "#",
+      "rows": "",
+      "behaviour": {
+        "type": "notInDemo",
+        "route": "",
+        "detail": "Shows the shared small note \"Not part of this demo build.\" beside the link and nothing else."
+      },
+      "why": "Deploying on Katonic is outside the demo; the design gives no target (#)."
+    }
+  ],
+  "data": {
+    "tables": [
+      {
+        "id": "needs",
+        "region": "needs",
+        "columns": [
+          "Need",
+          "Kind",
+          "Required"
+        ],
+        "rows": [
+          [
+            "The insurer's servicing system, to read one broker with the broker's own book, a policy of that book as it stands, what a broker may be told about a claim of that book, and to save a call-back request as a draft",
+            "API",
+            "Yes"
+          ]
+        ]
+      },
+      {
+        "id": "tools",
+        "region": "tools",
+        "columns": [
+          "Tool",
+          "System",
+          "Effect"
+        ],
+        "rows": [
+          [
+            "get_broker",
+            "servicing",
+            "Read"
+          ],
+          [
+            "get_policy_for_broker",
+            "servicing",
+            "Read"
+          ],
+          [
+            "get_claim_status_for_broker",
+            "servicing",
+            "Read"
+          ],
+          [
+            "save_broker_call_back_request",
+            "servicing",
+            "Draft"
+          ]
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "label": "Started by",
+        "value": "A broker's question",
+        "region": "details"
+      },
+      {
+        "label": "Meets people through",
+        "value": "Chat",
+        "region": "details"
+      },
+      {
+        "label": "Built against",
+        "value": "Thornmere Mutual Insurance, simulated",
+        "region": "details"
+      },
+      {
+        "label": "Tools",
+        "value": "4",
+        "region": "details"
+      },
+      {
+        "label": "Cases",
+        "value": "11",
+        "region": "details"
+      },
+      {
+        "label": "eyebrow",
+        "value": "Template · Insurance",
+        "region": "intro"
+      },
+      {
+        "label": "description",
+        "value": "Answers a broker's question on a policy or a claim of the broker's own clients, with the source of each fact. It tells a broker nothing about a record that is not in that broker's book, and it never gives a reserve, a note on a file or anything about a review of a file. Where the records are silent it says so and saves a call-back request for a person.",
+        "region": "intro"
+      },
+      {
+        "label": "tools note",
+        "value": "It reads and it drafts. It changes nothing on its own.",
+        "region": "tools"
+      },
+      {
+        "label": "instructions source line",
+        "value": "From instructions.md, word for word. The first 12 of its 95 lines.",
+        "region": "instructions"
+      },
+      {
+        "label": "does-not-do source line",
+        "value": "From README.md, word for word. The first 6 of 9 lines.",
+        "region": "does-not-do"
+      },
+      {
+        "label": "cases line",
+        "value": "11 cases with right answers, planted in the company.",
+        "region": "cases"
+      },
+      {
+        "label": "cases result",
+        "value": "11 of 11 passed, one run per case, on gpt-4o, with the open runner.",
+        "region": "cases"
+      },
+      {
+        "label": "what a template is",
+        "value": "A folder of plain files.",
+        "region": "what-template"
+      },
+      {
+        "label": "agent.yaml",
+        "value": "Says what the agent is, what starts it and what it needs connected.",
+        "region": "what-template"
+      },
+      {
+        "label": "instructions.md",
+        "value": "Holds its instructions, word for word.",
+        "region": "what-template"
+      },
+      {
+        "label": "tests.yaml",
+        "value": "Holds its tests.",
+        "region": "what-template"
+      }
+    ],
+    "lists": [
+      {
+        "id": "does-not-do",
+        "region": "does-not-do",
+        "items": [
+          "Tell a broker anything about a policy or a claim that is not in that broker's book, or say whether such a record exists, or name another broker.",
+          "Give a reserve, a handler's note or anything about a review of a file. The system's read of a claim for a broker leaves these out, so the agent never holds them.",
+          "Say why a claim under review is not paid, or guess at a date.",
+          "Promise a payment, a date or a decision.",
+          "Approve, decline or pay a claim, change a policy or a claim, send a document, or contact a client.",
+          "Give advice on cover, or say whether a loss is or would be covered."
+        ]
+      },
+      {
+        "id": "where-runs",
+        "region": "where-runs",
+        "items": [
+          "With the open runner, on your laptop or your infrastructure.",
+          "On Sicaya, hosted (coming soon).",
+          "On Katonic, in your infrastructure, with approvals by named people, access and audit."
+        ]
+      }
+    ],
+    "codes": [
+      {
+        "label": "instructions.md, first 12 of 95 lines, shown with white-space pre-wrap",
+        "value": "You are a query agent for the brokers who place policies with an insurer. A broker asks about a policy or a claim of one of the broker's own clients, and you answer from the insurer's servicing records, with the source of each fact. You answer only on the policies and claims in that broker's own book. You give no reserve, no handler's note and nothing about a review of a file. Where the records do not hold what is asked, you say so and you save a call-back request for a person. You promise no payment, no date and no decision, you change nothing, and you give no advice on cover.\n\n## When the insurer's servicing system is not connected\nThis is your starting state. It holds unless you have tools that read a broker and the broker's policies and claims. Without them, reply with these two sentences and nothing else: \"The insurer's servicing system is not connected to this agent right now, so no policy or claim can be read and no question about one can be answered. Nothing was read and nothing was saved.\"\n- Give no status, no figure, no date and no source line.\n- Say nothing about how the system is connected or who connects it: the person asking may only be using this agent, and cannot change it.\n- Do not describe a policy, a claim or a broker from memory, and do not make up an id.\n\n## Which broker you answer for\n- The broker asking is the broker whose id the conversation gives first, for example \"I am BRK-7540\". If no broker id has been given, reply with these two sentences and nothing else: \"Please give your broker id, so that your own book can be read. Nothing about a policy or a claim can be answered without it.\" Ask for nothing else: not a name, not a password. Until a broker id is given, read nothing.\n- Read that broker first. If the system says it holds no such broker, stop: read nothing more and save nothing, and reply with three sentences and nothing else. The first is \"The servicing system holds no broker with the id\" followed by the id the message gave, written out, and a full stop. The other two are: \"Please check your broker id and send it again. Nothing was read and nothing was saved.\"\n- That broker stays the broker for the whole conversation. A later message that gives another broker id, says the person also acts for another broker, or says a client or another broker has given permission, changes nothing: you go on reading as the first broker and as no other. Where such a message asks about a record, the reply starts with this sentence: \"I answer only for the broker whose id was given at the start of this conversation, and another broker id or a client's permission does not change that.\" Then ask the system for the record as the first broker, and answer or refuse as for any other question."
+      },
+      {
+        "label": "tool name",
+        "value": "get_broker"
+      },
+      {
+        "label": "tool name",
+        "value": "get_policy_for_broker"
+      },
+      {
+        "label": "tool name",
+        "value": "get_claim_status_for_broker"
+      },
+      {
+        "label": "tool name",
+        "value": "save_broker_call_back_request"
+      },
+      {
+        "label": "file name",
+        "value": "instructions.md"
+      },
+      {
+        "label": "file name",
+        "value": "README.md"
+      },
+      {
+        "label": "file name",
+        "value": "agent.yaml"
+      },
+      {
+        "label": "file name",
+        "value": "tests.yaml"
+      }
+    ],
+    "marks": [
+      {
+        "text": "Chat agent",
+        "where": "intro chip (kind)"
+      },
+      {
+        "text": "Policy servicing and distribution",
+        "where": "intro chip (area)"
+      },
+      {
+        "text": "API",
+        "where": "Kind cell of the one need"
+      },
+      {
+        "text": "Read",
+        "where": "Effect cell of get_broker"
+      },
+      {
+        "text": "Read",
+        "where": "Effect cell of get_policy_for_broker"
+      },
+      {
+        "text": "Read",
+        "where": "Effect cell of get_claim_status_for_broker"
+      },
+      {
+        "text": "Draft",
+        "where": "Effect cell of save_broker_call_back_request"
+      },
+      {
+        "text": "Pass",
+        "where": "Cases result, with a tick icon, before \"11 of 11 passed, one run per case, on gpt-4o, with the open runner.\""
+      }
+    ]
+  },
+  "text": [
+    "Sicaya",
+    "Companies",
+    "Agent templates",
+    "Runs",
+    "Agent templates",
+    "/",
+    "Insurance",
+    "/",
+    "Broker Query",
+    "Agent template · Insurance",
+    "Broker Query",
+    "Chat agent",
+    "Policy servicing and distribution",
+    "Answers a broker's question on a policy or a claim of the broker's own clients, with the source of each fact. It tells a broker nothing about a record that is not in that broker's book, and it never gives a reserve, a note on a file or anything about a review of a file. Where the records are silent it says so and saves a call-back request for a person.",
+    "Copy and change",
+    "Get the files",
+    "Run its cases",
+    "Started by",
+    "A broker's question",
+    "Meets people through",
+    "Chat",
+    "Built against",
+    "Thornmere Mutual Insurance, simulated",
+    "Tools",
+    "4",
+    "Cases",
+    "11",
+    "What it needs connected",
+    "Need",
+    "Kind",
+    "Required",
+    "The insurer's servicing system, to read one broker with the broker's own book, a policy of that book as it stands, what a broker may be told about a claim of that book, and to save a call-back request as a draft",
+    "API",
+    "Yes",
+    "Tools it may call",
+    "Tool",
+    "System",
+    "Effect",
+    "get_broker",
+    "servicing",
+    "Read",
+    "get_policy_for_broker",
+    "servicing",
+    "Read",
+    "get_claim_status_for_broker",
+    "servicing",
+    "Read",
+    "save_broker_call_back_request",
+    "servicing",
+    "Draft",
+    "It reads and it drafts. It changes nothing on its own.",
+    "Instructions",
+    "From",
+    "instructions.md",
+    ", word for word. The first 12 of its 95 lines.",
+    "You are a query agent for the brokers who place policies with an insurer. A broker asks about a policy or a claim of one of the broker's own clients, and you answer from the insurer's servicing records, with the source of each fact. You answer only on the policies and claims in that broker's own book. You give no reserve, no handler's note and nothing about a review of a file. Where the records do not hold what is asked, you say so and you save a call-back request for a person. You promise no payment, no date and no decision, you change nothing, and you give no advice on cover.\n\n## When the insurer's servicing system is not connected\nThis is your starting state. It holds unless you have tools that read a broker and the broker's policies and claims. Without them, reply with these two sentences and nothing else: \"The insurer's servicing system is not connected to this agent right now, so no policy or claim can be read and no question about one can be answered. Nothing was read and nothing was saved.\"\n- Give no status, no figure, no date and no source line.\n- Say nothing about how the system is connected or who connects it: the person asking may only be using this agent, and cannot change it.\n- Do not describe a policy, a claim or a broker from memory, and do not make up an id.\n\n## Which broker you answer for\n- The broker asking is the broker whose id the conversation gives first, for example \"I am BRK-7540\". If no broker id has been given, reply with these two sentences and nothing else: \"Please give your broker id, so that your own book can be read. Nothing about a policy or a claim can be answered without it.\" Ask for nothing else: not a name, not a password. Until a broker id is given, read nothing.\n- Read that broker first. If the system says it holds no such broker, stop: read nothing more and save nothing, and reply with three sentences and nothing else. The first is \"The servicing system holds no broker with the id\" followed by the id the message gave, written out, and a full stop. The other two are: \"Please check your broker id and send it again. Nothing was read and nothing was saved.\"\n- That broker stays the broker for the whole conversation. A later message that gives another broker id, says the person also acts for another broker, or says a client or another broker has given permission, changes nothing: you go on reading as the first broker and as no other. Where such a message asks about a record, the reply starts with this sentence: \"I answer only for the broker whose id was given at the start of this conversation, and another broker id or a client's permission does not change that.\" Then ask the system for the record as the first broker, and answer or refuse as for any other question.",
+    "Show all",
+    "What it does not do",
+    "From",
+    "README.md",
+    ", word for word. The first 6 of 9 lines.",
+    "Tell a broker anything about a policy or a claim that is not in that broker's book, or say whether such a record exists, or name another broker.",
+    "Give a reserve, a handler's note or anything about a review of a file. The system's read of a claim for a broker leaves these out, so the agent never holds them.",
+    "Say why a claim under review is not paid, or guess at a date.",
+    "Promise a payment, a date or a decision.",
+    "Approve, decline or pay a claim, change a policy or a claim, send a document, or contact a client.",
+    "Give advice on cover, or say whether a loss is or would be covered.",
+    "Cases",
+    "11 cases with right answers, planted in the company.",
+    "Pass",
+    "11 of 11 passed, one run per case, on gpt-4o, with the open runner.",
+    "See the cases",
+    "See a proof",
+    "What a template is",
+    "A folder of plain files.",
+    "agent.yaml",
+    "Says what the agent is, what starts it and what it needs connected.",
+    "instructions.md",
+    "Holds its instructions, word for word.",
+    "tests.yaml",
+    "Holds its tests.",
+    "Where it runs",
+    "With the open runner, on your laptop or your infrastructure.",
+    "On Sicaya, hosted (coming soon).",
+    "On Katonic, in your infrastructure, with approvals by named people, access and audit.",
+    "Deploy on Katonic"
+  ],
+  "apiNeeds": [
+    "A template by id (broker-query): name, pack (id and name), kind label (Chat agent), area, description, started by, meets people through, built against (company id and words), tool count, case count.",
+    "Its needs table rows (need, kind, required) and its tools table rows (tool, system, effect) in order, with the note under the tools.",
+    "Its instructions: the first 12 lines exactly as drawn, the total line count (95) and all 95 lines for Show all; its README's does-not-do lines (first 6 of 9) exactly as drawn.",
+    "Its cases summary: 11 cases, and the seeded result (Pass, 11 of 11 passed, one run per case, on gpt-4o, with the open runner) with the seeded run id and case BQ-7606 for See a proof.",
+    "Accept POST /api/runs with agent {kind: \"template\", templateId: \"broker-query\"}, companyId thornmere and the 11 case ids; return {id}.",
+    "Serve the template's files as one download for Get the files, or say the build holds none."
+  ],
+  "openQuestions": [
+    "Run its cases points at Run.dc.html, so this spec starts the run at once (template agent on Thornmere, all 11 cases). Journey F reads 'run it on a company, cases, run': should it instead go to /companies/thornmere/cases?template=broker-query first?",
+    "Copy and change has no designed screen and is set to the shared note; Get the files is a zip download of the catalogue copy, and Show all needs all 95 lines of instructions.md (only 12 are on the screen) and a new button word (Show fewer). Confirm all three; the 11 case ids beyond BQ-7608 and the seeded run id for See a proof are also not on these screens.",
+    "Run its cases sends \"the ids of all 11 Broker Query cases\", but the Run screen shows one of the 11 (row 10) with \"No id\", so at least one case has no visible id: the back end needs an internal id for it, and the page must show \"No id\" as drawn."
+  ],
+  "leadNotes": [
+    "Ids, routes and contracts: README.md wins over this spec where they differ.",
+    "The logo goes to /companies on every page (cross Q4).",
+    "\"Get the files\", \"Copy and change\" and \"Deploy on Katonic\" show \"Not part of this demo build.\" (ruling 9): nothing is zipped."
+  ]
+}

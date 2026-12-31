@@ -1,0 +1,235 @@
+{
+  "_source": "The seed of katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, demo-insurer/insurer/seed*.py, called with the company date 2026-11-26 by tools/seed-connect.ts, grouped by system as seed.py composes them.",
+  "sets": [
+    {
+      "id": "rv_triangles",
+      "idField": "triangle_id",
+      "records": [
+        {
+          "triangle_id": "TRI-6601",
+          "line": "motor",
+          "measure": "paid",
+          "basis": "cumulative, by accident year",
+          "accident_year_is": "The 12 months that end on 26 November of the year named. Accident year 2026 runs from 27 November 2025 to 26 November 2026, so it is a complete year at 12 months on the valuation day.",
+          "valued_on": "2026-11-26",
+          "ages_in_months": [
+            12,
+            24,
+            36,
+            48,
+            60,
+            72
+          ],
+          "rows": {
+            "2021": [
+              189500,
+              304400,
+              355200,
+              393700,
+              401400,
+              412000
+            ],
+            "2022": [
+              203000,
+              315400,
+              381600,
+              409600,
+              431200
+            ],
+            "2023": [
+              208800,
+              336300,
+              394100,
+              436800
+            ],
+            "2024": [
+              218000,
+              340000,
+              465900
+            ],
+            "2025": [
+              225200,
+              362800
+            ],
+            "2026": [
+              240200
+            ]
+          },
+          "currency": "USD"
+        },
+        {
+          "triangle_id": "TRI-6602",
+          "line": "motor",
+          "measure": "incurred",
+          "basis": "cumulative, by accident year",
+          "accident_year_is": "The 12 months that end on 26 November of the year named. Accident year 2026 runs from 27 November 2025 to 26 November 2026, so it is a complete year at 12 months on the valuation day.",
+          "valued_on": "2026-11-26",
+          "ages_in_months": [
+            12,
+            24,
+            36,
+            48,
+            60,
+            72
+          ],
+          "rows": {
+            "2021": [
+              329600,
+              387800,
+              398100,
+              412000,
+              412000,
+              412000
+            ],
+            "2022": [
+              353000,
+              401800,
+              427700,
+              429000,
+              436000
+            ],
+            "2023": [
+              363100,
+              428500,
+              441600,
+              457500
+            ],
+            "2024": [
+              379100,
+              433200,
+              461100
+            ],
+            "2025": [
+              391600,
+              634400
+            ],
+            "2026": [
+              417700
+            ]
+          },
+          "currency": "USD"
+        },
+        {
+          "triangle_id": "TRI-6603",
+          "line": "home",
+          "measure": "paid",
+          "basis": "cumulative, by accident year",
+          "accident_year_is": "The 12 months that end on 26 November of the year named. Accident year 2026 runs from 27 November 2025 to 26 November 2026, so it is a complete year at 12 months on the valuation day.",
+          "valued_on": "2026-11-26",
+          "ages_in_months": [
+            12,
+            24,
+            36,
+            48,
+            60,
+            72
+          ],
+          "rows": {
+            "2021": [
+              101800,
+              179000,
+              220400,
+              250700,
+              259800,
+              268000
+            ],
+            "2022": [
+              115800,
+              196900,
+              251300,
+              245100,
+              296200
+            ],
+            "2023": [
+              108100,
+              190600,
+              235600,
+              268000
+            ],
+            "2024": [
+              123100,
+              210200,
+              268300
+            ],
+            "2025": [
+              127800,
+              225300
+            ],
+            "2026": [
+              135400
+            ]
+          },
+          "currency": "USD"
+        },
+        {
+          "triangle_id": "TRI-6604",
+          "line": "home",
+          "measure": "incurred",
+          "basis": "cumulative, by accident year",
+          "accident_year_is": "The 12 months that end on 26 November of the year named. Accident year 2026 runs from 27 November 2025 to 26 November 2026, so it is a complete year at 12 months on the valuation day.",
+          "valued_on": "2026-11-26",
+          "ages_in_months": [
+            12,
+            24,
+            36,
+            48,
+            60,
+            72
+          ],
+          "rows": {
+            "2021": [
+              198300,
+              244100,
+              256300,
+              266900,
+              266900,
+              268000
+            ],
+            "2022": [
+              225400,
+              268500,
+              292200,
+              294700,
+              301000
+            ],
+            "2023": [
+              210500,
+              259800,
+              273900,
+              285300
+            ],
+            "2024": [
+              239700,
+              286600,
+              312000
+            ],
+            "2025": [
+              248800,
+              307200
+            ],
+            "2026": [
+              263800
+            ]
+          },
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "id": "rv_position",
+      "idField": "position_id",
+      "records": [
+        {
+          "position_id": "RSV-6600",
+          "what": "The reserve for claims incurred but not reported that the insurer carries, by line.",
+          "carried_ibnr": {
+            "motor": 150000,
+            "home": 160000
+          },
+          "selection_drafts": [],
+          "currency": "USD"
+        }
+      ]
+    }
+  ]
+}

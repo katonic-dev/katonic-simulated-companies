@@ -1,0 +1,50 @@
+{
+  "_source": "Catalogue katonic-agent-catalog at origin/main 5146e4c0, demo-health/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
+  "systemList": [
+    {
+      "id": "registry",
+      "holds": "The fixed register every system reads: patients with date of birth, cover, practice, contact preference and the register's safeguarding or vulnerability flag",
+      "operations": 8,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "access",
+      "holds": "The service table and the referral criteria RC-1 to RC-9",
+      "operations": 20,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "inpatient",
+      "holds": "Encounters with their discharge plan and the records behind each of the discharge criteria DC-1 to DC-9",
+      "operations": 36,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "revenue",
+      "holds": "Coverage with the payers' eligibility replies",
+      "operations": 30,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "quality",
+      "holds": "Incident reports with the incident framework IF-1 to IF-9",
+      "operations": 32,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    }
+  ]
+}

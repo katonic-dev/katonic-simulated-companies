@@ -1,0 +1,50 @@
+{
+  "_source": "Catalogue katonic-agent-catalog at origin/main 5146e4c0, demo-university/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
+  "systemList": [
+    {
+      "id": "records",
+      "holds": "The register every system reads: four schools, seven programmes, twelve courses, the staff with their role and the twenty-six students",
+      "operations": 63,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "admissions",
+      "holds": "The entry requirements ER-1 to ER-7, the table of qualifications, each programme's entry figures, the intake's closing and start dates, and the applications with their results, documents and English test scores",
+      "operations": 25,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "timetabling",
+      "holds": "The rooms with their capacity, the student groups with their size, the timetabling rules TT-1 to TT-6 and each school's draft timetable for the spring term with its events",
+      "operations": 16,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "finance",
+      "holds": "The fee schedule and the fee rules FE-1 to FE-6",
+      "operations": 20,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "welfare",
+      "holds": "The safeguarding procedure SP-1 to SP-6 and each safeguarding concern as recorded, without the account",
+      "operations": 6,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    }
+  ]
+}

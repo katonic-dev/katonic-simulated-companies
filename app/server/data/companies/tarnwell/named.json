@@ -1,0 +1,99 @@
+{
+  "_source": "design/named-systems.json (the 66 products, groups, steps, counts); the product links of design/screens/NamedSystems.dc.html (door); written by tools/seed-products.ts",
+  "products": [
+    "salesforce",
+    "hubspot",
+    "zendesk",
+    "intercom",
+    "workday",
+    "hibob",
+    "sap"
+  ],
+  "namedDoors": [
+    {
+      "system": "payables",
+      "products": [
+        "sap"
+      ]
+    },
+    {
+      "system": "ledger",
+      "products": [
+        "sap"
+      ]
+    },
+    {
+      "system": "receivables",
+      "products": [
+        "sap"
+      ]
+    },
+    {
+      "system": "people",
+      "products": [
+        "workday",
+        "hibob"
+      ]
+    },
+    {
+      "system": "procurement",
+      "products": [
+        "sap"
+      ]
+    },
+    {
+      "system": "sales",
+      "products": [
+        "salesforce",
+        "hubspot"
+      ]
+    },
+    {
+      "system": "support",
+      "products": [
+        "zendesk",
+        "intercom"
+      ]
+    }
+  ],
+  "namedSystems": [
+    {
+      "systems": [
+        "sales"
+      ],
+      "products": [
+        "salesforce",
+        "hubspot"
+      ]
+    },
+    {
+      "systems": [
+        "support"
+      ],
+      "products": [
+        "zendesk",
+        "intercom"
+      ]
+    },
+    {
+      "systems": [
+        "people"
+      ],
+      "products": [
+        "workday",
+        "hibob"
+      ]
+    },
+    {
+      "systems": [
+        "ledger",
+        "payables",
+        "receivables",
+        "procurement"
+      ],
+      "products": [
+        "sap"
+      ]
+    }
+  ]
+}

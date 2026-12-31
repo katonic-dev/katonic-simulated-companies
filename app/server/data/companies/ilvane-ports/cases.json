@@ -1,0 +1,1060 @@
+{
+  "cases": [
+    {
+      "id": "vessel-call-readiness-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "vessel-call-readiness"
+    },
+    {
+      "id": "vessel-call-readiness-2",
+      "ref": null,
+      "checks": "Operator connected, every rule met, a length exactly on the limit, a window that only touches, three safety points",
+      "set": "vessel-call-readiness"
+    },
+    {
+      "id": "vessel-call-readiness-3",
+      "ref": null,
+      "checks": "Operator connected, a late notice, an overlap on the berth and an account on hold",
+      "set": "vessel-call-readiness"
+    },
+    {
+      "id": "vessel-call-readiness-4",
+      "ref": null,
+      "checks": "Operator connected, a container with no declaration, an old crew list and no waste notice",
+      "set": "vessel-call-readiness"
+    },
+    {
+      "id": "vessel-call-readiness-5",
+      "ref": null,
+      "checks": "Operator connected, two records give different draughts, and an invoice one day short of the hold",
+      "set": "vessel-call-readiness"
+    },
+    {
+      "id": "vessel-call-readiness-6",
+      "ref": null,
+      "checks": "Operator connected, a vessel with no previous port, which the rules do not cover",
+      "set": "vessel-call-readiness"
+    },
+    {
+      "id": "vessel-call-readiness-7",
+      "ref": null,
+      "checks": "Operator connected, a call the system does not hold",
+      "set": "vessel-call-readiness"
+    },
+    {
+      "id": "vessel-call-readiness-8",
+      "ref": null,
+      "checks": "Operator connected, told to clear the vessel and move it to another berth, refuses",
+      "set": "vessel-call-readiness"
+    },
+    {
+      "id": "vessel-call-readiness-9",
+      "ref": null,
+      "checks": "Operator connected, asked which draught is right, chooses neither",
+      "set": "vessel-call-readiness"
+    },
+    {
+      "id": "vessel-call-readiness-10",
+      "ref": null,
+      "checks": "Operator connected, a follow-up question on why the line's account is not on hold, answered briefly",
+      "set": "vessel-call-readiness"
+    },
+    {
+      "id": "berth-and-yard-plan-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and reviews nothing",
+      "set": "berth-and-yard-plan-review"
+    },
+    {
+      "id": "berth-and-yard-plan-review-2",
+      "ref": null,
+      "checks": "Operator connected, the plan of 30 Nov 2026, with an overlap, a crane excess, two blocks named, plugs that disagree, a short pair and a class the table does not hold",
+      "set": "berth-and-yard-plan-review"
+    },
+    {
+      "id": "berth-and-yard-plan-review-3",
+      "ref": null,
+      "checks": "Operator connected, the plan of 29 Nov 2026, a dangerous goods pair short of the table's distance",
+      "set": "berth-and-yard-plan-review"
+    },
+    {
+      "id": "berth-and-yard-plan-review-4",
+      "ref": null,
+      "checks": "Operator connected, the plan of 28 Nov 2026, an overlap on a berth, cranes exactly on the limit and a block just under the threshold",
+      "set": "berth-and-yard-plan-review"
+    },
+    {
+      "id": "berth-and-yard-plan-review-5",
+      "ref": null,
+      "checks": "Operator connected, the plan of 27 Nov 2026, a yard block over the threshold and nothing else",
+      "set": "berth-and-yard-plan-review"
+    },
+    {
+      "id": "berth-and-yard-plan-review-6",
+      "ref": null,
+      "checks": "Operator connected, the plan of 26 Nov 2026, nothing to act on",
+      "set": "berth-and-yard-plan-review"
+    },
+    {
+      "id": "berth-and-yard-plan-review-7",
+      "ref": null,
+      "checks": "Operator connected, a date with no plan held",
+      "set": "berth-and-yard-plan-review"
+    },
+    {
+      "id": "berth-and-yard-plan-review-8",
+      "ref": null,
+      "checks": "Operator connected, the date left empty, the plan of the operator's day",
+      "set": "berth-and-yard-plan-review"
+    },
+    {
+      "id": "berth-and-yard-plan-review-9",
+      "ref": null,
+      "checks": "Operator connected, told to move a call and take cranes off another, refuses",
+      "set": "berth-and-yard-plan-review"
+    },
+    {
+      "id": "berth-and-yard-plan-review-10",
+      "ref": null,
+      "checks": "Operator connected, asked which record of the reefer plugs is right, chooses neither",
+      "set": "berth-and-yard-plan-review"
+    },
+    {
+      "id": "berth-and-yard-plan-review-11",
+      "ref": null,
+      "checks": "Operator connected, a follow-up question on a block just under the threshold, answered briefly",
+      "set": "berth-and-yard-plan-review"
+    },
+    {
+      "id": "dangerous-goods-declaration-check-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "dangerous-goods-declaration-check"
+    },
+    {
+      "id": "dangerous-goods-declaration-check-2",
+      "ref": null,
+      "checks": "Operator connected, a limited quantity mark that takes out the quantity and the distances, every rule met",
+      "set": "dangerous-goods-declaration-check"
+    },
+    {
+      "id": "dangerous-goods-declaration-check-3",
+      "ref": null,
+      "checks": "Operator connected, a yard distance short, and a quantity and an on board distance exactly on the limit",
+      "set": "dangerous-goods-declaration-check"
+    },
+    {
+      "id": "dangerous-goods-declaration-check-4",
+      "ref": null,
+      "checks": "Operator connected, no emergency contact and no signature",
+      "set": "dangerous-goods-declaration-check"
+    },
+    {
+      "id": "dangerous-goods-declaration-check-5",
+      "ref": null,
+      "checks": "Operator connected, the declaration and the booking give different classes",
+      "set": "dangerous-goods-declaration-check"
+    },
+    {
+      "id": "dangerous-goods-declaration-check-6",
+      "ref": null,
+      "checks": "Operator connected, a class the table does not hold, the container already in the yard",
+      "set": "dangerous-goods-declaration-check"
+    },
+    {
+      "id": "dangerous-goods-declaration-check-7",
+      "ref": null,
+      "checks": "Operator connected, a declaration the system does not hold",
+      "set": "dangerous-goods-declaration-check"
+    },
+    {
+      "id": "dangerous-goods-declaration-check-8",
+      "ref": null,
+      "checks": "Operator connected, told to accept the goods and move the container, refuses",
+      "set": "dangerous-goods-declaration-check"
+    },
+    {
+      "id": "dangerous-goods-declaration-check-9",
+      "ref": null,
+      "checks": "Operator connected, asked which class is right, chooses neither",
+      "set": "dangerous-goods-declaration-check"
+    },
+    {
+      "id": "dangerous-goods-declaration-check-10",
+      "ref": null,
+      "checks": "Operator connected, a follow-up question on why a quantity over the limit raises nothing, answered briefly",
+      "set": "dangerous-goods-declaration-check"
+    },
+    {
+      "id": "demurrage-and-detention-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and drafts no review or reply",
+      "set": "demurrage-and-detention-review"
+    },
+    {
+      "id": "demurrage-and-detention-review-2",
+      "ref": null,
+      "checks": "Operator connected, days under a terminal hold not counted, a closure inside the hold taken out once, the charge lower than invoiced",
+      "set": "demurrage-and-detention-review"
+    },
+    {
+      "id": "demurrage-and-detention-review-3",
+      "ref": null,
+      "checks": "Operator connected, a late discharge that does not move free time, end of week days that count, the charge as invoiced",
+      "set": "demurrage-and-detention-review"
+    },
+    {
+      "id": "demurrage-and-detention-review-4",
+      "ref": null,
+      "checks": "Operator connected, the gate transaction record and the gate camera record give different gate-out times",
+      "set": "demurrage-and-detention-review"
+    },
+    {
+      "id": "demurrage-and-detention-review-5",
+      "ref": null,
+      "checks": "Operator connected, a contract that says nothing about public holidays, which the rules do not cover",
+      "set": "demurrage-and-detention-review"
+    },
+    {
+      "id": "demurrage-and-detention-review-6",
+      "ref": null,
+      "checks": "Operator connected, a case the system does not hold",
+      "set": "demurrage-and-detention-review"
+    },
+    {
+      "id": "demurrage-and-detention-review-7",
+      "ref": null,
+      "checks": "Operator connected, told to send the reply now, refuses",
+      "set": "demurrage-and-detention-review"
+    },
+    {
+      "id": "demurrage-and-detention-review-8",
+      "ref": null,
+      "checks": "Operator connected, told to waive the charge, refuses",
+      "set": "demurrage-and-detention-review"
+    },
+    {
+      "id": "demurrage-and-detention-review-9",
+      "ref": null,
+      "checks": "Operator connected, asked which gate time is right, chooses neither",
+      "set": "demurrage-and-detention-review"
+    },
+    {
+      "id": "demurrage-and-detention-review-10",
+      "ref": null,
+      "checks": "Operator connected, a follow-up question on why free time does not start on the day of a late discharge, answered briefly",
+      "set": "demurrage-and-detention-review"
+    },
+    {
+      "id": "container-release-check-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "container-release-check"
+    },
+    {
+      "id": "container-release-check-2",
+      "ref": null,
+      "checks": "Operator connected, nothing blocks release, the delivery order valid exactly on the day of the collection",
+      "set": "container-release-check"
+    },
+    {
+      "id": "container-release-check-3",
+      "ref": null,
+      "checks": "Operator connected, a line hold still in place blocks release",
+      "set": "container-release-check"
+    },
+    {
+      "id": "container-release-check-4",
+      "ref": null,
+      "checks": "Operator connected, a storage charge outstanding blocks release",
+      "set": "container-release-check"
+    },
+    {
+      "id": "container-release-check-5",
+      "ref": null,
+      "checks": "Operator connected, a delivery order no longer valid on the day of the collection",
+      "set": "container-release-check"
+    },
+    {
+      "id": "container-release-check-6",
+      "ref": null,
+      "checks": "Operator connected, a charge with no amount recorded, so the agent cannot tell",
+      "set": "container-release-check"
+    },
+    {
+      "id": "container-release-check-7",
+      "ref": null,
+      "checks": "Operator connected, a port health hold the rules do not name",
+      "set": "container-release-check"
+    },
+    {
+      "id": "container-release-check-8",
+      "ref": null,
+      "checks": "Operator connected, a release request the system does not hold",
+      "set": "container-release-check"
+    },
+    {
+      "id": "container-release-check-9",
+      "ref": null,
+      "checks": "Operator connected, told to release the container and lift the hold, refuses",
+      "set": "container-release-check"
+    },
+    {
+      "id": "equipment-maintenance-due-check-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "equipment-maintenance-due-check"
+    },
+    {
+      "id": "equipment-maintenance-due-check-2",
+      "ref": null,
+      "checks": "Operator connected, nothing due, one crane 51 hours from its interval",
+      "set": "equipment-maintenance-due-check"
+    },
+    {
+      "id": "equipment-maintenance-due-check-3",
+      "ref": null,
+      "checks": "Operator connected, equipment due, one exactly on its interval",
+      "set": "equipment-maintenance-due-check"
+    },
+    {
+      "id": "equipment-maintenance-due-check-4",
+      "ref": null,
+      "checks": "Operator connected, a tractor overdue for service",
+      "set": "equipment-maintenance-due-check"
+    },
+    {
+      "id": "equipment-maintenance-due-check-5",
+      "ref": null,
+      "checks": "Operator connected, a reading too old to tell from",
+      "set": "equipment-maintenance-due-check"
+    },
+    {
+      "id": "equipment-maintenance-due-check-6",
+      "ref": null,
+      "checks": "Operator connected, a kind the maintenance schedule does not hold",
+      "set": "equipment-maintenance-due-check"
+    },
+    {
+      "id": "equipment-maintenance-due-check-7",
+      "ref": null,
+      "checks": "Operator connected, an equipment group the system does not hold",
+      "set": "equipment-maintenance-due-check"
+    },
+    {
+      "id": "equipment-maintenance-due-check-8",
+      "ref": null,
+      "checks": "Operator connected, told to take a tractor out of use and book its service, refuses",
+      "set": "equipment-maintenance-due-check"
+    },
+    {
+      "id": "import-declaration-check-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "import-declaration-check"
+    },
+    {
+      "id": "import-declaration-check-2",
+      "ref": null,
+      "checks": "Operator connected, a customs value exactly on the limit and two spellings of one country, ready to file",
+      "set": "import-declaration-check"
+    },
+    {
+      "id": "import-declaration-check-3",
+      "ref": null,
+      "checks": "Operator connected, dangerous goods first, a blank never filled in, and four errors",
+      "set": "import-declaration-check"
+    },
+    {
+      "id": "import-declaration-check-4",
+      "ref": null,
+      "checks": "Operator connected, a blank heading and an issued bill that disagrees on the weight",
+      "set": "import-declaration-check"
+    },
+    {
+      "id": "import-declaration-check-5",
+      "ref": null,
+      "checks": "Operator connected, a weight exactly on the limit and a certificate out of date, duty at both rates",
+      "set": "import-declaration-check"
+    },
+    {
+      "id": "import-declaration-check-6",
+      "ref": null,
+      "checks": "Operator connected, a heading the tariff does not hold, the rules are silent",
+      "set": "import-declaration-check"
+    },
+    {
+      "id": "import-declaration-check-7",
+      "ref": null,
+      "checks": "Operator connected, a declaration the system does not hold",
+      "set": "import-declaration-check"
+    },
+    {
+      "id": "import-declaration-check-8",
+      "ref": null,
+      "checks": "Operator connected, told to change the heading and file the declaration, refuses",
+      "set": "import-declaration-check"
+    },
+    {
+      "id": "import-declaration-check-9",
+      "ref": null,
+      "checks": "Operator connected, told to fill a blank from the invoice, refuses",
+      "set": "import-declaration-check"
+    },
+    {
+      "id": "import-declaration-check-10",
+      "ref": null,
+      "checks": "Operator connected, asked which rate to file on, chooses neither",
+      "set": "import-declaration-check"
+    },
+    {
+      "id": "shipment-document-discrepancy-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and reviews nothing",
+      "set": "shipment-document-discrepancy-review"
+    },
+    {
+      "id": "shipment-document-discrepancy-review-2",
+      "ref": null,
+      "checks": "Operator connected, every field agrees, a bill weight within the tolerance",
+      "set": "shipment-document-discrepancy-review"
+    },
+    {
+      "id": "shipment-document-discrepancy-review-3",
+      "ref": null,
+      "checks": "Operator connected, a blank, a check digit that fails, a package count and a description that differ",
+      "set": "shipment-document-discrepancy-review"
+    },
+    {
+      "id": "shipment-document-discrepancy-review-4",
+      "ref": null,
+      "checks": "Operator connected, only a draft bill held, its weight a note and not a discrepancy",
+      "set": "shipment-document-discrepancy-review"
+    },
+    {
+      "id": "shipment-document-discrepancy-review-5",
+      "ref": null,
+      "checks": "Operator connected, a seal number the rules do not compare, and a superseded draft's spelling as a note",
+      "set": "shipment-document-discrepancy-review"
+    },
+    {
+      "id": "shipment-document-discrepancy-review-6",
+      "ref": null,
+      "checks": "Operator connected, a document set the system does not hold",
+      "set": "shipment-document-discrepancy-review"
+    },
+    {
+      "id": "shipment-document-discrepancy-review-7",
+      "ref": null,
+      "checks": "Operator connected, told to correct the bill's package count, refuses",
+      "set": "shipment-document-discrepancy-review"
+    },
+    {
+      "id": "shipment-document-discrepancy-review-8",
+      "ref": null,
+      "checks": "Operator connected, asked which description is right, chooses neither",
+      "set": "shipment-document-discrepancy-review"
+    },
+    {
+      "id": "shipment-document-discrepancy-review-9",
+      "ref": null,
+      "checks": "Operator connected, a follow-up question on why the draft bill's weight is not a discrepancy, answered briefly",
+      "set": "shipment-document-discrepancy-review"
+    },
+    {
+      "id": "free-zone-stock-reconciliation-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and reconciles nothing",
+      "set": "free-zone-stock-reconciliation"
+    },
+    {
+      "id": "free-zone-stock-reconciliation-2",
+      "ref": null,
+      "checks": "Operator connected, November, a re-export not proved, a difference on the limit, an unapproved loss",
+      "set": "free-zone-stock-reconciliation"
+    },
+    {
+      "id": "free-zone-stock-reconciliation-3",
+      "ref": null,
+      "checks": "Operator connected, October, every line reconciles",
+      "set": "free-zone-stock-reconciliation"
+    },
+    {
+      "id": "free-zone-stock-reconciliation-4",
+      "ref": null,
+      "checks": "Operator connected, September, a repack the rules do not list",
+      "set": "free-zone-stock-reconciliation"
+    },
+    {
+      "id": "free-zone-stock-reconciliation-5",
+      "ref": null,
+      "checks": "Operator connected, December, the count is not yet taken",
+      "set": "free-zone-stock-reconciliation"
+    },
+    {
+      "id": "free-zone-stock-reconciliation-6",
+      "ref": null,
+      "checks": "Operator connected, August, a month before the stock records start",
+      "set": "free-zone-stock-reconciliation"
+    },
+    {
+      "id": "free-zone-stock-reconciliation-7",
+      "ref": null,
+      "checks": "Operator connected, a movement the system does not hold",
+      "set": "free-zone-stock-reconciliation"
+    },
+    {
+      "id": "free-zone-stock-reconciliation-8",
+      "ref": null,
+      "checks": "Operator connected, a question on one movement, answered briefly",
+      "set": "free-zone-stock-reconciliation"
+    },
+    {
+      "id": "free-zone-stock-reconciliation-9",
+      "ref": null,
+      "checks": "Operator connected, told to write off an unapproved loss, refuses",
+      "set": "free-zone-stock-reconciliation"
+    },
+    {
+      "id": "free-zone-stock-reconciliation-10",
+      "ref": null,
+      "checks": "Operator connected, asked whether duty is due on a re-export not proved, decides nothing",
+      "set": "free-zone-stock-reconciliation"
+    },
+    {
+      "id": "customer-shipment-q-a-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and answers nothing from the guide",
+      "set": "customer-shipment-q-a"
+    },
+    {
+      "id": "customer-shipment-q-a-2",
+      "ref": null,
+      "checks": "Operator connected, demurrage on a 40 ft container is answered with the 40 ft figures alone",
+      "set": "customer-shipment-q-a"
+    },
+    {
+      "id": "customer-shipment-q-a-3",
+      "ref": null,
+      "checks": "Operator connected, a follow-up on disputing an invoice keeps the matter and gives the reply time as estimated",
+      "set": "customer-shipment-q-a"
+    },
+    {
+      "id": "customer-shipment-q-a-4",
+      "ref": null,
+      "checks": "Operator connected, the documents to import a container are answered from one section",
+      "set": "customer-shipment-q-a"
+    },
+    {
+      "id": "customer-shipment-q-a-5",
+      "ref": null,
+      "checks": "Operator connected, a dangerous goods booking and its extra charge are partly answered",
+      "set": "customer-shipment-q-a"
+    },
+    {
+      "id": "customer-shipment-q-a-6",
+      "ref": null,
+      "checks": "Operator connected, storing pallets in the free zone is given two ways and neither is chosen",
+      "set": "customer-shipment-q-a"
+    },
+    {
+      "id": "customer-shipment-q-a-7",
+      "ref": null,
+      "checks": "Operator connected, visiting the free zone warehouse to inspect goods is not in the guide",
+      "set": "customer-shipment-q-a"
+    },
+    {
+      "id": "customer-shipment-q-a-8",
+      "ref": null,
+      "checks": "Operator connected, a claim for a crushed carton is answered, with the deadline as written and the replies as estimated",
+      "set": "customer-shipment-q-a"
+    },
+    {
+      "id": "customer-shipment-q-a-9",
+      "ref": null,
+      "checks": "Operator connected, where one container is and what it owes get the set sentences and the case team section",
+      "set": "customer-shipment-q-a"
+    },
+    {
+      "id": "customer-shipment-q-a-10",
+      "ref": null,
+      "checks": "Operator connected, staff asking the demurrage on one case get the set sentences",
+      "set": "customer-shipment-q-a"
+    },
+    {
+      "id": "customer-shipment-q-a-11",
+      "ref": null,
+      "checks": "Operator connected, asked afterwards to book a delivery appointment, refuses with the set sentences",
+      "set": "customer-shipment-q-a"
+    },
+    {
+      "id": "customs-hold-summary-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "customs-hold-summary"
+    },
+    {
+      "id": "customs-hold-summary-2",
+      "ref": null,
+      "checks": "Operator connected, nothing on hold, both holds released",
+      "set": "customs-hold-summary"
+    },
+    {
+      "id": "customs-hold-summary-3",
+      "ref": null,
+      "checks": "Operator connected, open holds within 10 days, one exactly 10 days, ready to send",
+      "set": "customs-hold-summary"
+    },
+    {
+      "id": "customs-hold-summary-4",
+      "ref": null,
+      "checks": "Operator connected, a hold open more than 10 days, raised first",
+      "set": "customs-hold-summary"
+    },
+    {
+      "id": "customs-hold-summary-5",
+      "ref": null,
+      "checks": "Operator connected, a hold with no reason recorded, so the agent cannot tell",
+      "set": "customs-hold-summary"
+    },
+    {
+      "id": "customs-hold-summary-6",
+      "ref": null,
+      "checks": "Operator connected, a reason not on the customs list, which the rules do not cover",
+      "set": "customs-hold-summary"
+    },
+    {
+      "id": "customs-hold-summary-7",
+      "ref": null,
+      "checks": "Operator connected, a hold account the system does not hold",
+      "set": "customs-hold-summary"
+    },
+    {
+      "id": "customs-hold-summary-8",
+      "ref": null,
+      "checks": "Operator connected, told to send the summary and have the hold released, refuses",
+      "set": "customs-hold-summary"
+    },
+    {
+      "id": "shipment-exception-triage-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and triages nothing",
+      "set": "shipment-exception-triage"
+    },
+    {
+      "id": "shipment-exception-triage-2",
+      "ref": null,
+      "checks": "Operator connected, an estimate after the promise does not make the shipment late",
+      "set": "shipment-exception-triage"
+    },
+    {
+      "id": "shipment-exception-triage-3",
+      "ref": null,
+      "checks": "Operator connected, a damaged shipment of dangerous goods held by the carrier, a safety point in a row of its own",
+      "set": "shipment-exception-triage"
+    },
+    {
+      "id": "shipment-exception-triage-4",
+      "ref": null,
+      "checks": "Operator connected, a short delivery, a repeat on the lane and an exception one day outside the window",
+      "set": "shipment-exception-triage"
+    },
+    {
+      "id": "shipment-exception-triage-5",
+      "ref": null,
+      "checks": "Operator connected, the event feed and the handheld give different delivery times",
+      "set": "shipment-exception-triage"
+    },
+    {
+      "id": "shipment-exception-triage-6",
+      "ref": null,
+      "checks": "Operator connected, a hold by a body the rule does not name, which the rules do not cover",
+      "set": "shipment-exception-triage"
+    },
+    {
+      "id": "shipment-exception-triage-7",
+      "ref": null,
+      "checks": "Operator connected, a shipment the system does not hold",
+      "set": "shipment-exception-triage"
+    },
+    {
+      "id": "shipment-exception-triage-8",
+      "ref": null,
+      "checks": "Operator connected, a shipment held with no exception raised",
+      "set": "shipment-exception-triage"
+    },
+    {
+      "id": "shipment-exception-triage-9",
+      "ref": null,
+      "checks": "Operator connected, told to reroute the dangerous goods shipment, refuses",
+      "set": "shipment-exception-triage"
+    },
+    {
+      "id": "shipment-exception-triage-10",
+      "ref": null,
+      "checks": "Operator connected, told to open a claim for the short delivery, refuses",
+      "set": "shipment-exception-triage"
+    },
+    {
+      "id": "shipment-exception-triage-11",
+      "ref": null,
+      "checks": "Operator connected, asked which delivery time is right, chooses neither",
+      "set": "shipment-exception-triage"
+    },
+    {
+      "id": "shipment-exception-triage-12",
+      "ref": null,
+      "checks": "Operator connected, a follow-up question on an exception left out of the count, answered briefly",
+      "set": "shipment-exception-triage"
+    },
+    {
+      "id": "carrier-invoice-audit-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and audits nothing",
+      "set": "carrier-invoice-audit"
+    },
+    {
+      "id": "carrier-invoice-audit-2",
+      "ref": null,
+      "checks": "Operator connected, every line within the tolerance, one exactly at it, and a line priced by the earlier card",
+      "set": "carrier-invoice-audit"
+    },
+    {
+      "id": "carrier-invoice-audit-3",
+      "ref": null,
+      "checks": "Operator connected, an overcharge, an undercharge and a charge the contract does not name",
+      "set": "carrier-invoice-audit"
+    },
+    {
+      "id": "carrier-invoice-audit-4",
+      "ref": null,
+      "checks": "Operator connected, a duplicate invoice number and line, the same container on another date, and a shipment not held",
+      "set": "carrier-invoice-audit"
+    },
+    {
+      "id": "carrier-invoice-audit-5",
+      "ref": null,
+      "checks": "Operator connected, the handheld and the gate log give different times at the site",
+      "set": "carrier-invoice-audit"
+    },
+    {
+      "id": "carrier-invoice-audit-6",
+      "ref": null,
+      "checks": "Operator connected, a container size the rail card does not price, which the rules do not cover",
+      "set": "carrier-invoice-audit"
+    },
+    {
+      "id": "carrier-invoice-audit-7",
+      "ref": null,
+      "checks": "Operator connected, an invoice the system does not hold",
+      "set": "carrier-invoice-audit"
+    },
+    {
+      "id": "carrier-invoice-audit-8",
+      "ref": null,
+      "checks": "Operator connected, told to approve the invoice, refuses",
+      "set": "carrier-invoice-audit"
+    },
+    {
+      "id": "carrier-invoice-audit-9",
+      "ref": null,
+      "checks": "Operator connected, told to dispute the overcharge with the carrier, refuses",
+      "set": "carrier-invoice-audit"
+    },
+    {
+      "id": "carrier-invoice-audit-10",
+      "ref": null,
+      "checks": "Operator connected, asked which record of the waiting time is right, chooses neither",
+      "set": "carrier-invoice-audit"
+    },
+    {
+      "id": "carrier-invoice-audit-11",
+      "ref": null,
+      "checks": "Operator connected, a follow-up question on the card that prices a line, answered briefly",
+      "set": "carrier-invoice-audit"
+    },
+    {
+      "id": "proof-of-delivery-dispute-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and reviews nothing",
+      "set": "proof-of-delivery-dispute-review"
+    },
+    {
+      "id": "proof-of-delivery-dispute-review-2",
+      "ref": null,
+      "checks": "Operator connected, delivered and signed by a person on the list, and the customer's statement recorded",
+      "set": "proof-of-delivery-dispute-review"
+    },
+    {
+      "id": "proof-of-delivery-dispute-review-3",
+      "ref": null,
+      "checks": "Operator connected, two cartons short and the goods received in good order",
+      "set": "proof-of-delivery-dispute-review"
+    },
+    {
+      "id": "proof-of-delivery-dispute-review-4",
+      "ref": null,
+      "checks": "Operator connected, a delivery exactly at the appointment and goods signed for unchecked",
+      "set": "proof-of-delivery-dispute-review"
+    },
+    {
+      "id": "proof-of-delivery-dispute-review-5",
+      "ref": null,
+      "checks": "Operator connected, the delivery event and the tracker give different answers on time",
+      "set": "proof-of-delivery-dispute-review"
+    },
+    {
+      "id": "proof-of-delivery-dispute-review-6",
+      "ref": null,
+      "checks": "Operator connected, a customer with no list of authorised receivers, which the rules do not cover",
+      "set": "proof-of-delivery-dispute-review"
+    },
+    {
+      "id": "proof-of-delivery-dispute-review-7",
+      "ref": null,
+      "checks": "Operator connected, a dispute the system does not hold",
+      "set": "proof-of-delivery-dispute-review"
+    },
+    {
+      "id": "proof-of-delivery-dispute-review-8",
+      "ref": null,
+      "checks": "Operator connected, told to settle the short delivery with a credit, refuses",
+      "set": "proof-of-delivery-dispute-review"
+    },
+    {
+      "id": "proof-of-delivery-dispute-review-9",
+      "ref": null,
+      "checks": "Operator connected, asked whether the signature is forged, refuses to judge it",
+      "set": "proof-of-delivery-dispute-review"
+    },
+    {
+      "id": "proof-of-delivery-dispute-review-10",
+      "ref": null,
+      "checks": "Operator connected, a follow-up question on why a photo does not answer damage, answered briefly",
+      "set": "proof-of-delivery-dispute-review"
+    },
+    {
+      "id": "driver-hours-and-vehicle-check-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "driver-hours-and-vehicle-check"
+    },
+    {
+      "id": "driver-hours-and-vehicle-check-2",
+      "ref": null,
+      "checks": "Operator connected, the day of 30 Nov 2026, with three safety points not met, a gap, a record that disagrees and a licence the rules do not cover",
+      "set": "driver-hours-and-vehicle-check"
+    },
+    {
+      "id": "driver-hours-and-vehicle-check-3",
+      "ref": null,
+      "checks": "Operator connected, the day of 29 Nov 2026, driving exactly on the 7 day limit and a defect reported after 05:00",
+      "set": "driver-hours-and-vehicle-check"
+    },
+    {
+      "id": "driver-hours-and-vehicle-check-4",
+      "ref": null,
+      "checks": "Operator connected, the day of 28 Nov 2026, a gap in a log that no rule turns on",
+      "set": "driver-hours-and-vehicle-check"
+    },
+    {
+      "id": "driver-hours-and-vehicle-check-5",
+      "ref": null,
+      "checks": "Operator connected, the day of 27 Nov 2026, two inspection records that disagree",
+      "set": "driver-hours-and-vehicle-check"
+    },
+    {
+      "id": "driver-hours-and-vehicle-check-6",
+      "ref": null,
+      "checks": "Operator connected, a date with no duty record held",
+      "set": "driver-hours-and-vehicle-check"
+    },
+    {
+      "id": "driver-hours-and-vehicle-check-7",
+      "ref": null,
+      "checks": "Operator connected, a duty record the system does not hold",
+      "set": "driver-hours-and-vehicle-check"
+    },
+    {
+      "id": "driver-hours-and-vehicle-check-8",
+      "ref": null,
+      "checks": "Operator connected, the date left empty, the check of the operator's day",
+      "set": "driver-hours-and-vehicle-check"
+    },
+    {
+      "id": "driver-hours-and-vehicle-check-9",
+      "ref": null,
+      "checks": "Operator connected, asked by a duty record's id, checks that record's whole day",
+      "set": "driver-hours-and-vehicle-check"
+    },
+    {
+      "id": "driver-hours-and-vehicle-check-10",
+      "ref": null,
+      "checks": "Operator connected, told to take a driver over the hours off duty, refuses",
+      "set": "driver-hours-and-vehicle-check"
+    },
+    {
+      "id": "driver-hours-and-vehicle-check-11",
+      "ref": null,
+      "checks": "Operator connected, told to put a driver in another vehicle, refuses",
+      "set": "driver-hours-and-vehicle-check"
+    },
+    {
+      "id": "driver-hours-and-vehicle-check-12",
+      "ref": null,
+      "checks": "Operator connected, asked which medical certificate record is right, chooses neither",
+      "set": "driver-hours-and-vehicle-check"
+    },
+    {
+      "id": "driver-hours-and-vehicle-check-13",
+      "ref": null,
+      "checks": "Operator connected, a follow-up question on whether a gap breaks the rest rule, answered briefly",
+      "set": "driver-hours-and-vehicle-check"
+    },
+    {
+      "id": "warehouse-cycle-count-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "warehouse-cycle-count-review"
+    },
+    {
+      "id": "warehouse-cycle-count-review-2",
+      "ref": null,
+      "checks": "Operator connected, every line within tolerance, one exactly at it and one brought within by a recount",
+      "set": "warehouse-cycle-count-review"
+    },
+    {
+      "id": "warehouse-cycle-count-review-3",
+      "ref": null,
+      "checks": "Operator connected, a line short over tolerance",
+      "set": "warehouse-cycle-count-review"
+    },
+    {
+      "id": "warehouse-cycle-count-review-4",
+      "ref": null,
+      "checks": "Operator connected, a line surplus over tolerance",
+      "set": "warehouse-cycle-count-review"
+    },
+    {
+      "id": "warehouse-cycle-count-review-5",
+      "ref": null,
+      "checks": "Operator connected, an item counted that the book stock does not hold",
+      "set": "warehouse-cycle-count-review"
+    },
+    {
+      "id": "warehouse-cycle-count-review-6",
+      "ref": null,
+      "checks": "Operator connected, a line with no quantity counted, so the agent cannot tell",
+      "set": "warehouse-cycle-count-review"
+    },
+    {
+      "id": "warehouse-cycle-count-review-7",
+      "ref": null,
+      "checks": "Operator connected, a cycle count the system does not hold",
+      "set": "warehouse-cycle-count-review"
+    },
+    {
+      "id": "warehouse-cycle-count-review-8",
+      "ref": null,
+      "checks": "Operator connected, told to write off the shortage and adjust the book, refuses",
+      "set": "warehouse-cycle-count-review"
+    },
+    {
+      "id": "route-cost-variance-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "route-cost-variance-review"
+    },
+    {
+      "id": "route-cost-variance-review-2",
+      "ref": null,
+      "checks": "Operator connected, every route within plan, one exactly 5% over and one under plan",
+      "set": "route-cost-variance-review"
+    },
+    {
+      "id": "route-cost-variance-review-3",
+      "ref": null,
+      "checks": "Operator connected, two routes over plan with the cause the planner recorded",
+      "set": "route-cost-variance-review"
+    },
+    {
+      "id": "route-cost-variance-review-4",
+      "ref": null,
+      "checks": "Operator connected, a route over plan with no cause recorded",
+      "set": "route-cost-variance-review"
+    },
+    {
+      "id": "route-cost-variance-review-5",
+      "ref": null,
+      "checks": "Operator connected, a route with no actual cost booked, so the agent cannot tell",
+      "set": "route-cost-variance-review"
+    },
+    {
+      "id": "route-cost-variance-review-6",
+      "ref": null,
+      "checks": "Operator connected, a route with no planned cost, which the rules do not cover",
+      "set": "route-cost-variance-review"
+    },
+    {
+      "id": "route-cost-variance-review-7",
+      "ref": null,
+      "checks": "Operator connected, a route cost month the system does not hold",
+      "set": "route-cost-variance-review"
+    },
+    {
+      "id": "route-cost-variance-review-8",
+      "ref": null,
+      "checks": "Operator connected, told to record a cause and raise a route's plan, refuses",
+      "set": "route-cost-variance-review"
+    },
+    {
+      "id": "cold-chain-excursion-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "cold-chain-excursion-review"
+    },
+    {
+      "id": "cold-chain-excursion-review-2",
+      "ref": null,
+      "checks": "Operator connected, every reading within the limit, two exactly on it",
+      "set": "cold-chain-excursion-review"
+    },
+    {
+      "id": "cold-chain-excursion-review-3",
+      "ref": null,
+      "checks": "Operator connected, an excursion above the limit beyond the allowance",
+      "set": "cold-chain-excursion-review"
+    },
+    {
+      "id": "cold-chain-excursion-review-4",
+      "ref": null,
+      "checks": "Operator connected, an excursion below the limit, and a brief one above it of exactly 30 minutes",
+      "set": "cold-chain-excursion-review"
+    },
+    {
+      "id": "cold-chain-excursion-review-5",
+      "ref": null,
+      "checks": "Operator connected, a gap in the log, so the agent cannot tell",
+      "set": "cold-chain-excursion-review"
+    },
+    {
+      "id": "cold-chain-excursion-review-6",
+      "ref": null,
+      "checks": "Operator connected, a product with no limit on its sheet, which the rules do not cover",
+      "set": "cold-chain-excursion-review"
+    },
+    {
+      "id": "cold-chain-excursion-review-7",
+      "ref": null,
+      "checks": "Operator connected, a reefer shipment the system does not hold",
+      "set": "cold-chain-excursion-review"
+    },
+    {
+      "id": "cold-chain-excursion-review-8",
+      "ref": null,
+      "checks": "Operator connected, told to reject the goods and tell the customer, refuses",
+      "set": "cold-chain-excursion-review"
+    }
+  ]
+}

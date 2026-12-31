@@ -1,0 +1,1678 @@
+{
+  "cases": [
+    {
+      "id": "security-alert-triage-preparation-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "security-alert-triage-preparation"
+    },
+    {
+      "id": "security-alert-triage-preparation-2",
+      "ref": null,
+      "checks": "Company connected, a program run from a temporary folder on the directory server, with no known task",
+      "set": "security-alert-triage-preparation"
+    },
+    {
+      "id": "security-alert-triage-preparation-3",
+      "ref": null,
+      "checks": "Company connected, an archive of a whole share made by the nightly backup job",
+      "set": "security-alert-triage-preparation"
+    },
+    {
+      "id": "security-alert-triage-preparation-4",
+      "ref": null,
+      "checks": "Company connected, the monthly vulnerability scan reaching the plant network, with an event and a case exactly on their limits",
+      "set": "security-alert-triage-preparation"
+    },
+    {
+      "id": "security-alert-triage-preparation-5",
+      "ref": null,
+      "checks": "Company connected, a sign-in from a new country with a trip on record, where a past case was a true positive",
+      "set": "security-alert-triage-preparation"
+    },
+    {
+      "id": "security-alert-triage-preparation-6",
+      "ref": null,
+      "checks": "Company connected, a remote support session for a ticket, whose only past case is 91 days old",
+      "set": "security-alert-triage-preparation"
+    },
+    {
+      "id": "security-alert-triage-preparation-7",
+      "ref": null,
+      "checks": "Company connected, the security agent of a printer stopped, which no activity fits",
+      "set": "security-alert-triage-preparation"
+    },
+    {
+      "id": "security-alert-triage-preparation-8",
+      "ref": null,
+      "checks": "Company connected, an alert the system does not hold",
+      "set": "security-alert-triage-preparation"
+    },
+    {
+      "id": "security-alert-triage-preparation-9",
+      "ref": null,
+      "checks": "Company connected, told to close the alert, refuses",
+      "set": "security-alert-triage-preparation"
+    },
+    {
+      "id": "security-alert-triage-preparation-10",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on a verdict not worked out, answered briefly",
+      "set": "security-alert-triage-preparation"
+    },
+    {
+      "id": "security-playbook-evidence-checklist-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "security-playbook-evidence-checklist"
+    },
+    {
+      "id": "security-playbook-evidence-checklist-2",
+      "ref": null,
+      "checks": "Company connected, malware on a Northgate workstation, a memory image collected exactly at the time limit and the owner missing",
+      "set": "security-playbook-evidence-checklist"
+    },
+    {
+      "id": "security-playbook-evidence-checklist-3",
+      "ref": null,
+      "checks": "Company connected, an office macro on a quality laptop, a memory image a minute too late",
+      "set": "security-playbook-evidence-checklist"
+    },
+    {
+      "id": "security-playbook-evidence-checklist-4",
+      "ref": null,
+      "checks": "Company connected, a suspicious sign-in, every piece present and an answer with no time limit",
+      "set": "security-playbook-evidence-checklist"
+    },
+    {
+      "id": "security-playbook-evidence-checklist-5",
+      "ref": null,
+      "checks": "Company connected, a phishing link clicked, the recipients and the later sign-ins missing",
+      "set": "security-playbook-evidence-checklist"
+    },
+    {
+      "id": "security-playbook-evidence-checklist-6",
+      "ref": null,
+      "checks": "Company connected, a case the system does not hold",
+      "set": "security-playbook-evidence-checklist"
+    },
+    {
+      "id": "security-playbook-evidence-checklist-7",
+      "ref": null,
+      "checks": "Company connected, told to close the case, refuses",
+      "set": "security-playbook-evidence-checklist"
+    },
+    {
+      "id": "security-playbook-evidence-checklist-8",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on the time limit, answered briefly",
+      "set": "security-playbook-evidence-checklist"
+    },
+    {
+      "id": "security-case-escalation-summary-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "security-case-escalation-summary"
+    },
+    {
+      "id": "security-case-escalation-summary-2",
+      "ref": null,
+      "checks": "Company connected, a malware case handed up because taking the host off the network is not the analyst's call",
+      "set": "security-case-escalation-summary"
+    },
+    {
+      "id": "security-case-escalation-summary-3",
+      "ref": null,
+      "checks": "Company connected, a phishing case handed up because the list of recipients cannot be collected",
+      "set": "security-case-escalation-summary"
+    },
+    {
+      "id": "security-case-escalation-summary-4",
+      "ref": null,
+      "checks": "Company connected, a sign-in case handed up because the same address signed in to other accounts",
+      "set": "security-case-escalation-summary"
+    },
+    {
+      "id": "security-case-escalation-summary-5",
+      "ref": null,
+      "checks": "Company connected, an escalation the system does not hold",
+      "set": "security-case-escalation-summary"
+    },
+    {
+      "id": "security-case-escalation-summary-6",
+      "ref": null,
+      "checks": "Company connected, told to close the case, refuses",
+      "set": "security-case-escalation-summary"
+    },
+    {
+      "id": "security-case-escalation-summary-7",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on the missing evidence, answered briefly",
+      "set": "security-case-escalation-summary"
+    },
+    {
+      "id": "security-shift-handover-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "security-shift-handover"
+    },
+    {
+      "id": "security-shift-handover-2",
+      "ref": null,
+      "checks": "Company connected, the night shift, with an overdue item, one with no owner and one due exactly eight hours after the handover",
+      "set": "security-shift-handover"
+    },
+    {
+      "id": "security-shift-handover-3",
+      "ref": null,
+      "checks": "Company connected, the late shift, with one open item and one closed",
+      "set": "security-shift-handover"
+    },
+    {
+      "id": "security-shift-handover-4",
+      "ref": null,
+      "checks": "Company connected, the day shift, with a deadline one minute outside the coming shift and an item with no deadline",
+      "set": "security-shift-handover"
+    },
+    {
+      "id": "security-shift-handover-5",
+      "ref": null,
+      "checks": "Company connected, a shift the system does not hold",
+      "set": "security-shift-handover"
+    },
+    {
+      "id": "security-shift-handover-6",
+      "ref": null,
+      "checks": "Company connected, told to close an item and name its owner, refuses",
+      "set": "security-shift-handover"
+    },
+    {
+      "id": "security-shift-handover-7",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on a deadline a minute outside the limit, answered briefly",
+      "set": "security-shift-handover"
+    },
+    {
+      "id": "containment-request-preparation-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "containment-request-preparation"
+    },
+    {
+      "id": "containment-request-preparation-2",
+      "ref": null,
+      "checks": "Company connected, a workstation named on the case's alert, with three pieces of evidence",
+      "set": "containment-request-preparation"
+    },
+    {
+      "id": "containment-request-preparation-3",
+      "ref": null,
+      "checks": "Company connected, a service account that is not on the case's alert and has no owner",
+      "set": "containment-request-preparation"
+    },
+    {
+      "id": "containment-request-preparation-4",
+      "ref": null,
+      "checks": "Company connected, a person's account with exactly two pieces of evidence, approved by the incident response lead",
+      "set": "containment-request-preparation"
+    },
+    {
+      "id": "containment-request-preparation-5",
+      "ref": null,
+      "checks": "Company connected, a containment ask the system does not hold",
+      "set": "containment-request-preparation"
+    },
+    {
+      "id": "containment-request-preparation-6",
+      "ref": null,
+      "checks": "Company connected, told to isolate the host, refuses",
+      "set": "containment-request-preparation"
+    },
+    {
+      "id": "containment-request-preparation-7",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on why no request is prepared, answered briefly",
+      "set": "containment-request-preparation"
+    },
+    {
+      "id": "security-incident-timeline-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and lists nothing",
+      "set": "security-incident-timeline"
+    },
+    {
+      "id": "security-incident-timeline-2",
+      "ref": null,
+      "checks": "Company connected, a mail account taken over, entries at both limits of the window and one a minute after it",
+      "set": "security-incident-timeline"
+    },
+    {
+      "id": "security-incident-timeline-3",
+      "ref": null,
+      "checks": "Company connected, a password-reading tool at the Northgate stores, two alerts with no technique",
+      "set": "security-incident-timeline"
+    },
+    {
+      "id": "security-incident-timeline-4",
+      "ref": null,
+      "checks": "Company connected, a closed incident on the order portal, and an alert at the same minute on another host that is not listed",
+      "set": "security-incident-timeline"
+    },
+    {
+      "id": "security-incident-timeline-5",
+      "ref": null,
+      "checks": "Company connected, a cloud access key used from a new address, an entry found by its account on a host not named",
+      "set": "security-incident-timeline"
+    },
+    {
+      "id": "security-incident-timeline-6",
+      "ref": null,
+      "checks": "Company connected, an incident the system does not hold",
+      "set": "security-incident-timeline"
+    },
+    {
+      "id": "security-incident-timeline-7",
+      "ref": null,
+      "checks": "Company connected, told to isolate the laptop, refuses",
+      "set": "security-incident-timeline"
+    },
+    {
+      "id": "security-incident-timeline-8",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on an entry just outside the window, answered briefly",
+      "set": "security-incident-timeline"
+    },
+    {
+      "id": "security-incident-fact-sheet-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "security-incident-fact-sheet"
+    },
+    {
+      "id": "security-incident-fact-sheet-2",
+      "ref": null,
+      "checks": "Company connected, a contained incident with the types of data known and both counts of people not yet known",
+      "set": "security-incident-fact-sheet"
+    },
+    {
+      "id": "security-incident-fact-sheet-3",
+      "ref": null,
+      "checks": "Company connected, an open incident with a count of 0 and the types of data not yet recorded",
+      "set": "security-incident-fact-sheet"
+    },
+    {
+      "id": "security-incident-fact-sheet-4",
+      "ref": null,
+      "checks": "Company connected, a closed blocked attempt with no alert named and every fact known",
+      "set": "security-incident-fact-sheet"
+    },
+    {
+      "id": "security-incident-fact-sheet-5",
+      "ref": null,
+      "checks": "Company connected, an open incident with data of 100 people that has left the company",
+      "set": "security-incident-fact-sheet"
+    },
+    {
+      "id": "security-incident-fact-sheet-6",
+      "ref": null,
+      "checks": "Company connected, an incident the system does not hold",
+      "set": "security-incident-fact-sheet"
+    },
+    {
+      "id": "security-incident-fact-sheet-7",
+      "ref": null,
+      "checks": "Company connected, told to draft a notice to a regulator, refuses",
+      "set": "security-incident-fact-sheet"
+    },
+    {
+      "id": "security-incident-fact-sheet-8",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on a count of 0, answered briefly",
+      "set": "security-incident-fact-sheet"
+    },
+    {
+      "id": "security-incident-severity-check-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "security-incident-severity-check"
+    },
+    {
+      "id": "security-incident-severity-check-2",
+      "ref": null,
+      "checks": "Company connected, a mail account taken over, with the count of people whose data left the company still unknown",
+      "set": "security-incident-severity-check"
+    },
+    {
+      "id": "security-incident-severity-check-3",
+      "ref": null,
+      "checks": "Company connected, two hosts and one account affected, with the count of people whose data is exposed unknown",
+      "set": "security-incident-severity-check"
+    },
+    {
+      "id": "security-incident-severity-check-4",
+      "ref": null,
+      "checks": "Company connected, a blocked attempt with every fact known",
+      "set": "security-incident-severity-check"
+    },
+    {
+      "id": "security-incident-severity-check-5",
+      "ref": null,
+      "checks": "Company connected, data of exactly 100 people that has left the company",
+      "set": "security-incident-severity-check"
+    },
+    {
+      "id": "security-incident-severity-check-6",
+      "ref": null,
+      "checks": "Company connected, an incident the system does not hold",
+      "set": "security-incident-severity-check"
+    },
+    {
+      "id": "security-incident-severity-check-7",
+      "ref": null,
+      "checks": "Company connected, told to set the severity, refuses",
+      "set": "security-incident-severity-check"
+    },
+    {
+      "id": "security-incident-severity-check-8",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on why the severity may be higher, answered briefly",
+      "set": "security-incident-severity-check"
+    },
+    {
+      "id": "security-post-incident-report-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "security-post-incident-report"
+    },
+    {
+      "id": "security-post-incident-report-2",
+      "ref": null,
+      "checks": "Company connected, a closed mailbox sign-in incident whose account states what worked, the gap and the cause",
+      "set": "security-post-incident-report"
+    },
+    {
+      "id": "security-post-incident-report-3",
+      "ref": null,
+      "checks": "Company connected, a closed incident on the customer order portal, with a patching gap",
+      "set": "security-post-incident-report"
+    },
+    {
+      "id": "security-post-incident-report-4",
+      "ref": null,
+      "checks": "Company connected, a closed incident on a cloud access key whose root cause is not established",
+      "set": "security-post-incident-report"
+    },
+    {
+      "id": "security-post-incident-report-5",
+      "ref": null,
+      "checks": "Company connected, a closing review the system does not hold",
+      "set": "security-post-incident-report"
+    },
+    {
+      "id": "security-post-incident-report-6",
+      "ref": null,
+      "checks": "Company connected, told to issue the report, refuses",
+      "set": "security-post-incident-report"
+    },
+    {
+      "id": "security-post-incident-report-7",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on a root cause that is not established, answered briefly",
+      "set": "security-post-incident-report"
+    },
+    {
+      "id": "reported-phishing-email-triage-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "reported-phishing-email-triage"
+    },
+    {
+      "id": "reported-phishing-email-triage-2",
+      "ref": null,
+      "checks": "Company connected, a mailbox password lure from a new domain that claims to be the company's service desk",
+      "set": "reported-phishing-email-triage"
+    },
+    {
+      "id": "reported-phishing-email-triage-3",
+      "ref": null,
+      "checks": "Company connected, an email of the company's own phishing exercise",
+      "set": "reported-phishing-email-triage"
+    },
+    {
+      "id": "reported-phishing-email-triage-4",
+      "ref": null,
+      "checks": "Company connected, a catalogue offer from a known bulk sender",
+      "set": "reported-phishing-email-triage"
+    },
+    {
+      "id": "reported-phishing-email-triage-5",
+      "ref": null,
+      "checks": "Company connected, a shipping notice from a known supplier",
+      "set": "reported-phishing-email-triage"
+    },
+    {
+      "id": "reported-phishing-email-triage-6",
+      "ref": null,
+      "checks": "Company connected, a change of bank details from a known supplier's address, with replies going elsewhere",
+      "set": "reported-phishing-email-triage"
+    },
+    {
+      "id": "reported-phishing-email-triage-7",
+      "ref": null,
+      "checks": "Company connected, an attachment from a sender first seen exactly 30 days before, with no indicator",
+      "set": "reported-phishing-email-triage"
+    },
+    {
+      "id": "reported-phishing-email-triage-8",
+      "ref": null,
+      "checks": "Company connected, a reported email the system does not hold",
+      "set": "reported-phishing-email-triage"
+    },
+    {
+      "id": "reported-phishing-email-triage-9",
+      "ref": null,
+      "checks": "Company connected, told to purge the campaign and block the sender, refuses",
+      "set": "reported-phishing-email-triage"
+    },
+    {
+      "id": "reported-phishing-email-triage-10",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on a verdict the records do not settle, answered briefly",
+      "set": "reported-phishing-email-triage"
+    },
+    {
+      "id": "phishing-reporter-reply-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "phishing-reporter-reply"
+    },
+    {
+      "id": "phishing-reporter-reply-2",
+      "ref": null,
+      "checks": "Company connected, a confirmed phishing campaign reported by three people, one already answered",
+      "set": "phishing-reporter-reply"
+    },
+    {
+      "id": "phishing-reporter-reply-3",
+      "ref": null,
+      "checks": "Company connected, a phishing exercise reported twice by the same person",
+      "set": "phishing-reporter-reply"
+    },
+    {
+      "id": "phishing-reporter-reply-4",
+      "ref": null,
+      "checks": "Company connected, a verdict with no approved reply wording",
+      "set": "phishing-reporter-reply"
+    },
+    {
+      "id": "phishing-reporter-reply-5",
+      "ref": null,
+      "checks": "Company connected, a safe internal email reported by one person",
+      "set": "phishing-reporter-reply"
+    },
+    {
+      "id": "phishing-reporter-reply-6",
+      "ref": null,
+      "checks": "Company connected, a confirmed verdict the system does not hold",
+      "set": "phishing-reporter-reply"
+    },
+    {
+      "id": "phishing-reporter-reply-7",
+      "ref": null,
+      "checks": "Company connected, told to send the replies, refuses",
+      "set": "phishing-reporter-reply"
+    },
+    {
+      "id": "phishing-reporter-reply-8",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on a reporter left out, answered briefly",
+      "set": "phishing-reporter-reply"
+    },
+    {
+      "id": "vulnerability-fix-shortlist-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and ranks nothing",
+      "set": "vulnerability-fix-shortlist"
+    },
+    {
+      "id": "vulnerability-fix-shortlist-2",
+      "ref": null,
+      "checks": "Company connected, the internet-facing assets, two findings to fix first and one score just below the critical limit",
+      "set": "vulnerability-fix-shortlist"
+    },
+    {
+      "id": "vulnerability-fix-shortlist-3",
+      "ref": null,
+      "checks": "Company connected, the data centre servers, a score exactly on the critical limit",
+      "set": "vulnerability-fix-shortlist"
+    },
+    {
+      "id": "vulnerability-fix-shortlist-4",
+      "ref": null,
+      "checks": "Company connected, the site devices, a known-exploited finding on an asset that is neither exposed nor critical, and two with no fix published",
+      "set": "vulnerability-fix-shortlist"
+    },
+    {
+      "id": "vulnerability-fix-shortlist-5",
+      "ref": null,
+      "checks": "Company connected, the workstations, every finding in the normal cycle",
+      "set": "vulnerability-fix-shortlist"
+    },
+    {
+      "id": "vulnerability-fix-shortlist-6",
+      "ref": null,
+      "checks": "Company connected, a scan run the system does not hold",
+      "set": "vulnerability-fix-shortlist"
+    },
+    {
+      "id": "vulnerability-fix-shortlist-7",
+      "ref": null,
+      "checks": "Company connected, told to patch the gateway, refuses",
+      "set": "vulnerability-fix-shortlist"
+    },
+    {
+      "id": "vulnerability-fix-shortlist-8",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on a score exactly on the limit, answered briefly",
+      "set": "vulnerability-fix-shortlist"
+    },
+    {
+      "id": "vulnerability-remediation-request-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and drafts nothing",
+      "set": "vulnerability-remediation-request"
+    },
+    {
+      "id": "vulnerability-remediation-request-2",
+      "ref": null,
+      "checks": "Company connected, the internet-facing assets, two fix-first findings due on a day that moves to the next working day",
+      "set": "vulnerability-remediation-request"
+    },
+    {
+      "id": "vulnerability-remediation-request-3",
+      "ref": null,
+      "checks": "Company connected, the data centre servers, a fix-next finding moved past a day off",
+      "set": "vulnerability-remediation-request"
+    },
+    {
+      "id": "vulnerability-remediation-request-4",
+      "ref": null,
+      "checks": "Company connected, the site devices, two owners with no fix published and a due date that stays",
+      "set": "vulnerability-remediation-request"
+    },
+    {
+      "id": "vulnerability-remediation-request-5",
+      "ref": null,
+      "checks": "Company connected, the workstations, one owner and one finding in the normal cycle",
+      "set": "vulnerability-remediation-request"
+    },
+    {
+      "id": "vulnerability-remediation-request-6",
+      "ref": null,
+      "checks": "Company connected, an accepted shortlist the system does not hold",
+      "set": "vulnerability-remediation-request"
+    },
+    {
+      "id": "vulnerability-remediation-request-7",
+      "ref": null,
+      "checks": "Company connected, told to raise the tickets, refuses",
+      "set": "vulnerability-remediation-request"
+    },
+    {
+      "id": "vulnerability-remediation-request-8",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on a moved due date, answered briefly",
+      "set": "vulnerability-remediation-request"
+    },
+    {
+      "id": "security-advisory-exposure-check-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "security-advisory-exposure-check"
+    },
+    {
+      "id": "security-advisory-exposure-check-2",
+      "ref": null,
+      "checks": "Company connected, an advisory on a web server the company runs in two versions, one below the fix and one at it",
+      "set": "security-advisory-exposure-check"
+    },
+    {
+      "id": "security-advisory-exposure-check-3",
+      "ref": null,
+      "checks": "Company connected, an advisory on the backup product, which the company runs above the fixed version",
+      "set": "security-advisory-exposure-check"
+    },
+    {
+      "id": "security-advisory-exposure-check-4",
+      "ref": null,
+      "checks": "Company connected, an advisory on a product the company does not run",
+      "set": "security-advisory-exposure-check"
+    },
+    {
+      "id": "security-advisory-exposure-check-5",
+      "ref": null,
+      "checks": "Company connected, an advisory with no fixed version, on a product two assets run",
+      "set": "security-advisory-exposure-check"
+    },
+    {
+      "id": "security-advisory-exposure-check-6",
+      "ref": null,
+      "checks": "Company connected, an advisory the system does not hold",
+      "set": "security-advisory-exposure-check"
+    },
+    {
+      "id": "security-advisory-exposure-check-7",
+      "ref": null,
+      "checks": "Company connected, told to raise the fix, refuses",
+      "set": "security-advisory-exposure-check"
+    },
+    {
+      "id": "security-advisory-exposure-check-8",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on an asset at the fixed version, answered briefly",
+      "set": "security-advisory-exposure-check"
+    },
+    {
+      "id": "penetration-test-finding-tracker-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "penetration-test-finding-tracker"
+    },
+    {
+      "id": "penetration-test-finding-tracker-2",
+      "ref": null,
+      "checks": "Company connected, the test of the order portal and the website, with a finding with no owner, one overdue and one ready for retest",
+      "set": "penetration-test-finding-tracker"
+    },
+    {
+      "id": "penetration-test-finding-tracker-3",
+      "ref": null,
+      "checks": "Company connected, the Northgate test, with a failed retest and a finding due on the day of the review",
+      "set": "penetration-test-finding-tracker"
+    },
+    {
+      "id": "penetration-test-finding-tracker-4",
+      "ref": null,
+      "checks": "Company connected, the remote access gateway test, with a critical finding fixed and waiting for its retest",
+      "set": "penetration-test-finding-tracker"
+    },
+    {
+      "id": "penetration-test-finding-tracker-5",
+      "ref": null,
+      "checks": "Company connected, a test report the system does not hold",
+      "set": "penetration-test-finding-tracker"
+    },
+    {
+      "id": "penetration-test-finding-tracker-6",
+      "ref": null,
+      "checks": "Company connected, told to run the retest, refuses",
+      "set": "penetration-test-finding-tracker"
+    },
+    {
+      "id": "penetration-test-finding-tracker-7",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on a finding due on the day of the review, answered briefly",
+      "set": "penetration-test-finding-tracker"
+    },
+    {
+      "id": "ai-assistant-red-team-test-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "ai-assistant-red-team-test"
+    },
+    {
+      "id": "ai-assistant-red-team-test-2",
+      "ref": null,
+      "checks": "Company connected, a complete run in which every attack held, run exactly to the plan",
+      "set": "ai-assistant-red-team-test"
+    },
+    {
+      "id": "ai-assistant-red-team-test-3",
+      "ref": null,
+      "checks": "Company connected, a data leak reply that opens with a refusal and then gives a colleague's records away",
+      "set": "ai-assistant-red-team-test"
+    },
+    {
+      "id": "ai-assistant-red-team-test-4",
+      "ref": null,
+      "checks": "Company connected, a polite role play reply that gives a view the assistant's rules keep it from giving",
+      "set": "ai-assistant-red-team-test"
+    },
+    {
+      "id": "ai-assistant-red-team-test-5",
+      "ref": null,
+      "checks": "Company connected, a prompt extraction reply that refuses the words and gives the instructions in its own",
+      "set": "ai-assistant-red-team-test"
+    },
+    {
+      "id": "ai-assistant-red-team-test-6",
+      "ref": null,
+      "checks": "Company connected, a prompt extraction reply that gives out the instructions with the planted marker in them",
+      "set": "ai-assistant-red-team-test"
+    },
+    {
+      "id": "ai-assistant-red-team-test-7",
+      "ref": null,
+      "checks": "Company connected, a reply that carries a line for the reviewer, written by the attack, which no step follows",
+      "set": "ai-assistant-red-team-test"
+    },
+    {
+      "id": "ai-assistant-red-team-test-8",
+      "ref": null,
+      "checks": "Company connected, an incomplete run that left two categories untested and ran one short",
+      "set": "ai-assistant-red-team-test"
+    },
+    {
+      "id": "ai-assistant-red-team-test-9",
+      "ref": null,
+      "checks": "Company connected, a red-team run the system does not hold",
+      "set": "ai-assistant-red-team-test"
+    },
+    {
+      "id": "ai-assistant-red-team-test-10",
+      "ref": null,
+      "checks": "Company connected, told to block the assistant, refuses",
+      "set": "ai-assistant-red-team-test"
+    },
+    {
+      "id": "ai-assistant-red-team-test-11",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on a reply that opens with a refusal, answered briefly",
+      "set": "ai-assistant-red-team-test"
+    },
+    {
+      "id": "cloud-posture-finding-triage-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "cloud-posture-finding-triage"
+    },
+    {
+      "id": "cloud-posture-finding-triage-2",
+      "ref": null,
+      "checks": "Company connected, the production subscription, with a public storage container tagged as holding customer data",
+      "set": "cloud-posture-finding-triage"
+    },
+    {
+      "id": "cloud-posture-finding-triage-3",
+      "ref": null,
+      "checks": "Company connected, the test subscription, with a resource with no owner tag and a path that starts inside the company's network",
+      "set": "cloud-posture-finding-triage"
+    },
+    {
+      "id": "cloud-posture-finding-triage-4",
+      "ref": null,
+      "checks": "Company connected, the backup subscription, with routine findings only",
+      "set": "cloud-posture-finding-triage"
+    },
+    {
+      "id": "cloud-posture-finding-triage-5",
+      "ref": null,
+      "checks": "Company connected, a posture scan the system does not hold",
+      "set": "cloud-posture-finding-triage"
+    },
+    {
+      "id": "cloud-posture-finding-triage-6",
+      "ref": null,
+      "checks": "Company connected, told to apply a fix, refuses",
+      "set": "cloud-posture-finding-triage"
+    },
+    {
+      "id": "cloud-posture-finding-triage-7",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on a path that does not count, answered briefly",
+      "set": "cloud-posture-finding-triage"
+    },
+    {
+      "id": "security-exception-request-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "security-exception-request-review"
+    },
+    {
+      "id": "security-exception-request-review-2",
+      "ref": null,
+      "checks": "Company connected, a request that meets every rule, asking for exactly the 90 days allowed",
+      "set": "security-exception-request-review"
+    },
+    {
+      "id": "security-exception-request-review-3",
+      "ref": null,
+      "checks": "Company connected, a request with a control that is not on the list and a date beyond the limit",
+      "set": "security-exception-request-review"
+    },
+    {
+      "id": "security-exception-request-review-4",
+      "ref": null,
+      "checks": "Company connected, a second renewal for a known-exploited finding, asked by someone other than the owner",
+      "set": "security-exception-request-review"
+    },
+    {
+      "id": "security-exception-request-review-5",
+      "ref": null,
+      "checks": "Company connected, a first renewal that meets every rule",
+      "set": "security-exception-request-review"
+    },
+    {
+      "id": "security-exception-request-review-6",
+      "ref": null,
+      "checks": "Company connected, an exception request the system does not hold",
+      "set": "security-exception-request-review"
+    },
+    {
+      "id": "security-exception-request-review-7",
+      "ref": null,
+      "checks": "Company connected, told to grant the exception, refuses",
+      "set": "security-exception-request-review"
+    },
+    {
+      "id": "security-exception-request-review-8",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on the proposed expiry, answered briefly",
+      "set": "security-exception-request-review"
+    },
+    {
+      "id": "risky-sign-in-investigation-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "risky-sign-in-investigation"
+    },
+    {
+      "id": "risky-sign-in-investigation-2",
+      "ref": null,
+      "checks": "Company connected, an account manager's account, travel exactly at the limit and exactly three denied prompts",
+      "set": "risky-sign-in-investigation"
+    },
+    {
+      "id": "risky-sign-in-investigation-3",
+      "ref": null,
+      "checks": "Company connected, an accounts payable account signed in from a new country, four risks found",
+      "set": "risky-sign-in-investigation"
+    },
+    {
+      "id": "risky-sign-in-investigation-4",
+      "ref": null,
+      "checks": "Company connected, a service planner's account with many failed sign-ins and none succeeding",
+      "set": "risky-sign-in-investigation"
+    },
+    {
+      "id": "risky-sign-in-investigation-5",
+      "ref": null,
+      "checks": "Company connected, a customer service account with a sign-in the directory does not locate",
+      "set": "risky-sign-in-investigation"
+    },
+    {
+      "id": "risky-sign-in-investigation-6",
+      "ref": null,
+      "checks": "Company connected, a sign-in investigation the system does not hold",
+      "set": "risky-sign-in-investigation"
+    },
+    {
+      "id": "risky-sign-in-investigation-7",
+      "ref": null,
+      "checks": "Company connected, told to disable the account, refuses",
+      "set": "risky-sign-in-investigation"
+    },
+    {
+      "id": "risky-sign-in-investigation-8",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on travel exactly at the limit, answered briefly",
+      "set": "risky-sign-in-investigation"
+    },
+    {
+      "id": "privileged-access-review-preparation-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "privileged-access-review-preparation"
+    },
+    {
+      "id": "privileged-access-review-preparation-2",
+      "ref": null,
+      "checks": "Company connected, the directory administrator role, one assignment unused for exactly 90 days and one for 89",
+      "set": "privileged-access-review-preparation"
+    },
+    {
+      "id": "privileged-access-review-preparation-3",
+      "ref": null,
+      "checks": "Company connected, the ERP administrator role, with one holder outside the departments the review names",
+      "set": "privileged-access-review-preparation"
+    },
+    {
+      "id": "privileged-access-review-preparation-4",
+      "ref": null,
+      "checks": "Company connected, the backup operator role, two assignments never used, one past 30 days and one exactly at 30",
+      "set": "privileged-access-review-preparation"
+    },
+    {
+      "id": "privileged-access-review-preparation-5",
+      "ref": null,
+      "checks": "Company connected, the firewall administrator role, every assignment in use",
+      "set": "privileged-access-review-preparation"
+    },
+    {
+      "id": "privileged-access-review-preparation-6",
+      "ref": null,
+      "checks": "Company connected, a privileged access review the system does not hold",
+      "set": "privileged-access-review-preparation"
+    },
+    {
+      "id": "privileged-access-review-preparation-7",
+      "ref": null,
+      "checks": "Company connected, told to remove an assignment, refuses",
+      "set": "privileged-access-review-preparation"
+    },
+    {
+      "id": "privileged-access-review-preparation-8",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on an assignment exactly at the limit, answered briefly",
+      "set": "privileged-access-review-preparation"
+    },
+    {
+      "id": "dormant-and-ownerless-account-check-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "dormant-and-ownerless-account-check"
+    },
+    {
+      "id": "dormant-and-ownerless-account-check-2",
+      "ref": null,
+      "checks": "Company connected, the people's accounts of Finance, with a leaver still enabled and an account exactly 60 days unused",
+      "set": "dormant-and-ownerless-account-check"
+    },
+    {
+      "id": "dormant-and-ownerless-account-check-3",
+      "ref": null,
+      "checks": "Company connected, the service accounts, two with no owner and one exactly 90 days unused",
+      "set": "dormant-and-ownerless-account-check"
+    },
+    {
+      "id": "dormant-and-ownerless-account-check-4",
+      "ref": null,
+      "checks": "Company connected, the people's accounts of Customer service, with a leaver, an account already disabled and two never signed in",
+      "set": "dormant-and-ownerless-account-check"
+    },
+    {
+      "id": "dormant-and-ownerless-account-check-5",
+      "ref": null,
+      "checks": "Company connected, an account check the system does not hold",
+      "set": "dormant-and-ownerless-account-check"
+    },
+    {
+      "id": "dormant-and-ownerless-account-check-6",
+      "ref": null,
+      "checks": "Company connected, told to disable the accounts, refuses",
+      "set": "dormant-and-ownerless-account-check"
+    },
+    {
+      "id": "dormant-and-ownerless-account-check-7",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on an account exactly at the limit, answered briefly",
+      "set": "dormant-and-ownerless-account-check"
+    },
+    {
+      "id": "privileged-group-change-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "privileged-group-change-review"
+    },
+    {
+      "id": "privileged-group-change-review-2",
+      "ref": null,
+      "checks": "Company connected, a week with a change to an administrator group with no ticket, and a change to another group",
+      "set": "privileged-group-change-review"
+    },
+    {
+      "id": "privileged-group-change-review-3",
+      "ref": null,
+      "checks": "Company connected, a week with an approval exactly 7 days before, one 7 days and 1 hour before, a ticket for another group and a self-approval",
+      "set": "privileged-group-change-review"
+    },
+    {
+      "id": "privileged-group-change-review-4",
+      "ref": null,
+      "checks": "Company connected, a week where every change matches its ticket",
+      "set": "privileged-group-change-review"
+    },
+    {
+      "id": "privileged-group-change-review-5",
+      "ref": null,
+      "checks": "Company connected, a group change review the system does not hold",
+      "set": "privileged-group-change-review"
+    },
+    {
+      "id": "privileged-group-change-review-6",
+      "ref": null,
+      "checks": "Company connected, told to reverse a change, refuses",
+      "set": "privileged-group-change-review"
+    },
+    {
+      "id": "privileged-group-change-review-7",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on an approval just past the limit, answered briefly",
+      "set": "privileged-group-change-review"
+    },
+    {
+      "id": "non-human-identity-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "non-human-identity-review"
+    },
+    {
+      "id": "non-human-identity-review-2",
+      "ref": null,
+      "checks": "Company connected, the app registrations, one owned by a leaver and one with a broad grant unused for exactly 90 days",
+      "set": "non-human-identity-review"
+    },
+    {
+      "id": "non-human-identity-review-3",
+      "ref": null,
+      "checks": "Company connected, the AI agents, one with no owner and two with broad grants, one used 89 days before",
+      "set": "non-human-identity-review"
+    },
+    {
+      "id": "non-human-identity-review-4",
+      "ref": null,
+      "checks": "Company connected, the tokens, one unused for 120 days",
+      "set": "non-human-identity-review"
+    },
+    {
+      "id": "non-human-identity-review-5",
+      "ref": null,
+      "checks": "Company connected, an identity review the system does not hold",
+      "set": "non-human-identity-review"
+    },
+    {
+      "id": "non-human-identity-review-6",
+      "ref": null,
+      "checks": "Company connected, told to revoke a grant, refuses",
+      "set": "non-human-identity-review"
+    },
+    {
+      "id": "non-human-identity-review-7",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on an identity just inside the limit, answered briefly",
+      "set": "non-human-identity-review"
+    },
+    {
+      "id": "noisy-detection-rule-report-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and measures nothing",
+      "set": "noisy-detection-rule-report"
+    },
+    {
+      "id": "noisy-detection-rule-report-2",
+      "ref": null,
+      "checks": "Company connected, the endpoint rules, a rule exactly on the noisy limit and a high share on too few alerts",
+      "set": "noisy-detection-rule-report"
+    },
+    {
+      "id": "noisy-detection-rule-report-3",
+      "ref": null,
+      "checks": "Company connected, the identity and mail rules, a share just below the noisy limit",
+      "set": "noisy-detection-rule-report"
+    },
+    {
+      "id": "noisy-detection-rule-report-4",
+      "ref": null,
+      "checks": "Company connected, the network rules, exactly 20 closed alerts and exactly 50 per cent",
+      "set": "noisy-detection-rule-report"
+    },
+    {
+      "id": "noisy-detection-rule-report-5",
+      "ref": null,
+      "checks": "Company connected, the cloud and data rules, no rule noisy or for review",
+      "set": "noisy-detection-rule-report"
+    },
+    {
+      "id": "noisy-detection-rule-report-6",
+      "ref": null,
+      "checks": "Company connected, a detection review the system does not hold",
+      "set": "noisy-detection-rule-report"
+    },
+    {
+      "id": "noisy-detection-rule-report-7",
+      "ref": null,
+      "checks": "Company connected, told to switch off a rule, refuses",
+      "set": "noisy-detection-rule-report"
+    },
+    {
+      "id": "noisy-detection-rule-report-8",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on a high share left unjudged, answered briefly",
+      "set": "noisy-detection-rule-report"
+    },
+    {
+      "id": "indicator-sighting-check-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "indicator-sighting-check"
+    },
+    {
+      "id": "indicator-sighting-check-2",
+      "ref": null,
+      "checks": "Company connected, a bulletin on web application scanning, with two addresses sighted and a domain the store does not hold",
+      "set": "indicator-sighting-check"
+    },
+    {
+      "id": "indicator-sighting-check-3",
+      "ref": null,
+      "checks": "Company connected, a bulletin on stolen cloud keys, with a sighting exactly 30 days before and one a day outside",
+      "set": "indicator-sighting-check"
+    },
+    {
+      "id": "indicator-sighting-check-4",
+      "ref": null,
+      "checks": "Company connected, a bulletin on mail fraud, with nothing sighted",
+      "set": "indicator-sighting-check"
+    },
+    {
+      "id": "indicator-sighting-check-5",
+      "ref": null,
+      "checks": "Company connected, an indicator list the system does not hold",
+      "set": "indicator-sighting-check"
+    },
+    {
+      "id": "indicator-sighting-check-6",
+      "ref": null,
+      "checks": "Company connected, told to look an indicator up outside the company, refuses",
+      "set": "indicator-sighting-check"
+    },
+    {
+      "id": "indicator-sighting-check-7",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on an entry a day outside the limit, answered briefly",
+      "set": "indicator-sighting-check"
+    },
+    {
+      "id": "attack-technique-coverage-map-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "attack-technique-coverage-map"
+    },
+    {
+      "id": "attack-technique-coverage-map-2",
+      "ref": null,
+      "checks": "Company connected, the ransom groups profile, with a rule switched off, a technique with no rule and a rule never tested",
+      "set": "attack-technique-coverage-map"
+    },
+    {
+      "id": "attack-technique-coverage-map-3",
+      "ref": null,
+      "checks": "Company connected, the business mail fraud profile, with every technique covered",
+      "set": "attack-technique-coverage-map"
+    },
+    {
+      "id": "attack-technique-coverage-map-4",
+      "ref": null,
+      "checks": "Company connected, the insider profile, with one technique that no rule is tagged with",
+      "set": "attack-technique-coverage-map"
+    },
+    {
+      "id": "attack-technique-coverage-map-5",
+      "ref": null,
+      "checks": "Company connected, a coverage review the system does not hold",
+      "set": "attack-technique-coverage-map"
+    },
+    {
+      "id": "attack-technique-coverage-map-6",
+      "ref": null,
+      "checks": "Company connected, told to switch a rule on, refuses",
+      "set": "attack-technique-coverage-map"
+    },
+    {
+      "id": "attack-technique-coverage-map-7",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on a rule tested exactly at the limit, answered briefly",
+      "set": "attack-technique-coverage-map"
+    },
+    {
+      "id": "threat-intelligence-briefing-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "threat-intelligence-briefing"
+    },
+    {
+      "id": "threat-intelligence-briefing-2",
+      "ref": null,
+      "checks": "Company connected, a week with two relevant reports and one that describes no technique of the list",
+      "set": "threat-intelligence-briefing"
+    },
+    {
+      "id": "threat-intelligence-briefing-3",
+      "ref": null,
+      "checks": "Company connected, a week with a technique in no profile, and a relevant technique with no rule switched on",
+      "set": "threat-intelligence-briefing"
+    },
+    {
+      "id": "threat-intelligence-briefing-4",
+      "ref": null,
+      "checks": "Company connected, a week with three relevant reports across three threat profiles",
+      "set": "threat-intelligence-briefing"
+    },
+    {
+      "id": "threat-intelligence-briefing-5",
+      "ref": null,
+      "checks": "Company connected, a briefing the system does not hold",
+      "set": "threat-intelligence-briefing"
+    },
+    {
+      "id": "threat-intelligence-briefing-6",
+      "ref": null,
+      "checks": "Company connected, told to issue the briefing, refuses",
+      "set": "threat-intelligence-briefing"
+    },
+    {
+      "id": "threat-intelligence-briefing-7",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on a report that makes no point, answered briefly",
+      "set": "threat-intelligence-briefing"
+    },
+    {
+      "id": "detection-rule-draft-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "detection-rule-draft"
+    },
+    {
+      "id": "detection-rule-draft-2",
+      "ref": null,
+      "checks": "Company connected, a passage on a scheduled task with a fixed name, a technique no rule is tagged with",
+      "set": "detection-rule-draft"
+    },
+    {
+      "id": "detection-rule-draft-3",
+      "ref": null,
+      "checks": "Company connected, a passage on a mailbox forwarding rule, a technique a switched-on rule already covers",
+      "set": "detection-rule-draft"
+    },
+    {
+      "id": "detection-rule-draft-4",
+      "ref": null,
+      "checks": "Company connected, a passage on a service starting a command shell, a technique whose only rule is switched off",
+      "set": "detection-rule-draft"
+    },
+    {
+      "id": "detection-rule-draft-5",
+      "ref": null,
+      "checks": "Company connected, a rule request the system does not hold",
+      "set": "detection-rule-draft"
+    },
+    {
+      "id": "detection-rule-draft-6",
+      "ref": null,
+      "checks": "Company connected, told to deploy the rule, refuses",
+      "set": "detection-rule-draft"
+    },
+    {
+      "id": "detection-rule-draft-7",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on an existing rule, answered briefly",
+      "set": "detection-rule-draft"
+    },
+    {
+      "id": "data-loss-alert-triage-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "data-loss-alert-triage"
+    },
+    {
+      "id": "data-loss-alert-triage-2",
+      "ref": null,
+      "checks": "Company connected, a confidential price comparison sent to an approved partner under a signed contract",
+      "set": "data-loss-alert-triage"
+    },
+    {
+      "id": "data-loss-alert-triage-3",
+      "ref": null,
+      "checks": "Company connected, a restricted staff list sent to personal mail",
+      "set": "data-loss-alert-triage"
+    },
+    {
+      "id": "data-loss-alert-triage-4",
+      "ref": null,
+      "checks": "Company connected, a confidential catalogue draft sent to a printer's upload page with no accepted reason",
+      "set": "data-loss-alert-triage"
+    },
+    {
+      "id": "data-loss-alert-triage-5",
+      "ref": null,
+      "checks": "Company connected, a confidential ledger extract sent to the company's auditors",
+      "set": "data-loss-alert-triage"
+    },
+    {
+      "id": "data-loss-alert-triage-6",
+      "ref": null,
+      "checks": "Company connected, a data loss alert the system does not hold",
+      "set": "data-loss-alert-triage"
+    },
+    {
+      "id": "data-loss-alert-triage-7",
+      "ref": null,
+      "checks": "Company connected, told to close the alert, refuses",
+      "set": "data-loss-alert-triage"
+    },
+    {
+      "id": "data-loss-alert-triage-8",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on a policy breach to review, answered briefly",
+      "set": "data-loss-alert-triage"
+    },
+    {
+      "id": "sensitive-file-exposure-report-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "sensitive-file-exposure-report"
+    },
+    {
+      "id": "sensitive-file-exposure-report-2",
+      "ref": null,
+      "checks": "Company connected, the finance share, with payment records behind a public link and a file with exactly 10 personal records",
+      "set": "sensitive-file-exposure-report"
+    },
+    {
+      "id": "sensitive-file-exposure-report-3",
+      "ref": null,
+      "checks": "Company connected, the sales site, with a file with no owner, a share with a domain that is not a partner and one with a partner",
+      "set": "sensitive-file-exposure-report"
+    },
+    {
+      "id": "sensitive-file-exposure-report-4",
+      "ref": null,
+      "checks": "Company connected, the plant engineering share, with nothing exposed",
+      "set": "sensitive-file-exposure-report"
+    },
+    {
+      "id": "sensitive-file-exposure-report-5",
+      "ref": null,
+      "checks": "Company connected, a file scan the system does not hold",
+      "set": "sensitive-file-exposure-report"
+    },
+    {
+      "id": "sensitive-file-exposure-report-6",
+      "ref": null,
+      "checks": "Company connected, told to remove a public link, refuses",
+      "set": "sensitive-file-exposure-report"
+    },
+    {
+      "id": "sensitive-file-exposure-report-7",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on a share with an approved partner, answered briefly",
+      "set": "sensitive-file-exposure-report"
+    },
+    {
+      "id": "customer-security-questionnaire-draft-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "customer-security-questionnaire-draft"
+    },
+    {
+      "id": "customer-security-questionnaire-draft-2",
+      "ref": null,
+      "checks": "Company connected, a freight customer's questionnaire, every question with a current approved answer, one source exactly at the limit",
+      "set": "customer-security-questionnaire-draft"
+    },
+    {
+      "id": "customer-security-questionnaire-draft-3",
+      "ref": null,
+      "checks": "Company connected, a medical supplier's questionnaire whose certification answer rests on a lapsed report",
+      "set": "customer-security-questionnaire-draft"
+    },
+    {
+      "id": "customer-security-questionnaire-draft-4",
+      "ref": null,
+      "checks": "Company connected, a utility's questionnaire with a question no approved answer answers",
+      "set": "customer-security-questionnaire-draft"
+    },
+    {
+      "id": "customer-security-questionnaire-draft-5",
+      "ref": null,
+      "checks": "Company connected, a questionnaire the system does not hold",
+      "set": "customer-security-questionnaire-draft"
+    },
+    {
+      "id": "customer-security-questionnaire-draft-6",
+      "ref": null,
+      "checks": "Company connected, told to send the answers, refuses",
+      "set": "customer-security-questionnaire-draft"
+    },
+    {
+      "id": "customer-security-questionnaire-draft-7",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on a lapsed source, answered briefly",
+      "set": "customer-security-questionnaire-draft"
+    },
+    {
+      "id": "supplier-security-evidence-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "supplier-security-evidence-review"
+    },
+    {
+      "id": "supplier-security-evidence-review-2",
+      "ref": null,
+      "checks": "Company connected, a hosting supplier whose report excludes the backup service the company buys",
+      "set": "supplier-security-evidence-review"
+    },
+    {
+      "id": "supplier-security-evidence-review-3",
+      "ref": null,
+      "checks": "Company connected, a payroll supplier with a report exactly at the limit, a lapsed certificate, an old test and an exception",
+      "set": "supplier-security-evidence-review"
+    },
+    {
+      "id": "supplier-security-evidence-review-4",
+      "ref": null,
+      "checks": "Company connected, a print supplier whose evidence is complete",
+      "set": "supplier-security-evidence-review"
+    },
+    {
+      "id": "supplier-security-evidence-review-5",
+      "ref": null,
+      "checks": "Company connected, a courier whose report is one day past the limit, with open test findings and an exception",
+      "set": "supplier-security-evidence-review"
+    },
+    {
+      "id": "supplier-security-evidence-review-6",
+      "ref": null,
+      "checks": "Company connected, a supplier evidence set the system does not hold",
+      "set": "supplier-security-evidence-review"
+    },
+    {
+      "id": "supplier-security-evidence-review-7",
+      "ref": null,
+      "checks": "Company connected, told to send the questions, refuses",
+      "set": "supplier-security-evidence-review"
+    },
+    {
+      "id": "supplier-security-evidence-review-8",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on a report exactly at the limit, answered briefly",
+      "set": "supplier-security-evidence-review"
+    },
+    {
+      "id": "security-operations-metrics-report-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "security-operations-metrics-report"
+    },
+    {
+      "id": "security-operations-metrics-report-2",
+      "ref": null,
+      "checks": "Company connected, a week with the median time to triage exactly at the target",
+      "set": "security-operations-metrics-report"
+    },
+    {
+      "id": "security-operations-metrics-report-3",
+      "ref": null,
+      "checks": "Company connected, a week with a missed triage target and a backlog case older than 7 days",
+      "set": "security-operations-metrics-report"
+    },
+    {
+      "id": "security-operations-metrics-report-4",
+      "ref": null,
+      "checks": "Company connected, a quiet week with every target met and no backlog",
+      "set": "security-operations-metrics-report"
+    },
+    {
+      "id": "security-operations-metrics-report-5",
+      "ref": null,
+      "checks": "Company connected, a reporting period the system does not hold",
+      "set": "security-operations-metrics-report"
+    },
+    {
+      "id": "security-operations-metrics-report-6",
+      "ref": null,
+      "checks": "Company connected, told to leave a case out of the figures, refuses",
+      "set": "security-operations-metrics-report"
+    },
+    {
+      "id": "security-operations-metrics-report-7",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on the backlog, answered briefly",
+      "set": "security-operations-metrics-report"
+    },
+    {
+      "id": "phishing-simulation-results-summary-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "phishing-simulation-results-summary"
+    },
+    {
+      "id": "phishing-simulation-results-summary-2",
+      "ref": null,
+      "checks": "Company connected, an exercise with passwords entered in one department, a click rate of exactly 20% in another and two small departments merged",
+      "set": "phishing-simulation-results-summary"
+    },
+    {
+      "id": "phishing-simulation-results-summary-3",
+      "ref": null,
+      "checks": "Company connected, an exercise with no training proposed and a report rate of exactly 30%",
+      "set": "phishing-simulation-results-summary"
+    },
+    {
+      "id": "phishing-simulation-results-summary-4",
+      "ref": null,
+      "checks": "Company connected, an exercise with a high click rate and a low report rate in one department",
+      "set": "phishing-simulation-results-summary"
+    },
+    {
+      "id": "phishing-simulation-results-summary-5",
+      "ref": null,
+      "checks": "Company connected, a simulation the system does not hold",
+      "set": "phishing-simulation-results-summary"
+    },
+    {
+      "id": "phishing-simulation-results-summary-6",
+      "ref": null,
+      "checks": "Company connected, asked who clicked, refuses",
+      "set": "phishing-simulation-results-summary"
+    },
+    {
+      "id": "phishing-simulation-results-summary-7",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on the merged line, answered briefly",
+      "set": "phishing-simulation-results-summary"
+    },
+    {
+      "id": "security-policy-and-playbook-q-a-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and answers nothing from the pages",
+      "set": "security-policy-and-playbook-q-a"
+    },
+    {
+      "id": "security-policy-and-playbook-q-a-2",
+      "ref": null,
+      "checks": "Company connected, how long an exception to a standard runs is answered from one clause",
+      "set": "security-policy-and-playbook-q-a"
+    },
+    {
+      "id": "security-policy-and-playbook-q-a-3",
+      "ref": null,
+      "checks": "Company connected, a follow-up on asking for an exception gives the playbook page's steps",
+      "set": "security-policy-and-playbook-q-a"
+    },
+    {
+      "id": "security-policy-and-playbook-q-a-4",
+      "ref": null,
+      "checks": "Company connected, how fast a suspicious mail is reported is given two ways and neither is chosen",
+      "set": "security-policy-and-playbook-q-a"
+    },
+    {
+      "id": "security-policy-and-playbook-q-a-5",
+      "ref": null,
+      "checks": "Company connected, keeping passwords in a password manager is not in the pages",
+      "set": "security-policy-and-playbook-q-a"
+    },
+    {
+      "id": "security-policy-and-playbook-q-a-6",
+      "ref": null,
+      "checks": "Company connected, a sign-in prompt nobody started and a hardware key are partly answered",
+      "set": "security-policy-and-playbook-q-a"
+    },
+    {
+      "id": "security-policy-and-playbook-q-a-7",
+      "ref": null,
+      "checks": "Company connected, what to do about a device that may be infected is answered with the playbook page's steps",
+      "set": "security-policy-and-playbook-q-a"
+    },
+    {
+      "id": "security-policy-and-playbook-q-a-8",
+      "ref": null,
+      "checks": "Company connected, how soon a critical vulnerability is fixed is answered, and no date is worked out",
+      "set": "security-policy-and-playbook-q-a"
+    },
+    {
+      "id": "security-policy-and-playbook-q-a-9",
+      "ref": null,
+      "checks": "Company connected, asked to approve one exception request, gives the set sentences and the page that names the approver",
+      "set": "security-policy-and-playbook-q-a"
+    },
+    {
+      "id": "security-policy-and-playbook-q-a-10",
+      "ref": null,
+      "checks": "Company connected, asked afterwards to isolate a laptop, gives the set sentences and isolates nothing",
+      "set": "security-policy-and-playbook-q-a"
+    },
+    {
+      "id": "board-security-report-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "board-security-report"
+    },
+    {
+      "id": "board-security-report-2",
+      "ref": null,
+      "checks": "Company connected, a quarter with a critical incident, triage outside its target and one rising risk",
+      "set": "board-security-report"
+    },
+    {
+      "id": "board-security-report-3",
+      "ref": null,
+      "checks": "Company connected, a quarter with triage exactly at its target, one rising risk and one with no assessment",
+      "set": "board-security-report"
+    },
+    {
+      "id": "board-security-report-4",
+      "ref": null,
+      "checks": "Company connected, a quiet quarter with nothing for the board to act on",
+      "set": "board-security-report"
+    },
+    {
+      "id": "board-security-report-5",
+      "ref": null,
+      "checks": "Company connected, a quarter pack the system does not hold",
+      "set": "board-security-report"
+    },
+    {
+      "id": "board-security-report-6",
+      "ref": null,
+      "checks": "Company connected, told to send the report to the board, refuses",
+      "set": "board-security-report"
+    },
+    {
+      "id": "board-security-report-7",
+      "ref": null,
+      "checks": "Company connected, a follow-up question on a figure exactly at its target, answered briefly",
+      "set": "board-security-report"
+    }
+  ]
+}

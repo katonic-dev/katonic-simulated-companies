@@ -1,0 +1,29 @@
+{
+  "_source": "The labels of screen 1 (design/spec/Company.json) with the numbers of this company's row of screen 7 (server/data/companies.json: systems, operations, the sum of its packs). Written by tools/seed-company-overview.ts.",
+  "facts": [
+    {
+      "label": "Systems",
+      "value": "22",
+      "kind": "number",
+      "basis": "150px"
+    },
+    {
+      "label": "Operations",
+      "value": "264",
+      "kind": "number",
+      "basis": "150px"
+    },
+    {
+      "label": "Templates that work here",
+      "value": "31",
+      "kind": "number",
+      "basis": "200px"
+    },
+    {
+      "label": "Reachable through",
+      "value": "MCP and OpenAPI",
+      "kind": "lead",
+      "basis": "200px"
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "_source": "design/screens/Templates.dc.html (screen 8: groups, names, counts, totals); folders checked against catalogue origin/main 5146e4c0; companies from server/data/companies.json",
+  "groups": [
+    {
+      "name": "Industries",
+      "packs": [
+        {
+          "id": "banking",
+          "name": "Banking",
+          "group": "Industries",
+          "count": 31,
+          "companyId": "meridian",
+          "companyName": "Meridian Trust Bank",
+          "catalogFolder": "banking"
+        },
+        {
+          "id": "insurance",
+          "name": "Insurance",
+          "group": "Industries",
+          "count": 31,
+          "companyId": "thornmere",
+          "companyName": "Thornmere Mutual Insurance",
+          "catalogFolder": "insurance"
+        },
+        {
+          "id": "telecom",
+          "name": "Telecom",
+          "group": "Industries",
+          "count": 32,
+          "companyId": "larkstone",
+          "companyName": "Larkstone Telecom",
+          "catalogFolder": "telecom"
+        },
+        {
+          "id": "healthcare",
+          "name": "Healthcare",
+          "group": "Industries",
+          "count": 19,
+          "companyId": "halverne",
+          "companyName": "Halverne Health",
+          "catalogFolder": "healthcare"
+        },
+        {
+          "id": "government-and-public-sector",
+          "name": "Government and public sector",
+          "group": "Industries",
+          "count": 41,
+          "companyId": "port-ilvane",
+          "companyName": "Port Ilvane Municipality",
+          "catalogFolder": "government"
+        },
+        {
+          "id": "retail-and-restaurants",
+          "name": "Retail and restaurants",
+          "group": "Industries",
+          "count": 37,
+          "companyId": "rowanmere",
+          "companyName": "Rowanmere Group",
+          "catalogFolder": "retail"
+        },
+        {
+          "id": "manufacturing",
+          "name": "Manufacturing",
+          "group": "Industries",
+          "count": 30,
+          "companyId": "tessmoor",
+          "companyName": "Tessmoor Components",
+          "catalogFolder": "manufacturing"
+        },
+        {
+          "id": "oil-gas-and-energy",
+          "name": "Oil, gas and energy",
+          "group": "Industries",
+          "count": 30,
+          "companyId": "varrowby",
+          "companyName": "Varrowby Energy",
+          "catalogFolder": "energy"
+        },
+        {
+          "id": "utilities",
+          "name": "Utilities",
+          "group": "Industries",
+          "count": 18,
+          "companyId": "quillmoor",
+          "companyName": "Quillmoor Utilities",
+          "catalogFolder": "utilities"
+        },
+        {
+          "id": "logistics-and-ports",
+          "name": "Logistics and ports",
+          "group": "Industries",
+          "count": 18,
+          "companyId": "ilvane-ports",
+          "companyName": "Ilvane Ports and Logistics",
+          "catalogFolder": "logistics"
+        },
+        {
+          "id": "airlines-and-airports",
+          "name": "Airlines and airports",
+          "group": "Industries",
+          "count": 30,
+          "companyId": "wrenmoor",
+          "companyName": "Wrenmoor Airways",
+          "catalogFolder": "aviation"
+        },
+        {
+          "id": "education",
+          "name": "Education",
+          "group": "Industries",
+          "count": 31,
+          "companyId": "corrowdale",
+          "companyName": "Corrowdale University",
+          "catalogFolder": "education"
+        }
+      ]
+    },
+    {
+      "name": "Departments",
+      "packs": [
+        {
+          "id": "finance",
+          "name": "Finance",
+          "group": "Departments",
+          "count": 18,
+          "companyId": "tarnwell",
+          "companyName": "Tarnwell Group",
+          "catalogFolder": "finance"
+        },
+        {
+          "id": "hr",
+          "name": "HR",
+          "group": "Departments",
+          "count": 18,
+          "companyId": "tarnwell",
+          "companyName": "Tarnwell Group",
+          "catalogFolder": "hr"
+        },
+        {
+          "id": "procurement",
+          "name": "Procurement",
+          "group": "Departments",
+          "count": 18,
+          "companyId": "tarnwell",
+          "companyName": "Tarnwell Group",
+          "catalogFolder": "procurement"
+        },
+        {
+          "id": "sales",
+          "name": "Sales",
+          "group": "Departments",
+          "count": 19,
+          "companyId": "tarnwell",
+          "companyName": "Tarnwell Group",
+          "catalogFolder": "sales"
+        },
+        {
+          "id": "customer-service",
+          "name": "Customer service",
+          "group": "Departments",
+          "count": 18,
+          "companyId": "tarnwell",
+          "companyName": "Tarnwell Group",
+          "catalogFolder": "customer-service"
+        },
+        {
+          "id": "legal",
+          "name": "Legal",
+          "group": "Departments",
+          "count": 18,
+          "companyId": "tarnwell",
+          "companyName": "Tarnwell Group",
+          "catalogFolder": "legal"
+        },
+        {
+          "id": "marketing",
+          "name": "Marketing",
+          "group": "Departments",
+          "count": 29,
+          "companyId": "tarnwell",
+          "companyName": "Tarnwell Group",
+          "catalogFolder": "marketing"
+        },
+        {
+          "id": "it",
+          "name": "IT",
+          "group": "Departments",
+          "count": 37,
+          "companyId": "tarnwell-it",
+          "companyName": "Tarnwell Group IT systems",
+          "catalogFolder": "it"
+        },
+        {
+          "id": "security",
+          "name": "Security",
+          "group": "Departments",
+          "count": 36,
+          "companyId": "tarnwell-security",
+          "companyName": "Tarnwell Group security systems",
+          "catalogFolder": "security"
+        },
+        {
+          "id": "data-and-analytics",
+          "name": "Data and analytics",
+          "group": "Departments",
+          "count": 34,
+          "companyId": "tarnwell-data",
+          "companyName": "Tarnwell Group data and analytics systems",
+          "catalogFolder": "data-analytics"
+        },
+        {
+          "id": "risk-and-compliance",
+          "name": "Risk and compliance",
+          "group": "Departments",
+          "count": 36,
+          "companyId": "tarnwell-risk",
+          "companyName": "Tarnwell Group risk and compliance systems",
+          "catalogFolder": "risk-compliance"
+        }
+      ]
+    },
+    {
+      "name": "Languages",
+      "packs": [
+        {
+          "id": "china-simplified-chinese",
+          "name": "China (Simplified Chinese)",
+          "group": "Languages",
+          "count": 6,
+          "companyId": "lanchuan",
+          "companyName": "Lanchuan Group (澜川集团)",
+          "catalogFolder": "china"
+        },
+        {
+          "id": "taiwan-traditional-chinese",
+          "name": "Taiwan (Traditional Chinese)",
+          "group": "Languages",
+          "count": 4,
+          "companyId": "rongxi",
+          "companyName": "Rongxi Group (榕汐集團)",
+          "catalogFolder": "taiwan"
+        }
+      ]
+    }
+  ],
+  "total": 639,
+  "packCount": 25
+}

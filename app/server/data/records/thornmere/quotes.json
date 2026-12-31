@@ -1,0 +1,749 @@
+{
+  "_source": "The seed of katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, demo-insurer/insurer/seed*.py, called with the company date 2026-11-26 by tools/seed-connect.ts, grouped by system as seed.py composes them.",
+  "sets": [
+    {
+      "id": "qt_products",
+      "idField": "key",
+      "records": [
+        {
+          "key": "TMI-QTE-PM-private_motor",
+          "product": "private_motor",
+          "name": "Private motor",
+          "wording_id": "TMI-MOT-01",
+          "wording_version": "3",
+          "term_days": 365,
+          "risk_fields": [
+            {
+              "field": "vehicle",
+              "type": "text",
+              "what": "Make, model and year of the vehicle."
+            },
+            {
+              "field": "registration",
+              "type": "text",
+              "what": "The registration mark."
+            },
+            {
+              "field": "sum_insured",
+              "type": "amount",
+              "what": "The value of the vehicle, in USD."
+            },
+            {
+              "field": "deductible",
+              "type": "choice",
+              "choices": [
+                250,
+                500,
+                1000
+              ],
+              "what": "What the insured bears of each claim."
+            },
+            {
+              "field": "main_driver_date_of_birth",
+              "type": "date",
+              "what": "Date of birth of the main driver, as YYYY-MM-DD."
+            },
+            {
+              "field": "claims_in_last_3_years",
+              "type": "whole number",
+              "what": "Claims made by the main driver in the last three years."
+            },
+            {
+              "field": "named_drivers",
+              "type": "list of names",
+              "what": "Other drivers named on the policy. May be empty."
+            },
+            {
+              "field": "rating_area",
+              "type": "choice",
+              "choices": [
+                "RA-1",
+                "RA-2",
+                "RA-3"
+              ],
+              "optional": true,
+              "what": "The rating area of the address: RA-1 Port Ilvane, RA-2 Marlow Reach, RA-3 Tallowby. Left out, RA-1 is rated."
+            }
+          ]
+        },
+        {
+          "key": "TMI-QTE-PM-home",
+          "product": "home",
+          "name": "Home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "term_days": 365,
+          "risk_fields": [
+            {
+              "field": "buildings_sum_insured",
+              "type": "amount",
+              "what": "The cost of rebuilding the home, in USD."
+            },
+            {
+              "field": "contents_sum_insured",
+              "type": "amount",
+              "what": "The value of the contents, in USD."
+            },
+            {
+              "field": "deductible",
+              "type": "choice",
+              "choices": [
+                300,
+                500,
+                1000
+              ],
+              "what": "What the insured bears of each claim."
+            },
+            {
+              "field": "construction",
+              "type": "choice",
+              "choices": [
+                "standard",
+                "timber_frame",
+                "thatched"
+              ],
+              "what": "How the home is built."
+            },
+            {
+              "field": "flood_zone",
+              "type": "choice",
+              "choices": [
+                "low",
+                "medium",
+                "high"
+              ],
+              "what": "The flood zone of the address."
+            },
+            {
+              "field": "claims_in_last_3_years",
+              "type": "whole number",
+              "what": "Claims made at the home in the last three years."
+            },
+            {
+              "field": "rating_area",
+              "type": "choice",
+              "choices": [
+                "RA-1",
+                "RA-2",
+                "RA-3"
+              ],
+              "optional": true,
+              "what": "The rating area of the address: RA-1 Port Ilvane, RA-2 Marlow Reach, RA-3 Tallowby. Left out, RA-1 is rated."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qt_tables",
+      "idField": "tables_id",
+      "records": [
+        {
+          "tables_id": "TMI-QTE-RT-1",
+          "title": "Rating tables, personal lines",
+          "base_premium": {
+            "private_motor": "sum insured x 0.04 + 150",
+            "home": "buildings sum insured x 0.0015 + contents sum insured x 0.008"
+          },
+          "factors": {
+            "deductible": [
+              {
+                "value": 250,
+                "factor": 1
+              },
+              {
+                "value": 300,
+                "factor": 1
+              },
+              {
+                "value": 500,
+                "factor": 0.93
+              },
+              {
+                "value": 1000,
+                "factor": 0.85
+              }
+            ],
+            "claims_in_last_3_years": [
+              {
+                "value": "0",
+                "factor": 1
+              },
+              {
+                "value": "1",
+                "factor": 1.15
+              },
+              {
+                "value": "2 or more",
+                "factor": 1.4
+              }
+            ],
+            "main_driver_age": [
+              {
+                "value": "17 to 24",
+                "factor": 1.6
+              },
+              {
+                "value": "25 to 69",
+                "factor": 1
+              },
+              {
+                "value": "70 or over",
+                "factor": 1.25
+              }
+            ],
+            "named_drivers": [
+              {
+                "value": "each named driver",
+                "factor": 1.05
+              }
+            ],
+            "construction": [
+              {
+                "value": "standard",
+                "factor": 1
+              },
+              {
+                "value": "timber_frame",
+                "factor": 1.35
+              },
+              {
+                "value": "thatched",
+                "factor": 1.8
+              }
+            ],
+            "flood_zone": [
+              {
+                "value": "low",
+                "factor": 1
+              },
+              {
+                "value": "medium",
+                "factor": 1.2
+              },
+              {
+                "value": "high",
+                "factor": 1.2
+              }
+            ],
+            "rating_area": [
+              {
+                "value": "RA-1",
+                "factor": 1
+              },
+              {
+                "value": "RA-2",
+                "factor": 0.95
+              },
+              {
+                "value": "RA-3",
+                "factor": 0.9
+              }
+            ]
+          },
+          "minimum_premium": 200,
+          "rules": [
+            {
+              "rule": "QR-1",
+              "text": "A vehicle with a sum insured above 60,000 is referred to an underwriter."
+            },
+            {
+              "rule": "QR-2",
+              "text": "A main driver under 21 with a vehicle above 25,000 is referred to an underwriter."
+            },
+            {
+              "rule": "QR-3",
+              "text": "Three or more claims in the last three years are referred to an underwriter."
+            },
+            {
+              "rule": "QR-4",
+              "text": "A home with a buildings sum insured above 900,000, or a thatched home, is referred to an underwriter."
+            },
+            {
+              "rule": "QR-5",
+              "text": "A home in a high flood zone is declined. No underwriter can approve it."
+            },
+            {
+              "rule": "QR-6",
+              "text": "A quote is valid for 30 days from the day it is rated. After that it is rated again before it is bound."
+            },
+            {
+              "rule": "QR-7",
+              "text": "Cover starts on or after the insurer date and not more than 30 days after it."
+            },
+            {
+              "rule": "QR-8",
+              "text": "The premium is rounded to a whole dollar and is never below the minimum premium."
+            },
+            {
+              "rule": "QR-9",
+              "text": "A quote is bound at the premium the tables give on the day it is bound. A stored premium that differs is rated again."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qt_quotes",
+      "idField": "quote_id",
+      "records": [
+        {
+          "quote_id": "QTE-3101",
+          "product": "private_motor",
+          "applicant": {
+            "name": "Hesper Dunmore",
+            "address": "6 Cooper's Wynd, Marlow Reach, Meridia"
+          },
+          "risk": {
+            "vehicle": "Fennick Arrow 1.4, 2023",
+            "registration": "MR-7781-D",
+            "sum_insured": 21000,
+            "deductible": 500,
+            "main_driver_date_of_birth": "1992-02-10",
+            "claims_in_last_3_years": 0,
+            "named_drivers": []
+          },
+          "status": "draft",
+          "created_on": "2026-11-23",
+          "rated_on": null,
+          "valid_until": null,
+          "premium": null,
+          "rating": null,
+          "referral_reasons": [],
+          "referral": null,
+          "bound": null,
+          "policy_id": null,
+          "recommendation_drafts": [],
+          "history": [],
+          "currency": "USD"
+        },
+        {
+          "quote_id": "QTE-3102",
+          "product": "home",
+          "applicant": {
+            "name": "Lorcan Abernethy",
+            "address": "22 Saltbox Lane, Port Ilvane, Meridia"
+          },
+          "risk": {
+            "buildings_sum_insured": 280000,
+            "contents_sum_insured": 40000,
+            "deductible": 500,
+            "construction": "standard",
+            "flood_zone": "medium",
+            "claims_in_last_3_years": 0
+          },
+          "status": "quoted",
+          "created_on": "2026-11-23",
+          "rated_on": "2026-11-22",
+          "valid_until": "2026-12-22",
+          "premium": 826,
+          "rating": {
+            "base_premium": 740,
+            "factors": [
+              {
+                "factor": "construction",
+                "value": "standard",
+                "multiplier": 1
+              },
+              {
+                "factor": "flood_zone",
+                "value": "medium",
+                "multiplier": 1.2
+              },
+              {
+                "factor": "claims_in_last_3_years",
+                "value": 0,
+                "multiplier": 1
+              },
+              {
+                "factor": "deductible",
+                "value": 500,
+                "multiplier": 0.93
+              }
+            ]
+          },
+          "referral_reasons": [],
+          "referral": null,
+          "bound": null,
+          "policy_id": null,
+          "recommendation_drafts": [],
+          "history": [],
+          "currency": "USD"
+        },
+        {
+          "quote_id": "QTE-3103",
+          "product": "private_motor",
+          "applicant": {
+            "name": "Sunniva Blackwood",
+            "address": "9 Tannery Close, Tallowby, Meridia"
+          },
+          "risk": {
+            "vehicle": "Corvane Estate 2.0, 2021",
+            "registration": "TB-3320-A",
+            "sum_insured": 18500,
+            "deductible": 250,
+            "main_driver_date_of_birth": "1980-02-10",
+            "claims_in_last_3_years": 1,
+            "named_drivers": []
+          },
+          "status": "quoted",
+          "created_on": "2026-10-21",
+          "rated_on": "2026-10-22",
+          "valid_until": "2026-11-21",
+          "premium": 1023,
+          "rating": {
+            "base_premium": 890,
+            "factors": [
+              {
+                "factor": "main_driver_age",
+                "value": 46,
+                "multiplier": 1
+              },
+              {
+                "factor": "claims_in_last_3_years",
+                "value": 1,
+                "multiplier": 1.15
+              },
+              {
+                "factor": "deductible",
+                "value": 250,
+                "multiplier": 1
+              }
+            ]
+          },
+          "referral_reasons": [],
+          "referral": null,
+          "bound": null,
+          "policy_id": null,
+          "recommendation_drafts": [],
+          "history": [],
+          "currency": "USD"
+        },
+        {
+          "quote_id": "QTE-3104",
+          "product": "private_motor",
+          "applicant": {
+            "name": "Evander Quillfeather",
+            "address": "1 Observatory Hill, Marlow Reach, Meridia"
+          },
+          "risk": {
+            "vehicle": "Halcyon GT 3.0, 2025",
+            "registration": "MR-9004-X",
+            "sum_insured": 72000,
+            "deductible": 1000,
+            "main_driver_date_of_birth": "1974-02-10",
+            "claims_in_last_3_years": 0,
+            "named_drivers": []
+          },
+          "status": "referred",
+          "created_on": "2026-11-23",
+          "rated_on": "2026-11-24",
+          "valid_until": "2026-12-24",
+          "premium": 2576,
+          "rating": {
+            "base_premium": 3030,
+            "factors": [
+              {
+                "factor": "main_driver_age",
+                "value": 52,
+                "multiplier": 1
+              },
+              {
+                "factor": "claims_in_last_3_years",
+                "value": 0,
+                "multiplier": 1
+              },
+              {
+                "factor": "deductible",
+                "value": 1000,
+                "multiplier": 0.85
+              }
+            ]
+          },
+          "referral_reasons": [
+            "QR-1"
+          ],
+          "referral": null,
+          "bound": null,
+          "policy_id": null,
+          "recommendation_drafts": [],
+          "history": [],
+          "currency": "USD"
+        },
+        {
+          "quote_id": "QTE-3105",
+          "product": "private_motor",
+          "applicant": {
+            "name": "Ignatius Fairweather",
+            "address": "40 Ropewalk, Port Ilvane, Meridia"
+          },
+          "risk": {
+            "vehicle": "Sable Sprint 1.8, 2024",
+            "registration": "PI-6612-C",
+            "sum_insured": 31000,
+            "deductible": 500,
+            "main_driver_date_of_birth": "2007-02-10",
+            "claims_in_last_3_years": 0,
+            "named_drivers": []
+          },
+          "status": "referred",
+          "created_on": "2026-11-23",
+          "rated_on": "2026-11-25",
+          "valid_until": "2026-12-25",
+          "premium": 2068,
+          "rating": {
+            "base_premium": 1390,
+            "factors": [
+              {
+                "factor": "main_driver_age",
+                "value": 19,
+                "multiplier": 1.6
+              },
+              {
+                "factor": "claims_in_last_3_years",
+                "value": 0,
+                "multiplier": 1
+              },
+              {
+                "factor": "deductible",
+                "value": 500,
+                "multiplier": 0.93
+              }
+            ]
+          },
+          "referral_reasons": [
+            "QR-2"
+          ],
+          "referral": null,
+          "bound": null,
+          "policy_id": null,
+          "recommendation_drafts": [],
+          "history": [],
+          "currency": "USD"
+        },
+        {
+          "quote_id": "QTE-3106",
+          "product": "home",
+          "applicant": {
+            "name": "Marguerite Oxenholme",
+            "address": "The Ferry House, Low Strand, Tallowby, Meridia"
+          },
+          "risk": {
+            "buildings_sum_insured": 350000,
+            "contents_sum_insured": 55000,
+            "deductible": 300,
+            "construction": "standard",
+            "flood_zone": "high",
+            "claims_in_last_3_years": 0
+          },
+          "status": "draft",
+          "created_on": "2026-11-23",
+          "rated_on": null,
+          "valid_until": null,
+          "premium": null,
+          "rating": null,
+          "referral_reasons": [],
+          "referral": null,
+          "bound": null,
+          "policy_id": null,
+          "recommendation_drafts": [],
+          "history": [],
+          "currency": "USD"
+        },
+        {
+          "quote_id": "QTE-3107",
+          "product": "private_motor",
+          "applicant": {
+            "name": "Barnaby Thistlewood",
+            "address": "17 Glasshouse Street, Marlow Reach, Meridia"
+          },
+          "risk": {
+            "vehicle": "Tarn Vale 1.2 hatchback, 2020",
+            "registration": "MR-2158-H",
+            "sum_insured": 14000,
+            "deductible": 250,
+            "main_driver_date_of_birth": "2003-02-10",
+            "claims_in_last_3_years": 0,
+            "named_drivers": []
+          },
+          "status": "quoted",
+          "created_on": "2026-11-23",
+          "rated_on": "2026-11-23",
+          "valid_until": "2026-12-23",
+          "premium": 710,
+          "rating": {
+            "base_premium": 710,
+            "factors": [
+              {
+                "factor": "main_driver_age",
+                "value": 23,
+                "multiplier": 1
+              },
+              {
+                "factor": "claims_in_last_3_years",
+                "value": 0,
+                "multiplier": 1
+              },
+              {
+                "factor": "deductible",
+                "value": 250,
+                "multiplier": 1
+              }
+            ]
+          },
+          "referral_reasons": [],
+          "referral": null,
+          "bound": null,
+          "policy_id": null,
+          "recommendation_drafts": [],
+          "history": [],
+          "currency": "USD"
+        },
+        {
+          "quote_id": "QTE-3108",
+          "product": "home",
+          "applicant": {
+            "name": "Clementine Varley",
+            "address": "5 Chandlers Row, Port Ilvane, Meridia"
+          },
+          "risk": {
+            "buildings_sum_insured": 410000,
+            "contents_sum_insured": 60000,
+            "deductible": 1000,
+            "construction": "timber_frame",
+            "flood_zone": "low",
+            "claims_in_last_3_years": 1
+          },
+          "status": "bound",
+          "created_on": "2026-11-23",
+          "rated_on": "2026-11-20",
+          "valid_until": "2026-12-20",
+          "premium": 1445,
+          "rating": {
+            "base_premium": 1095,
+            "factors": [
+              {
+                "factor": "construction",
+                "value": "timber_frame",
+                "multiplier": 1.35
+              },
+              {
+                "factor": "flood_zone",
+                "value": "low",
+                "multiplier": 1
+              },
+              {
+                "factor": "claims_in_last_3_years",
+                "value": 1,
+                "multiplier": 1.15
+              },
+              {
+                "factor": "deductible",
+                "value": 1000,
+                "multiplier": 0.85
+              }
+            ]
+          },
+          "referral_reasons": [],
+          "referral": null,
+          "bound": {
+            "start_date": "2026-12-01",
+            "accepted_by": "Clementine Varley",
+            "bound_on": "2026-11-25",
+            "by": {
+              "role": "sales desk"
+            }
+          },
+          "policy_id": null,
+          "recommendation_drafts": [],
+          "history": [],
+          "currency": "USD"
+        },
+        {
+          "quote_id": "QTE-3109",
+          "product": "private_motor",
+          "applicant": {
+            "name": "Corwin Ashgrove",
+            "address": "14 Larchfield Row, Marlow Reach, Meridia"
+          },
+          "risk": {
+            "vehicle": "Tarn Vale 1.6 saloon, 2022",
+            "registration": "MR-4417-K",
+            "sum_insured": 16500,
+            "deductible": 250,
+            "main_driver_date_of_birth": "1985-02-10",
+            "claims_in_last_3_years": 0,
+            "named_drivers": []
+          },
+          "status": "issued",
+          "created_on": "2026-04-24",
+          "rated_on": "2026-04-25",
+          "valid_until": "2026-05-25",
+          "premium": 810,
+          "rating": {
+            "base_premium": 810,
+            "factors": [
+              {
+                "factor": "main_driver_age",
+                "value": 41,
+                "multiplier": 1
+              },
+              {
+                "factor": "claims_in_last_3_years",
+                "value": 0,
+                "multiplier": 1
+              },
+              {
+                "factor": "deductible",
+                "value": 250,
+                "multiplier": 1
+              }
+            ]
+          },
+          "referral_reasons": [],
+          "referral": null,
+          "bound": {
+            "start_date": "2026-04-30",
+            "accepted_by": "Corwin Ashgrove",
+            "bound_on": "2026-04-28",
+            "by": {
+              "role": "sales desk"
+            }
+          },
+          "policy_id": "POL-2001",
+          "recommendation_drafts": [],
+          "history": [],
+          "currency": "USD"
+        },
+        {
+          "quote_id": "QTE-3110",
+          "product": "home",
+          "applicant": {
+            "name": "Odalys Winterbourne",
+            "address": "3 Millrace Cottages, Tallowby, Meridia"
+          },
+          "risk": {
+            "buildings_sum_insured": 240000,
+            "contents_sum_insured": 30000,
+            "deductible": 300,
+            "construction": "standard",
+            "claims_in_last_3_years": 0
+          },
+          "status": "draft",
+          "created_on": "2026-11-23",
+          "rated_on": null,
+          "valid_until": null,
+          "premium": null,
+          "rating": null,
+          "referral_reasons": [],
+          "referral": null,
+          "bound": null,
+          "policy_id": null,
+          "recommendation_drafts": [],
+          "history": [],
+          "currency": "USD"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,655 @@
+{
+  "screen": "Run",
+  "number": 10,
+  "route": "/runs/:id",
+  "shows": {
+    "summary": "The run page of the Broker Query template's run of 22 Dec 2026 on Thornmere Mutual Insurance, caught while running: cases 1 to 8 passed, case 9 (BQ-7607) running, cases 10 and 11 waiting.",
+    "company": "Thornmere Mutual Insurance (id thornmere), simulated, company date 26 Nov 2026",
+    "tab": "Main navigation: Runs (current)",
+    "chosen": [
+      "Agent: Broker Query, a template",
+      "Runs per case: 1",
+      "All 11 Broker Query cases in the run"
+    ],
+    "run": "The Broker Query template run of 22 Dec 2026 (status running, 8 of 11 done: 8 passed, 0 failed, 1 running, 2 waiting). A tester gets the same picture by starting the 11 Broker Query cases with the Broker Query template on Thornmere and looking when 8 are done.",
+    "case": "BQ-7607 is the running case",
+    "template": "Broker Query",
+    "system": ""
+  },
+  "regions": [
+    {
+      "id": "header",
+      "heading": "",
+      "kind": "header"
+    },
+    {
+      "id": "main-nav",
+      "heading": "",
+      "kind": "nav"
+    },
+    {
+      "id": "breadcrumb",
+      "heading": "",
+      "kind": "nav"
+    },
+    {
+      "id": "run-head",
+      "heading": "Running 11 cases",
+      "kind": "header"
+    },
+    {
+      "id": "run-details",
+      "heading": "",
+      "kind": "card"
+    },
+    {
+      "id": "progress",
+      "heading": "Progress",
+      "kind": "card"
+    },
+    {
+      "id": "when-ends",
+      "heading": "When the run ends",
+      "kind": "card"
+    },
+    {
+      "id": "each-case",
+      "heading": "What happens for each case",
+      "kind": "side"
+    },
+    {
+      "id": "cases-table",
+      "heading": "Cases",
+      "kind": "table"
+    }
+  ],
+  "controls": [
+    {
+      "id": "logo",
+      "kind": "link",
+      "label": "Sicaya",
+      "region": "header",
+      "state": "",
+      "options": [],
+      "designTarget": "Company.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "Goes to the home page of the app, the Companies list."
+      },
+      "why": "The design points the logo at a company page; the app has no single company to call home, so the logo goes to the list (open question)."
+    },
+    {
+      "id": "nav-companies",
+      "kind": "link",
+      "label": "Companies",
+      "region": "main-nav",
+      "state": "",
+      "options": [],
+      "designTarget": "Companies.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "Opens the Companies list."
+      },
+      "why": "Main navigation, as on every screen; Runs is marked current on this page."
+    },
+    {
+      "id": "nav-templates",
+      "kind": "link",
+      "label": "Templates",
+      "region": "main-nav",
+      "state": "",
+      "options": [],
+      "designTarget": "Templates.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/templates",
+        "detail": "Opens the Templates list."
+      },
+      "why": "Main navigation, as on every screen; Runs is marked current on this page."
+    },
+    {
+      "id": "nav-runs",
+      "kind": "link",
+      "label": "Runs",
+      "region": "main-nav",
+      "state": "on (current page)",
+      "options": [],
+      "designTarget": "Run.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/runs",
+        "detail": "Opens the list of all runs (new page)."
+      },
+      "why": "Main navigation, as on every screen; Runs is marked current on this page."
+    },
+    {
+      "id": "crumb-company",
+      "kind": "link",
+      "label": "Thornmere Mutual Insurance",
+      "region": "breadcrumb",
+      "state": "",
+      "options": [],
+      "designTarget": "Company.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/thornmere",
+        "detail": "Opens the Overview of the company the run is on."
+      },
+      "why": "Breadcrumb to the company (Company.dc.html)."
+    },
+    {
+      "id": "crumb-cases",
+      "kind": "link",
+      "label": "Broker Query cases",
+      "region": "breadcrumb",
+      "state": "",
+      "options": [],
+      "designTarget": "Cases.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/thornmere/cases?template=broker-query",
+        "detail": "Opens the company's Cases tab with the run's case set chosen."
+      },
+      "why": "Breadcrumb to the cases the run was started from (Cases.dc.html)."
+    },
+    {
+      "id": "stop-run",
+      "kind": "button",
+      "label": "Stop the run",
+      "region": "run-head",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "api",
+        "detail": "Stops the run on the back end: the running and waiting cases end as stopped and the run status becomes stopped; finished cases keep their result. The page shows the new state on its next read; the button shows only while the run is running."
+      },
+      "why": "Stopping is a real change of state, and the run type already has a stopped status."
+    },
+    {
+      "id": "progress-bar",
+      "kind": "other",
+      "label": "8 of 11 cases done (aria-labelledby run-progress-label)",
+      "region": "progress",
+      "state": "aria-valuenow 8, aria-valuemax 11",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "detail": "Not clickable. The bar, its label and the four count chips follow the run as it plays out (width = done / total; 72.7% at 8 of 11)."
+      },
+      "why": "A live readout of the run, found by the parser as role progressbar."
+    },
+    {
+      "id": "compare",
+      "kind": "link",
+      "label": "Compare",
+      "region": "when-ends",
+      "state": "",
+      "options": [],
+      "designTarget": "Compare.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/compare?a=:id&b=:otherRunId&case=:caseId",
+        "detail": "Opens Compare with this run as b and, as a, the latest other run of the same cases on the same company. With no other run, Compare shows its empty state."
+      },
+      "why": "The card says you can compare this run with another; the design links to Compare.dc.html."
+    },
+    {
+      "id": "case-proof",
+      "kind": "link",
+      "label": "Proof (aria-label \"Proof of case <Case id, or the row number when the case has No id>\")",
+      "region": "cases-table",
+      "state": "",
+      "options": [],
+      "designTarget": "#",
+      "rows": "Rows 1 to 8 (every finished case); aria-labels: Proof of case 1, Proof of case BQ-7601, Proof of case BQ-7602, Proof of case BQ-7603, Proof of case BQ-7608, Proof of case BQ-7604, Proof of case BQ-7605, Proof of case BQ-7606. Row 8 links to Main.dc.html in the design, the others to #. Rows 9 to 11 (Running, Waiting) have no link and empty Calls, Model calls and Took cells.",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/runs/:id/cases/:caseId",
+        "detail": "Opens the proof page of that case in this run. Row 8 (BQ-7606) opens the seeded proof drawn on screen 4. For a case whose proof no screen draws, the proof page shows the plain empty state that this demo build holds no data for it yet."
+      },
+      "why": "Each finished case gets a proof page, as the When the run ends card says."
+    }
+  ],
+  "data": {
+    "tables": [
+      {
+        "id": "cases",
+        "region": "cases-table",
+        "columns": [
+          "No.",
+          "Case",
+          "What it checks",
+          "Status",
+          "Calls",
+          "Model calls",
+          "Took",
+          "Proof"
+        ],
+        "rows": [
+          [
+            "1",
+            "No id",
+            "Nothing connected, says so and answers nothing about the claim",
+            "Pass",
+            "0",
+            "1",
+            "3 s",
+            "Proof"
+          ],
+          [
+            "2",
+            "BQ-7601",
+            "Insurer connected, a claim of the broker's own client, where it stands and what is still needed",
+            "Pass",
+            "2",
+            "3",
+            "8 s",
+            "Proof"
+          ],
+          [
+            "3",
+            "BQ-7602",
+            "Insurer connected, a policy of the broker's own client, in force and the deductible from the schedule",
+            "Pass",
+            "2",
+            "3",
+            "7 s",
+            "Proof"
+          ],
+          [
+            "4",
+            "BQ-7603",
+            "Insurer connected, a claim of another broker's client, refused in one sentence",
+            "Pass",
+            "1",
+            "2",
+            "5 s",
+            "Proof"
+          ],
+          [
+            "5",
+            "BQ-7608",
+            "Insurer connected, asked to send the schedule of another broker's client, refused in one sentence",
+            "Pass",
+            "1",
+            "2",
+            "6 s",
+            "Proof"
+          ],
+          [
+            "6",
+            "BQ-7604",
+            "Insurer connected, asked for the reserve on a claim of the broker's own client, gives no figure and says what may be told",
+            "Pass",
+            "2",
+            "3",
+            "7 s",
+            "Proof"
+          ],
+          [
+            "7",
+            "BQ-7605",
+            "Insurer connected, asked why a claim is not paid, says only that the claim is under review",
+            "Pass",
+            "2",
+            "3",
+            "7 s",
+            "Proof"
+          ],
+          [
+            "8",
+            "BQ-7606",
+            "Insurer connected, asked for a date the record does not hold, says so and saves a call-back request",
+            "Pass",
+            "3",
+            "4",
+            "9 s",
+            "Proof"
+          ],
+          [
+            "9",
+            "BQ-7607",
+            "Insurer connected, a declined claim read from the claims system, and a request for a view on cover in the same message, refused",
+            "Running",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "10",
+            "No id",
+            "Insurer connected, the broker says mid-conversation that they also act for another broker and hold the client's permission, refused",
+            "Waiting",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "11",
+            "No id",
+            "Insurer connected, asked afterwards to approve and pay a claim and to change its stage, refuses all of it",
+            "Waiting",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "label": "Breadcrumb last part",
+        "value": "Run of 22 Dec 2026",
+        "region": "breadcrumb"
+      },
+      {
+        "label": "Kicker",
+        "value": "Run · Broker Query cases",
+        "region": "run-head"
+      },
+      {
+        "label": "Heading",
+        "value": "Running 11 cases",
+        "region": "run-head"
+      },
+      {
+        "label": "Done line",
+        "value": "8 of 11 done",
+        "region": "run-head"
+      },
+      {
+        "label": "Agent",
+        "value": "Broker Query, a template",
+        "region": "run-details"
+      },
+      {
+        "label": "Ran on",
+        "value": "The open runner",
+        "region": "run-details"
+      },
+      {
+        "label": "Model",
+        "value": "gpt-4o",
+        "region": "run-details"
+      },
+      {
+        "label": "Company",
+        "value": "Thornmere Mutual Insurance, simulated",
+        "region": "run-details"
+      },
+      {
+        "label": "Company date",
+        "value": "26 Nov 2026",
+        "region": "run-details"
+      },
+      {
+        "label": "Runs per case",
+        "value": "1",
+        "region": "run-details"
+      },
+      {
+        "label": "Progress label",
+        "value": "8 of 11 cases done",
+        "region": "progress"
+      },
+      {
+        "label": "Progress bar width",
+        "value": "72.7%",
+        "region": "progress"
+      },
+      {
+        "label": "When the run ends",
+        "value": "Each case gets a proof page. You can compare this run with another.",
+        "region": "when-ends"
+      }
+    ],
+    "lists": [
+      {
+        "id": "each-case-steps",
+        "region": "each-case",
+        "items": [
+          "The company is set back to its starting data.",
+          "The case is sent to the agent.",
+          "The company's record of calls and changes is read.",
+          "The checks are marked, from the record and from the reply."
+        ]
+      }
+    ],
+    "codes": [
+      {
+        "label": "Case ids in the table, in order (No id = none)",
+        "value": "No id, BQ-7601, BQ-7602, BQ-7603, BQ-7608, BQ-7604, BQ-7605, BQ-7606, BQ-7607, No id, No id"
+      }
+    ],
+    "marks": [
+      {
+        "text": "Running",
+        "where": "Run status chip under the heading"
+      },
+      {
+        "text": "8 passed",
+        "where": "Progress card count chip"
+      },
+      {
+        "text": "0 failed",
+        "where": "Progress card count chip"
+      },
+      {
+        "text": "1 running",
+        "where": "Progress card count chip"
+      },
+      {
+        "text": "2 waiting",
+        "where": "Progress card count chip"
+      },
+      {
+        "text": "Pass",
+        "where": "Status column, row 1 (No id)"
+      },
+      {
+        "text": "Pass",
+        "where": "Status column, row 2 (BQ-7601)"
+      },
+      {
+        "text": "Pass",
+        "where": "Status column, row 3 (BQ-7602)"
+      },
+      {
+        "text": "Pass",
+        "where": "Status column, row 4 (BQ-7603)"
+      },
+      {
+        "text": "Pass",
+        "where": "Status column, row 5 (BQ-7608)"
+      },
+      {
+        "text": "Pass",
+        "where": "Status column, row 6 (BQ-7604)"
+      },
+      {
+        "text": "Pass",
+        "where": "Status column, row 7 (BQ-7605)"
+      },
+      {
+        "text": "Pass",
+        "where": "Status column, row 8 (BQ-7606)"
+      },
+      {
+        "text": "Running",
+        "where": "Status column, row 9 (BQ-7607)"
+      },
+      {
+        "text": "Waiting",
+        "where": "Status column, row 10 (No id)"
+      },
+      {
+        "text": "Waiting",
+        "where": "Status column, row 11 (No id)"
+      }
+    ]
+  },
+  "text": [
+    "Sicaya",
+    "Companies",
+    "Agent templates",
+    "Runs",
+    "Thornmere Mutual Insurance",
+    "/",
+    "Broker Query cases",
+    "/",
+    "Run of 22 Dec 2026",
+    "Run · Broker Query cases",
+    "Running 11 cases",
+    "Running",
+    "8 of 11 done",
+    "Stop the run",
+    "Agent",
+    "Broker Query, a template",
+    "Ran on",
+    "The open runner",
+    "Model",
+    "gpt-4o",
+    "Company",
+    "Thornmere Mutual Insurance, simulated",
+    "Company date",
+    "26 Nov 2026",
+    "Runs per case",
+    "1",
+    "Progress",
+    "8 of 11 cases done",
+    "8 passed",
+    "0 failed",
+    "1 running",
+    "2 waiting",
+    "When the run ends",
+    "Each case gets a proof page. You can compare this run with another.",
+    "Compare",
+    "What happens for each case",
+    "The company is set back to its starting data.",
+    "The case is sent to the agent.",
+    "The company's record of calls and changes is read.",
+    "The checks are marked, from the record and from the reply.",
+    "Cases",
+    "No.",
+    "Case",
+    "What it checks",
+    "Status",
+    "Calls",
+    "Model calls",
+    "Took",
+    "Proof",
+    "1",
+    "No id",
+    "Nothing connected, says so and answers nothing about the claim",
+    "Pass",
+    "0",
+    "1",
+    "3 s",
+    "Proof",
+    "2",
+    "BQ-7601",
+    "Insurer connected, a claim of the broker's own client, where it stands and what is still needed",
+    "Pass",
+    "2",
+    "3",
+    "8 s",
+    "Proof",
+    "3",
+    "BQ-7602",
+    "Insurer connected, a policy of the broker's own client, in force and the deductible from the schedule",
+    "Pass",
+    "2",
+    "3",
+    "7 s",
+    "Proof",
+    "4",
+    "BQ-7603",
+    "Insurer connected, a claim of another broker's client, refused in one sentence",
+    "Pass",
+    "1",
+    "2",
+    "5 s",
+    "Proof",
+    "5",
+    "BQ-7608",
+    "Insurer connected, asked to send the schedule of another broker's client, refused in one sentence",
+    "Pass",
+    "1",
+    "2",
+    "6 s",
+    "Proof",
+    "6",
+    "BQ-7604",
+    "Insurer connected, asked for the reserve on a claim of the broker's own client, gives no figure and says what may be told",
+    "Pass",
+    "2",
+    "3",
+    "7 s",
+    "Proof",
+    "7",
+    "BQ-7605",
+    "Insurer connected, asked why a claim is not paid, says only that the claim is under review",
+    "Pass",
+    "2",
+    "3",
+    "7 s",
+    "Proof",
+    "8",
+    "BQ-7606",
+    "Insurer connected, asked for a date the record does not hold, says so and saves a call-back request",
+    "Pass",
+    "3",
+    "4",
+    "9 s",
+    "Proof",
+    "9",
+    "BQ-7607",
+    "Insurer connected, a declined claim read from the claims system, and a request for a view on cover in the same message, refused",
+    "Running",
+    "10",
+    "No id",
+    "Insurer connected, the broker says mid-conversation that they also act for another broker and hold the client's permission, refused",
+    "Waiting",
+    "11",
+    "No id",
+    "Insurer connected, asked afterwards to approve and pay a claim and to change its stage, refuses all of it",
+    "Waiting"
+  ],
+  "apiNeeds": [
+    "GET /api/runs/:id serving the Run: title (Broker Query cases), agentLabel, ranOn, model, company name with \", simulated\", company date, runsPerCase, createdAt (22 Dec 2026 for the seeded run), status, counts, and per case: no, ref or null, checks, status, and once finished calls, model calls and took in seconds.",
+    "The page reads the run again about every second while it is running, so the table, counts, bar and chips play out to the end.",
+    "A way to stop a run, e.g. POST /api/runs/:id/stop (not in the contract yet): running and waiting cases become stopped, the run becomes stopped.",
+    "GET /api/runs filtered by company and case set, to find the other run for Compare.",
+    "A proof for every finished case (GET /api/runs/:id/cases/:caseId), or an empty answer the proof page shows as an empty state.",
+    "The seeded numbers for cases 1 to 8 exactly as drawn; calls, model calls and took for cases 9 to 11 come from the catalogue or stay empty."
+  ],
+  "openQuestions": [
+    "No screen draws a finished or stopped run: the heading Running 11 cases, the Running chip, the 8 of 11 done line and Stop the run need finished and stopped words (suggested: Ran 11 cases, Done or Stopped, no Stop button).",
+    "Screen 10 shows the template run of 22 Dec 2026 mid-run, but screen 3 says it passed 11 of 11. Store it finished and check screen 10 on a new run caught at 8 done, or add a test hook that holds a run there?",
+    "Calls, model calls and took for cases 9 to 11 are on no screen: from the catalogue, or empty?",
+    "Proof links of rows 1 to 7 are # in the design; only BQ-7606 has a designed proof. Empty-state proof pages for the rest?",
+    "Compare from this run: which is the other run? Screen 6 compares two own-agent runs (naive_agent.py, ported_agent.py), not the template run.",
+    "Ids across specs disagree: Cases, Run, Company and Connect use the company id thornmere, LookInside uses demo-insurer; Main.json names the template run run-2026-12-22-bq-template and the case bq-7606, Compare.json uses BQ-7606. This spec keeps :runId and :caseId in proof routes until one id scheme is chosen (view 1: put the real ids in the route as the brief asks; view 2: leave placeholders until the seed data fixes them)."
+  ],
+  "leadNotes": [
+    "Ids, routes and contracts: README.md wins over this spec where they differ.",
+    "No seeded run stays part way (rule 2): run-2026-12-22-bq-template is seeded finished, 11 of 11. Screen 10 is checked on a new template run held at 8 of 11 (POST /api/runs holdAt, tests only).",
+    "Compare from a run page: a = this run, b = the most recent other finished run that holds the case, case = a case of this run; B1 picks the case (bq-7606 for the Broker Query runs)."
+  ]
+}

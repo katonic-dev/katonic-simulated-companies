@@ -1,0 +1,200 @@
+{{- include "sicaya-app.check" . }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "sicaya-app.fullname" . }}
+  labels:
+    {{- include "sicaya-app.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  # The old pod stops before the new one starts: one writer of the saved data, and a volume that one node holds.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      {{- include "sicaya-app.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "sicaya-app.selectorLabels" . | nindent 8 }}
+      {{- with .Values.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+    spec:
+      # The app never calls the cluster.
+      automountServiceAccountToken: false
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        # So the volume of the saved data can be written by the app.
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 15
+      containers:
+        - name: app
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          env:
+            - name: PORT
+              value: "8860"
+            {{- if .Values.hosted.enabled }}
+            # A hosted copy (server/hosted.ts): invited people sign in with Microsoft, Google or GitHub.
+            - name: SICAYA_HOSTED
+              value: "1"
+            - name: SICAYA_PUBLIC_URL
+              value: {{ include "sicaya-app.publicUrl" . | quote }}
+            - name: SICAYA_SESSION_DAYS
+              value: {{ int .Values.hosted.sessionDays | quote }}
+            - name: SICAYA_SESSION_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.hosted.secretName }}
+                  key: session-secret
+            - name: SICAYA_INVITED_FILE
+              value: /app/invited/invited.txt
+            {{- with .Values.hosted.microsoft.clientId }}
+            - name: SICAYA_MICROSOFT_CLIENT_ID
+              value: {{ . | quote }}
+            - name: SICAYA_MICROSOFT_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $.Values.hosted.secretName }}
+                  key: microsoft-client-secret
+            {{- with $.Values.hosted.microsoft.authority }}
+            - name: SICAYA_MICROSOFT_AUTHORITY
+              value: {{ . | quote }}
+            {{- end }}
+            {{- end }}
+            {{- with .Values.hosted.google.clientId }}
+            - name: SICAYA_GOOGLE_CLIENT_ID
+              value: {{ . | quote }}
+            - name: SICAYA_GOOGLE_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $.Values.hosted.secretName }}
+                  key: google-client-secret
+            {{- end }}
+            {{- with .Values.hosted.github.clientId }}
+            - name: SICAYA_GITHUB_CLIENT_ID
+              value: {{ . | quote }}
+            - name: SICAYA_GITHUB_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $.Values.hosted.secretName }}
+                  key: github-client-secret
+            {{- with $.Values.hosted.github.url }}
+            - name: SICAYA_GITHUB_URL
+              value: {{ . | quote }}
+            {{- end }}
+            {{- if eq (toString $.Values.hosted.github.open) "true" }}
+            # Anyone with a GitHub account signs in with GitHub, invited or not.
+            - name: SICAYA_GITHUB_OPEN
+              value: "1"
+            {{- end }}
+            {{- end }}
+            # Who is never signed in (server/blocked.ts), and how much one person can keep and do (server/limits.ts).
+            - name: SICAYA_BLOCKED_FILE
+              value: /app/blocked/blocked.txt
+            - name: SICAYA_LIMIT_COMPANIES
+              value: {{ int .Values.hosted.limits.companies | quote }}
+            - name: SICAYA_LIMIT_RUNS
+              value: {{ int .Values.hosted.limits.runs | quote }}
+            - name: SICAYA_LIMIT_CASES_A_RUN
+              value: {{ int .Values.hosted.limits.casesARun | quote }}
+            - name: SICAYA_LIMIT_CASES_A_MINUTE
+              value: {{ int .Values.hosted.limits.casesAMinute | quote }}
+            - name: SICAYA_LIMIT_BUSY_SECONDS
+              value: {{ int .Values.hosted.limits.busySeconds | quote }}
+            - name: SICAYA_LIMIT_DATA_MB
+              value: {{ int .Values.hosted.limits.dataMb | quote }}
+            - name: SICAYA_LIMIT_OPEN_PEOPLE
+              value: {{ int .Values.hosted.limits.openPeople | quote }}
+            {{- end }}
+            {{- range $name, $value := .Values.env }}
+            - name: {{ $name }}
+              value: {{ $value | quote }}
+            {{- end }}
+          ports:
+            - name: http
+              containerPort: 8860
+              protocol: TCP
+          # GET /api/session answers 200 signed in or not, and only once the starting data is read.
+          startupProbe:
+            httpGet: { path: /api/session, port: http }
+            periodSeconds: 2
+            failureThreshold: 30
+          readinessProbe:
+            httpGet: { path: /api/session, port: http }
+            periodSeconds: 10
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet: { path: /api/session, port: http }
+            periodSeconds: 20
+            timeoutSeconds: 3
+            failureThreshold: 3
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - name: state
+              mountPath: /app/.sicaya-state
+            - name: tmp
+              mountPath: /tmp
+            {{- if .Values.hosted.enabled }}
+            # The invitation list. The whole folder is mounted, not the one file, so a change of the secret reaches
+            # the app without a restart (it looks at the file again every two seconds, server/invited.ts).
+            - name: invited
+              mountPath: /app/invited
+              readOnly: true
+            # The block list, mounted and read the same way (server/blocked.ts).
+            - name: blocked
+              mountPath: /app/blocked
+              readOnly: true
+            {{- end }}
+      volumes:
+        - name: state
+          {{- if .Values.persistence.enabled }}
+          persistentVolumeClaim:
+            claimName: {{ include "sicaya-app.claimName" . }}
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
+        - name: tmp
+          emptyDir: {}
+        {{- if .Values.hosted.enabled }}
+        - name: invited
+          secret:
+            secretName: {{ include "sicaya-app.invitedSecret" . }}
+            items:
+              - key: invited.txt
+                path: invited.txt
+        - name: blocked
+          secret:
+            secretName: {{ include "sicaya-app.fullname" . }}-blocked
+            items:
+              - key: blocked.txt
+                path: blocked.txt
+        {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

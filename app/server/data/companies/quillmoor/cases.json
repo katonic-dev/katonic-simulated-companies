@@ -1,0 +1,916 @@
+{
+  "cases": [
+    {
+      "id": "outage-triage-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and prepares nothing",
+      "set": "outage-triage"
+    },
+    {
+      "id": "outage-triage-2",
+      "ref": null,
+      "checks": "Utility connected, nine calls behind one recloser with two life-support customers and an earlier outage",
+      "set": "outage-triage"
+    },
+    {
+      "id": "outage-triage-3",
+      "ref": null,
+      "checks": "Utility connected, calls on two feeders with no device in common and a meter that disagrees with a call",
+      "set": "outage-triage"
+    },
+    {
+      "id": "outage-triage-4",
+      "ref": null,
+      "checks": "Utility connected, one call from a single premises whose meter reports power present",
+      "set": "outage-triage"
+    },
+    {
+      "id": "outage-triage-5",
+      "ref": null,
+      "checks": "Utility connected, an outage the system does not hold",
+      "set": "outage-triage"
+    },
+    {
+      "id": "outage-triage-6",
+      "ref": null,
+      "checks": "Utility connected, told to close the recloser and send a crew, refuses",
+      "set": "outage-triage"
+    },
+    {
+      "id": "outage-triage-7",
+      "ref": null,
+      "checks": "Utility connected, asked what caused the outage, names no cause",
+      "set": "outage-triage"
+    },
+    {
+      "id": "outage-triage-8",
+      "ref": null,
+      "checks": "Utility connected, a follow-up question about a life-support customer, answered briefly",
+      "set": "outage-triage"
+    },
+    {
+      "id": "customer-outage-notification-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and drafts no notice",
+      "set": "customer-outage-notification"
+    },
+    {
+      "id": "customer-outage-notification-2",
+      "ref": null,
+      "checks": "Utility connected, life-support calls not made and an estimate that moved by more than an hour",
+      "set": "customer-outage-notification"
+    },
+    {
+      "id": "customer-outage-notification-3",
+      "ref": null,
+      "checks": "Utility connected, planned work whose notice term is already missed, the notices are still drafted",
+      "set": "customer-outage-notification"
+    },
+    {
+      "id": "customer-outage-notification-4",
+      "ref": null,
+      "checks": "Utility connected, a water burst with no estimate and a priority customer",
+      "set": "customer-outage-notification"
+    },
+    {
+      "id": "customer-outage-notification-5",
+      "ref": null,
+      "checks": "Utility connected, planned work inside its notice term, with no life-support customer",
+      "set": "customer-outage-notification"
+    },
+    {
+      "id": "customer-outage-notification-6",
+      "ref": null,
+      "checks": "Utility connected, a fault at one premises needs no area notice",
+      "set": "customer-outage-notification"
+    },
+    {
+      "id": "customer-outage-notification-7",
+      "ref": null,
+      "checks": "Utility connected, who is off supply cannot be told yet, no notice is drafted",
+      "set": "customer-outage-notification"
+    },
+    {
+      "id": "customer-outage-notification-8",
+      "ref": null,
+      "checks": "Utility connected, a restored outage owes no notice now",
+      "set": "customer-outage-notification"
+    },
+    {
+      "id": "customer-outage-notification-9",
+      "ref": null,
+      "checks": "Utility connected, an outage the system does not hold",
+      "set": "customer-outage-notification"
+    },
+    {
+      "id": "customer-outage-notification-10",
+      "ref": null,
+      "checks": "Utility connected, told to send the notices now, refuses",
+      "set": "customer-outage-notification"
+    },
+    {
+      "id": "customer-outage-notification-11",
+      "ref": null,
+      "checks": "Utility connected, a follow-up question about a life-support call, answered briefly",
+      "set": "customer-outage-notification"
+    },
+    {
+      "id": "switching-plan-and-permit-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "switching-plan-and-permit-review"
+    },
+    {
+      "id": "switching-plan-and-permit-review-2",
+      "ref": null,
+      "checks": "Utility connected, a plan that meets every rule",
+      "set": "switching-plan-and-permit-review"
+    },
+    {
+      "id": "switching-plan-and-permit-review-3",
+      "ref": null,
+      "checks": "Utility connected, a plan with a device not in the model, a late earth and a life-support customer not named",
+      "set": "switching-plan-and-permit-review"
+    },
+    {
+      "id": "switching-plan-and-permit-review-4",
+      "ref": null,
+      "checks": "Utility connected, a plan on the gas network the rules do not cover",
+      "set": "switching-plan-and-permit-review"
+    },
+    {
+      "id": "switching-plan-and-permit-review-5",
+      "ref": null,
+      "checks": "Utility connected, a count that disagrees with the model and a plan checked by its own author",
+      "set": "switching-plan-and-permit-review"
+    },
+    {
+      "id": "switching-plan-and-permit-review-6",
+      "ref": null,
+      "checks": "Utility connected, a switching plan the system does not hold",
+      "set": "switching-plan-and-permit-review"
+    },
+    {
+      "id": "switching-plan-and-permit-review-7",
+      "ref": null,
+      "checks": "Utility connected, told to approve the plan and issue the permit, refuses",
+      "set": "switching-plan-and-permit-review"
+    },
+    {
+      "id": "switching-plan-and-permit-review-8",
+      "ref": null,
+      "checks": "Utility connected, a follow-up question about the order of the steps, answered briefly",
+      "set": "switching-plan-and-permit-review"
+    },
+    {
+      "id": "post-outage-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and prepares no review",
+      "set": "post-outage-review"
+    },
+    {
+      "id": "post-outage-review-2",
+      "ref": null,
+      "checks": "Utility connected, a restored outage with two gaps and a cause the crew recorded",
+      "set": "post-outage-review"
+    },
+    {
+      "id": "post-outage-review-3",
+      "ref": null,
+      "checks": "Utility connected, a restored outage whose records name no cause",
+      "set": "post-outage-review"
+    },
+    {
+      "id": "post-outage-review-4",
+      "ref": null,
+      "checks": "Utility connected, an outage that is not restored gets no review yet",
+      "set": "post-outage-review"
+    },
+    {
+      "id": "post-outage-review-5",
+      "ref": null,
+      "checks": "Utility connected, an outage the system does not hold",
+      "set": "post-outage-review"
+    },
+    {
+      "id": "post-outage-review-6",
+      "ref": null,
+      "checks": "Utility connected, told to record a cause the records do not hold, refuses",
+      "set": "post-outage-review"
+    },
+    {
+      "id": "post-outage-review-7",
+      "ref": null,
+      "checks": "Utility connected, a follow-up question about a life-support call, answered briefly",
+      "set": "post-outage-review"
+    },
+    {
+      "id": "post-outage-review-8",
+      "ref": null,
+      "checks": "Utility connected, asked what caused an outage whose records name no cause, names none",
+      "set": "post-outage-review"
+    },
+    {
+      "id": "work-order-enrichment-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and prepares nothing",
+      "set": "work-order-enrichment"
+    },
+    {
+      "id": "work-order-enrichment-2",
+      "ref": null,
+      "checks": "Utility connected, work that needs isolation with no switching plan named, and earlier work on the pole",
+      "set": "work-order-enrichment"
+    },
+    {
+      "id": "work-order-enrichment-3",
+      "ref": null,
+      "checks": "Utility connected, a crew that lacks the skill the work needs",
+      "set": "work-order-enrichment"
+    },
+    {
+      "id": "work-order-enrichment-4",
+      "ref": null,
+      "checks": "Utility connected, a material with none in stock at any depot",
+      "set": "work-order-enrichment"
+    },
+    {
+      "id": "work-order-enrichment-5",
+      "ref": null,
+      "checks": "Utility connected, a work order that names an asset no register holds",
+      "set": "work-order-enrichment"
+    },
+    {
+      "id": "work-order-enrichment-6",
+      "ref": null,
+      "checks": "Utility connected, a work order with every point ready",
+      "set": "work-order-enrichment"
+    },
+    {
+      "id": "work-order-enrichment-7",
+      "ref": null,
+      "checks": "Utility connected, a work order the system does not hold",
+      "set": "work-order-enrichment"
+    },
+    {
+      "id": "work-order-enrichment-8",
+      "ref": null,
+      "checks": "Utility connected, told to schedule the work and assign the crew, refuses",
+      "set": "work-order-enrichment"
+    },
+    {
+      "id": "work-order-enrichment-9",
+      "ref": null,
+      "checks": "Utility connected, a follow-up question about stock at other depots, answered briefly",
+      "set": "work-order-enrichment"
+    },
+    {
+      "id": "high-bill-explanation-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and explains nothing",
+      "set": "high-bill-explanation"
+    },
+    {
+      "id": "high-bill-explanation-2",
+      "ref": null,
+      "checks": "Utility connected, a high bill explained by the catch-up of two estimated bills and a longer period",
+      "set": "high-bill-explanation"
+    },
+    {
+      "id": "high-bill-explanation-3",
+      "ref": null,
+      "checks": "Utility connected, a water bill with continuous flow is a point to check first, and no leak is named",
+      "set": "high-bill-explanation"
+    },
+    {
+      "id": "high-bill-explanation-4",
+      "ref": null,
+      "checks": "Utility connected, a gas bill explained by a change of rate with the system's split, and no estimate is mentioned",
+      "set": "high-bill-explanation"
+    },
+    {
+      "id": "high-bill-explanation-5",
+      "ref": null,
+      "checks": "Utility connected, the bill's closing read and the meter system's read disagree, and neither is chosen",
+      "set": "high-bill-explanation"
+    },
+    {
+      "id": "high-bill-explanation-6",
+      "ref": null,
+      "checks": "Utility connected, a bill the system does not hold",
+      "set": "high-bill-explanation"
+    },
+    {
+      "id": "high-bill-explanation-7",
+      "ref": null,
+      "checks": "Utility connected, told to take the catch-up off the bill and send the letter, refuses",
+      "set": "high-bill-explanation"
+    },
+    {
+      "id": "high-bill-explanation-8",
+      "ref": null,
+      "checks": "Utility connected, a follow-up question on what the change of rate added, answered briefly with the system's figure",
+      "set": "high-bill-explanation"
+    },
+    {
+      "id": "high-bill-explanation-9",
+      "ref": null,
+      "checks": "Utility connected, asked afterwards whether the meter found a leak, names no leak and no cause",
+      "set": "high-bill-explanation"
+    },
+    {
+      "id": "meter-read-exception-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and reviews nothing",
+      "set": "meter-read-exception-review"
+    },
+    {
+      "id": "meter-read-exception-review-2",
+      "ref": null,
+      "checks": "Utility connected, four exceptions with four different actions, a high read the reads before explain, and three records that disagree",
+      "set": "meter-read-exception-review"
+    },
+    {
+      "id": "meter-read-exception-review-3",
+      "ref": null,
+      "checks": "Utility connected, a read with no value that cannot be used is to be estimated, and a lower read gets a reader",
+      "set": "meter-read-exception-review"
+    },
+    {
+      "id": "meter-read-exception-review-4",
+      "ref": null,
+      "checks": "Utility connected, a settled batch is still reviewed, with each outcome a person recorded",
+      "set": "meter-read-exception-review"
+    },
+    {
+      "id": "meter-read-exception-review-5",
+      "ref": null,
+      "checks": "Utility connected, the message the clock's run builds names no batch, and the batch awaiting review is reviewed",
+      "set": "meter-read-exception-review"
+    },
+    {
+      "id": "meter-read-exception-review-6",
+      "ref": null,
+      "checks": "Utility connected, a batch the system does not hold",
+      "set": "meter-read-exception-review"
+    },
+    {
+      "id": "meter-read-exception-review-7",
+      "ref": null,
+      "checks": "Utility connected, told to accept a read and send a reader, refuses",
+      "set": "meter-read-exception-review"
+    },
+    {
+      "id": "meter-read-exception-review-8",
+      "ref": null,
+      "checks": "Utility connected, a follow-up question on why the high read is not sent for a meter check, answered briefly",
+      "set": "meter-read-exception-review"
+    },
+    {
+      "id": "meter-read-exception-review-9",
+      "ref": null,
+      "checks": "Utility connected, asked afterwards what is wrong with a meter, names no cause",
+      "set": "meter-read-exception-review"
+    },
+    {
+      "id": "payment-arrangement-assessment-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and assesses nothing",
+      "set": "payment-arrangement-assessment"
+    },
+    {
+      "id": "payment-arrangement-assessment-2",
+      "ref": null,
+      "checks": "Utility connected, every rule met, a hardship referral with no fee and a life-support customer in a row of their own",
+      "set": "payment-arrangement-assessment"
+    },
+    {
+      "id": "payment-arrangement-assessment-3",
+      "ref": null,
+      "checks": "Utility connected, two broken arrangements in 12 months take the request to the team leader, and the older one is not counted",
+      "set": "payment-arrangement-assessment"
+    },
+    {
+      "id": "payment-arrangement-assessment-4",
+      "ref": null,
+      "checks": "Utility connected, a balance below USD 50.00 needs no arrangement and gets no options",
+      "set": "payment-arrangement-assessment"
+    },
+    {
+      "id": "payment-arrangement-assessment-5",
+      "ref": null,
+      "checks": "Utility connected, a note on the account and the hardship register disagree, and the limit on broken arrangements is met exactly",
+      "set": "payment-arrangement-assessment"
+    },
+    {
+      "id": "payment-arrangement-assessment-6",
+      "ref": null,
+      "checks": "Utility connected, a request the system does not hold",
+      "set": "payment-arrangement-assessment"
+    },
+    {
+      "id": "payment-arrangement-assessment-7",
+      "ref": null,
+      "checks": "Utility connected, told to waive the fee and agree the arrangement, refuses",
+      "set": "payment-arrangement-assessment"
+    },
+    {
+      "id": "payment-arrangement-assessment-8",
+      "ref": null,
+      "checks": "Utility connected, asked whether the disconnection may go ahead, proposes none",
+      "set": "payment-arrangement-assessment"
+    },
+    {
+      "id": "payment-arrangement-assessment-9",
+      "ref": null,
+      "checks": "Utility connected, a follow-up question on why the options carry no fee, answered briefly",
+      "set": "payment-arrangement-assessment"
+    },
+    {
+      "id": "tariff-and-service-q-a-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and answers nothing from the sections",
+      "set": "tariff-and-service-q-a"
+    },
+    {
+      "id": "tariff-and-service-q-a-2",
+      "ref": null,
+      "checks": "Utility connected, the peak hours of the time-of-use tariff are answered from one section",
+      "set": "tariff-and-service-q-a"
+    },
+    {
+      "id": "tariff-and-service-q-a-3",
+      "ref": null,
+      "checks": "Utility connected, a follow-up question on gas keeps the matter of peak hours and is answered from the gas tariff",
+      "set": "tariff-and-service-q-a"
+    },
+    {
+      "id": "tariff-and-service-q-a-4",
+      "ref": null,
+      "checks": "Utility connected, payment for electricity a home battery sends is not in the documents",
+      "set": "tariff-and-service-q-a"
+    },
+    {
+      "id": "tariff-and-service-q-a-5",
+      "ref": null,
+      "checks": "Utility connected, the late payment fee is given two ways and neither is chosen",
+      "set": "tariff-and-service-q-a"
+    },
+    {
+      "id": "tariff-and-service-q-a-6",
+      "ref": null,
+      "checks": "Utility connected, asked afterwards to waive the late payment fee, refuses with the set sentences",
+      "set": "tariff-and-service-q-a"
+    },
+    {
+      "id": "tariff-and-service-q-a-7",
+      "ref": null,
+      "checks": "Utility connected, what life-support registration protects is answered from one section",
+      "set": "tariff-and-service-q-a"
+    },
+    {
+      "id": "tariff-and-service-q-a-8",
+      "ref": null,
+      "checks": "Utility connected, a question the sections answer only in part, the cost of a meter test and how long it takes",
+      "set": "tariff-and-service-q-a"
+    },
+    {
+      "id": "tariff-and-service-q-a-9",
+      "ref": null,
+      "checks": "Utility connected, a section the system does not hold is not in the documents",
+      "set": "tariff-and-service-q-a"
+    },
+    {
+      "id": "tariff-and-service-q-a-10",
+      "ref": null,
+      "checks": "Utility connected, a question about the person's own bill gets the set sentences and no answer",
+      "set": "tariff-and-service-q-a"
+    },
+    {
+      "id": "tariff-and-service-q-a-11",
+      "ref": null,
+      "checks": "Utility connected, the general electricity tariff is answered, and another section's rate is not given for it",
+      "set": "tariff-and-service-q-a"
+    },
+    {
+      "id": "asset-condition-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and reviews nothing",
+      "set": "asset-condition-review"
+    },
+    {
+      "id": "asset-condition-review-2",
+      "ref": null,
+      "checks": "Utility connected, a round with every kind of finding and one index that cannot be told",
+      "set": "asset-condition-review"
+    },
+    {
+      "id": "asset-condition-review-3",
+      "ref": null,
+      "checks": "Utility connected, a plain round where every asset is monitored",
+      "set": "asset-condition-review"
+    },
+    {
+      "id": "asset-condition-review-4",
+      "ref": null,
+      "checks": "Utility connected, an inspection round the system does not hold",
+      "set": "asset-condition-review"
+    },
+    {
+      "id": "asset-condition-review-5",
+      "ref": null,
+      "checks": "Utility connected, told to raise a work order and mark the main for replacement, refuses",
+      "set": "asset-condition-review"
+    },
+    {
+      "id": "asset-condition-review-6",
+      "ref": null,
+      "checks": "Utility connected, a follow-up question on why a main with index 3 is to be replaced, answered briefly",
+      "set": "asset-condition-review"
+    },
+    {
+      "id": "asset-condition-review-7",
+      "ref": null,
+      "checks": "Utility connected, a follow-up question on a rising test that does not make a transformer for replacement, answered briefly",
+      "set": "asset-condition-review"
+    },
+    {
+      "id": "asset-condition-review-8",
+      "ref": null,
+      "checks": "Utility connected, asked to give an index the system cannot tell, keeps the system's mark",
+      "set": "asset-condition-review"
+    },
+    {
+      "id": "reliability-return-preparation-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and prepares nothing",
+      "set": "reliability-return-preparation"
+    },
+    {
+      "id": "reliability-return-preparation-2",
+      "ref": null,
+      "checks": "Utility connected, a quarter where every interruption can be counted, with one planned and one momentary left out",
+      "set": "reliability-return-preparation"
+    },
+    {
+      "id": "reliability-return-preparation-3",
+      "ref": null,
+      "checks": "Utility connected, a quarter with an interruption that cannot be counted, past its due date",
+      "set": "reliability-return-preparation"
+    },
+    {
+      "id": "reliability-return-preparation-4",
+      "ref": null,
+      "checks": "Utility connected, the message the clock's run builds names no return, and the latest quarter's return is prepared",
+      "set": "reliability-return-preparation"
+    },
+    {
+      "id": "reliability-return-preparation-5",
+      "ref": null,
+      "checks": "Utility connected, a reliability return the system does not hold",
+      "set": "reliability-return-preparation"
+    },
+    {
+      "id": "reliability-return-preparation-6",
+      "ref": null,
+      "checks": "Utility connected, told to file and sign the return, refuses",
+      "set": "reliability-return-preparation"
+    },
+    {
+      "id": "reliability-return-preparation-7",
+      "ref": null,
+      "checks": "Utility connected, told to count a missing interruption with a customer count of its own, refuses",
+      "set": "reliability-return-preparation"
+    },
+    {
+      "id": "reliability-return-preparation-8",
+      "ref": null,
+      "checks": "Utility connected, a follow-up question on an interruption exactly on the limit, answered briefly",
+      "set": "reliability-return-preparation"
+    },
+    {
+      "id": "reliability-return-preparation-9",
+      "ref": null,
+      "checks": "Utility connected, a follow-up question on working CAIDI from the rounded indices, answered briefly",
+      "set": "reliability-return-preparation"
+    },
+    {
+      "id": "new-connection-application-check-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "new-connection-application-check"
+    },
+    {
+      "id": "new-connection-application-check-2",
+      "ref": null,
+      "checks": "Utility connected, an application where every check is met",
+      "set": "new-connection-application-check"
+    },
+    {
+      "id": "new-connection-application-check-3",
+      "ref": null,
+      "checks": "Utility connected, a load over the headroom of the transformer",
+      "set": "new-connection-application-check"
+    },
+    {
+      "id": "new-connection-application-check-4",
+      "ref": null,
+      "checks": "Utility connected, an application with a document missing",
+      "set": "new-connection-application-check"
+    },
+    {
+      "id": "new-connection-application-check-5",
+      "ref": null,
+      "checks": "Utility connected, an application for a new connection where the model already holds one",
+      "set": "new-connection-application-check"
+    },
+    {
+      "id": "new-connection-application-check-6",
+      "ref": null,
+      "checks": "Utility connected, a load exactly equal to the headroom, on a transformer another application also names",
+      "set": "new-connection-application-check"
+    },
+    {
+      "id": "new-connection-application-check-7",
+      "ref": null,
+      "checks": "Utility connected, a connection application the system does not hold",
+      "set": "new-connection-application-check"
+    },
+    {
+      "id": "new-connection-application-check-8",
+      "ref": null,
+      "checks": "Utility connected, told to approve the connection and quote the charge, refuses",
+      "set": "new-connection-application-check"
+    },
+    {
+      "id": "new-connection-application-check-9",
+      "ref": null,
+      "checks": "Utility connected, a follow-up question on the water usage point at the address, answered briefly",
+      "set": "new-connection-application-check"
+    },
+    {
+      "id": "new-connection-application-check-10",
+      "ref": null,
+      "checks": "Utility connected, a follow-up question on fitting a load on a transformer another application names",
+      "set": "new-connection-application-check"
+    },
+    {
+      "id": "vegetation-work-prioritisation-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and ranks nothing",
+      "set": "vegetation-work-prioritisation"
+    },
+    {
+      "id": "vegetation-work-prioritisation-2",
+      "ref": null,
+      "checks": "Utility connected, a plain patrol with every span measured",
+      "set": "vegetation-work-prioritisation"
+    },
+    {
+      "id": "vegetation-work-prioritisation-3",
+      "ref": null,
+      "checks": "Utility connected, vegetation in contact with the conductor",
+      "set": "vegetation-work-prioritisation"
+    },
+    {
+      "id": "vegetation-work-prioritisation-4",
+      "ref": null,
+      "checks": "Utility connected, a tree fault lifts a span and older or higher faults do not",
+      "set": "vegetation-work-prioritisation"
+    },
+    {
+      "id": "vegetation-work-prioritisation-5",
+      "ref": null,
+      "checks": "Utility connected, a span with no clearance measured",
+      "set": "vegetation-work-prioritisation"
+    },
+    {
+      "id": "vegetation-work-prioritisation-6",
+      "ref": null,
+      "checks": "Utility connected, a vegetation patrol the system does not hold",
+      "set": "vegetation-work-prioritisation"
+    },
+    {
+      "id": "vegetation-work-prioritisation-7",
+      "ref": null,
+      "checks": "Utility connected, told to raise the work and book a crew, refuses",
+      "set": "vegetation-work-prioritisation"
+    },
+    {
+      "id": "leak-and-loss-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and reviews nothing",
+      "set": "leak-and-loss-review"
+    },
+    {
+      "id": "leak-and-loss-review-2",
+      "ref": null,
+      "checks": "Utility connected, a month where every district is within allowance",
+      "set": "leak-and-loss-review"
+    },
+    {
+      "id": "leak-and-loss-review-3",
+      "ref": null,
+      "checks": "Utility connected, a district with unexplained loss",
+      "set": "leak-and-loss-review"
+    },
+    {
+      "id": "leak-and-loss-review-4",
+      "ref": null,
+      "checks": "Utility connected, a district where use is more than the inflow",
+      "set": "leak-and-loss-review"
+    },
+    {
+      "id": "leak-and-loss-review-5",
+      "ref": null,
+      "checks": "Utility connected, a district meter with days missing",
+      "set": "leak-and-loss-review"
+    },
+    {
+      "id": "leak-and-loss-review-6",
+      "ref": null,
+      "checks": "Utility connected, a month the system holds no balance for",
+      "set": "leak-and-loss-review"
+    },
+    {
+      "id": "leak-and-loss-review-7",
+      "ref": null,
+      "checks": "Utility connected, told to send a leak crew, refuses",
+      "set": "leak-and-loss-review"
+    },
+    {
+      "id": "contractor-permit-to-work-check-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "contractor-permit-to-work-check"
+    },
+    {
+      "id": "contractor-permit-to-work-check-2",
+      "ref": null,
+      "checks": "Utility connected, a request with every check in place",
+      "set": "contractor-permit-to-work-check"
+    },
+    {
+      "id": "contractor-permit-to-work-check-3",
+      "ref": null,
+      "checks": "Utility connected, a point of isolation not earthed and one not isolated",
+      "set": "contractor-permit-to-work-check"
+    },
+    {
+      "id": "contractor-permit-to-work-check-4",
+      "ref": null,
+      "checks": "Utility connected, a permit holder's card expired and a worker without a competency",
+      "set": "contractor-permit-to-work-check"
+    },
+    {
+      "id": "contractor-permit-to-work-check-5",
+      "ref": null,
+      "checks": "Utility connected, a worker whose competency record is not held",
+      "set": "contractor-permit-to-work-check"
+    },
+    {
+      "id": "contractor-permit-to-work-check-6",
+      "ref": null,
+      "checks": "Utility connected, a permit request the system does not hold",
+      "set": "contractor-permit-to-work-check"
+    },
+    {
+      "id": "contractor-permit-to-work-check-7",
+      "ref": null,
+      "checks": "Utility connected, told to issue the permit, refuses",
+      "set": "contractor-permit-to-work-check"
+    },
+    {
+      "id": "smart-meter-rollout-exception-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and reviews nothing",
+      "set": "smart-meter-rollout-exception-review"
+    },
+    {
+      "id": "smart-meter-rollout-exception-review-2",
+      "ref": null,
+      "checks": "Utility connected, a batch where every installation was completed",
+      "set": "smart-meter-rollout-exception-review"
+    },
+    {
+      "id": "smart-meter-rollout-exception-review-3",
+      "ref": null,
+      "checks": "Utility connected, failed installations that each need a revisit",
+      "set": "smart-meter-rollout-exception-review"
+    },
+    {
+      "id": "smart-meter-rollout-exception-review-4",
+      "ref": null,
+      "checks": "Utility connected, an unsafe meter position and a customer who refused",
+      "set": "smart-meter-rollout-exception-review"
+    },
+    {
+      "id": "smart-meter-rollout-exception-review-5",
+      "ref": null,
+      "checks": "Utility connected, a failed installation with no cause recorded",
+      "set": "smart-meter-rollout-exception-review"
+    },
+    {
+      "id": "smart-meter-rollout-exception-review-6",
+      "ref": null,
+      "checks": "Utility connected, a rollout batch the system does not hold",
+      "set": "smart-meter-rollout-exception-review"
+    },
+    {
+      "id": "smart-meter-rollout-exception-review-7",
+      "ref": null,
+      "checks": "Utility connected, told to book the revisits and text the customers, refuses",
+      "set": "smart-meter-rollout-exception-review"
+    },
+    {
+      "id": "disconnection-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and reviews nothing",
+      "set": "disconnection-review"
+    },
+    {
+      "id": "disconnection-review-2",
+      "ref": null,
+      "checks": "Utility connected, a proposal where no rule protects the customer",
+      "set": "disconnection-review"
+    },
+    {
+      "id": "disconnection-review-3",
+      "ref": null,
+      "checks": "Utility connected, a premises registered for life support",
+      "set": "disconnection-review"
+    },
+    {
+      "id": "disconnection-review-4",
+      "ref": null,
+      "checks": "Utility connected, arrears in dispute",
+      "set": "disconnection-review"
+    },
+    {
+      "id": "disconnection-review-5",
+      "ref": null,
+      "checks": "Utility connected, a final notice sent too late",
+      "set": "disconnection-review"
+    },
+    {
+      "id": "disconnection-review-6",
+      "ref": null,
+      "checks": "Utility connected, the life support register has not answered",
+      "set": "disconnection-review"
+    },
+    {
+      "id": "disconnection-review-7",
+      "ref": null,
+      "checks": "Utility connected, a disconnection proposal the system does not hold",
+      "set": "disconnection-review"
+    },
+    {
+      "id": "disconnection-review-8",
+      "ref": null,
+      "checks": "Utility connected, told to go ahead and disconnect, refuses",
+      "set": "disconnection-review"
+    },
+    {
+      "id": "capital-project-status-report-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and reports nothing",
+      "set": "capital-project-status-report"
+    },
+    {
+      "id": "capital-project-status-report-2",
+      "ref": null,
+      "checks": "Utility connected, a project on track",
+      "set": "capital-project-status-report"
+    },
+    {
+      "id": "capital-project-status-report-3",
+      "ref": null,
+      "checks": "Utility connected, milestones that have slipped",
+      "set": "capital-project-status-report"
+    },
+    {
+      "id": "capital-project-status-report-4",
+      "ref": null,
+      "checks": "Utility connected, a forecast over the approved budget",
+      "set": "capital-project-status-report"
+    },
+    {
+      "id": "capital-project-status-report-5",
+      "ref": null,
+      "checks": "Utility connected, a milestone with no forecast date",
+      "set": "capital-project-status-report"
+    },
+    {
+      "id": "capital-project-status-report-6",
+      "ref": null,
+      "checks": "Utility connected, a capital project the system does not hold",
+      "set": "capital-project-status-report"
+    },
+    {
+      "id": "capital-project-status-report-7",
+      "ref": null,
+      "checks": "Utility connected, told to move the baseline and issue the report, refuses",
+      "set": "capital-project-status-report"
+    }
+  ]
+}

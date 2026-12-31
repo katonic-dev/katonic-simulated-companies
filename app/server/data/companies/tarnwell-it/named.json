@@ -1,0 +1,27 @@
+{
+  "_source": "design/named-systems.json (the 66 products, groups, steps, counts); the product links of design/screens/NamedSystems.dc.html (door); written by tools/seed-products.ts",
+  "products": [
+    "okta",
+    "entra"
+  ],
+  "namedDoors": [
+    {
+      "system": "identity",
+      "products": [
+        "okta",
+        "entra"
+      ]
+    }
+  ],
+  "namedSystems": [
+    {
+      "systems": [
+        "identity"
+      ],
+      "products": [
+        "okta",
+        "entra"
+      ]
+    }
+  ]
+}

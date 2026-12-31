@@ -1,0 +1,955 @@
+{
+  "screen": "YourCompany",
+  "number": 12,
+  "route": "/companies/new",
+  "shows": {
+    "summary": "The form to make a company of your own, freshly opened: it starts from Thornmere Mutual Insurance with all 18 systems ticked, every setting at Thornmere's value, no cases of your own, one named system (customers answering as Salesforce) and no name typed yet.",
+    "company": "none yet; starts from thornmere (Thornmere Mutual Insurance)",
+    "tab": "Companies (main nav current); no company tab",
+    "chosen": [
+      "Company to start from: Thornmere Mutual Insurance (simulated)",
+      "Systems: all 18 ticked",
+      "Step 3 fields at their starting values (name Thornmere Mutual Insurance, short_name Thornmere, country Meridia, currency USD, regulator Meridia Insurance Authority, ombudsman Meridia Insurance Ombudsman, grouping thousands, complaint_final_days 30, INSURER_TODAY 2026-11-26, INSURER_AUTH On, INSURER_WEBHOOKS empty, INSURER_WEBHOOK_HOSTS empty, INSURER_PUBLIC_SCHEME Not forced)",
+      "Named system: customers answers as Salesforce (one pair)",
+      "Name in your list of companies: empty",
+      "Cases of your own: 0"
+    ],
+    "run": "",
+    "case": "",
+    "template": "",
+    "system": ""
+  },
+  "regions": [
+    {
+      "id": "header",
+      "heading": "",
+      "kind": "header"
+    },
+    {
+      "id": "nav-main",
+      "heading": "",
+      "kind": "nav"
+    },
+    {
+      "id": "breadcrumb",
+      "heading": "",
+      "kind": "nav"
+    },
+    {
+      "id": "intro",
+      "heading": "A company of your own",
+      "kind": "header"
+    },
+    {
+      "id": "step1",
+      "heading": "Start from a company",
+      "kind": "card"
+    },
+    {
+      "id": "step2",
+      "heading": "Choose its systems",
+      "kind": "card"
+    },
+    {
+      "id": "systems",
+      "heading": "Systems of your company",
+      "kind": "card"
+    },
+    {
+      "id": "step3",
+      "heading": "Reshape it",
+      "kind": "card"
+    },
+    {
+      "id": "reshape-insurer",
+      "heading": "Who the insurer is",
+      "kind": "card"
+    },
+    {
+      "id": "reshape-runs",
+      "heading": "How it runs",
+      "kind": "card"
+    },
+    {
+      "id": "step4",
+      "heading": "Add your own cases",
+      "kind": "card"
+    },
+    {
+      "id": "step5",
+      "heading": "Named systems",
+      "kind": "card"
+    },
+    {
+      "id": "step6",
+      "heading": "Make it",
+      "kind": "card"
+    },
+    {
+      "id": "side",
+      "heading": "Your company so far",
+      "kind": "side"
+    }
+  ],
+  "controls": [
+    {
+      "id": "logo",
+      "kind": "link",
+      "label": "Sicaya",
+      "region": "header",
+      "state": "",
+      "options": [],
+      "designTarget": "Company.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "Goes to the list of companies, the home of the signed-in app."
+      },
+      "why": "The design points the logo at a company page; the app has no single company to go to, so the logo goes home."
+    },
+    {
+      "id": "nav-companies",
+      "kind": "link",
+      "label": "Companies",
+      "region": "nav-main",
+      "state": "current page",
+      "options": [],
+      "designTarget": "Companies.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "Goes to the list of companies."
+      },
+      "why": "Main navigation; Companies is the current section on this screen."
+    },
+    {
+      "id": "nav-templates",
+      "kind": "link",
+      "label": "Templates",
+      "region": "nav-main",
+      "state": "",
+      "options": [],
+      "designTarget": "Templates.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/templates",
+        "detail": "Goes to the list of templates."
+      },
+      "why": "Main navigation."
+    },
+    {
+      "id": "nav-runs",
+      "kind": "link",
+      "label": "Runs",
+      "region": "nav-main",
+      "state": "",
+      "options": [],
+      "designTarget": "Run.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/runs",
+        "detail": "Goes to the list of runs."
+      },
+      "why": "The design points at one run; the nav item means all runs, and the brief adds a /runs list."
+    },
+    {
+      "id": "breadcrumb-companies",
+      "kind": "link",
+      "label": "Companies",
+      "region": "breadcrumb",
+      "state": "",
+      "options": [],
+      "designTarget": "Companies.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "Goes to the list of companies. Nothing typed on this page is kept."
+      },
+      "why": "Breadcrumb back to the list."
+    },
+    {
+      "id": "start-from",
+      "kind": "select",
+      "label": "Company to start from",
+      "region": "step1",
+      "state": "Thornmere Mutual Insurance (simulated)",
+      "options": [
+        "Thornmere Mutual Insurance (simulated)"
+      ],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Chooses the company to start from. It fills steps 2, 3 and 5 and the side panel from that company: 18 systems, 330 operations and its settings. Only Thornmere Mutual Insurance (simulated) is offered, as drawn."
+      },
+      "why": "The list of starting companies comes from the back end; the design shows one."
+    },
+    {
+      "id": "system-checkbox",
+      "kind": "checkbox",
+      "label": "one checkbox per system: policy, claims, health, underwriting, investigations, servicing, conduct, reinsurance, portfolio, billing, data, customers, documents, ledger, producers, reserving, returns, quotes",
+      "region": "systems",
+      "state": "on",
+      "options": [],
+      "designTarget": null,
+      "rows": "18 checkboxes in this order: policy, claims, health, underwriting, investigations, servicing, conduct, reinsurance, portfolio, billing, data, customers, documents, ledger, producers, reserving, returns, quotes. Each label is the system name; each value is the same name. All 18 are on.",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Ticks or unticks a system of the new company. The line under the boxes and the side panel count again: \"N of 18 chosen, M operations\", \"N systems\", \"M operations\", where M adds up the operations of the ticked systems. Unticking a system also takes it out of the System list in step 5."
+      },
+      "why": "Choosing systems changes only this form until the company is made."
+    },
+    {
+      "id": "f-name",
+      "kind": "input",
+      "label": "Full name, as on a letterhead",
+      "region": "reshape-insurer",
+      "state": "value: Thornmere Mutual Insurance",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Edits the setting of the new company. The value is sent with Make the company; a field left as it is keeps the value of the company it starts from."
+      },
+      "why": "Step 3 is a form whose values travel with the save."
+    },
+    {
+      "id": "f-short",
+      "kind": "input",
+      "label": "Name in running text",
+      "region": "reshape-insurer",
+      "state": "value: Thornmere",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Edits the setting of the new company. The value is sent with Make the company; a field left as it is keeps the value of the company it starts from."
+      },
+      "why": "Step 3 is a form whose values travel with the save."
+    },
+    {
+      "id": "f-country",
+      "kind": "input",
+      "label": "Country it writes in",
+      "region": "reshape-insurer",
+      "state": "value: Meridia",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Edits the setting of the new company. The value is sent with Make the company; a field left as it is keeps the value of the company it starts from."
+      },
+      "why": "Step 3 is a form whose values travel with the save."
+    },
+    {
+      "id": "f-currency",
+      "kind": "input",
+      "label": "Currency code before every amount",
+      "region": "reshape-insurer",
+      "state": "value: USD",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Edits the setting of the new company. The value is sent with Make the company; a field left as it is keeps the value of the company it starts from."
+      },
+      "why": "Step 3 is a form whose values travel with the save."
+    },
+    {
+      "id": "f-regulator",
+      "kind": "input",
+      "label": "Insurance regulator",
+      "region": "reshape-insurer",
+      "state": "value: Meridia Insurance Authority",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Edits the setting of the new company. The value is sent with Make the company; a field left as it is keeps the value of the company it starts from."
+      },
+      "why": "Step 3 is a form whose values travel with the save."
+    },
+    {
+      "id": "f-ombudsman",
+      "kind": "input",
+      "label": "Where an unsettled complaint goes",
+      "region": "reshape-insurer",
+      "state": "value: Meridia Insurance Ombudsman",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Edits the setting of the new company. The value is sent with Make the company; a field left as it is keeps the value of the company it starts from."
+      },
+      "why": "Step 3 is a form whose values travel with the save."
+    },
+    {
+      "id": "f-grouping",
+      "kind": "select",
+      "label": "How the digits of an amount are grouped",
+      "region": "reshape-insurer",
+      "state": "thousands",
+      "options": [
+        "thousands",
+        "lakh"
+      ],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Edits the setting of the new company. The value is sent with Make the company; a field left as it is keeps the value of the company it starts from."
+      },
+      "why": "Step 3 is a form whose values travel with the save."
+    },
+    {
+      "id": "f-final",
+      "kind": "input",
+      "label": "Days to the final response to a complaint",
+      "region": "reshape-insurer",
+      "state": "value: 30 (a number field, at least 1)",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Edits the setting of the new company. The value is sent with Make the company; a field left as it is keeps the value of the company it starts from. Must be a whole number of at least 1."
+      },
+      "why": "Step 3 is a form whose values travel with the save."
+    },
+    {
+      "id": "f-today",
+      "kind": "input",
+      "label": "Company date",
+      "region": "reshape-runs",
+      "state": "value: 2026-11-26",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Company date. Keeps the text typed; the date the cases are written for is 26 Nov 2026. The value is sent with Make the company."
+      },
+      "why": "Step 3 is a form whose values travel with the save."
+    },
+    {
+      "id": "f-auth",
+      "kind": "select",
+      "label": "Key check",
+      "region": "reshape-runs",
+      "state": "On",
+      "options": [
+        "On",
+        "Off"
+      ],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Key check on or off. The value is sent with Make the company."
+      },
+      "why": "Step 3 is a form whose values travel with the save."
+    },
+    {
+      "id": "f-hooks",
+      "kind": "input",
+      "label": "Event subscriptions",
+      "region": "reshape-runs",
+      "state": "empty, no placeholder",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Event subscriptions; empty means none. The value is sent with Make the company."
+      },
+      "why": "Step 3 is a form whose values travel with the save."
+    },
+    {
+      "id": "f-hosts",
+      "kind": "input",
+      "label": "Hosts events may be sent to",
+      "region": "reshape-runs",
+      "state": "empty, no placeholder",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Hosts events may be sent to; empty means the default rule shown under it. The value is sent with Make the company."
+      },
+      "why": "Step 3 is a form whose values travel with the save."
+    },
+    {
+      "id": "f-scheme",
+      "kind": "select",
+      "label": "Scheme in the addresses it prints",
+      "region": "reshape-runs",
+      "state": "Not forced",
+      "options": [
+        "Not forced",
+        "https",
+        "http"
+      ],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Scheme in the addresses it prints. The value is sent with Make the company."
+      },
+      "why": "Step 3 is a form whose values travel with the save."
+    },
+    {
+      "id": "add-cases-file",
+      "kind": "button",
+      "label": "Add a cases file",
+      "region": "step4",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "notInDemo",
+        "route": "",
+        "detail": "Shows the small note \"Not part of this demo build.\" next to the button. The count stays \"0 cases of your own\"."
+      },
+      "why": "Adding cases means reading a file of the owner's own cases; the demo build has no such file and must not invent cases."
+    },
+    {
+      "id": "named-system",
+      "kind": "select",
+      "label": "System",
+      "region": "step5",
+      "state": "customers",
+      "options": [
+        "policy",
+        "claims",
+        "health",
+        "underwriting",
+        "investigations",
+        "servicing",
+        "conduct",
+        "reinsurance",
+        "portfolio",
+        "billing",
+        "data",
+        "customers",
+        "documents",
+        "ledger",
+        "producers",
+        "reserving",
+        "returns",
+        "quotes"
+      ],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Chooses which system of the new company gets a second door. Options are the systems ticked in step 2, in the same order; customers is chosen."
+      },
+      "why": "Part of the form; it only changes what is saved."
+    },
+    {
+      "id": "named-shape",
+      "kind": "select",
+      "label": "Answers as",
+      "region": "step5",
+      "state": "Salesforce",
+      "options": [
+        "Salesforce",
+        "HubSpot"
+      ],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Chooses the product the second door answers as. For customers the options are Salesforce and HubSpot, Salesforce chosen."
+      },
+      "why": "Part of the form; options come from the back end per system."
+    },
+    {
+      "id": "add-named-system",
+      "kind": "button",
+      "label": "Add another",
+      "region": "step5",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Adds one more System and Answers as pair under the first. The side panel line \"Named systems\" counts the pairs: \"1 system with a second door\", \"2 systems with a second door\"."
+      },
+      "why": "A form row added in place."
+    },
+    {
+      "id": "all-products",
+      "kind": "link",
+      "label": "All 66 products",
+      "region": "step5",
+      "state": "",
+      "options": [],
+      "designTarget": "NamedSystems.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/named-systems",
+        "detail": "Goes to the list of named systems."
+      },
+      "why": "The link names the full list of 66 products."
+    },
+    {
+      "id": "company-name",
+      "kind": "input",
+      "label": "Name in your list of companies",
+      "region": "step6",
+      "state": "empty, no placeholder",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "The name the new company will carry in the list of companies. Empty at first, with no placeholder."
+      },
+      "why": "Required to make the company."
+    },
+    {
+      "id": "make-company",
+      "kind": "button",
+      "label": "Make the company",
+      "region": "step6",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "api",
+        "route": "/companies/:id",
+        "detail": "Sends POST /api/companies with the name, the company it starts from (thornmere), the ticked systems, the step 3 settings and the named-system pairs. The back end adds the company to the list, with status not started and a new id, and the page goes to /companies/:id. With the name empty it does not send, and shows the error \"Give the company a name.\" under the field."
+      },
+      "why": "Journey G: fill the steps, save, find it in Companies, open it."
+    },
+    {
+      "id": "deploy-katonic",
+      "kind": "link",
+      "label": "Deploy on Katonic",
+      "region": "step6",
+      "state": "",
+      "options": [],
+      "designTarget": "#",
+      "rows": "",
+      "behaviour": {
+        "type": "notInDemo",
+        "route": "",
+        "detail": "Shows the small note \"Not part of this demo build.\". Nothing is deployed."
+      },
+      "why": "Deploying to Katonic happens outside Sicaya and cannot happen in a demo."
+    }
+  ],
+  "data": {
+    "tables": [],
+    "facts": [
+      {
+        "label": "Starts from",
+        "value": "Thornmere Mutual Insurance (simulated)",
+        "region": "side"
+      },
+      {
+        "label": "Systems",
+        "value": "18 systems",
+        "region": "side"
+      },
+      {
+        "label": "Operations",
+        "value": "330 operations",
+        "region": "side"
+      },
+      {
+        "label": "Doors",
+        "value": "Every system has two doors: MCP and OpenAPI",
+        "region": "side"
+      },
+      {
+        "label": "Named systems",
+        "value": "1 system with a second door",
+        "region": "side"
+      },
+      {
+        "label": "Cases",
+        "value": "0 cases of your own",
+        "region": "side"
+      },
+      {
+        "label": "Step 1 summary",
+        "value": "18 systems, 330 operations",
+        "region": "step1"
+      },
+      {
+        "label": "Step 2 summary",
+        "value": "18 of 18 chosen, 330 operations",
+        "region": "systems"
+      },
+      {
+        "label": "Step 4 count",
+        "value": "0 cases of your own",
+        "region": "step4"
+      }
+    ],
+    "lists": [
+      {
+        "id": "systems",
+        "region": "systems",
+        "items": [
+          "policy",
+          "claims",
+          "health",
+          "underwriting",
+          "investigations",
+          "servicing",
+          "conduct",
+          "reinsurance",
+          "portfolio",
+          "billing",
+          "data",
+          "customers",
+          "documents",
+          "ledger",
+          "producers",
+          "reserving",
+          "returns",
+          "quotes"
+        ]
+      },
+      {
+        "id": "editions",
+        "region": "step6",
+        "items": [
+          "Open source: on your laptop or your infrastructure.",
+          "Sicaya, hosted (coming soon).",
+          "Katonic, in your infrastructure."
+        ]
+      }
+    ],
+    "codes": [
+      {
+        "label": "setting key shown beside \"Who the insurer is\"",
+        "value": "INSURER_COMPANY_FILE"
+      },
+      {
+        "label": "setting key shown beside \"Full name, as on a letterhead\"",
+        "value": "name"
+      },
+      {
+        "label": "setting key shown beside \"Name in running text\"",
+        "value": "short_name"
+      },
+      {
+        "label": "setting key shown beside \"Country it writes in\"",
+        "value": "country"
+      },
+      {
+        "label": "setting key shown beside \"Currency code before every amount\"",
+        "value": "currency"
+      },
+      {
+        "label": "setting key shown beside \"Insurance regulator\"",
+        "value": "regulator"
+      },
+      {
+        "label": "setting key shown beside \"Where an unsettled complaint goes\"",
+        "value": "ombudsman"
+      },
+      {
+        "label": "setting key shown beside \"How the digits of an amount are grouped\"",
+        "value": "grouping"
+      },
+      {
+        "label": "setting key shown beside \"Days to the final response to a complaint\"",
+        "value": "complaint_final_days"
+      },
+      {
+        "label": "setting key shown beside \"Company date\"",
+        "value": "INSURER_TODAY"
+      },
+      {
+        "label": "setting key shown beside \"Key check\"",
+        "value": "INSURER_AUTH"
+      },
+      {
+        "label": "setting key shown beside \"Event subscriptions\"",
+        "value": "INSURER_WEBHOOKS"
+      },
+      {
+        "label": "setting key shown beside \"Hosts events may be sent to\"",
+        "value": "INSURER_WEBHOOK_HOSTS"
+      },
+      {
+        "label": "setting key shown beside \"Scheme in the addresses it prints\"",
+        "value": "INSURER_PUBLIC_SCHEME"
+      },
+      {
+        "label": "setting key shown beside \"Key\"",
+        "value": "INSURER_API_KEY"
+      },
+      {
+        "label": "case file field",
+        "value": "input"
+      },
+      {
+        "label": "case file field",
+        "value": "given"
+      },
+      {
+        "label": "case file field",
+        "value": "checks"
+      }
+    ],
+    "marks": [
+      {
+        "text": "Simulated",
+        "where": "chip beside the heading \"Your company so far\""
+      },
+      {
+        "text": "INSURER_COMPANY_FILE",
+        "where": "small mono tag beside its field label or legend"
+      },
+      {
+        "text": "name",
+        "where": "small mono tag beside its field label or legend"
+      },
+      {
+        "text": "short_name",
+        "where": "small mono tag beside its field label or legend"
+      },
+      {
+        "text": "country",
+        "where": "small mono tag beside its field label or legend"
+      },
+      {
+        "text": "currency",
+        "where": "small mono tag beside its field label or legend"
+      },
+      {
+        "text": "regulator",
+        "where": "small mono tag beside its field label or legend"
+      },
+      {
+        "text": "ombudsman",
+        "where": "small mono tag beside its field label or legend"
+      },
+      {
+        "text": "grouping",
+        "where": "small mono tag beside its field label or legend"
+      },
+      {
+        "text": "complaint_final_days",
+        "where": "small mono tag beside its field label or legend"
+      },
+      {
+        "text": "INSURER_TODAY",
+        "where": "small mono tag beside its field label or legend"
+      },
+      {
+        "text": "INSURER_AUTH",
+        "where": "small mono tag beside its field label or legend"
+      },
+      {
+        "text": "INSURER_WEBHOOKS",
+        "where": "small mono tag beside its field label or legend"
+      },
+      {
+        "text": "INSURER_WEBHOOK_HOSTS",
+        "where": "small mono tag beside its field label or legend"
+      },
+      {
+        "text": "INSURER_PUBLIC_SCHEME",
+        "where": "small mono tag beside its field label or legend"
+      },
+      {
+        "text": "INSURER_API_KEY",
+        "where": "small mono tag beside its field label or legend"
+      }
+    ]
+  },
+  "text": [
+    "Sicaya",
+    "Companies",
+    "Agent templates",
+    "Runs",
+    "Companies",
+    "/",
+    "A company of your own",
+    "Your company",
+    "A company of your own",
+    "Start from one of ours and reshape it. Sicaya composes and reshapes. It does not generate a company from a blank page.",
+    "Step 1",
+    "Start from a company",
+    "Company to start from",
+    "Thornmere Mutual Insurance (simulated)",
+    "18 systems, 330 operations",
+    "Step 2",
+    "Choose its systems",
+    "Systems of your company",
+    "policy",
+    "claims",
+    "health",
+    "underwriting",
+    "investigations",
+    "servicing",
+    "conduct",
+    "reinsurance",
+    "portfolio",
+    "billing",
+    "data",
+    "customers",
+    "documents",
+    "ledger",
+    "producers",
+    "reserving",
+    "returns",
+    "quotes",
+    "18 of 18 chosen, 330 operations",
+    "Step 3",
+    "Reshape it",
+    "Only the settings the company reads today. A field left as it is keeps its value.",
+    "Who the insurer is",
+    "INSURER_COMPANY_FILE",
+    "Full name, as on a letterhead",
+    "name",
+    "Thornmere Mutual Insurance",
+    "Name in running text",
+    "short_name",
+    "Thornmere",
+    "Country it writes in",
+    "country",
+    "Meridia",
+    "Currency code before every amount",
+    "currency",
+    "USD",
+    "Insurance regulator",
+    "regulator",
+    "Meridia Insurance Authority",
+    "Where an unsettled complaint goes",
+    "ombudsman",
+    "Meridia Insurance Ombudsman",
+    "How the digits of an amount are grouped",
+    "grouping",
+    "thousands",
+    "Days to the final response to a complaint",
+    "complaint_final_days",
+    "30",
+    "7 more in the same file: four counts of days (acknowledging a complaint, a final response to a vulnerable customer, cooling-off, loss notice), the data protection regulator, and rows of the obligations register and publications of the regulators to restate.",
+    "How it runs",
+    "Company date",
+    "INSURER_TODAY",
+    "2026-11-26",
+    "Not set, it is today. The cases are written for 26 Nov 2026.",
+    "Key check",
+    "INSURER_AUTH",
+    "On",
+    "Off is for a laptop only.",
+    "Event subscriptions",
+    "INSURER_WEBHOOKS",
+    "Not set: no subscriptions.",
+    "Hosts events may be sent to",
+    "INSURER_WEBHOOK_HOSTS",
+    "Not set: on a laptop, any host; on a cluster, only a public https address.",
+    "Scheme in the addresses it prints",
+    "INSURER_PUBLIC_SCHEME",
+    "Not forced",
+    "Key",
+    "INSURER_API_KEY",
+    "A key of its own is made when the company starts.",
+    "Step 4",
+    "Add your own cases",
+    "A cases file names the starting states, then the cases. Each case holds what is sent to the agent (",
+    "input",
+    "), the starting state it needs (",
+    "given",
+    ") and the checks that mark the run (",
+    "checks",
+    ").",
+    "Add a cases file",
+    "0 cases of your own",
+    "Step 5",
+    "Named systems",
+    "Give a system a second door, in the shape of a product your agents already know.",
+    "System",
+    "customers",
+    "Answers as",
+    "Salesforce",
+    "Add another",
+    "All 66 products",
+    "Step 6",
+    "Make it",
+    "Name in your list of companies",
+    "Make the company",
+    "A company made in one edition runs unchanged in the others.",
+    "Open source: on your laptop or your infrastructure.",
+    "Sicaya, hosted (coming soon).",
+    "Katonic, in your infrastructure.",
+    "Deploy on Katonic",
+    "Your company so far",
+    "Simulated",
+    "Starts from",
+    "Thornmere Mutual Insurance (simulated)",
+    "Systems",
+    "18 systems",
+    "Operations",
+    "330 operations",
+    "Doors",
+    "Every system has two doors: MCP and OpenAPI",
+    "Named systems",
+    "1 system with a second door",
+    "Cases",
+    "0 cases of your own",
+    "It is simulated. It holds no real records."
+  ],
+  "apiNeeds": [
+    "Serve the companies that a company of your own can start from (this build: Thornmere Mutual Insurance, shown as \"Thornmere Mutual Insurance (simulated)\"), each with its systems in order, the operations count per system (adding up to 330 for Thornmere) and its totals.",
+    "Serve the starting values of the step 3 settings for that company, with their keys, labels, help lines and select options exactly as on the screen, plus the line about the 7 more settings.",
+    "Serve, per system of that company, the products a second door can answer as (customers: Salesforce, HubSpot) and the default pair (customers, Salesforce).",
+    "Accept POST /api/companies {name, startsFrom, systems, settings, namedSystems: [{system, product}]}: create a company of your own in memory with a new id and status not started, return {id}; it then appears in GET /api/companies and opens at /companies/:id until reset or restart.",
+    "Reject a create with an empty name (400) so the page can show its error."
+  ],
+  "openQuestions": [
+    "Add a cases file and Deploy on Katonic are set to show \"Not part of this demo build.\"; confirm, or say what Add a cases file should do (for example accept a file and count its cases).",
+    "Per-system operation counts for Thornmere (needed to recount when a system is unticked) are not on the screen; they must come from the catalogue. If not found, unticking could keep the operations line unchanged.",
+    "Which products each Thornmere system can answer as is only drawn for customers (Salesforce, HubSpot); for other systems the options are unknown and the list may have to be empty with a plain note.",
+    "Should Start from list other simulated companies (the brief has 17), or only Thornmere as drawn?",
+    "What a company of your own shows on its overview (/companies/:id) and in the Companies list (status, pack) is not drawn on this screen.",
+    "The company to start from is called thornmere here and in Company, Connect, Cases, Run and Main, but demo-insurer in LookInside and Compare. One id must be chosen for the seed data and for startsFrom in POST /api/companies."
+  ],
+  "leadNotes": [
+    "Ids, routes and contracts: README.md wins over this spec where they differ."
+  ]
+}

@@ -1,0 +1,57 @@
+The Sicaya app is installed as {{ include "sicaya-app.fullname" . }} in namespace {{ .Release.Namespace }}.
+
+{{- if .Values.ingress.enabled }}
+Open http{{ if .Values.ingress.tls.enabled }}s{{ end }}://{{ .Values.ingress.host }}
+{{- else }}
+No ingress is on. To open it from this computer:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "sicaya-app.fullname" . }} 8860:{{ .Values.service.port }}
+then http://localhost:8860
+{{- end }}
+
+{{- if .Values.hosted.enabled }}
+{{- $url := include "sicaya-app.publicUrl" . }}
+
+{{- $ways := list }}
+{{- if .Values.hosted.microsoft.clientId }}{{ $ways = append $ways "Microsoft" }}{{ end }}
+{{- if .Values.hosted.google.clientId }}{{ $ways = append $ways "Google" }}{{ end }}
+{{- if .Values.hosted.github.clientId }}{{ $ways = append $ways "GitHub" }}{{ end }}
+
+{{- $open := and .Values.hosted.github.clientId (eq (toString .Values.hosted.github.open) "true") }}
+
+This is a hosted copy: {{ if $open }}the addresses on the invitation list sign in with{{ else }}only the addresses on the invitation list get in, and they sign in with{{ end }}
+{{ if gt (len $ways) 1 }}{{ join ", " (initial $ways) }} or {{ last $ways }}{{ else }}{{ first $ways }}{{ end }}.
+The form and the demo account are not there.
+{{- if $open }}
+GITHUB IS OPEN TO ANYONE (hosted.github.open): a person who is not on the list signs in with GitHub too, as
+their GitHub account, with data of their own on the volume. The list keeps nobody out of GitHub.
+At most {{ int .Values.hosted.limits.openPeople }} such people hold data here (hosted.limits.openPeople); one more is told the preview is full.
+{{- if .Values.persistence.enabled }}
+If every one of them filled every limit they would hold about {{ mul (int .Values.hosted.limits.openPeople) 17 }} MB between them{{ if not .Values.persistence.existingClaim }}; the volume is {{ .Values.persistence.size }}{{ end }}.
+{{- end }}
+To stop one account, add "github:<number>" to hosted.blocked: the log names the number at each sign-in.
+{{- end }}
+One person keeps at most {{ int .Values.hosted.limits.companies }} companies of their own, {{ int .Values.hosted.limits.runs }} runs and {{ int .Values.hosted.limits.dataMb }} MB of saved data, and takes {{ if ge (int .Values.hosted.limits.busySeconds) 60 }}any share{{ else }}at most {{ int .Values.hosted.limits.busySeconds }} seconds a minute{{ end }} of the app's time (hosted.limits).
+{{- if .Values.hosted.blocked }}
+On the block list, never signed in: {{ len .Values.hosted.blocked }} {{ if eq (len .Values.hosted.blocked) 1 }}entry{{ else }}entries{{ end }}.
+{{- end }}
+Each sign-in service sends people back to one address, which its registration must hold letter for letter:
+{{- if .Values.hosted.microsoft.clientId }}
+  Microsoft  {{ $url }}/api/session/callback/microsoft
+{{- end }}
+{{- if .Values.hosted.google.clientId }}
+  Google     {{ $url }}/api/session/callback/google
+{{- end }}
+{{- if .Values.hosted.github.clientId }}
+  GitHub     {{ $url }}/api/session/callback/github
+{{- end }}
+If the pod does not become ready, its log says which setting is missing or wrong:
+  kubectl -n {{ .Release.Namespace }} logs deploy/{{ include "sicaya-app.fullname" . }}
+{{- else }}
+
+This is NOT a hosted copy: whoever reaches it signs in with the demo account, with no password.
+{{- end }}
+
+{{- if not .Values.persistence.enabled }}
+
+The data is NOT kept: it goes back to the starting data when the pod restarts (persistence.enabled is false).
+{{- end }}

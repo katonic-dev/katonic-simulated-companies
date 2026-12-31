@@ -1,0 +1,583 @@
+{
+  "screen": "CompanyNamed",
+  "number": 13,
+  "route": "/companies/:id",
+  "shows": {
+    "summary": "The Overview tab of Tarnwell Group, the company whose systems have named doors; the page shows the Also answers as column, the Proposal line and Two doors on one system because the data has named doors.",
+    "company": "tarnwell (Tarnwell Group)",
+    "tab": "Overview",
+    "chosen": [
+      "Main nav: Companies current",
+      "Company tab: Overview current",
+      "No status row, no company date, no Change date or Reset buttons are drawn (seed status of tarnwell is not-started)"
+    ],
+    "run": "",
+    "case": "",
+    "template": "",
+    "system": ""
+  },
+  "regions": [
+    {
+      "id": "header",
+      "heading": "",
+      "kind": "header"
+    },
+    {
+      "id": "main-nav",
+      "heading": "",
+      "kind": "nav"
+    },
+    {
+      "id": "intro",
+      "heading": "Tarnwell Group",
+      "kind": "header"
+    },
+    {
+      "id": "company-tabs",
+      "heading": "",
+      "kind": "tabs"
+    },
+    {
+      "id": "facts",
+      "heading": "",
+      "kind": "card"
+    },
+    {
+      "id": "systems",
+      "heading": "The 11 systems",
+      "kind": "table"
+    },
+    {
+      "id": "two-doors",
+      "heading": "Two doors on one system",
+      "kind": "card"
+    }
+  ],
+  "controls": [
+    {
+      "id": "logo",
+      "kind": "link",
+      "label": "Sicaya",
+      "region": "header",
+      "state": "",
+      "options": [],
+      "designTarget": "Company.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Goes to the Companies list, the home page of a signed-in user.",
+        "route": "/companies"
+      },
+      "why": "The design points the logo at this company only because it is the first screen; in the app the logo is home, and the brief makes Companies the landing page."
+    },
+    {
+      "id": "nav-companies",
+      "kind": "link",
+      "label": "Companies",
+      "region": "main-nav",
+      "state": "on",
+      "options": [],
+      "designTarget": "Companies.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Opens the Companies list. Shown as the current item (gold underline) on every company page.",
+        "route": "/companies"
+      },
+      "why": "A company page sits under Companies, so Companies is the current main item."
+    },
+    {
+      "id": "nav-templates",
+      "kind": "link",
+      "label": "Templates",
+      "region": "main-nav",
+      "state": "off",
+      "options": [],
+      "designTarget": "Templates.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Opens the Templates page (screen 8).",
+        "route": "/templates"
+      },
+      "why": "Same target as the design."
+    },
+    {
+      "id": "nav-runs",
+      "kind": "link",
+      "label": "Runs",
+      "region": "main-nav",
+      "state": "off",
+      "options": [],
+      "designTarget": "Run.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Opens the list of all runs (new page in the brief).",
+        "route": "/runs"
+      },
+      "why": "The design points at a single run (Run.dc.html); the brief gives the main Runs item the new /runs list."
+    },
+    {
+      "id": "run-template",
+      "kind": "button",
+      "label": "Run a template",
+      "region": "intro",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Opens Templates with Finance chosen, the first of the 7 packs built against Tarnwell Group. Choosing a template there leads on to its page and to Cases with ?template=<id>.",
+        "route": "/templates?pack=finance"
+      },
+      "why": "Running a template starts by choosing one; screen 8 is where templates are chosen."
+    },
+    {
+      "id": "connect-agent",
+      "kind": "link",
+      "label": "Connect your agent",
+      "region": "intro",
+      "state": "",
+      "options": [],
+      "designTarget": "ConnectNamed.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Opens the Connect tab of Tarnwell Group (screen 14 page) with no system chosen yet.",
+        "route": "/companies/tarnwell/connect"
+      },
+      "why": "Same target as the design (ConnectNamed)."
+    },
+    {
+      "id": "tab-overview",
+      "kind": "tab",
+      "label": "Overview",
+      "region": "company-tabs",
+      "state": "on",
+      "options": [],
+      "designTarget": "CompanyNamed.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Stays on this Overview tab; shown as current.",
+        "route": "/companies/tarnwell"
+      },
+      "why": "The tab of this screen."
+    },
+    {
+      "id": "tab-connect",
+      "kind": "tab",
+      "label": "Connect",
+      "region": "company-tabs",
+      "state": "off",
+      "options": [],
+      "designTarget": "ConnectNamed.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Opens the Connect tab of this company.",
+        "route": "/companies/tarnwell/connect"
+      },
+      "why": "Brief route for screens 2 and 14."
+    },
+    {
+      "id": "tab-cases",
+      "kind": "tab",
+      "label": "Cases",
+      "region": "company-tabs",
+      "state": "off",
+      "options": [],
+      "designTarget": "#",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Opens the Cases tab of this company.",
+        "route": "/companies/tarnwell/cases"
+      },
+      "why": "Brief route for screen 3; the design leaves this tab as #."
+    },
+    {
+      "id": "tab-runs",
+      "kind": "tab",
+      "label": "Runs",
+      "region": "company-tabs",
+      "state": "off",
+      "options": [],
+      "designTarget": "#",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Opens the Runs tab of this company: its runs, newest first.",
+        "route": "/companies/tarnwell/runs"
+      },
+      "why": "The brief adds /companies/:id/runs as the Runs tab; the design leaves this tab as #."
+    },
+    {
+      "id": "tab-inside",
+      "kind": "tab",
+      "label": "Look inside",
+      "region": "company-tabs",
+      "state": "off",
+      "options": [],
+      "designTarget": "#",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Opens the Look inside tab of this company.",
+        "route": "/companies/tarnwell/inside"
+      },
+      "why": "Brief route for screen 11; the design leaves this tab as #."
+    },
+    {
+      "id": "system-link",
+      "kind": "link",
+      "label": "support",
+      "region": "systems",
+      "state": "",
+      "options": [],
+      "designTarget": "ConnectNamed.dc.html",
+      "rows": "Only the row \"support\" has its system name as a link; the other 10 rows show the name as plain text, as designed.",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Opens Connect with the support system ticked and its named door In the shape of Zendesk chosen, as on screen 14.",
+        "route": "/companies/tarnwell/connect?system=support&door=zendesk"
+      },
+      "why": "Screen 14 shows support ticked and the Zendesk door chosen; the route carries both, with the same query the NamedSystems spec uses."
+    },
+    {
+      "id": "all-products",
+      "kind": "link",
+      "label": "All 66 products",
+      "region": "systems",
+      "state": "",
+      "options": [],
+      "designTarget": "NamedSystems.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Opens the Named systems list (screen 16).",
+        "route": "/named-systems"
+      },
+      "why": "Same target as the design."
+    }
+  ],
+  "data": {
+    "tables": [
+      {
+        "id": "systems",
+        "region": "systems",
+        "columns": [
+          "System",
+          "What it holds",
+          "Operations",
+          "Also answers as"
+        ],
+        "rows": [
+          [
+            "registry",
+            "The fixed register both packs read: the three entities, 15 departments with 30 cost centres, the grades G1 to G7",
+            "8",
+            ""
+          ],
+          [
+            "payables",
+            "Purchase orders, goods receipts, vendor invoices and credit notes with delivery notes",
+            "30",
+            "SAP"
+          ],
+          [
+            "ledger",
+            "The chart of accounts, the three lock dates and the OSM rates",
+            "32",
+            "SAP"
+          ],
+          [
+            "receivables",
+            "Customer invoices and credit notes with disputes and promises, receipts, sales orders, payment history",
+            "19",
+            "SAP"
+          ],
+          [
+            "people",
+            "HR's records: requisitions with their criteria and the headcount budgets, leave requests with the leave types",
+            "60",
+            "Workday HiBob"
+          ],
+          [
+            "payroll",
+            "The pay elements, the payroll calendar (cut-off and pay day of each month)",
+            "10",
+            ""
+          ],
+          [
+            "procurement",
+            "The procurement pack's own system",
+            "67",
+            "SAP"
+          ],
+          [
+            "sales",
+            "The sales pack's own system, the customer relationship records of the sales team",
+            "71",
+            "Salesforce HubSpot"
+          ],
+          [
+            "support",
+            "The customer service pack's own system, the customer service team's records",
+            "62",
+            "Zendesk Intercom"
+          ],
+          [
+            "marketing",
+            "The marketing team's own system",
+            "94",
+            ""
+          ],
+          [
+            "legal",
+            "The legal pack's own system",
+            "76",
+            ""
+          ]
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "label": "Line above the name (shown upper case by CSS)",
+        "value": "Company · Departments",
+        "region": "intro"
+      },
+      {
+        "label": "Intro",
+        "value": "The systems of a company's finance and HR departments. Every employee, candidate, vendor, customer, invoice, journal and record in it is made up.",
+        "region": "intro"
+      },
+      {
+        "label": "Overview note",
+        "value": "The cases are written for 30 Nov 2026.",
+        "region": "intro"
+      },
+      {
+        "label": "Systems",
+        "value": "11",
+        "region": "facts"
+      },
+      {
+        "label": "Operations",
+        "value": "529",
+        "region": "facts"
+      },
+      {
+        "label": "Templates built against it",
+        "value": "138",
+        "region": "facts"
+      },
+      {
+        "label": "Line under Templates built against it",
+        "value": "in 7 packs",
+        "region": "facts"
+      },
+      {
+        "label": "Reachable through",
+        "value": "MCP and OpenAPI",
+        "region": "facts"
+      }
+    ],
+    "lists": [
+      {
+        "id": "main-nav",
+        "region": "main-nav",
+        "items": [
+          "Companies",
+          "Templates",
+          "Runs"
+        ]
+      },
+      {
+        "id": "company-tabs",
+        "region": "company-tabs",
+        "items": [
+          "Overview",
+          "Connect",
+          "Cases",
+          "Runs",
+          "Look inside"
+        ]
+      },
+      {
+        "id": "two-doors-cards",
+        "region": "two-doors",
+        "items": [
+          "Plain door",
+          "The system's own tools, through MCP and OpenAPI.",
+          "Named door",
+          "The product's tools, through MCP.",
+          "Both doors reach the same data, and the company records every call with the door it came through."
+        ]
+      },
+      {
+        "id": "proposal-line",
+        "region": "systems",
+        "items": [
+          "Proposal",
+          "Which system answers as which product is a proposal. No named door is built.",
+          "All 66 products"
+        ]
+      }
+    ],
+    "codes": [],
+    "marks": [
+      {
+        "text": "Simulated",
+        "where": "the company name (h1)"
+      },
+      {
+        "text": "SAP",
+        "where": "row \"payables\", column Also answers as"
+      },
+      {
+        "text": "SAP",
+        "where": "row \"ledger\", column Also answers as"
+      },
+      {
+        "text": "SAP",
+        "where": "row \"receivables\", column Also answers as"
+      },
+      {
+        "text": "Workday",
+        "where": "row \"people\", column Also answers as"
+      },
+      {
+        "text": "HiBob",
+        "where": "row \"people\", column Also answers as"
+      },
+      {
+        "text": "SAP",
+        "where": "row \"procurement\", column Also answers as"
+      },
+      {
+        "text": "Salesforce",
+        "where": "row \"sales\", column Also answers as"
+      },
+      {
+        "text": "HubSpot",
+        "where": "row \"sales\", column Also answers as"
+      },
+      {
+        "text": "Zendesk",
+        "where": "row \"support\", column Also answers as"
+      },
+      {
+        "text": "Intercom",
+        "where": "row \"support\", column Also answers as"
+      },
+      {
+        "text": "Proposal",
+        "where": "start of the line under the systems table"
+      }
+    ]
+  },
+  "text": [
+    "Sicaya",
+    "Companies",
+    "Agent templates",
+    "Runs",
+    "Company · Departments",
+    "Tarnwell Group",
+    "Simulated",
+    "The systems of a company's finance and HR departments. Every employee, candidate, vendor, customer, invoice, journal and record in it is made up.",
+    "The cases are written for 30 Nov 2026.",
+    "Run a template",
+    "Connect your agent",
+    "Overview",
+    "Connect",
+    "Cases",
+    "Runs",
+    "Look inside",
+    "Systems",
+    "11",
+    "Operations",
+    "529",
+    "Templates built against it",
+    "138",
+    "in 7 packs",
+    "Reachable through",
+    "MCP and OpenAPI",
+    "The 11 systems",
+    "A named system is a second door on a system the company already holds, on this company's data. Shown here are the products whose kind of records this company holds today.",
+    "System",
+    "What it holds",
+    "Operations",
+    "Also answers as",
+    "registry",
+    "The fixed register both packs read: the three entities, 15 departments with 30 cost centres, the grades G1 to G7",
+    "8",
+    "payables",
+    "Purchase orders, goods receipts, vendor invoices and credit notes with delivery notes",
+    "30",
+    "SAP",
+    "ledger",
+    "The chart of accounts, the three lock dates and the OSM rates",
+    "32",
+    "SAP",
+    "receivables",
+    "Customer invoices and credit notes with disputes and promises, receipts, sales orders, payment history",
+    "19",
+    "SAP",
+    "people",
+    "HR's records: requisitions with their criteria and the headcount budgets, leave requests with the leave types",
+    "60",
+    "Workday",
+    "HiBob",
+    "payroll",
+    "The pay elements, the payroll calendar (cut-off and pay day of each month)",
+    "10",
+    "procurement",
+    "The procurement pack's own system",
+    "67",
+    "SAP",
+    "sales",
+    "The sales pack's own system, the customer relationship records of the sales team",
+    "71",
+    "Salesforce",
+    "HubSpot",
+    "support",
+    "The customer service pack's own system, the customer service team's records",
+    "62",
+    "Zendesk",
+    "Intercom",
+    "marketing",
+    "The marketing team's own system",
+    "94",
+    "legal",
+    "The legal pack's own system",
+    "76",
+    "Proposal",
+    "Which system answers as which product is a proposal. No named door is built.",
+    "All 66 products",
+    "Two doors on one system",
+    "Plain door",
+    "The system's own tools, through MCP and OpenAPI.",
+    "Named door",
+    "The product's tools, through MCP.",
+    "Both doors reach the same data, and the company records every call with the door it came through."
+  ],
+  "apiNeeds": [
+    "GET /api/companies/tarnwell: name, area \"Departments\", intro, overview note \"The cases are written for 30 Nov 2026.\", facts (systems 11, operations 529, templates built against it 138 in 7 packs, reachable through \"MCP and OpenAPI\").",
+    "The 11 systems in the drawn order, each with name, what it holds, operations count and the named products it also answers as (from named-systems data; empty for registry, payroll, marketing, legal).",
+    "A flag or field that says the company has named doors, so the one Company page shows the Also answers as column, the Proposal line and the Two doors section instead of Doors, Two ways to test and Where it runs.",
+    "The 7 packs built against the company in drawn order (Finance first, with their counts), so Run a template can open /templates?pack=finance."
+  ],
+  "openQuestions": [
+    "Tarnwell seeds as not-started but the screen draws no status row, no Running or Not started chip and no Start control. Should the page show a status row (and a way to start it) once data says not-started or running?",
+    "Cases, Runs and Look inside are # in the design for Tarnwell; spec sends them to its tabs. The demo may hold no Tarnwell cases yet: empty state wording needed.",
+    "Only \"support\" is a link in the systems table; should the other systems with named doors (payables, ledger, receivables, people, procurement, sales) link to Connect too?",
+    "Also answers as cells hold two chips in some rows (people, sales, support); the table rows join them with one space (\"Workday HiBob\") only as a record; the marks list gives each chip. Build them as separate chips, never as one string."
+  ],
+  "leadNotes": [
+    "Ids, routes and contracts: README.md wins over this spec where they differ."
+  ]
+}

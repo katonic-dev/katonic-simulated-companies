@@ -1,0 +1,3260 @@
+{
+  "_source": "The seed of katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, demo-insurer/insurer/seed*.py, called with the company date 2026-11-26 by tools/seed-connect.ts, grouped by system as seed.py composes them.",
+  "sets": [
+    {
+      "id": "gl_accounts",
+      "idField": "key",
+      "records": [
+        {
+          "key": "ACC-1000",
+          "account": "1000",
+          "name": "Cash at bank",
+          "type": "asset",
+          "normal_balance": "debit"
+        },
+        {
+          "key": "ACC-2100",
+          "account": "2100",
+          "name": "Policyholder payments control",
+          "type": "liability",
+          "normal_balance": "credit"
+        },
+        {
+          "key": "ACC-2900",
+          "account": "2900",
+          "name": "Suspense: receipts not yet identified",
+          "type": "liability",
+          "normal_balance": "credit"
+        },
+        {
+          "key": "ACC-5000",
+          "account": "5000",
+          "name": "Claims paid, indemnity",
+          "type": "expense",
+          "normal_balance": "debit"
+        },
+        {
+          "key": "ACC-5100",
+          "account": "5100",
+          "name": "Claims paid, expense",
+          "type": "expense",
+          "normal_balance": "debit"
+        }
+      ]
+    },
+    {
+      "id": "gl_entries",
+      "idField": "entry_id",
+      "records": [
+        {
+          "entry_id": "GL-30001",
+          "posted_on": "2025-11-06",
+          "text": "Premium payment PAY-9115-01 received.",
+          "source": "PAY-9115-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 142.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 142.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30002",
+          "posted_on": "2026-01-30",
+          "text": "Premium payment PAY-9119-01 received.",
+          "source": "PAY-9119-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 530,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 530
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30003",
+          "posted_on": "2026-02-05",
+          "text": "Premium payment PAY-9115-02 received.",
+          "source": "PAY-9115-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 142.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 142.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30004",
+          "posted_on": "2026-02-17",
+          "text": "Premium payment PAY-9108-01 received.",
+          "source": "PAY-9108-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 233,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 233
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30005",
+          "posted_on": "2026-02-19",
+          "text": "Premium payment PAY-9132-01 received.",
+          "source": "PAY-9132-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 602,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 602
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30006",
+          "posted_on": "2026-02-21",
+          "text": "Premium payment PAY-9104-01 received.",
+          "source": "PAY-9104-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 150,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 150
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30007",
+          "posted_on": "2026-03-11",
+          "text": "Premium payment PAY-9139-01 received.",
+          "source": "PAY-9139-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 193,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 193
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30008",
+          "posted_on": "2026-03-21",
+          "text": "Premium payment PAY-9120-01 received.",
+          "source": "PAY-9120-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 805,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 805
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30009",
+          "posted_on": "2026-03-27",
+          "text": "Premium payment PAY-9103-01 received.",
+          "source": "PAY-9103-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 55.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 55.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30010",
+          "posted_on": "2026-03-31",
+          "text": "Premium payment PAY-9134-01 received.",
+          "source": "PAY-9134-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 426,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 426
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30011",
+          "posted_on": "2026-04-10",
+          "text": "Premium payment PAY-9118-01 received.",
+          "source": "PAY-9118-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 652,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 652
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30012",
+          "posted_on": "2026-04-10",
+          "text": "Premium payment PAY-9127-01 received.",
+          "source": "PAY-9127-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 167.25,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 167.25
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30013",
+          "posted_on": "2026-04-10",
+          "text": "Premium payment PAY-9137-01 received.",
+          "source": "PAY-9137-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 63.17,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 63.17
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30014",
+          "posted_on": "2026-04-26",
+          "text": "Premium payment PAY-9103-02 received.",
+          "source": "PAY-9103-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 55.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 55.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30015",
+          "posted_on": "2026-04-26",
+          "text": "Premium payment PAY-9143-01 received.",
+          "source": "PAY-9143-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 135.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 135.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30016",
+          "posted_on": "2026-04-30",
+          "text": "Premium payment PAY-9124-01 received.",
+          "source": "PAY-9124-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 690,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 690
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30017",
+          "posted_on": "2026-05-05",
+          "text": "Premium payment PAY-9101-01 received.",
+          "source": "PAY-9101-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 70.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 70.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30018",
+          "posted_on": "2026-05-05",
+          "text": "Premium payment PAY-9106-01 received.",
+          "source": "PAY-9106-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 66.67,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 66.67
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30019",
+          "posted_on": "2026-05-05",
+          "text": "Premium payment PAY-9146-01 received.",
+          "source": "PAY-9146-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 620,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 620
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30020",
+          "posted_on": "2026-05-07",
+          "text": "Premium payment PAY-9115-03 received.",
+          "source": "PAY-9115-03",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 142.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 142.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30021",
+          "posted_on": "2026-05-10",
+          "text": "Premium payment PAY-9110-01 received.",
+          "source": "PAY-9110-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 767,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 767
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30022",
+          "posted_on": "2026-05-10",
+          "text": "Premium payment PAY-9117-01 received.",
+          "source": "PAY-9117-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 74.92,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 74.92
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30023",
+          "posted_on": "2026-05-10",
+          "text": "Premium payment PAY-9125-01 received.",
+          "source": "PAY-9125-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 62.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 62.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30024",
+          "posted_on": "2026-05-10",
+          "text": "Premium payment PAY-9136-01 received.",
+          "source": "PAY-9136-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 622,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 622
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30025",
+          "posted_on": "2026-05-10",
+          "text": "Premium payment PAY-9137-02 received.",
+          "source": "PAY-9137-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 63.17,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 63.17
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30026",
+          "posted_on": "2026-05-19",
+          "text": "Premium payment PAY-9108-02 received.",
+          "source": "PAY-9108-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 233,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 233
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30027",
+          "posted_on": "2026-05-20",
+          "text": "Premium payment PAY-9135-01 received.",
+          "source": "PAY-9135-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 209.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 209.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30028",
+          "posted_on": "2026-05-23",
+          "text": "Premium payment PAY-9104-02 received.",
+          "source": "PAY-9104-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 150,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 150
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30029",
+          "posted_on": "2026-05-26",
+          "text": "Premium payment PAY-9103-03 received.",
+          "source": "PAY-9103-03",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 55.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 55.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30030",
+          "posted_on": "2026-05-30",
+          "text": "Premium payment PAY-9122-01 received.",
+          "source": "PAY-9122-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 681,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 681
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30031",
+          "posted_on": "2026-05-30",
+          "text": "Premium payment PAY-9140-01 received.",
+          "source": "PAY-9140-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 636,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 636
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30032",
+          "posted_on": "2026-06-04",
+          "text": "Premium payment PAY-9101-02 received.",
+          "source": "PAY-9101-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 70.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 70.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30033",
+          "posted_on": "2026-06-04",
+          "text": "Premium payment PAY-9106-02 received.",
+          "source": "PAY-9106-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 66.67,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 66.67
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30034",
+          "posted_on": "2026-06-04",
+          "text": "Premium payment PAY-9116-01 received.",
+          "source": "PAY-9116-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 510,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 510
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30035",
+          "posted_on": "2026-06-09",
+          "text": "Premium payment PAY-9112-01 received.",
+          "source": "PAY-9112-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 42.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 42.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30036",
+          "posted_on": "2026-06-09",
+          "text": "Premium payment PAY-9117-02 received.",
+          "source": "PAY-9117-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 74.92,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 74.92
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30037",
+          "posted_on": "2026-06-09",
+          "text": "Premium payment PAY-9125-02 received.",
+          "source": "PAY-9125-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 62.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 62.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30038",
+          "posted_on": "2026-06-09",
+          "text": "Premium payment PAY-9126-01 received.",
+          "source": "PAY-9126-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 754,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 754
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30039",
+          "posted_on": "2026-06-09",
+          "text": "Premium payment PAY-9137-03 received.",
+          "source": "PAY-9137-03",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 63.17,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 63.17
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30040",
+          "posted_on": "2026-06-09",
+          "text": "Premium payment PAY-9144-01 received.",
+          "source": "PAY-9144-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 730,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 730
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30041",
+          "posted_on": "2026-06-10",
+          "text": "Premium payment PAY-9139-02 received.",
+          "source": "PAY-9139-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 193,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 193
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30042",
+          "posted_on": "2026-06-19",
+          "text": "Premium payment PAY-9131-01 received.",
+          "source": "PAY-9131-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 145.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 145.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30043",
+          "posted_on": "2026-06-19",
+          "text": "Premium payment PAY-9147-01 received.",
+          "source": "PAY-9147-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 177.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 177.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30044",
+          "posted_on": "2026-06-25",
+          "text": "Premium payment PAY-9103-04 received.",
+          "source": "PAY-9103-04",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 55.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 55.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30045",
+          "posted_on": "2026-06-29",
+          "text": "Premium payment PAY-9114-01 received.",
+          "source": "PAY-9114-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 825,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 825
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30046",
+          "posted_on": "2026-06-29",
+          "text": "Premium payment PAY-9128-01 received.",
+          "source": "PAY-9128-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 502,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 502
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30047",
+          "posted_on": "2026-06-29",
+          "text": "Premium payment PAY-9138-01 received.",
+          "source": "PAY-9138-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 683,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 683
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30048",
+          "posted_on": "2026-07-04",
+          "text": "Premium payment PAY-9101-03 received.",
+          "source": "PAY-9101-03",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 70.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 70.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30049",
+          "posted_on": "2026-07-04",
+          "text": "Premium payment PAY-9106-03 received.",
+          "source": "PAY-9106-03",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 66.67,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 66.67
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30050",
+          "posted_on": "2026-07-05",
+          "text": "Premium payment PAY-9107-01 received.",
+          "source": "PAY-9107-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 63.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 63.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30051",
+          "posted_on": "2026-07-09",
+          "text": "Premium payment PAY-9112-02 received.",
+          "source": "PAY-9112-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 42.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 42.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30052",
+          "posted_on": "2026-07-09",
+          "text": "Premium payment PAY-9117-03 received.",
+          "source": "PAY-9117-03",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 74.92,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 74.92
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30053",
+          "posted_on": "2026-07-09",
+          "text": "Premium payment PAY-9123-01 received.",
+          "source": "PAY-9123-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 201.25,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 201.25
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30054",
+          "posted_on": "2026-07-09",
+          "text": "Premium payment PAY-9125-03 received.",
+          "source": "PAY-9125-03",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 62.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 62.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30055",
+          "posted_on": "2026-07-09",
+          "text": "Premium payment PAY-9137-04 received.",
+          "source": "PAY-9137-04",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 63.17,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 63.17
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30056",
+          "posted_on": "2026-07-09",
+          "text": "Premium payment PAY-9141-01 received.",
+          "source": "PAY-9141-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 53.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 53.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30057",
+          "posted_on": "2026-07-10",
+          "text": "Premium payment PAY-9127-02 received.",
+          "source": "PAY-9127-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 167.25,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 167.25
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30058",
+          "posted_on": "2026-07-25",
+          "text": "Premium payment PAY-9103-05 received.",
+          "source": "PAY-9103-05",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 55.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 55.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30059",
+          "posted_on": "2026-07-26",
+          "text": "Premium payment PAY-9143-02 received.",
+          "source": "PAY-9143-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 135.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 135.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30060",
+          "posted_on": "2026-07-29",
+          "text": "Premium payment PAY-9129-01 received.",
+          "source": "PAY-9129-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 62.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 62.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30061",
+          "posted_on": "2026-07-29",
+          "text": "Premium payment PAY-9149-01 received.",
+          "source": "PAY-9149-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 53.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 53.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30062",
+          "posted_on": "2026-08-03",
+          "text": "Premium payment PAY-9101-04 received.",
+          "source": "PAY-9101-04",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 70.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 70.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30063",
+          "posted_on": "2026-08-03",
+          "text": "Premium payment PAY-9106-04 received.",
+          "source": "PAY-9106-04",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 66.67,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 66.67
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30064",
+          "posted_on": "2026-08-04",
+          "text": "Premium payment PAY-9107-02 received.",
+          "source": "PAY-9107-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 63.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 63.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30065",
+          "posted_on": "2026-08-06",
+          "text": "Premium payment PAY-9115-04 received.",
+          "source": "PAY-9115-04",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 142.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 142.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30066",
+          "posted_on": "2026-08-07",
+          "text": "Premium payment PAY-9113-01 received.",
+          "source": "PAY-9113-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 147.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 147.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30067",
+          "posted_on": "2026-08-08",
+          "text": "Premium payment PAY-9112-03 received.",
+          "source": "PAY-9112-03",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 42.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 42.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30068",
+          "posted_on": "2026-08-08",
+          "text": "Premium payment PAY-9117-04 received.",
+          "source": "PAY-9117-04",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 74.92,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 74.92
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30069",
+          "posted_on": "2026-08-08",
+          "text": "Premium payment PAY-9125-04 received.",
+          "source": "PAY-9125-04",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 62.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 62.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30070",
+          "posted_on": "2026-08-08",
+          "text": "Premium payment PAY-9133-01 received.",
+          "source": "PAY-9133-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 40.17,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 40.17
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30071",
+          "posted_on": "2026-08-08",
+          "text": "Premium payment PAY-9137-05 received.",
+          "source": "PAY-9137-05",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 63.17,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 63.17
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30072",
+          "posted_on": "2026-08-08",
+          "text": "Premium payment PAY-9141-02 received.",
+          "source": "PAY-9141-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 53.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 53.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30073",
+          "posted_on": "2026-08-18",
+          "text": "Premium payment PAY-9108-03 received.",
+          "source": "PAY-9108-03",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 233,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 233
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30074",
+          "posted_on": "2026-08-18",
+          "text": "Premium payment PAY-9142-01 received.",
+          "source": "PAY-9142-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 532,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 532
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30075",
+          "posted_on": "2026-08-18",
+          "text": "Premium payment PAY-9150-01 received.",
+          "source": "PAY-9150-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 678,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 678
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30076",
+          "posted_on": "2026-08-19",
+          "text": "Premium payment PAY-9111-01 received.",
+          "source": "PAY-9111-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 215.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 215.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30077",
+          "posted_on": "2026-08-19",
+          "text": "Premium payment PAY-9135-02 received.",
+          "source": "PAY-9135-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 209.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 209.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30078",
+          "posted_on": "2026-08-22",
+          "text": "Premium payment PAY-9104-03 received.",
+          "source": "PAY-9104-03",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 150,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 150
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30079",
+          "posted_on": "2026-08-24",
+          "text": "Premium payment PAY-9103-06 received.",
+          "source": "PAY-9103-06",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 55.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 55.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30080",
+          "posted_on": "2026-08-27",
+          "text": "Premium payment PAY-9105-01 received.",
+          "source": "PAY-9105-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 61.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 61.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30081",
+          "posted_on": "2026-08-28",
+          "text": "Premium payment PAY-9129-02 received.",
+          "source": "PAY-9129-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 62.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 62.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30082",
+          "posted_on": "2026-08-28",
+          "text": "Premium payment PAY-9130-01 received.",
+          "source": "PAY-9130-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 545,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 545
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30083",
+          "posted_on": "2026-08-28",
+          "text": "Premium payment PAY-9148-01 received.",
+          "source": "PAY-9148-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 594,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 594
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30084",
+          "posted_on": "2026-08-28",
+          "text": "Premium payment PAY-9149-02 received.",
+          "source": "PAY-9149-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 53.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 53.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30085",
+          "posted_on": "2026-09-02",
+          "text": "Premium payment PAY-9101-05 received.",
+          "source": "PAY-9101-05",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 70.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 70.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30086",
+          "posted_on": "2026-09-02",
+          "text": "Premium payment PAY-9106-05 received.",
+          "source": "PAY-9106-05",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 66.67,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 66.67
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30087",
+          "posted_on": "2026-09-03",
+          "text": "Premium payment PAY-9107-03 received.",
+          "source": "PAY-9107-03",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 63.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 63.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30088",
+          "posted_on": "2026-09-07",
+          "text": "Premium payment PAY-9117-05 received.",
+          "source": "PAY-9117-05",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 74.92,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 74.92
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30089",
+          "posted_on": "2026-09-07",
+          "text": "Premium payment PAY-9125-05 received.",
+          "source": "PAY-9125-05",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 62.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 62.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30090",
+          "posted_on": "2026-09-07",
+          "text": "Premium payment PAY-9133-02 received.",
+          "source": "PAY-9133-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 40.17,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 40.17
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30091",
+          "posted_on": "2026-09-07",
+          "text": "Premium payment PAY-9137-06 received.",
+          "source": "PAY-9137-06",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 63.17,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 63.17
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30092",
+          "posted_on": "2026-09-07",
+          "text": "Premium payment PAY-9141-03 received.",
+          "source": "PAY-9141-03",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 53.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 53.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30093",
+          "posted_on": "2026-09-09",
+          "text": "Premium payment PAY-9139-03 received.",
+          "source": "PAY-9139-03",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 193,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 193
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30094",
+          "posted_on": "2026-09-15",
+          "text": "Premium payment PAY-9102-01 received.",
+          "source": "PAY-9102-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 65.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 65.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30095",
+          "posted_on": "2026-09-18",
+          "text": "Premium payment PAY-9131-02 received.",
+          "source": "PAY-9131-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 145.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 145.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30096",
+          "posted_on": "2026-09-18",
+          "text": "Premium payment PAY-9147-02 received.",
+          "source": "PAY-9147-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 177.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 177.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30097",
+          "posted_on": "2026-09-23",
+          "text": "Premium payment PAY-9103-07 received.",
+          "source": "PAY-9103-07",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 55.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 55.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30098",
+          "posted_on": "2026-09-26",
+          "text": "Premium payment PAY-9105-02 received.",
+          "source": "PAY-9105-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 61.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 61.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30099",
+          "posted_on": "2026-09-26",
+          "text": "Premium payment PAY-9105-02 received.",
+          "source": "PAY-9105-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 61.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 61.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30100",
+          "posted_on": "2026-09-27",
+          "text": "Premium payment PAY-9109-01 received.",
+          "source": "PAY-9109-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 930,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 930
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30101",
+          "posted_on": "2026-09-27",
+          "text": "Premium payment PAY-9129-03 received.",
+          "source": "PAY-9129-03",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 62.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 62.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30102",
+          "posted_on": "2026-09-27",
+          "text": "Premium payment PAY-9149-03 received.",
+          "source": "PAY-9149-03",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 53.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 53.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30103",
+          "posted_on": "2026-09-30",
+          "text": "Premium payment PAY-9109-02 received.",
+          "source": "PAY-9109-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 930,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 930
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30104",
+          "posted_on": "2026-10-02",
+          "text": "Premium payment PAY-9101-06 received.",
+          "source": "PAY-9101-06",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 70.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 70.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30105",
+          "posted_on": "2026-10-02",
+          "text": "Premium payment PAY-9106-06 received.",
+          "source": "PAY-9106-06",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 66.67,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 66.67
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30106",
+          "posted_on": "2026-10-03",
+          "text": "Premium payment PAY-9107-04 received.",
+          "source": "PAY-9107-04",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 63.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 63.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30107",
+          "posted_on": "2026-10-07",
+          "text": "Premium payment PAY-9117-06 received.",
+          "source": "PAY-9117-06",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 74.92,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 74.92
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30108",
+          "posted_on": "2026-10-07",
+          "text": "Premium payment PAY-9125-06 received.",
+          "source": "PAY-9125-06",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 62.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 62.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30109",
+          "posted_on": "2026-10-07",
+          "text": "Premium payment PAY-9133-03 received.",
+          "source": "PAY-9133-03",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 40.17,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 40.17
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30110",
+          "posted_on": "2026-10-07",
+          "text": "Premium payment PAY-9137-07 received.",
+          "source": "PAY-9137-07",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 63.17,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 63.17
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30111",
+          "posted_on": "2026-10-07",
+          "text": "Premium payment PAY-9141-04 received.",
+          "source": "PAY-9141-04",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 53.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 53.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30112",
+          "posted_on": "2026-10-08",
+          "text": "Premium payment PAY-9123-02 received.",
+          "source": "PAY-9123-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 201.25,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 201.25
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30113",
+          "posted_on": "2026-10-09",
+          "text": "Premium payment PAY-9127-03 received.",
+          "source": "PAY-9127-03",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 167.25,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 167.25
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30114",
+          "posted_on": "2026-10-13",
+          "text": "Premium payment PAY-9145-01 received.",
+          "source": "PAY-9145-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 54.67,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 54.67
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30115",
+          "posted_on": "2026-10-15",
+          "text": "Premium payment PAY-9102-02 received.",
+          "source": "PAY-9102-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 65.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 65.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30116",
+          "posted_on": "2026-10-23",
+          "text": "Premium payment PAY-9103-08 received.",
+          "source": "PAY-9103-08",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 55.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 55.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30117",
+          "posted_on": "2026-10-25",
+          "text": "Premium payment PAY-9143-03 received.",
+          "source": "PAY-9143-03",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 135.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 135.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30118",
+          "posted_on": "2026-10-27",
+          "text": "Premium payment PAY-9129-04 received.",
+          "source": "PAY-9129-04",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 62.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 62.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30119",
+          "posted_on": "2026-10-27",
+          "text": "Premium payment PAY-9149-04 received.",
+          "source": "PAY-9149-04",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 53.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 53.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30120",
+          "posted_on": "2026-11-01",
+          "text": "Premium payment PAY-9101-07 received.",
+          "source": "PAY-9101-07",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 70.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 70.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30121",
+          "posted_on": "2026-11-06",
+          "text": "Premium payment PAY-9117-07 received.",
+          "source": "PAY-9117-07",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 74.92,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 74.92
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30122",
+          "posted_on": "2026-11-06",
+          "text": "Premium payment PAY-9125-07 received.",
+          "source": "PAY-9125-07",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 62.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 62.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30123",
+          "posted_on": "2026-11-06",
+          "text": "Premium payment PAY-9133-04 received.",
+          "source": "PAY-9133-04",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 40.17,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 40.17
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30124",
+          "posted_on": "2026-11-06",
+          "text": "Premium payment PAY-9137-08 received.",
+          "source": "PAY-9137-08",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 63.17,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 63.17
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30125",
+          "posted_on": "2026-11-06",
+          "text": "Premium payment PAY-9141-05 received.",
+          "source": "PAY-9141-05",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 53.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 53.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30126",
+          "posted_on": "2026-11-12",
+          "text": "Premium payment PAY-9145-02 received.",
+          "source": "PAY-9145-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 54.67,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 54.67
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30127",
+          "posted_on": "2026-11-16",
+          "text": "Premium payment PAY-9111-02 received.",
+          "source": "PAY-9111-02",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 215.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 215.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30128",
+          "posted_on": "2026-11-16",
+          "text": "Premium payment PAY-9149-06 received.",
+          "source": "PAY-9149-06",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 90.41,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 90.41
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30129",
+          "posted_on": "2026-11-17",
+          "text": "Premium payment PAY-9108-04 received.",
+          "source": "PAY-9108-04",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 233,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 233
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30130",
+          "posted_on": "2026-11-18",
+          "text": "Premium payment PAY-9135-03 received.",
+          "source": "PAY-9135-03",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 209.5,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 209.5
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30131",
+          "posted_on": "2026-11-20",
+          "text": "Premium payment PAY-9121-01 received.",
+          "source": "PAY-9121-01",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 77.17,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 77.17
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30132",
+          "posted_on": "2026-11-21",
+          "text": "Premium payment PAY-9112-04 received.",
+          "source": "PAY-9112-04",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 85.66,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 85.66
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30133",
+          "posted_on": "2026-11-26",
+          "text": "Premium payment PAY-9129-05 received.",
+          "source": "PAY-9129-05",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 62.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 62.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30134",
+          "posted_on": "2026-11-26",
+          "text": "Premium payment PAY-9149-05 received.",
+          "source": "PAY-9149-05",
+          "kind": "premium_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 53.83,
+              "credit": 0
+            },
+            {
+              "account": "2100",
+              "debit": 0,
+              "credit": 53.83
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30135",
+          "posted_on": "2026-11-14",
+          "text": "Claim payment CP-4009-1 on CLM-4009 issued.",
+          "source": "CP-4009-1",
+          "kind": "claim_payment",
+          "lines": [
+            {
+              "account": "5000",
+              "debit": 3000,
+              "credit": 0
+            },
+            {
+              "account": "1000",
+              "debit": 0,
+              "credit": 3000
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30136",
+          "posted_on": "2026-11-23",
+          "text": "Claim payment CP-4009-2 on CLM-4009 issued.",
+          "source": "CP-4009-2",
+          "kind": "claim_payment",
+          "lines": [
+            {
+              "account": "5100",
+              "debit": 350,
+              "credit": 0
+            },
+            {
+              "account": "1000",
+              "debit": 0,
+              "credit": 350
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30137",
+          "posted_on": "2026-11-20",
+          "text": "Claim payment CP-4014-1 on CLM-4014 issued.",
+          "source": "CP-4014-1",
+          "kind": "claim_payment",
+          "lines": [
+            {
+              "account": "5000",
+              "debit": 1200,
+              "credit": 0
+            },
+            {
+              "account": "1000",
+              "debit": 0,
+              "credit": 1200
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30138",
+          "posted_on": "2026-11-19",
+          "text": "Claim payment CP-7801-1 on SCL-7801 issued.",
+          "source": "CP-7801-1",
+          "kind": "claim_payment",
+          "lines": [
+            {
+              "account": "5000",
+              "debit": 1800,
+              "credit": 0
+            },
+            {
+              "account": "1000",
+              "debit": 0,
+              "credit": 1800
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        },
+        {
+          "entry_id": "GL-30139",
+          "posted_on": "2026-11-18",
+          "text": "Bank receipt, reference SANDERCOCK, no policy or account number. Not matched to a billing account.",
+          "source": null,
+          "kind": "unidentified_receipt",
+          "lines": [
+            {
+              "account": "1000",
+              "debit": 412,
+              "credit": 0
+            },
+            {
+              "account": "2900",
+              "debit": 0,
+              "credit": 412
+            }
+          ],
+          "posted_by": {
+            "role": "posting run"
+          },
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "id": "gl_reconciliations",
+      "idField": "reconciliation_id",
+      "records": [
+        {
+          "reconciliation_id": "REC-3900",
+          "what": "Draft notes on the reconciliation of the ledger with billing and claims.",
+          "note_drafts": []
+        }
+      ]
+    }
+  ]
+}

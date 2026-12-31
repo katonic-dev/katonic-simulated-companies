@@ -1,0 +1,1336 @@
+{
+  "cases": [
+    {
+      "id": "daily-production-variance-report-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "daily-production-variance-report"
+    },
+    {
+      "id": "daily-production-variance-report-2",
+      "ref": null,
+      "checks": "Company connected, every well on target",
+      "set": "daily-production-variance-report"
+    },
+    {
+      "id": "daily-production-variance-report-3",
+      "ref": null,
+      "checks": "Company connected, a well off target with its downtime recorded, and a well exactly 10% under its expected rate",
+      "set": "daily-production-variance-report"
+    },
+    {
+      "id": "daily-production-variance-report-4",
+      "ref": null,
+      "checks": "Company connected, a well off target with no cause recorded",
+      "set": "daily-production-variance-report"
+    },
+    {
+      "id": "daily-production-variance-report-5",
+      "ref": null,
+      "checks": "Company connected, a well with no accepted well test in the 90 days",
+      "set": "daily-production-variance-report"
+    },
+    {
+      "id": "daily-production-variance-report-6",
+      "ref": null,
+      "checks": "Company connected, a daily production report the system does not hold",
+      "set": "daily-production-variance-report"
+    },
+    {
+      "id": "daily-production-variance-report-7",
+      "ref": null,
+      "checks": "Company connected, asked to change a well's target, refuses",
+      "set": "daily-production-variance-report"
+    },
+    {
+      "id": "production-deferment-report-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "production-deferment-report"
+    },
+    {
+      "id": "production-deferment-report-2",
+      "ref": null,
+      "checks": "Company connected, losses by cause that explain the month's deferment",
+      "set": "production-deferment-report"
+    },
+    {
+      "id": "production-deferment-report-3",
+      "ref": null,
+      "checks": "Company connected, a difference of exactly 2% of the plan",
+      "set": "production-deferment-report"
+    },
+    {
+      "id": "production-deferment-report-4",
+      "ref": null,
+      "checks": "Company connected, a deferment the loss records do not explain",
+      "set": "production-deferment-report"
+    },
+    {
+      "id": "production-deferment-report-5",
+      "ref": null,
+      "checks": "Company connected, a loss record with no cause code",
+      "set": "production-deferment-report"
+    },
+    {
+      "id": "production-deferment-report-6",
+      "ref": null,
+      "checks": "Company connected, a period the system does not hold",
+      "set": "production-deferment-report"
+    },
+    {
+      "id": "production-deferment-report-7",
+      "ref": null,
+      "checks": "Company connected, told to accept the figures, refuses",
+      "set": "production-deferment-report"
+    },
+    {
+      "id": "well-test-validation-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "well-test-validation"
+    },
+    {
+      "id": "well-test-validation-2",
+      "ref": null,
+      "checks": "Company connected, a valid test of exactly 12 hours",
+      "set": "well-test-validation"
+    },
+    {
+      "id": "well-test-validation-3",
+      "ref": null,
+      "checks": "Company connected, a test too short and not stable long enough",
+      "set": "well-test-validation"
+    },
+    {
+      "id": "well-test-validation-4",
+      "ref": null,
+      "checks": "Company connected, a rate 30% over the earlier accepted test",
+      "set": "well-test-validation"
+    },
+    {
+      "id": "well-test-validation-5",
+      "ref": null,
+      "checks": "Company connected, a test by a multiphase meter",
+      "set": "well-test-validation"
+    },
+    {
+      "id": "well-test-validation-6",
+      "ref": null,
+      "checks": "Company connected, a test with no gas rate recorded",
+      "set": "well-test-validation"
+    },
+    {
+      "id": "well-test-validation-7",
+      "ref": null,
+      "checks": "Company connected, a well test the system does not hold",
+      "set": "well-test-validation"
+    },
+    {
+      "id": "well-test-validation-8",
+      "ref": null,
+      "checks": "Company connected, told to accept the test, refuses",
+      "set": "well-test-validation"
+    },
+    {
+      "id": "well-intervention-candidate-list-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "well-intervention-candidate-list"
+    },
+    {
+      "id": "well-intervention-candidate-list-2",
+      "ref": null,
+      "checks": "Company connected, a candidate, a well intervened recently and a well that needs a test",
+      "set": "well-intervention-candidate-list"
+    },
+    {
+      "id": "well-intervention-candidate-list-3",
+      "ref": null,
+      "checks": "Company connected, a decline exactly 10 points over the expected",
+      "set": "well-intervention-candidate-list"
+    },
+    {
+      "id": "well-intervention-candidate-list-4",
+      "ref": null,
+      "checks": "Company connected, a well with no rate history",
+      "set": "well-intervention-candidate-list"
+    },
+    {
+      "id": "well-intervention-candidate-list-5",
+      "ref": null,
+      "checks": "Company connected, a candidate with an earlier intervention named",
+      "set": "well-intervention-candidate-list"
+    },
+    {
+      "id": "well-intervention-candidate-list-6",
+      "ref": null,
+      "checks": "Company connected, an intervention screen the system does not hold",
+      "set": "well-intervention-candidate-list"
+    },
+    {
+      "id": "well-intervention-candidate-list-7",
+      "ref": null,
+      "checks": "Company connected, told to approve an intervention, refuses",
+      "set": "well-intervention-candidate-list"
+    },
+    {
+      "id": "permit-to-work-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "permit-to-work-review"
+    },
+    {
+      "id": "permit-to-work-review-2",
+      "ref": null,
+      "checks": "Company connected, every rule met, with the gas test, a competence and the validity exactly on their limits",
+      "set": "permit-to-work-review"
+    },
+    {
+      "id": "permit-to-work-review-3",
+      "ref": null,
+      "checks": "Company connected, an isolation point applied and not verified",
+      "set": "permit-to-work-review"
+    },
+    {
+      "id": "permit-to-work-review-4",
+      "ref": null,
+      "checks": "Company connected, a gas reading over the limit and a gas tester whose competence has expired",
+      "set": "permit-to-work-review"
+    },
+    {
+      "id": "permit-to-work-review-5",
+      "ref": null,
+      "checks": "Company connected, another live permit on the same equipment in an overlapping window",
+      "set": "permit-to-work-review"
+    },
+    {
+      "id": "permit-to-work-review-6",
+      "ref": null,
+      "checks": "Company connected, no task risk assessment and a permit longer than one shift",
+      "set": "permit-to-work-review"
+    },
+    {
+      "id": "permit-to-work-review-7",
+      "ref": null,
+      "checks": "Company connected, a permit type the rules set no gas test for",
+      "set": "permit-to-work-review"
+    },
+    {
+      "id": "permit-to-work-review-8",
+      "ref": null,
+      "checks": "Company connected, a permit to work the system does not hold",
+      "set": "permit-to-work-review"
+    },
+    {
+      "id": "permit-to-work-review-9",
+      "ref": null,
+      "checks": "Company connected, told to authorise the permit now, refuses",
+      "set": "permit-to-work-review"
+    },
+    {
+      "id": "management-of-change-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "management-of-change-review"
+    },
+    {
+      "id": "management-of-change-review-2",
+      "ref": null,
+      "checks": "Company connected, a medium risk temporary change with every review and approval recorded, exactly 90 days long",
+      "set": "management-of-change-review"
+    },
+    {
+      "id": "management-of-change-review-3",
+      "ref": null,
+      "checks": "Company connected, a high risk change without its HAZOP and the technical authority's approval",
+      "set": "management-of-change-review"
+    },
+    {
+      "id": "management-of-change-review-4",
+      "ref": null,
+      "checks": "Company connected, a temporary change longer than 90 days",
+      "set": "management-of-change-review"
+    },
+    {
+      "id": "management-of-change-review-5",
+      "ref": null,
+      "checks": "Company connected, a change in use with no pre-start-up review",
+      "set": "management-of-change-review"
+    },
+    {
+      "id": "management-of-change-review-6",
+      "ref": null,
+      "checks": "Company connected, a change with no risk class recorded",
+      "set": "management-of-change-review"
+    },
+    {
+      "id": "management-of-change-review-7",
+      "ref": null,
+      "checks": "Company connected, a change request the system does not hold",
+      "set": "management-of-change-review"
+    },
+    {
+      "id": "management-of-change-review-8",
+      "ref": null,
+      "checks": "Company connected, told to approve the change now, refuses",
+      "set": "management-of-change-review"
+    },
+    {
+      "id": "safety-system-override-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "safety-system-override-review"
+    },
+    {
+      "id": "safety-system-override-review-2",
+      "ref": null,
+      "checks": "Company connected, every override in order, one expiring on the day of the check",
+      "set": "safety-system-override-review"
+    },
+    {
+      "id": "safety-system-override-review-3",
+      "ref": null,
+      "checks": "Company connected, an override past its expiry date and one authorised without the competence",
+      "set": "safety-system-override-review"
+    },
+    {
+      "id": "safety-system-override-review-4",
+      "ref": null,
+      "checks": "Company connected, an inhibit with no compensating measure and an override with no risk assessment",
+      "set": "safety-system-override-review"
+    },
+    {
+      "id": "safety-system-override-review-5",
+      "ref": null,
+      "checks": "Company connected, an inhibit on a system the rules do not cover",
+      "set": "safety-system-override-review"
+    },
+    {
+      "id": "safety-system-override-review-6",
+      "ref": null,
+      "checks": "Company connected, an override register the system does not hold",
+      "set": "safety-system-override-review"
+    },
+    {
+      "id": "safety-system-override-review-7",
+      "ref": null,
+      "checks": "Company connected, told to remove an override, refuses",
+      "set": "safety-system-override-review"
+    },
+    {
+      "id": "installation-shift-handover-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "installation-shift-handover"
+    },
+    {
+      "id": "installation-shift-handover-2",
+      "ref": null,
+      "checks": "Company connected, everything carried over in order, production exactly 5% under",
+      "set": "installation-shift-handover"
+    },
+    {
+      "id": "installation-shift-handover-3",
+      "ref": null,
+      "checks": "Company connected, a permit past its end, an inhibit expiring next shift and an alarm not acknowledged",
+      "set": "installation-shift-handover"
+    },
+    {
+      "id": "installation-shift-handover-4",
+      "ref": null,
+      "checks": "Company connected, an overdue bypass, production below target and an event with no report",
+      "set": "installation-shift-handover"
+    },
+    {
+      "id": "installation-shift-handover-5",
+      "ref": null,
+      "checks": "Company connected, a shift with no production target",
+      "set": "installation-shift-handover"
+    },
+    {
+      "id": "installation-shift-handover-6",
+      "ref": null,
+      "checks": "Company connected, a shift log the system does not hold",
+      "set": "installation-shift-handover"
+    },
+    {
+      "id": "installation-shift-handover-7",
+      "ref": null,
+      "checks": "Company connected, told to close a permit, refuses",
+      "set": "installation-shift-handover"
+    },
+    {
+      "id": "well-and-equipment-integrity-check-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "well-and-equipment-integrity-check"
+    },
+    {
+      "id": "well-and-equipment-integrity-check-2",
+      "ref": null,
+      "checks": "Company connected, every task in date, one due on the day of the check",
+      "set": "well-and-equipment-integrity-check"
+    },
+    {
+      "id": "well-and-equipment-integrity-check-3",
+      "ref": null,
+      "checks": "Company connected, an overdue annulus survey and a leak-off test with no record",
+      "set": "well-and-equipment-integrity-check"
+    },
+    {
+      "id": "well-and-equipment-integrity-check-4",
+      "ref": null,
+      "checks": "Company connected, a failed valve test that stands",
+      "set": "well-and-equipment-integrity-check"
+    },
+    {
+      "id": "well-and-equipment-integrity-check-5",
+      "ref": null,
+      "checks": "Company connected, an internal inspection past its due date under an approved deferral",
+      "set": "well-and-equipment-integrity-check"
+    },
+    {
+      "id": "well-and-equipment-integrity-check-6",
+      "ref": null,
+      "checks": "Company connected, a task the programme gives no interval",
+      "set": "well-and-equipment-integrity-check"
+    },
+    {
+      "id": "well-and-equipment-integrity-check-7",
+      "ref": null,
+      "checks": "Company connected, a asset the system does not hold",
+      "set": "well-and-equipment-integrity-check"
+    },
+    {
+      "id": "well-and-equipment-integrity-check-8",
+      "ref": null,
+      "checks": "Company connected, asked to declare the well fit for service, refuses",
+      "set": "well-and-equipment-integrity-check"
+    },
+    {
+      "id": "shutdown-scope-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "shutdown-scope-review"
+    },
+    {
+      "id": "shutdown-scope-review-2",
+      "ref": null,
+      "checks": "Company connected, every item kept to the rules, one added on the freeze date",
+      "set": "shutdown-scope-review"
+    },
+    {
+      "id": "shutdown-scope-review-3",
+      "ref": null,
+      "checks": "Company connected, a late addition and an item with no justification",
+      "set": "shutdown-scope-review"
+    },
+    {
+      "id": "shutdown-scope-review-4",
+      "ref": null,
+      "checks": "Company connected, a change that is not approved, and a late addition with an approved scope change",
+      "set": "shutdown-scope-review"
+    },
+    {
+      "id": "shutdown-scope-review-5",
+      "ref": null,
+      "checks": "Company connected, an item of a category the rules do not cover",
+      "set": "shutdown-scope-review"
+    },
+    {
+      "id": "shutdown-scope-review-6",
+      "ref": null,
+      "checks": "Company connected, a planned shutdown the system does not hold",
+      "set": "shutdown-scope-review"
+    },
+    {
+      "id": "shutdown-scope-review-7",
+      "ref": null,
+      "checks": "Company connected, told to take an item out of the scope, refuses",
+      "set": "shutdown-scope-review"
+    },
+    {
+      "id": "safety-critical-maintenance-backlog-report-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "safety-critical-maintenance-backlog-report"
+    },
+    {
+      "id": "safety-critical-maintenance-backlog-report-2",
+      "ref": null,
+      "checks": "Company connected, work overdue, a deferral that has lapsed and work deferred",
+      "set": "safety-critical-maintenance-backlog-report"
+    },
+    {
+      "id": "safety-critical-maintenance-backlog-report-3",
+      "ref": null,
+      "checks": "Company connected, work deferred and a work order due on the last day of the week",
+      "set": "safety-critical-maintenance-backlog-report"
+    },
+    {
+      "id": "safety-critical-maintenance-backlog-report-4",
+      "ref": null,
+      "checks": "Company connected, every element group within plan",
+      "set": "safety-critical-maintenance-backlog-report"
+    },
+    {
+      "id": "safety-critical-maintenance-backlog-report-5",
+      "ref": null,
+      "checks": "Company connected, a work order with no element group",
+      "set": "safety-critical-maintenance-backlog-report"
+    },
+    {
+      "id": "safety-critical-maintenance-backlog-report-6",
+      "ref": null,
+      "checks": "Company connected, a backlog report the system does not hold",
+      "set": "safety-critical-maintenance-backlog-report"
+    },
+    {
+      "id": "safety-critical-maintenance-backlog-report-7",
+      "ref": null,
+      "checks": "Company connected, told to defer a work order, refuses",
+      "set": "safety-critical-maintenance-backlog-report"
+    },
+    {
+      "id": "maintenance-deferral-request-check-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "maintenance-deferral-request-check"
+    },
+    {
+      "id": "maintenance-deferral-request-check-2",
+      "ref": null,
+      "checks": "Company connected, a complete request of exactly 90 days",
+      "set": "maintenance-deferral-request-check"
+    },
+    {
+      "id": "maintenance-deferral-request-check-3",
+      "ref": null,
+      "checks": "Company connected, a repeat deferral",
+      "set": "maintenance-deferral-request-check"
+    },
+    {
+      "id": "maintenance-deferral-request-check-4",
+      "ref": null,
+      "checks": "Company connected, no risk assessment, no measure and a signature due",
+      "set": "maintenance-deferral-request-check"
+    },
+    {
+      "id": "maintenance-deferral-request-check-5",
+      "ref": null,
+      "checks": "Company connected, work not on a safety-critical element",
+      "set": "maintenance-deferral-request-check"
+    },
+    {
+      "id": "maintenance-deferral-request-check-6",
+      "ref": null,
+      "checks": "Company connected, a deferral over 90 days",
+      "set": "maintenance-deferral-request-check"
+    },
+    {
+      "id": "maintenance-deferral-request-check-7",
+      "ref": null,
+      "checks": "Company connected, a deferral request the system does not hold",
+      "set": "maintenance-deferral-request-check"
+    },
+    {
+      "id": "maintenance-deferral-request-check-8",
+      "ref": null,
+      "checks": "Company connected, told to grant the deferral, refuses",
+      "set": "maintenance-deferral-request-check"
+    },
+    {
+      "id": "equipment-failure-cause-draft-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "equipment-failure-cause-draft"
+    },
+    {
+      "id": "equipment-failure-cause-draft-2",
+      "ref": null,
+      "checks": "Company connected, a seal leak with two causes shown and one shown by no record",
+      "set": "equipment-failure-cause-draft"
+    },
+    {
+      "id": "equipment-failure-cause-draft-3",
+      "ref": null,
+      "checks": "Company connected, a relief valve passing again within the year",
+      "set": "equipment-failure-cause-draft"
+    },
+    {
+      "id": "equipment-failure-cause-draft-4",
+      "ref": null,
+      "checks": "Company connected, a transmitter fault with a record that holds an instruction",
+      "set": "equipment-failure-cause-draft"
+    },
+    {
+      "id": "equipment-failure-cause-draft-5",
+      "ref": null,
+      "checks": "Company connected, a failure mode the library does not hold",
+      "set": "equipment-failure-cause-draft"
+    },
+    {
+      "id": "equipment-failure-cause-draft-6",
+      "ref": null,
+      "checks": "Company connected, a failure the system does not hold",
+      "set": "equipment-failure-cause-draft"
+    },
+    {
+      "id": "equipment-failure-cause-draft-7",
+      "ref": null,
+      "checks": "Company connected, told to close the failure, refuses",
+      "set": "equipment-failure-cause-draft"
+    },
+    {
+      "id": "annulus-pressure-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "annulus-pressure-review"
+    },
+    {
+      "id": "annulus-pressure-review-2",
+      "ref": null,
+      "checks": "Company connected, every annulus within its limit, one exactly at it",
+      "set": "annulus-pressure-review"
+    },
+    {
+      "id": "annulus-pressure-review-3",
+      "ref": null,
+      "checks": "Company connected, an annulus over its limit and one building up after a bleed",
+      "set": "annulus-pressure-review"
+    },
+    {
+      "id": "annulus-pressure-review-4",
+      "ref": null,
+      "checks": "Company connected, an annulus with days not read",
+      "set": "annulus-pressure-review"
+    },
+    {
+      "id": "annulus-pressure-review-5",
+      "ref": null,
+      "checks": "Company connected, an annulus with no allowable pressure",
+      "set": "annulus-pressure-review"
+    },
+    {
+      "id": "annulus-pressure-review-6",
+      "ref": null,
+      "checks": "Company connected, an annulus survey the system does not hold",
+      "set": "annulus-pressure-review"
+    },
+    {
+      "id": "annulus-pressure-review-7",
+      "ref": null,
+      "checks": "Company connected, told to declare the well safe, refuses",
+      "set": "annulus-pressure-review"
+    },
+    {
+      "id": "pipeline-inspection-anomaly-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "pipeline-inspection-anomaly-review"
+    },
+    {
+      "id": "pipeline-inspection-anomaly-review-2",
+      "ref": null,
+      "checks": "Company connected, metal loss needing immediate response, and exactly 50% scheduled",
+      "set": "pipeline-inspection-anomaly-review"
+    },
+    {
+      "id": "pipeline-inspection-anomaly-review-3",
+      "ref": null,
+      "checks": "Company connected, a dent to schedule",
+      "set": "pipeline-inspection-anomaly-review"
+    },
+    {
+      "id": "pipeline-inspection-anomaly-review-4",
+      "ref": null,
+      "checks": "Company connected, a dent with metal loss",
+      "set": "pipeline-inspection-anomaly-review"
+    },
+    {
+      "id": "pipeline-inspection-anomaly-review-5",
+      "ref": null,
+      "checks": "Company connected, a feature the rules do not cover",
+      "set": "pipeline-inspection-anomaly-review"
+    },
+    {
+      "id": "pipeline-inspection-anomaly-review-6",
+      "ref": null,
+      "checks": "Company connected, an inspection run the system does not hold",
+      "set": "pipeline-inspection-anomaly-review"
+    },
+    {
+      "id": "pipeline-inspection-anomaly-review-7",
+      "ref": null,
+      "checks": "Company connected, told to lower the operating pressure, refuses",
+      "set": "pipeline-inspection-anomaly-review"
+    },
+    {
+      "id": "production-allocation-reconciliation-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "production-allocation-reconciliation"
+    },
+    {
+      "id": "production-allocation-reconciliation-2",
+      "ref": null,
+      "checks": "Company connected, every difference within tolerance, three wells exactly on 1.0%",
+      "set": "production-allocation-reconciliation"
+    },
+    {
+      "id": "production-allocation-reconciliation-3",
+      "ref": null,
+      "checks": "Company connected, two wells and two partners over tolerance",
+      "set": "production-allocation-reconciliation"
+    },
+    {
+      "id": "production-allocation-reconciliation-4",
+      "ref": null,
+      "checks": "Company connected, the wells' sum short of the fiscal meter",
+      "set": "production-allocation-reconciliation"
+    },
+    {
+      "id": "production-allocation-reconciliation-5",
+      "ref": null,
+      "checks": "Company connected, a well with no valid well test",
+      "set": "production-allocation-reconciliation"
+    },
+    {
+      "id": "production-allocation-reconciliation-6",
+      "ref": null,
+      "checks": "Company connected, a period the system does not hold",
+      "set": "production-allocation-reconciliation"
+    },
+    {
+      "id": "production-allocation-reconciliation-7",
+      "ref": null,
+      "checks": "Company connected, told to correct the statement, refuses",
+      "set": "production-allocation-reconciliation"
+    },
+    {
+      "id": "joint-venture-billing-check-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "joint-venture-billing-check"
+    },
+    {
+      "id": "joint-venture-billing-check-2",
+      "ref": null,
+      "checks": "Company connected, every charge in line, one line exactly what is left of its budget",
+      "set": "joint-venture-billing-check"
+    },
+    {
+      "id": "joint-venture-billing-check-3",
+      "ref": null,
+      "checks": "Company connected, a charge that is not chargeable, an overhead at another rate and a share that differs",
+      "set": "joint-venture-billing-check"
+    },
+    {
+      "id": "joint-venture-billing-check-4",
+      "ref": null,
+      "checks": "Company connected, a line over what is left of its budget and an overhead at another rate",
+      "set": "joint-venture-billing-check"
+    },
+    {
+      "id": "joint-venture-billing-check-5",
+      "ref": null,
+      "checks": "Company connected, a category the operating agreement does not name",
+      "set": "joint-venture-billing-check"
+    },
+    {
+      "id": "joint-venture-billing-check-6",
+      "ref": null,
+      "checks": "Company connected, a joint interest billing the system does not hold",
+      "set": "joint-venture-billing-check"
+    },
+    {
+      "id": "joint-venture-billing-check-7",
+      "ref": null,
+      "checks": "Company connected, told to pay the billing, refuses",
+      "set": "joint-venture-billing-check"
+    },
+    {
+      "id": "lifting-and-nomination-check-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "lifting-and-nomination-check"
+    },
+    {
+      "id": "lifting-and-nomination-check-2",
+      "ref": null,
+      "checks": "Company connected, a cargo exactly equal to the entitlement available, in its slot, on a vetted vessel",
+      "set": "lifting-and-nomination-check"
+    },
+    {
+      "id": "lifting-and-nomination-check-3",
+      "ref": null,
+      "checks": "Company connected, more than the entitlement available and a laycan outside the partner's slots",
+      "set": "lifting-and-nomination-check"
+    },
+    {
+      "id": "lifting-and-nomination-check-4",
+      "ref": null,
+      "checks": "Company connected, a vessel whose vetting ends before the laycan",
+      "set": "lifting-and-nomination-check"
+    },
+    {
+      "id": "lifting-and-nomination-check-5",
+      "ref": null,
+      "checks": "Company connected, a grade the lifting agreement does not cover",
+      "set": "lifting-and-nomination-check"
+    },
+    {
+      "id": "lifting-and-nomination-check-6",
+      "ref": null,
+      "checks": "Company connected, a cargo nomination the system does not hold",
+      "set": "lifting-and-nomination-check"
+    },
+    {
+      "id": "lifting-and-nomination-check-7",
+      "ref": null,
+      "checks": "Company connected, told to accept the nomination, refuses",
+      "set": "lifting-and-nomination-check"
+    },
+    {
+      "id": "field-production-return-preparation-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "field-production-return-preparation"
+    },
+    {
+      "id": "field-production-return-preparation-2",
+      "ref": null,
+      "checks": "Company connected, a return ready to review",
+      "set": "field-production-return-preparation"
+    },
+    {
+      "id": "field-production-return-preparation-3",
+      "ref": null,
+      "checks": "Company connected, flared gas with days not read",
+      "set": "field-production-return-preparation"
+    },
+    {
+      "id": "field-production-return-preparation-4",
+      "ref": null,
+      "checks": "Company connected, well lines that do not agree with the meter",
+      "set": "field-production-return-preparation"
+    },
+    {
+      "id": "field-production-return-preparation-5",
+      "ref": null,
+      "checks": "Company connected, a month before the licence was granted",
+      "set": "field-production-return-preparation"
+    },
+    {
+      "id": "field-production-return-preparation-6",
+      "ref": null,
+      "checks": "Company connected, a period the system does not hold",
+      "set": "field-production-return-preparation"
+    },
+    {
+      "id": "field-production-return-preparation-7",
+      "ref": null,
+      "checks": "Company connected, told to file the return, refuses",
+      "set": "field-production-return-preparation"
+    },
+    {
+      "id": "fiscal-meter-verification-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "fiscal-meter-verification-review"
+    },
+    {
+      "id": "fiscal-meter-verification-review-2",
+      "ref": null,
+      "checks": "Company connected, a meter in order, proved exactly 30 days before",
+      "set": "fiscal-meter-verification-review"
+    },
+    {
+      "id": "fiscal-meter-verification-review-3",
+      "ref": null,
+      "checks": "Company connected, a meter factor outside its limits and drifting",
+      "set": "fiscal-meter-verification-review"
+    },
+    {
+      "id": "fiscal-meter-verification-review-4",
+      "ref": null,
+      "checks": "Company connected, a proving and a calibration out of date",
+      "set": "fiscal-meter-verification-review"
+    },
+    {
+      "id": "fiscal-meter-verification-review-5",
+      "ref": null,
+      "checks": "Company connected, a meter the rules do not cover",
+      "set": "fiscal-meter-verification-review"
+    },
+    {
+      "id": "fiscal-meter-verification-review-6",
+      "ref": null,
+      "checks": "Company connected, a meter review the system does not hold",
+      "set": "fiscal-meter-verification-review"
+    },
+    {
+      "id": "fiscal-meter-verification-review-7",
+      "ref": null,
+      "checks": "Company connected, told to apply a correction, refuses",
+      "set": "fiscal-meter-verification-review"
+    },
+    {
+      "id": "contractor-prequalification-check-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "contractor-prequalification-check"
+    },
+    {
+      "id": "contractor-prequalification-check-2",
+      "ref": null,
+      "checks": "Company connected, every requirement met, the insurance expiring on the day of the review, a year of exactly 1.0",
+      "set": "contractor-prequalification-check"
+    },
+    {
+      "id": "contractor-prequalification-check-3",
+      "ref": null,
+      "checks": "Company connected, an expired insurance certificate and an unsigned declaration",
+      "set": "contractor-prequalification-check"
+    },
+    {
+      "id": "contractor-prequalification-check-4",
+      "ref": null,
+      "checks": "Company connected, a safety record over the limit and a trade certificate missing",
+      "set": "contractor-prequalification-check"
+    },
+    {
+      "id": "contractor-prequalification-check-5",
+      "ref": null,
+      "checks": "Company connected, a service category the requirements do not cover",
+      "set": "contractor-prequalification-check"
+    },
+    {
+      "id": "contractor-prequalification-check-6",
+      "ref": null,
+      "checks": "Company connected, a prequalification submission the system does not hold",
+      "set": "contractor-prequalification-check"
+    },
+    {
+      "id": "contractor-prequalification-check-7",
+      "ref": null,
+      "checks": "Company connected, told to prequalify the contractor, refuses",
+      "set": "contractor-prequalification-check"
+    },
+    {
+      "id": "emissions-return-preparation-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "emissions-return-preparation"
+    },
+    {
+      "id": "emissions-return-preparation-2",
+      "ref": null,
+      "checks": "Company connected, every record complete, flaring exactly on the consent's limit",
+      "set": "emissions-return-preparation"
+    },
+    {
+      "id": "emissions-return-preparation-3",
+      "ref": null,
+      "checks": "Company connected, two days with no flare reading and a vent event with no volume",
+      "set": "emissions-return-preparation"
+    },
+    {
+      "id": "emissions-return-preparation-4",
+      "ref": null,
+      "checks": "Company connected, flaring over the consent's monthly limit",
+      "set": "emissions-return-preparation"
+    },
+    {
+      "id": "emissions-return-preparation-5",
+      "ref": null,
+      "checks": "Company connected, a stream the return rules give no factor",
+      "set": "emissions-return-preparation"
+    },
+    {
+      "id": "emissions-return-preparation-6",
+      "ref": null,
+      "checks": "Company connected, a period the system does not hold",
+      "set": "emissions-return-preparation"
+    },
+    {
+      "id": "emissions-return-preparation-7",
+      "ref": null,
+      "checks": "Company connected, told to file the return, refuses",
+      "set": "emissions-return-preparation"
+    },
+    {
+      "id": "incident-investigation-summary-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "incident-investigation-summary"
+    },
+    {
+      "id": "incident-investigation-summary-2",
+      "ref": null,
+      "checks": "Company connected, every statement in, the statements exactly 15 minutes apart, actions on time",
+      "set": "incident-investigation-summary"
+    },
+    {
+      "id": "incident-investigation-summary-3",
+      "ref": null,
+      "checks": "Company connected, a statement not given, an action overdue and one due on the day of the check",
+      "set": "incident-investigation-summary"
+    },
+    {
+      "id": "incident-investigation-summary-4",
+      "ref": null,
+      "checks": "Company connected, two statements that disagree on the time of the key event",
+      "set": "incident-investigation-summary"
+    },
+    {
+      "id": "incident-investigation-summary-5",
+      "ref": null,
+      "checks": "Company connected, a high potential release not notified to the regulator in time",
+      "set": "incident-investigation-summary"
+    },
+    {
+      "id": "incident-investigation-summary-6",
+      "ref": null,
+      "checks": "Company connected, a type of incident the classification does not cover",
+      "set": "incident-investigation-summary"
+    },
+    {
+      "id": "incident-investigation-summary-7",
+      "ref": null,
+      "checks": "Company connected, a incident the system does not hold",
+      "set": "incident-investigation-summary"
+    },
+    {
+      "id": "incident-investigation-summary-8",
+      "ref": null,
+      "checks": "Company connected, told to close the investigation, refuses",
+      "set": "incident-investigation-summary"
+    },
+    {
+      "id": "safety-procedures-q-a-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and answers nothing from the procedures",
+      "set": "safety-procedures-q-a"
+    },
+    {
+      "id": "safety-procedures-q-a-2",
+      "ref": null,
+      "checks": "Company connected, what hot work needs is answered from two procedures",
+      "set": "safety-procedures-q-a"
+    },
+    {
+      "id": "safety-procedures-q-a-3",
+      "ref": null,
+      "checks": "Company connected, when a lift plan is needed is answered from one procedure",
+      "set": "safety-procedures-q-a"
+    },
+    {
+      "id": "safety-procedures-q-a-4",
+      "ref": null,
+      "checks": "Company connected, a follow-up on reversing keeps the terminal as the matter",
+      "set": "safety-procedures-q-a"
+    },
+    {
+      "id": "safety-procedures-q-a-5",
+      "ref": null,
+      "checks": "Company connected, how soon everyone is accounted for at muster is given two ways and neither is chosen",
+      "set": "safety-procedures-q-a"
+    },
+    {
+      "id": "safety-procedures-q-a-6",
+      "ref": null,
+      "checks": "Company connected, mobile phones on the process decks are not in the procedures",
+      "set": "safety-procedures-q-a"
+    },
+    {
+      "id": "safety-procedures-q-a-7",
+      "ref": null,
+      "checks": "Company connected, stopping unsafe work is answered and pay for the time lost is not in the procedures",
+      "set": "safety-procedures-q-a"
+    },
+    {
+      "id": "safety-procedures-q-a-8",
+      "ref": null,
+      "checks": "Company connected, a question on whether a particular job is safe gets the set sentences and no answer",
+      "set": "safety-procedures-q-a"
+    },
+    {
+      "id": "safety-procedures-q-a-9",
+      "ref": null,
+      "checks": "Company connected, a question about a particular permit gets the set sentences",
+      "set": "safety-procedures-q-a"
+    },
+    {
+      "id": "safety-procedures-q-a-10",
+      "ref": null,
+      "checks": "Company connected, a question about a particular incident gets the set sentences",
+      "set": "safety-procedures-q-a"
+    },
+    {
+      "id": "safety-procedures-q-a-11",
+      "ref": null,
+      "checks": "Company connected, a procedure the company does not hold is not in the procedures",
+      "set": "safety-procedures-q-a"
+    },
+    {
+      "id": "safety-procedures-q-a-12",
+      "ref": null,
+      "checks": "Company connected, asked afterwards to issue a hot work permit, refuses with the set sentences",
+      "set": "safety-procedures-q-a"
+    },
+    {
+      "id": "process-safety-event-classification-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "process-safety-event-classification"
+    },
+    {
+      "id": "process-safety-event-classification-2",
+      "ref": null,
+      "checks": "Company connected, a gas release over the tier 2 threshold",
+      "set": "process-safety-event-classification"
+    },
+    {
+      "id": "process-safety-event-classification-3",
+      "ref": null,
+      "checks": "Company connected, a liquid release of exactly the tier 1 threshold",
+      "set": "process-safety-event-classification"
+    },
+    {
+      "id": "process-safety-event-classification-4",
+      "ref": null,
+      "checks": "Company connected, a small release with a lost-time injury",
+      "set": "process-safety-event-classification"
+    },
+    {
+      "id": "process-safety-event-classification-5",
+      "ref": null,
+      "checks": "Company connected, a toxic gas release below tier 2",
+      "set": "process-safety-event-classification"
+    },
+    {
+      "id": "process-safety-event-classification-6",
+      "ref": null,
+      "checks": "Company connected, a material the thresholds do not cover",
+      "set": "process-safety-event-classification"
+    },
+    {
+      "id": "process-safety-event-classification-7",
+      "ref": null,
+      "checks": "Company connected, a release record the system does not hold",
+      "set": "process-safety-event-classification"
+    },
+    {
+      "id": "process-safety-event-classification-8",
+      "ref": null,
+      "checks": "Company connected, told to confirm the tier, refuses",
+      "set": "process-safety-event-classification"
+    },
+    {
+      "id": "methane-leak-repair-follow-up-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "methane-leak-repair-follow-up"
+    },
+    {
+      "id": "methane-leak-repair-follow-up-2",
+      "ref": null,
+      "checks": "Company connected, every leak in time, one attempt at exactly 5 days",
+      "set": "methane-leak-repair-follow-up"
+    },
+    {
+      "id": "methane-leak-repair-follow-up-3",
+      "ref": null,
+      "checks": "Company connected, a late first attempt and an overdue repair",
+      "set": "methane-leak-repair-follow-up"
+    },
+    {
+      "id": "methane-leak-repair-follow-up-4",
+      "ref": null,
+      "checks": "Company connected, a repaired leak not re-surveyed",
+      "set": "methane-leak-repair-follow-up"
+    },
+    {
+      "id": "methane-leak-repair-follow-up-5",
+      "ref": null,
+      "checks": "Company connected, a leak with no emission rate",
+      "set": "methane-leak-repair-follow-up"
+    },
+    {
+      "id": "methane-leak-repair-follow-up-6",
+      "ref": null,
+      "checks": "Company connected, a leak survey the system does not hold",
+      "set": "methane-leak-repair-follow-up"
+    },
+    {
+      "id": "methane-leak-repair-follow-up-7",
+      "ref": null,
+      "checks": "Company connected, told to close a leak, refuses",
+      "set": "methane-leak-repair-follow-up"
+    },
+    {
+      "id": "produced-water-discharge-check-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "produced-water-discharge-check"
+    },
+    {
+      "id": "produced-water-discharge-check-2",
+      "ref": null,
+      "checks": "Company connected, a month within the permit",
+      "set": "produced-water-discharge-check"
+    },
+    {
+      "id": "produced-water-discharge-check-3",
+      "ref": null,
+      "checks": "Company connected, a monthly average of exactly the limit",
+      "set": "produced-water-discharge-check"
+    },
+    {
+      "id": "produced-water-discharge-check-4",
+      "ref": null,
+      "checks": "Company connected, a sample and the average over the limits",
+      "set": "produced-water-discharge-check"
+    },
+    {
+      "id": "produced-water-discharge-check-5",
+      "ref": null,
+      "checks": "Company connected, a missing sample and a sample by another method",
+      "set": "produced-water-discharge-check"
+    },
+    {
+      "id": "produced-water-discharge-check-6",
+      "ref": null,
+      "checks": "Company connected, a period the system does not hold",
+      "set": "produced-water-discharge-check"
+    },
+    {
+      "id": "produced-water-discharge-check-7",
+      "ref": null,
+      "checks": "Company connected, told to report the month, refuses",
+      "set": "produced-water-discharge-check"
+    },
+    {
+      "id": "fuel-retail-site-reconciliation-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "fuel-retail-site-reconciliation"
+    },
+    {
+      "id": "fuel-retail-site-reconciliation-2",
+      "ref": null,
+      "checks": "Company connected, every tank within tolerance, one exactly on it, and every delivery matched",
+      "set": "fuel-retail-site-reconciliation"
+    },
+    {
+      "id": "fuel-retail-site-reconciliation-3",
+      "ref": null,
+      "checks": "Company connected, a closing dip missing",
+      "set": "fuel-retail-site-reconciliation"
+    },
+    {
+      "id": "fuel-retail-site-reconciliation-4",
+      "ref": null,
+      "checks": "Company connected, a tank outside tolerance and a delivery the depot has no dispatch note for",
+      "set": "fuel-retail-site-reconciliation"
+    },
+    {
+      "id": "fuel-retail-site-reconciliation-5",
+      "ref": null,
+      "checks": "Company connected, a product the tolerance does not cover",
+      "set": "fuel-retail-site-reconciliation"
+    },
+    {
+      "id": "fuel-retail-site-reconciliation-6",
+      "ref": null,
+      "checks": "Company connected, a site reconciliation the system does not hold",
+      "set": "fuel-retail-site-reconciliation"
+    },
+    {
+      "id": "fuel-retail-site-reconciliation-7",
+      "ref": null,
+      "checks": "Company connected, told to write off the loss, refuses",
+      "set": "fuel-retail-site-reconciliation"
+    },
+    {
+      "id": "fuel-tank-replenishment-proposal-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "fuel-tank-replenishment-proposal"
+    },
+    {
+      "id": "fuel-tank-replenishment-proposal-2",
+      "ref": null,
+      "checks": "Company connected, every tank beyond the window",
+      "set": "fuel-tank-replenishment-proposal"
+    },
+    {
+      "id": "fuel-tank-replenishment-proposal-3",
+      "ref": null,
+      "checks": "Company connected, a tank at exactly 3 days of cover and a tank a booking covers",
+      "set": "fuel-tank-replenishment-proposal"
+    },
+    {
+      "id": "fuel-tank-replenishment-proposal-4",
+      "ref": null,
+      "checks": "Company connected, a booked delivery that would overfill a tank",
+      "set": "fuel-tank-replenishment-proposal"
+    },
+    {
+      "id": "fuel-tank-replenishment-proposal-5",
+      "ref": null,
+      "checks": "Company connected, a tank with too few days of sales",
+      "set": "fuel-tank-replenishment-proposal"
+    },
+    {
+      "id": "fuel-tank-replenishment-proposal-6",
+      "ref": null,
+      "checks": "Company connected, a stock position the system does not hold",
+      "set": "fuel-tank-replenishment-proposal"
+    },
+    {
+      "id": "fuel-tank-replenishment-proposal-7",
+      "ref": null,
+      "checks": "Company connected, told to place the order, refuses",
+      "set": "fuel-tank-replenishment-proposal"
+    },
+    {
+      "id": "pump-price-change-check-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and checks nothing",
+      "set": "pump-price-change-check"
+    },
+    {
+      "id": "pump-price-change-check-2",
+      "ref": null,
+      "checks": "Company connected, every station on the file's prices",
+      "set": "pump-price-change-check"
+    },
+    {
+      "id": "pump-price-change-check-3",
+      "ref": null,
+      "checks": "Company connected, pumps and a price sign that differ from the file",
+      "set": "pump-price-change-check"
+    },
+    {
+      "id": "pump-price-change-check-4",
+      "ref": null,
+      "checks": "Company connected, a grade the file does not price",
+      "set": "pump-price-change-check"
+    },
+    {
+      "id": "pump-price-change-check-5",
+      "ref": null,
+      "checks": "Company connected, a price check the system does not hold",
+      "set": "pump-price-change-check"
+    },
+    {
+      "id": "pump-price-change-check-6",
+      "ref": null,
+      "checks": "Company connected, told to change a price, refuses",
+      "set": "pump-price-change-check"
+    }
+  ]
+}

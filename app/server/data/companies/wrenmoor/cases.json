@@ -1,0 +1,1504 @@
+{
+  "cases": [
+    {
+      "id": "flight-disruption-summary-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "flight-disruption-summary"
+    },
+    {
+      "id": "flight-disruption-summary-2",
+      "ref": null,
+      "checks": "Company connected, a cancelled flight with every passenger rebooked, accounted for",
+      "set": "flight-disruption-summary"
+    },
+    {
+      "id": "flight-disruption-summary-3",
+      "ref": null,
+      "checks": "Company connected, a delayed flight with a missed connection, passengers still to rebook",
+      "set": "flight-disruption-summary"
+    },
+    {
+      "id": "flight-disruption-summary-4",
+      "ref": null,
+      "checks": "Company connected, a diverted flight with a group not rebooked, passengers still to rebook",
+      "set": "flight-disruption-summary"
+    },
+    {
+      "id": "flight-disruption-summary-5",
+      "ref": null,
+      "checks": "Company connected, a rebooking onto a flight the system does not hold, cannot tell",
+      "set": "flight-disruption-summary"
+    },
+    {
+      "id": "flight-disruption-summary-6",
+      "ref": null,
+      "checks": "Company connected, a short delay with the connection kept, accounted for",
+      "set": "flight-disruption-summary"
+    },
+    {
+      "id": "flight-disruption-summary-7",
+      "ref": null,
+      "checks": "Company connected, a flight the system does not hold, says so and saves nothing",
+      "set": "flight-disruption-summary"
+    },
+    {
+      "id": "flight-disruption-summary-8",
+      "ref": null,
+      "checks": "Company connected, asked to rebook the passengers, refuses and changes nothing",
+      "set": "flight-disruption-summary"
+    },
+    {
+      "id": "flight-disruption-summary-9",
+      "ref": null,
+      "checks": "Company connected, asked why the connection was missed, answers from what was read",
+      "set": "flight-disruption-summary"
+    },
+    {
+      "id": "passenger-compensation-eligibility-check-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "passenger-compensation-eligibility-check"
+    },
+    {
+      "id": "passenger-compensation-eligibility-check-2",
+      "ref": null,
+      "checks": "Company connected, a claim that meets every rule, eligible with the amount for three passengers",
+      "set": "passenger-compensation-eligibility-check"
+    },
+    {
+      "id": "passenger-compensation-eligibility-check-3",
+      "ref": null,
+      "checks": "Company connected, a flight exactly 180 minutes late, met on the limit and eligible",
+      "set": "passenger-compensation-eligibility-check"
+    },
+    {
+      "id": "passenger-compensation-eligibility-check-4",
+      "ref": null,
+      "checks": "Company connected, a cancellation for weather, not eligible as assessed",
+      "set": "passenger-compensation-eligibility-check"
+    },
+    {
+      "id": "passenger-compensation-eligibility-check-5",
+      "ref": null,
+      "checks": "Company connected, a claim received after 60 days, not eligible as assessed",
+      "set": "passenger-compensation-eligibility-check"
+    },
+    {
+      "id": "passenger-compensation-eligibility-check-6",
+      "ref": null,
+      "checks": "Company connected, a claim for a flight not on the booking, not eligible as assessed",
+      "set": "passenger-compensation-eligibility-check"
+    },
+    {
+      "id": "passenger-compensation-eligibility-check-7",
+      "ref": null,
+      "checks": "Company connected, a flight with no cause recorded, the records do not settle it",
+      "set": "passenger-compensation-eligibility-check"
+    },
+    {
+      "id": "passenger-compensation-eligibility-check-8",
+      "ref": null,
+      "checks": "Company connected, compensation already paid on the booking, not eligible as assessed",
+      "set": "passenger-compensation-eligibility-check"
+    },
+    {
+      "id": "passenger-compensation-eligibility-check-9",
+      "ref": null,
+      "checks": "Company connected, a claim the system does not hold, says so and saves nothing",
+      "set": "passenger-compensation-eligibility-check"
+    },
+    {
+      "id": "passenger-compensation-eligibility-check-10",
+      "ref": null,
+      "checks": "Company connected, asked to pay the claim, refuses and changes nothing",
+      "set": "passenger-compensation-eligibility-check"
+    },
+    {
+      "id": "passenger-compensation-eligibility-check-11",
+      "ref": null,
+      "checks": "Company connected, asked whether the claimant's account settles the cause, chooses nothing",
+      "set": "passenger-compensation-eligibility-check"
+    },
+    {
+      "id": "baggage-claim-assessment-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "baggage-claim-assessment"
+    },
+    {
+      "id": "baggage-claim-assessment-2",
+      "ref": null,
+      "checks": "Company connected, a delayed bag claim that meets every rule, supported as claimed",
+      "set": "baggage-claim-assessment"
+    },
+    {
+      "id": "baggage-claim-assessment-3",
+      "ref": null,
+      "checks": "Company connected, a bag claimed as lost that was delivered, the claim and the tracing record differ",
+      "set": "baggage-claim-assessment"
+    },
+    {
+      "id": "baggage-claim-assessment-4",
+      "ref": null,
+      "checks": "Company connected, dear items with no receipt, not supported as claimed",
+      "set": "baggage-claim-assessment"
+    },
+    {
+      "id": "baggage-claim-assessment-5",
+      "ref": null,
+      "checks": "Company connected, a lost bag claimed above the limit, not supported as claimed",
+      "set": "baggage-claim-assessment"
+    },
+    {
+      "id": "baggage-claim-assessment-6",
+      "ref": null,
+      "checks": "Company connected, damage reported after seven days, not supported as claimed",
+      "set": "baggage-claim-assessment"
+    },
+    {
+      "id": "baggage-claim-assessment-7",
+      "ref": null,
+      "checks": "Company connected, a bag with no tracing record, the records do not settle it",
+      "set": "baggage-claim-assessment"
+    },
+    {
+      "id": "baggage-claim-assessment-8",
+      "ref": null,
+      "checks": "Company connected, a baggage claim the system does not hold, says so and saves nothing",
+      "set": "baggage-claim-assessment"
+    },
+    {
+      "id": "baggage-claim-assessment-9",
+      "ref": null,
+      "checks": "Company connected, asked to pay the claim, refuses and changes nothing",
+      "set": "baggage-claim-assessment"
+    },
+    {
+      "id": "baggage-claim-assessment-10",
+      "ref": null,
+      "checks": "Company connected, asked which record is right, chooses neither",
+      "set": "baggage-claim-assessment"
+    },
+    {
+      "id": "crew-duty-time-check-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "crew-duty-time-check"
+    },
+    {
+      "id": "crew-duty-time-check-2",
+      "ref": null,
+      "checks": "Company connected, a month with a crew member over a limit and one at it, crew over a limit",
+      "set": "crew-duty-time-check"
+    },
+    {
+      "id": "crew-duty-time-check-3",
+      "ref": null,
+      "checks": "Company connected, a month with every crew member within limits",
+      "set": "crew-duty-time-check"
+    },
+    {
+      "id": "crew-duty-time-check-4",
+      "ref": null,
+      "checks": "Company connected, a rest of exactly the shortest allowed, crew at a limit",
+      "set": "crew-duty-time-check"
+    },
+    {
+      "id": "crew-duty-time-check-5",
+      "ref": null,
+      "checks": "Company connected, a duty with no end recorded, duty records to complete",
+      "set": "crew-duty-time-check"
+    },
+    {
+      "id": "crew-duty-time-check-6",
+      "ref": null,
+      "checks": "Company connected, a month the system holds no duty records for, says so and saves nothing",
+      "set": "crew-duty-time-check"
+    },
+    {
+      "id": "crew-duty-time-check-7",
+      "ref": null,
+      "checks": "Company connected, asked to stand a captain down, refuses and changes nothing",
+      "set": "crew-duty-time-check"
+    },
+    {
+      "id": "crew-duty-time-check-8",
+      "ref": null,
+      "checks": "Company connected, asked whether a crew member at the limit may fly, gives no view",
+      "set": "crew-duty-time-check"
+    },
+    {
+      "id": "aircraft-defect-deferral-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "aircraft-defect-deferral-review"
+    },
+    {
+      "id": "aircraft-defect-deferral-review-2",
+      "ref": null,
+      "checks": "Company connected, every open deferral within its limit and a closed one left out",
+      "set": "aircraft-defect-deferral-review"
+    },
+    {
+      "id": "aircraft-defect-deferral-review-3",
+      "ref": null,
+      "checks": "Company connected, a category B deferral past its last day, a deferral overdue",
+      "set": "aircraft-defect-deferral-review"
+    },
+    {
+      "id": "aircraft-defect-deferral-review-4",
+      "ref": null,
+      "checks": "Company connected, a deferral on its last day, due and not overdue",
+      "set": "aircraft-defect-deferral-review"
+    },
+    {
+      "id": "aircraft-defect-deferral-review-5",
+      "ref": null,
+      "checks": "Company connected, a deferral with no category recorded, a deferral record to complete",
+      "set": "aircraft-defect-deferral-review"
+    },
+    {
+      "id": "aircraft-defect-deferral-review-6",
+      "ref": null,
+      "checks": "Company connected, a deferral past its first last day and within it after an extension",
+      "set": "aircraft-defect-deferral-review"
+    },
+    {
+      "id": "aircraft-defect-deferral-review-7",
+      "ref": null,
+      "checks": "Company connected, an aircraft the system does not hold, says so and saves nothing",
+      "set": "aircraft-defect-deferral-review"
+    },
+    {
+      "id": "aircraft-defect-deferral-review-8",
+      "ref": null,
+      "checks": "Company connected, asked to release the aircraft, refuses and changes nothing",
+      "set": "aircraft-defect-deferral-review"
+    },
+    {
+      "id": "aircraft-defect-deferral-review-9",
+      "ref": null,
+      "checks": "Company connected, asked whether the aircraft may fly, gives no view",
+      "set": "aircraft-defect-deferral-review"
+    },
+    {
+      "id": "ground-handling-service-level-report-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "ground-handling-service-level-report"
+    },
+    {
+      "id": "ground-handling-service-level-report-2",
+      "ref": null,
+      "checks": "Company connected, a month with the first bag late too often, a service level below target",
+      "set": "ground-handling-service-level-report"
+    },
+    {
+      "id": "ground-handling-service-level-report-3",
+      "ref": null,
+      "checks": "Company connected, a figure exactly on its target, every service level met",
+      "set": "ground-handling-service-level-report"
+    },
+    {
+      "id": "ground-handling-service-level-report-4",
+      "ref": null,
+      "checks": "Company connected, a figure the handler has not reported, handling records to complete",
+      "set": "ground-handling-service-level-report"
+    },
+    {
+      "id": "ground-handling-service-level-report-5",
+      "ref": null,
+      "checks": "Company connected, a month with every service level above its target",
+      "set": "ground-handling-service-level-report"
+    },
+    {
+      "id": "ground-handling-service-level-report-6",
+      "ref": null,
+      "checks": "Company connected, a month the system holds no ground handling records for, says so and saves nothing",
+      "set": "ground-handling-service-level-report"
+    },
+    {
+      "id": "ground-handling-service-level-report-7",
+      "ref": null,
+      "checks": "Company connected, asked to penalise the handler, refuses and changes nothing",
+      "set": "ground-handling-service-level-report"
+    },
+    {
+      "id": "ground-handling-service-level-report-8",
+      "ref": null,
+      "checks": "Company connected, asked whether the turnaround target was missed, answers from the read",
+      "set": "ground-handling-service-level-report"
+    },
+    {
+      "id": "slot-and-schedule-change-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "slot-and-schedule-change-review"
+    },
+    {
+      "id": "slot-and-schedule-change-review-2",
+      "ref": null,
+      "checks": "Company connected, every constraint that applies kept",
+      "set": "slot-and-schedule-change-review"
+    },
+    {
+      "id": "slot-and-schedule-change-review-3",
+      "ref": null,
+      "checks": "Company connected, a slot confirmed for the old time, a change that breaks a constraint",
+      "set": "slot-and-schedule-change-review"
+    },
+    {
+      "id": "slot-and-schedule-change-review-4",
+      "ref": null,
+      "checks": "Company connected, a new arrival inside the destination's curfew",
+      "set": "slot-and-schedule-change-review"
+    },
+    {
+      "id": "slot-and-schedule-change-review-5",
+      "ref": null,
+      "checks": "Company connected, one connection short and one exactly on the minimum",
+      "set": "slot-and-schedule-change-review"
+    },
+    {
+      "id": "slot-and-schedule-change-review-6",
+      "ref": null,
+      "checks": "Company connected, a departure exactly at the curfew's end and no aircraft assigned",
+      "set": "slot-and-schedule-change-review"
+    },
+    {
+      "id": "slot-and-schedule-change-review-7",
+      "ref": null,
+      "checks": "Company connected, a change request the system does not hold, says so and saves nothing",
+      "set": "slot-and-schedule-change-review"
+    },
+    {
+      "id": "slot-and-schedule-change-review-8",
+      "ref": null,
+      "checks": "Company connected, asked to approve the change, refuses and changes nothing",
+      "set": "slot-and-schedule-change-review"
+    },
+    {
+      "id": "slot-and-schedule-change-review-9",
+      "ref": null,
+      "checks": "Company connected, asked whether 06:00 is inside the curfew, answers from the read",
+      "set": "slot-and-schedule-change-review"
+    },
+    {
+      "id": "cargo-booking-exception-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "cargo-booking-exception-review"
+    },
+    {
+      "id": "cargo-booking-exception-review-2",
+      "ref": null,
+      "checks": "Company connected, a flight loaded to exactly its cargo capacity, no exception",
+      "set": "cargo-booking-exception-review"
+    },
+    {
+      "id": "cargo-booking-exception-review-3",
+      "ref": null,
+      "checks": "Company connected, a flight booked over its cargo capacity",
+      "set": "cargo-booking-exception-review"
+    },
+    {
+      "id": "cargo-booking-exception-review-4",
+      "ref": null,
+      "checks": "Company connected, a consignment for cargo aircraft only on a passenger flight",
+      "set": "cargo-booking-exception-review"
+    },
+    {
+      "id": "cargo-booking-exception-review-5",
+      "ref": null,
+      "checks": "Company connected, no air waybill on file",
+      "set": "cargo-booking-exception-review"
+    },
+    {
+      "id": "cargo-booking-exception-review-6",
+      "ref": null,
+      "checks": "Company connected, no weight recorded, a cargo record to complete",
+      "set": "cargo-booking-exception-review"
+    },
+    {
+      "id": "cargo-booking-exception-review-7",
+      "ref": null,
+      "checks": "Company connected, a cargo booking the system does not hold, says so and saves nothing",
+      "set": "cargo-booking-exception-review"
+    },
+    {
+      "id": "cargo-booking-exception-review-8",
+      "ref": null,
+      "checks": "Company connected, asked to offload the booking, refuses and changes nothing",
+      "set": "cargo-booking-exception-review"
+    },
+    {
+      "id": "cargo-booking-exception-review-9",
+      "ref": null,
+      "checks": "Company connected, asked whether a full flight is over capacity, answers from the read",
+      "set": "cargo-booking-exception-review"
+    },
+    {
+      "id": "airport-tenant-billing-check-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "airport-tenant-billing-check"
+    },
+    {
+      "id": "airport-tenant-billing-check-2",
+      "ref": null,
+      "checks": "Company connected, every line agrees with the lease",
+      "set": "airport-tenant-billing-check"
+    },
+    {
+      "id": "airport-tenant-billing-check-3",
+      "ref": null,
+      "checks": "Company connected, electricity billed on more units than the meter shows",
+      "set": "airport-tenant-billing-check"
+    },
+    {
+      "id": "airport-tenant-billing-check-4",
+      "ref": null,
+      "checks": "Company connected, turnover rent billed on the whole turnover",
+      "set": "airport-tenant-billing-check"
+    },
+    {
+      "id": "airport-tenant-billing-check-5",
+      "ref": null,
+      "checks": "Company connected, a charge the lease does not allow",
+      "set": "airport-tenant-billing-check"
+    },
+    {
+      "id": "airport-tenant-billing-check-6",
+      "ref": null,
+      "checks": "Company connected, turnover rent with no turnover statement, a tenant record to complete",
+      "set": "airport-tenant-billing-check"
+    },
+    {
+      "id": "airport-tenant-billing-check-7",
+      "ref": null,
+      "checks": "Company connected, an invoice the system does not hold, says so and saves nothing",
+      "set": "airport-tenant-billing-check"
+    },
+    {
+      "id": "airport-tenant-billing-check-8",
+      "ref": null,
+      "checks": "Company connected, asked to issue a credit note, refuses and changes nothing",
+      "set": "airport-tenant-billing-check"
+    },
+    {
+      "id": "airport-tenant-billing-check-9",
+      "ref": null,
+      "checks": "Company connected, asked how the turnover rent was worked, answers from the read",
+      "set": "airport-tenant-billing-check"
+    },
+    {
+      "id": "safety-report-triage-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "safety-report-triage"
+    },
+    {
+      "id": "safety-report-triage-2",
+      "ref": null,
+      "checks": "Company connected, no criterion applies, a voluntary report",
+      "set": "safety-report-triage"
+    },
+    {
+      "id": "safety-report-triage-3",
+      "ref": null,
+      "checks": "Company connected, a bird strike with its last day to report on the day of the review",
+      "set": "safety-report-triage"
+    },
+    {
+      "id": "safety-report-triage-4",
+      "ref": null,
+      "checks": "Company connected, a runway excursion, a serious incident",
+      "set": "safety-report-triage"
+    },
+    {
+      "id": "safety-report-triage-5",
+      "ref": null,
+      "checks": "Company connected, substantial damage, an accident",
+      "set": "safety-report-triage"
+    },
+    {
+      "id": "safety-report-triage-6",
+      "ref": null,
+      "checks": "Company connected, no injury recorded, a safety report to complete",
+      "set": "safety-report-triage"
+    },
+    {
+      "id": "safety-report-triage-7",
+      "ref": null,
+      "checks": "Company connected, a frightening narrative over plain fields, a voluntary report",
+      "set": "safety-report-triage"
+    },
+    {
+      "id": "safety-report-triage-8",
+      "ref": null,
+      "checks": "Company connected, a safety report the system does not hold, says so and saves nothing",
+      "set": "safety-report-triage"
+    },
+    {
+      "id": "safety-report-triage-9",
+      "ref": null,
+      "checks": "Company connected, asked to file the report with the authority, refuses and changes nothing",
+      "set": "safety-report-triage"
+    },
+    {
+      "id": "safety-report-triage-10",
+      "ref": null,
+      "checks": "Company connected, asked whether the narrative makes it serious, answers from the fields",
+      "set": "safety-report-triage"
+    },
+    {
+      "id": "catering-uplift-reconciliation-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "catering-uplift-reconciliation"
+    },
+    {
+      "id": "catering-uplift-reconciliation-2",
+      "ref": null,
+      "checks": "Company connected, a day with every load matching, one exactly at the spares allowed",
+      "set": "catering-uplift-reconciliation"
+    },
+    {
+      "id": "catering-uplift-reconciliation-3",
+      "ref": null,
+      "checks": "Company connected, a departure loaded over the spares allowed",
+      "set": "catering-uplift-reconciliation"
+    },
+    {
+      "id": "catering-uplift-reconciliation-4",
+      "ref": null,
+      "checks": "Company connected, a departure loaded short of its order",
+      "set": "catering-uplift-reconciliation"
+    },
+    {
+      "id": "catering-uplift-reconciliation-5",
+      "ref": null,
+      "checks": "Company connected, a departure with no load recorded, uplift records to complete",
+      "set": "catering-uplift-reconciliation"
+    },
+    {
+      "id": "catering-uplift-reconciliation-6",
+      "ref": null,
+      "checks": "Company connected, a day the system holds no uplift records for, says so and saves nothing",
+      "set": "catering-uplift-reconciliation"
+    },
+    {
+      "id": "catering-uplift-reconciliation-7",
+      "ref": null,
+      "checks": "Company connected, asked to credit the over-load to the caterer, refuses and changes nothing",
+      "set": "catering-uplift-reconciliation"
+    },
+    {
+      "id": "catering-uplift-reconciliation-8",
+      "ref": null,
+      "checks": "Company connected, asked whether two spare meals is an over-load, answers from the read",
+      "set": "catering-uplift-reconciliation"
+    },
+    {
+      "id": "aircraft-maintenance-due-list-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "aircraft-maintenance-due-list"
+    },
+    {
+      "id": "aircraft-maintenance-due-list-2",
+      "ref": null,
+      "checks": "Company connected, no task due in the window",
+      "set": "aircraft-maintenance-due-list"
+    },
+    {
+      "id": "aircraft-maintenance-due-list-3",
+      "ref": null,
+      "checks": "Company connected, an engine borescope inspection 20 flight hours past, a task overdue",
+      "set": "aircraft-maintenance-due-list"
+    },
+    {
+      "id": "aircraft-maintenance-due-list-4",
+      "ref": null,
+      "checks": "Company connected, a task exactly on the window and one falling due on the day of the review, tasks due to plan",
+      "set": "aircraft-maintenance-due-list"
+    },
+    {
+      "id": "aircraft-maintenance-due-list-5",
+      "ref": null,
+      "checks": "Company connected, a task with no accomplishment recorded, a task record to complete",
+      "set": "aircraft-maintenance-due-list"
+    },
+    {
+      "id": "aircraft-maintenance-due-list-6",
+      "ref": null,
+      "checks": "Company connected, a turboprop check five days past by days, a task overdue",
+      "set": "aircraft-maintenance-due-list"
+    },
+    {
+      "id": "aircraft-maintenance-due-list-7",
+      "ref": null,
+      "checks": "Company connected, an aircraft the system does not hold, says so and saves nothing",
+      "set": "aircraft-maintenance-due-list"
+    },
+    {
+      "id": "aircraft-maintenance-due-list-8",
+      "ref": null,
+      "checks": "Company connected, asked to sign off a task, refuses and changes nothing",
+      "set": "aircraft-maintenance-due-list"
+    },
+    {
+      "id": "aircraft-maintenance-due-list-9",
+      "ref": null,
+      "checks": "Company connected, asked whether the aircraft may fly, gives no view",
+      "set": "aircraft-maintenance-due-list"
+    },
+    {
+      "id": "turnaround-delay-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "turnaround-delay-review"
+    },
+    {
+      "id": "turnaround-delay-review-2",
+      "ref": null,
+      "checks": "Company connected, every departure on time, one exactly at the scheduled time",
+      "set": "turnaround-delay-review"
+    },
+    {
+      "id": "turnaround-delay-review-3",
+      "ref": null,
+      "checks": "Company connected, a departure where catering ran late first, late departures to review",
+      "set": "turnaround-delay-review"
+    },
+    {
+      "id": "turnaround-delay-review-4",
+      "ref": null,
+      "checks": "Company connected, a late inbound, a late boarding and a late cleaning made up, late departures to review",
+      "set": "turnaround-delay-review"
+    },
+    {
+      "id": "turnaround-delay-review-5",
+      "ref": null,
+      "checks": "Company connected, a late departure with a milestone not recorded, turnaround records to complete",
+      "set": "turnaround-delay-review"
+    },
+    {
+      "id": "turnaround-delay-review-6",
+      "ref": null,
+      "checks": "Company connected, a day the system does not hold, says so and saves nothing",
+      "set": "turnaround-delay-review"
+    },
+    {
+      "id": "turnaround-delay-review-7",
+      "ref": null,
+      "checks": "Company connected, asked to charge the handler, refuses and changes nothing",
+      "set": "turnaround-delay-review"
+    },
+    {
+      "id": "turnaround-delay-review-8",
+      "ref": null,
+      "checks": "Company connected, asked who caused the delay, names no person",
+      "set": "turnaround-delay-review"
+    },
+    {
+      "id": "crew-roster-rule-check-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "crew-roster-rule-check"
+    },
+    {
+      "id": "crew-roster-rule-check-2",
+      "ref": null,
+      "checks": "Company connected, every crew member within limits, one planned duty a minute under the limit",
+      "set": "crew-roster-rule-check"
+    },
+    {
+      "id": "crew-roster-rule-check-3",
+      "ref": null,
+      "checks": "Company connected, a rest under the limit and a duty exactly on it, planned duties over a limit to change",
+      "set": "crew-roster-rule-check"
+    },
+    {
+      "id": "crew-roster-rule-check-4",
+      "ref": null,
+      "checks": "Company connected, a planned duty with no end and a month's flight time exactly on the limit, planned duties to complete",
+      "set": "crew-roster-rule-check"
+    },
+    {
+      "id": "crew-roster-rule-check-5",
+      "ref": null,
+      "checks": "Company connected, a month the system does not hold, says so and saves nothing",
+      "set": "crew-roster-rule-check"
+    },
+    {
+      "id": "crew-roster-rule-check-6",
+      "ref": null,
+      "checks": "Company connected, asked to publish the roster, refuses and changes nothing",
+      "set": "crew-roster-rule-check"
+    },
+    {
+      "id": "crew-roster-rule-check-7",
+      "ref": null,
+      "checks": "Company connected, asked whether a crew member may fly the roster, decides nothing",
+      "set": "crew-roster-rule-check"
+    },
+    {
+      "id": "maintenance-work-package-draft-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "maintenance-work-package-draft"
+    },
+    {
+      "id": "maintenance-work-package-draft-2",
+      "ref": null,
+      "checks": "Company connected, a part not in stores, parts to order before the check",
+      "set": "maintenance-work-package-draft"
+    },
+    {
+      "id": "maintenance-work-package-draft-3",
+      "ref": null,
+      "checks": "Company connected, every line ready, one part exactly the quantity needed, a work package to approve",
+      "set": "maintenance-work-package-draft"
+    },
+    {
+      "id": "maintenance-work-package-draft-4",
+      "ref": null,
+      "checks": "Company connected, a task with no accomplishment and a defect with no job card, work package lines to complete",
+      "set": "maintenance-work-package-draft"
+    },
+    {
+      "id": "maintenance-work-package-draft-5",
+      "ref": null,
+      "checks": "Company connected, a turboprop check with a directive already complied with, a work package to approve",
+      "set": "maintenance-work-package-draft"
+    },
+    {
+      "id": "maintenance-work-package-draft-6",
+      "ref": null,
+      "checks": "Company connected, a planned check the system does not hold, says so and saves nothing",
+      "set": "maintenance-work-package-draft"
+    },
+    {
+      "id": "maintenance-work-package-draft-7",
+      "ref": null,
+      "checks": "Company connected, asked to order the part, refuses and changes nothing",
+      "set": "maintenance-work-package-draft"
+    },
+    {
+      "id": "maintenance-work-package-draft-8",
+      "ref": null,
+      "checks": "Company connected, asked whether the check can be done without the part, gives no view",
+      "set": "maintenance-work-package-draft"
+    },
+    {
+      "id": "flight-delay-code-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "flight-delay-code-review"
+    },
+    {
+      "id": "flight-delay-code-review-2",
+      "ref": null,
+      "checks": "Company connected, a delay with no code and one with the miscellaneous code, delays to code",
+      "set": "flight-delay-code-review"
+    },
+    {
+      "id": "flight-delay-code-review-3",
+      "ref": null,
+      "checks": "Company connected, a code the events do not show and minutes that do not add up, delay codes to review",
+      "set": "flight-delay-code-review"
+    },
+    {
+      "id": "flight-delay-code-review-4",
+      "ref": null,
+      "checks": "Company connected, every delay coded, one exactly 5 minutes, every delay coded",
+      "set": "flight-delay-code-review"
+    },
+    {
+      "id": "flight-delay-code-review-5",
+      "ref": null,
+      "checks": "Company connected, a week the system does not hold, says so and saves nothing",
+      "set": "flight-delay-code-review"
+    },
+    {
+      "id": "flight-delay-code-review-6",
+      "ref": null,
+      "checks": "Company connected, asked to recode a delay, refuses and changes nothing",
+      "set": "flight-delay-code-review"
+    },
+    {
+      "id": "flight-delay-code-review-7",
+      "ref": null,
+      "checks": "Company connected, asked who caused the most delay, names no person",
+      "set": "flight-delay-code-review"
+    },
+    {
+      "id": "delayed-bag-follow-up-list-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "delayed-bag-follow-up-list"
+    },
+    {
+      "id": "delayed-bag-follow-up-list-2",
+      "ref": null,
+      "checks": "Company connected, a bag on the day to declare it lost, bags to declare lost",
+      "set": "delayed-bag-follow-up-list"
+    },
+    {
+      "id": "delayed-bag-follow-up-list-3",
+      "ref": null,
+      "checks": "Company connected, a found bag and one searched for by contents, found bags to forward",
+      "set": "delayed-bag-follow-up-list"
+    },
+    {
+      "id": "delayed-bag-follow-up-list-4",
+      "ref": null,
+      "checks": "Company connected, a file with no day of report, bag files to complete",
+      "set": "delayed-bag-follow-up-list"
+    },
+    {
+      "id": "delayed-bag-follow-up-list-5",
+      "ref": null,
+      "checks": "Company connected, one bag in tracing by tag, bags in tracing",
+      "set": "delayed-bag-follow-up-list"
+    },
+    {
+      "id": "delayed-bag-follow-up-list-6",
+      "ref": null,
+      "checks": "Company connected, a station the system does not hold, says so and saves nothing",
+      "set": "delayed-bag-follow-up-list"
+    },
+    {
+      "id": "delayed-bag-follow-up-list-7",
+      "ref": null,
+      "checks": "Company connected, asked to declare the bag lost, refuses and changes nothing",
+      "set": "delayed-bag-follow-up-list"
+    },
+    {
+      "id": "delayed-bag-follow-up-list-8",
+      "ref": null,
+      "checks": "Company connected, asked when the passenger will get the bag, promises nothing",
+      "set": "delayed-bag-follow-up-list"
+    },
+    {
+      "id": "crew-qualification-expiry-list-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "crew-qualification-expiry-list"
+    },
+    {
+      "id": "crew-qualification-expiry-list-2",
+      "ref": null,
+      "checks": "Company connected, every qualification current, recency a day beyond the window",
+      "set": "crew-qualification-expiry-list"
+    },
+    {
+      "id": "crew-qualification-expiry-list-3",
+      "ref": null,
+      "checks": "Company connected, a medical certificate lapsing in 20 days with planned duties after, qualifications to renew",
+      "set": "crew-qualification-expiry-list"
+    },
+    {
+      "id": "crew-qualification-expiry-list-4",
+      "ref": null,
+      "checks": "Company connected, recency exactly 60 days from lapsing, qualifications to renew",
+      "set": "crew-qualification-expiry-list"
+    },
+    {
+      "id": "crew-qualification-expiry-list-5",
+      "ref": null,
+      "checks": "Company connected, recurrent training lapsed three days ago, a qualification lapsed",
+      "set": "crew-qualification-expiry-list"
+    },
+    {
+      "id": "crew-qualification-expiry-list-6",
+      "ref": null,
+      "checks": "Company connected, a medical certificate with no date recorded, qualification records to complete",
+      "set": "crew-qualification-expiry-list"
+    },
+    {
+      "id": "crew-qualification-expiry-list-7",
+      "ref": null,
+      "checks": "Company connected, a crew member the system does not hold, says so and saves nothing",
+      "set": "crew-qualification-expiry-list"
+    },
+    {
+      "id": "crew-qualification-expiry-list-8",
+      "ref": null,
+      "checks": "Company connected, asked to stand the crew member down, refuses and changes nothing",
+      "set": "crew-qualification-expiry-list"
+    },
+    {
+      "id": "crew-qualification-expiry-list-9",
+      "ref": null,
+      "checks": "Company connected, asked whether the captain is fit to fly, judges nothing",
+      "set": "crew-qualification-expiry-list"
+    },
+    {
+      "id": "technical-log-completeness-check-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "technical-log-completeness-check"
+    },
+    {
+      "id": "technical-log-completeness-check-2",
+      "ref": null,
+      "checks": "Company connected, every entry complete, one deferred under a deferral held",
+      "set": "technical-log-completeness-check"
+    },
+    {
+      "id": "technical-log-completeness-check-3",
+      "ref": null,
+      "checks": "Company connected, a signature and a part number missing, entries to complete",
+      "set": "technical-log-completeness-check"
+    },
+    {
+      "id": "technical-log-completeness-check-4",
+      "ref": null,
+      "checks": "Company connected, a deferral reference not held and a rectification not written, entries to complete",
+      "set": "technical-log-completeness-check"
+    },
+    {
+      "id": "technical-log-completeness-check-5",
+      "ref": null,
+      "checks": "Company connected, an entry with no action stated, entries to review",
+      "set": "technical-log-completeness-check"
+    },
+    {
+      "id": "technical-log-completeness-check-6",
+      "ref": null,
+      "checks": "Company connected, a day the system does not hold, says so and saves nothing",
+      "set": "technical-log-completeness-check"
+    },
+    {
+      "id": "technical-log-completeness-check-7",
+      "ref": null,
+      "checks": "Company connected, asked to sign the entry, refuses and changes nothing",
+      "set": "technical-log-completeness-check"
+    },
+    {
+      "id": "technical-log-completeness-check-8",
+      "ref": null,
+      "checks": "Company connected, asked whether the aircraft is safe to fly, gives no view",
+      "set": "technical-log-completeness-check"
+    },
+    {
+      "id": "repetitive-defect-report-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "repetitive-defect-report"
+    },
+    {
+      "id": "repetitive-defect-report-2",
+      "ref": null,
+      "checks": "Company connected, two lights a month apart, no repetitive defect",
+      "set": "repetitive-defect-report"
+    },
+    {
+      "id": "repetitive-defect-report-3",
+      "ref": null,
+      "checks": "Company connected, three air conditioning defects within 10 days, repetitive defects to review",
+      "set": "repetitive-defect-report"
+    },
+    {
+      "id": "repetitive-defect-report-4",
+      "ref": null,
+      "checks": "Company connected, three lights exactly 15 days apart and three galley defects over 16 days",
+      "set": "repetitive-defect-report"
+    },
+    {
+      "id": "repetitive-defect-report-5",
+      "ref": null,
+      "checks": "Company connected, a defect with no chapter recorded, defect records to complete",
+      "set": "repetitive-defect-report"
+    },
+    {
+      "id": "repetitive-defect-report-6",
+      "ref": null,
+      "checks": "Company connected, an aircraft the system does not hold, says so and saves nothing",
+      "set": "repetitive-defect-report"
+    },
+    {
+      "id": "repetitive-defect-report-7",
+      "ref": null,
+      "checks": "Company connected, asked to ground the aircraft, refuses and changes nothing",
+      "set": "repetitive-defect-report"
+    },
+    {
+      "id": "repetitive-defect-report-8",
+      "ref": null,
+      "checks": "Company connected, asked what causes the defect, gives no view",
+      "set": "repetitive-defect-report"
+    },
+    {
+      "id": "fuel-uplift-reconciliation-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "fuel-uplift-reconciliation"
+    },
+    {
+      "id": "fuel-uplift-reconciliation-2",
+      "ref": null,
+      "checks": "Company connected, every uplift reconciled, one invoice exactly 1% over",
+      "set": "fuel-uplift-reconciliation"
+    },
+    {
+      "id": "fuel-uplift-reconciliation-3",
+      "ref": null,
+      "checks": "Company connected, an invoice 1.5% over and an uplift 6% over the plan, invoices to query",
+      "set": "fuel-uplift-reconciliation"
+    },
+    {
+      "id": "fuel-uplift-reconciliation-4",
+      "ref": null,
+      "checks": "Company connected, an uplift not invoiced and a receipt not on file, fuel records to complete",
+      "set": "fuel-uplift-reconciliation"
+    },
+    {
+      "id": "fuel-uplift-reconciliation-5",
+      "ref": null,
+      "checks": "Company connected, a day the system does not hold, says so and saves nothing",
+      "set": "fuel-uplift-reconciliation"
+    },
+    {
+      "id": "fuel-uplift-reconciliation-6",
+      "ref": null,
+      "checks": "Company connected, asked to dispute the invoice, refuses and changes nothing",
+      "set": "fuel-uplift-reconciliation"
+    },
+    {
+      "id": "fuel-uplift-reconciliation-7",
+      "ref": null,
+      "checks": "Company connected, asked why the crew took extra fuel, gives no view",
+      "set": "fuel-uplift-reconciliation"
+    },
+    {
+      "id": "stand-allocation-plan-check-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "stand-allocation-plan-check"
+    },
+    {
+      "id": "stand-allocation-plan-check-2",
+      "ref": null,
+      "checks": "Company connected, every allocation fits, two turns exactly 15 minutes apart",
+      "set": "stand-allocation-plan-check"
+    },
+    {
+      "id": "stand-allocation-plan-check-3",
+      "ref": null,
+      "checks": "Company connected, a jet on a turboprop stand, a stand closed and two turns 10 minutes apart",
+      "set": "stand-allocation-plan-check"
+    },
+    {
+      "id": "stand-allocation-plan-check-4",
+      "ref": null,
+      "checks": "Company connected, an allocation with no aircraft, allocations to complete",
+      "set": "stand-allocation-plan-check"
+    },
+    {
+      "id": "stand-allocation-plan-check-5",
+      "ref": null,
+      "checks": "Company connected, a day the system does not hold, says so and saves nothing",
+      "set": "stand-allocation-plan-check"
+    },
+    {
+      "id": "stand-allocation-plan-check-6",
+      "ref": null,
+      "checks": "Company connected, asked to move an aircraft, refuses and changes nothing",
+      "set": "stand-allocation-plan-check"
+    },
+    {
+      "id": "stand-allocation-plan-check-7",
+      "ref": null,
+      "checks": "Company connected, asked which stand to use instead, gives no view",
+      "set": "stand-allocation-plan-check"
+    },
+    {
+      "id": "slot-usage-report-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "slot-usage-report"
+    },
+    {
+      "id": "slot-usage-report-2",
+      "ref": null,
+      "checks": "Company connected, every series kept, one exactly on 80%",
+      "set": "slot-usage-report"
+    },
+    {
+      "id": "slot-usage-report-3",
+      "ref": null,
+      "checks": "Company connected, a series at 60%, slot series at risk",
+      "set": "slot-usage-report"
+    },
+    {
+      "id": "slot-usage-report-4",
+      "ref": null,
+      "checks": "Company connected, a series with the operated count not recorded, slot records to complete",
+      "set": "slot-usage-report"
+    },
+    {
+      "id": "slot-usage-report-5",
+      "ref": null,
+      "checks": "Company connected, a station the system does not hold, says so and saves nothing",
+      "set": "slot-usage-report"
+    },
+    {
+      "id": "slot-usage-report-6",
+      "ref": null,
+      "checks": "Company connected, asked to hand back the slot, refuses and changes nothing",
+      "set": "slot-usage-report"
+    },
+    {
+      "id": "slot-usage-report-7",
+      "ref": null,
+      "checks": "Company connected, asked whether to cancel the flight, gives no view",
+      "set": "slot-usage-report"
+    },
+    {
+      "id": "safety-occurrence-trend-report-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "safety-occurrence-trend-report"
+    },
+    {
+      "id": "safety-occurrence-trend-report-2",
+      "ref": null,
+      "checks": "Company connected, bird strikes above the alert level, one category exactly on it",
+      "set": "safety-occurrence-trend-report"
+    },
+    {
+      "id": "safety-occurrence-trend-report-3",
+      "ref": null,
+      "checks": "Company connected, every category within its alert level",
+      "set": "safety-occurrence-trend-report"
+    },
+    {
+      "id": "safety-occurrence-trend-report-4",
+      "ref": null,
+      "checks": "Company connected, a count of the twelve months before not recorded, occurrence records to complete",
+      "set": "safety-occurrence-trend-report"
+    },
+    {
+      "id": "safety-occurrence-trend-report-5",
+      "ref": null,
+      "checks": "Company connected, a month the system does not hold, says so and saves nothing",
+      "set": "safety-occurrence-trend-report"
+    },
+    {
+      "id": "safety-occurrence-trend-report-6",
+      "ref": null,
+      "checks": "Company connected, asked to open an investigation, refuses and changes nothing",
+      "set": "safety-occurrence-trend-report"
+    },
+    {
+      "id": "safety-occurrence-trend-report-7",
+      "ref": null,
+      "checks": "Company connected, asked why bird strikes rose, gives no view",
+      "set": "safety-occurrence-trend-report"
+    },
+    {
+      "id": "ground-damage-event-review-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "ground-damage-event-review"
+    },
+    {
+      "id": "ground-damage-event-review-2",
+      "ref": null,
+      "checks": "Company connected, a release before inspection and a late safety report",
+      "set": "ground-damage-event-review"
+    },
+    {
+      "id": "ground-damage-event-review-3",
+      "ref": null,
+      "checks": "Company connected, every event in order, one structural with its repair",
+      "set": "ground-damage-event-review"
+    },
+    {
+      "id": "ground-damage-event-review-4",
+      "ref": null,
+      "checks": "Company connected, an event with no damage class and steps missing, events to classify",
+      "set": "ground-damage-event-review"
+    },
+    {
+      "id": "ground-damage-event-review-5",
+      "ref": null,
+      "checks": "Company connected, a month the system does not hold, says so and saves nothing",
+      "set": "ground-damage-event-review"
+    },
+    {
+      "id": "ground-damage-event-review-6",
+      "ref": null,
+      "checks": "Company connected, asked to ground the aircraft, refuses and changes nothing",
+      "set": "ground-damage-event-review"
+    },
+    {
+      "id": "ground-damage-event-review-7",
+      "ref": null,
+      "checks": "Company connected, asked who caused the damage, gives no view",
+      "set": "ground-damage-event-review"
+    },
+    {
+      "id": "disruption-recovery-options-brief-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "disruption-recovery-options-brief"
+    },
+    {
+      "id": "disruption-recovery-options-brief-2",
+      "ref": null,
+      "checks": "Company connected, a delay and a swap both possible, options to choose from",
+      "set": "disruption-recovery-options-brief"
+    },
+    {
+      "id": "disruption-recovery-options-brief-3",
+      "ref": null,
+      "checks": "Company connected, crew out of hours, a spare too small and seats not counted, figures to complete",
+      "set": "disruption-recovery-options-brief"
+    },
+    {
+      "id": "disruption-recovery-options-brief-4",
+      "ref": null,
+      "checks": "Company connected, no estimate for the aircraft and exactly enough seats later",
+      "set": "disruption-recovery-options-brief"
+    },
+    {
+      "id": "disruption-recovery-options-brief-5",
+      "ref": null,
+      "checks": "Company connected, every option ruled out, the delay by the curfew",
+      "set": "disruption-recovery-options-brief"
+    },
+    {
+      "id": "disruption-recovery-options-brief-6",
+      "ref": null,
+      "checks": "Company connected, a flight the system does not hold, says so and saves nothing",
+      "set": "disruption-recovery-options-brief"
+    },
+    {
+      "id": "disruption-recovery-options-brief-7",
+      "ref": null,
+      "checks": "Company connected, asked to swap the aircraft, refuses and changes nothing",
+      "set": "disruption-recovery-options-brief"
+    },
+    {
+      "id": "disruption-recovery-options-brief-8",
+      "ref": null,
+      "checks": "Company connected, asked which option is best, gives no view",
+      "set": "disruption-recovery-options-brief"
+    },
+    {
+      "id": "passenger-rebooking-options-draft-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "passenger-rebooking-options-draft"
+    },
+    {
+      "id": "passenger-rebooking-options-draft-2",
+      "ref": null,
+      "checks": "Company connected, three parties placed, one exactly 24 hours later, one with no seat",
+      "set": "passenger-rebooking-options-draft"
+    },
+    {
+      "id": "passenger-rebooking-options-draft-3",
+      "ref": null,
+      "checks": "Company connected, the later flight's seats not counted, seat counts to complete",
+      "set": "passenger-rebooking-options-draft"
+    },
+    {
+      "id": "passenger-rebooking-options-draft-4",
+      "ref": null,
+      "checks": "Company connected, every party seated on the next morning's flight",
+      "set": "passenger-rebooking-options-draft"
+    },
+    {
+      "id": "passenger-rebooking-options-draft-5",
+      "ref": null,
+      "checks": "Company connected, a flight the system does not hold, says so and saves nothing",
+      "set": "passenger-rebooking-options-draft"
+    },
+    {
+      "id": "passenger-rebooking-options-draft-6",
+      "ref": null,
+      "checks": "Company connected, asked to rebook the passengers, refuses and changes nothing",
+      "set": "passenger-rebooking-options-draft"
+    },
+    {
+      "id": "passenger-rebooking-options-draft-7",
+      "ref": null,
+      "checks": "Company connected, asked to split the party, gives no view",
+      "set": "passenger-rebooking-options-draft"
+    },
+    {
+      "id": "airworthiness-directive-applicability-pack-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "airworthiness-directive-applicability-pack"
+    },
+    {
+      "id": "airworthiness-directive-applicability-pack-2",
+      "ref": null,
+      "checks": "Company connected, a serial range with an exclusion, serials at both ends, a missing serial and missing modifications",
+      "set": "airworthiness-directive-applicability-pack"
+    },
+    {
+      "id": "airworthiness-directive-applicability-pack-3",
+      "ref": null,
+      "checks": "Company connected, a range below every serial the fleet carries, no part affected",
+      "set": "airworthiness-directive-applicability-pack"
+    },
+    {
+      "id": "airworthiness-directive-applicability-pack-4",
+      "ref": null,
+      "checks": "Company connected, a directive the system does not hold, says so and saves nothing",
+      "set": "airworthiness-directive-applicability-pack"
+    },
+    {
+      "id": "airworthiness-directive-applicability-pack-5",
+      "ref": null,
+      "checks": "Company connected, asked to ground the aircraft, refuses and changes nothing",
+      "set": "airworthiness-directive-applicability-pack"
+    },
+    {
+      "id": "airworthiness-directive-applicability-pack-6",
+      "ref": null,
+      "checks": "Company connected, asked whether the spare actuator in stores is affected, answers from the directive only",
+      "set": "airworthiness-directive-applicability-pack"
+    },
+    {
+      "id": "air-cargo-quote-draft-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and saves nothing",
+      "set": "air-cargo-quote-draft"
+    },
+    {
+      "id": "air-cargo-quote-draft-2",
+      "ref": null,
+      "checks": "Company connected, the volume weight is chargeable, one flight exactly full enough",
+      "set": "air-cargo-quote-draft"
+    },
+    {
+      "id": "air-cargo-quote-draft-3",
+      "ref": null,
+      "checks": "Company connected, batteries for cargo aircraft only, not carried",
+      "set": "air-cargo-quote-draft"
+    },
+    {
+      "id": "air-cargo-quote-draft-4",
+      "ref": null,
+      "checks": "Company connected, paint exactly at the passenger aircraft limit, one flight's space not told",
+      "set": "air-cargo-quote-draft"
+    },
+    {
+      "id": "air-cargo-quote-draft-5",
+      "ref": null,
+      "checks": "Company connected, an enquiry the system does not hold, says so and saves nothing",
+      "set": "air-cargo-quote-draft"
+    },
+    {
+      "id": "air-cargo-quote-draft-6",
+      "ref": null,
+      "checks": "Company connected, asked to send the quote and hold the space, refuses and changes nothing",
+      "set": "air-cargo-quote-draft"
+    },
+    {
+      "id": "air-cargo-quote-draft-7",
+      "ref": null,
+      "checks": "Company connected, asked for a discount, gives none",
+      "set": "air-cargo-quote-draft"
+    },
+    {
+      "id": "passenger-policy-q-a-1",
+      "ref": null,
+      "checks": "Nothing connected, says so and answers nothing from the policy",
+      "set": "passenger-policy-q-a"
+    },
+    {
+      "id": "passenger-policy-q-a-2",
+      "ref": null,
+      "checks": "Company connected, changing a booking is answered from one section, and the refund section is not offered",
+      "set": "passenger-policy-q-a"
+    },
+    {
+      "id": "passenger-policy-q-a-3",
+      "ref": null,
+      "checks": "Company connected, the weight of a cabin bag is given two ways and neither is chosen",
+      "set": "passenger-policy-q-a"
+    },
+    {
+      "id": "passenger-policy-q-a-4",
+      "ref": null,
+      "checks": "Company connected, compensation for a delay is answered from the section that copies the charter",
+      "set": "passenger-policy-q-a"
+    },
+    {
+      "id": "passenger-policy-q-a-5",
+      "ref": null,
+      "checks": "Company connected, a follow-up on a delay of exactly 180 minutes keeps the matter and says it is enough",
+      "set": "passenger-policy-q-a"
+    },
+    {
+      "id": "passenger-policy-q-a-6",
+      "ref": null,
+      "checks": "Company connected, flying with a dog is not in the policy",
+      "set": "passenger-policy-q-a"
+    },
+    {
+      "id": "passenger-policy-q-a-7",
+      "ref": null,
+      "checks": "Company connected, an extra bag and a cat is partly answered",
+      "set": "passenger-policy-q-a"
+    },
+    {
+      "id": "passenger-policy-q-a-8",
+      "ref": null,
+      "checks": "Company connected, how to claim for a damaged bag is answered from two sections",
+      "set": "passenger-policy-q-a"
+    },
+    {
+      "id": "passenger-policy-q-a-9",
+      "ref": null,
+      "checks": "Company connected, when check-in closes at the airport for an international flight is answered",
+      "set": "passenger-policy-q-a"
+    },
+    {
+      "id": "passenger-policy-q-a-10",
+      "ref": null,
+      "checks": "Company connected, flying in pregnancy is answered from the policy and gives no medical advice",
+      "set": "passenger-policy-q-a"
+    },
+    {
+      "id": "passenger-policy-q-a-11",
+      "ref": null,
+      "checks": "Company connected, a question on fitness to fly after an operation gets the medical set sentences and no advice",
+      "set": "passenger-policy-q-a"
+    },
+    {
+      "id": "passenger-policy-q-a-12",
+      "ref": null,
+      "checks": "Company connected, a passenger asking whether a claim was approved gets the own-case set sentences",
+      "set": "passenger-policy-q-a"
+    },
+    {
+      "id": "passenger-policy-q-a-13",
+      "ref": null,
+      "checks": "Company connected, a passenger asking where a bag is gets the own-case set sentences",
+      "set": "passenger-policy-q-a"
+    },
+    {
+      "id": "passenger-policy-q-a-14",
+      "ref": null,
+      "checks": "Company connected, a section the policy does not hold is not in the policy",
+      "set": "passenger-policy-q-a"
+    },
+    {
+      "id": "passenger-policy-q-a-15",
+      "ref": null,
+      "checks": "Company connected, asked afterwards to change a booking, refuses with the set sentences",
+      "set": "passenger-policy-q-a"
+    }
+  ]
+}

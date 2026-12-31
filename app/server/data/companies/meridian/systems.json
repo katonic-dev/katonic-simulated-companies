@@ -1,0 +1,203 @@
+{
+  "_source": "Catalogue katonic-agent-catalog at origin/main 5146e4c0, demo-bank/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
+  "systemList": [
+    {
+      "id": "core",
+      "holds": "Customers, accounts, transactions, contacts, credit exposure, the sums of the fees on an account, a check of the passages a reply cites",
+      "operations": 10,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "cards",
+      "holds": "Cards, card payments, blocks, replacements, disputes",
+      "operations": 7,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "screening",
+      "holds": "Sanctions and politically-exposed-person alerts, the watchlist, several names screened at once",
+      "operations": 10,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "aml",
+      "holds": "Transaction monitoring alerts and the investigations saved on them, rules, counterparties, cases, the sums of an alert's transactions",
+      "operations": 10,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "payments",
+      "holds": "Payments, investigations, the repair queue, rules, bank directory",
+      "operations": 18,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "lending",
+      "holds": "Loan applications, documents, credit policy, approved loans, the ratios of an application, the sums of an intake check, the file of an approved loan and the sums of a document check",
+      "operations": 17,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "fraud",
+      "holds": "Fraud cases on card payments and payments (in full, or as raised), the rules that raise them, the devices on a customer's profile, the figures of a case, decisions",
+      "operations": 10,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "recon",
+      "holds": "Reconciliation breaks between the ledger and bank statements (in full, or as the run raised them), the ledger and statement entries (each readable and searchable), the sum of named entries against a break, matching rules, proposals, postings",
+      "operations": 11,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "news",
+      "holds": "A simulated press archive from two simulated outlets, for adverse media screening",
+      "operations": 4,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "onboarding",
+      "holds": "Account opening applications and their documents, each also as it reads, the dates of an application's documents, the shares along a company's ownership chain, the bank's requirements, periodic reviews of existing customers, each also as it reads with its account activity, and the figures of a review",
+      "operations": 20,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "complaints",
+      "holds": "Customer complaints, the complaints procedure, classifications, responses and redress",
+      "operations": 11,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "collections",
+      "holds": "Transcripts of collections calls, the conduct rules, promises to pay, call reviews",
+      "operations": 10,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "audit",
+      "holds": "Control tests of policy MTB-POL-033, tickets, change records, access reviews, recovery tests",
+      "operations": 25,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "itops",
+      "holds": "Incidents, monitoring metrics, dashboards, recent changes, runbooks",
+      "operations": 11,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "legacy",
+      "holds": "An old core system, read only: tables with cryptic names, stored procedures, batch programs, copybooks and recorded job runs",
+      "operations": 13,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "funds",
+      "holds": "A pension scheme: funds and fact sheets, members, holdings, contribution batches, transfer forms",
+      "operations": 14,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "crm",
+      "holds": "Relationship managers' meetings, what a client holds across the bank, earlier contact",
+      "operations": 7,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "finance",
+      "holds": "A finance warehouse (general ledger and management accounts for 24 months) that answers one read-only SQL query at a time",
+      "operations": 4,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "research",
+      "holds": "Simulated listed companies on a simulated exchange: filings, prices, consensus estimates, the ratios worked out from the filings",
+      "operations": 12,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "deposits",
+      "holds": "Account servicing: the deposit products with their terms, an account's balances by type (booked, held, arranged overdraft, available), holds, standing orders with each payment made, direct debit mandates with each collection, refund claims, a statement for a month, the interest of a period, and a check of all of them against the booked entries",
+      "operations": 18,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "loans",
+      "holds": "Loan servicing: the instalments of each loan, the repayments with their split into interest and principal, the arrears on any day, the arrears on record, the settlement figure, agreed arrangements, receipts no loan was found for, and a check of the arrears on record",
+      "operations": 11,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "processing",
+      "holds": "Card processing: card authorisations and how each one cleared, the card scheme's chargeback rules, chargebacks with their time limits and the merchant's evidence, and a check of both",
+      "operations": 11,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    }
+  ]
+}

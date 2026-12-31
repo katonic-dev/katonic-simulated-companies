@@ -1,0 +1,660 @@
+{
+  "screen": "CompaniesNamed",
+  "number": 15,
+  "route": "/companies?product=zendesk",
+  "shows": {
+    "summary": "The Companies list narrowed to companies with a system shaped like Zendesk: one row, Tarnwell Group, not started, with the Named systems column.",
+    "company": "",
+    "tab": "Companies (main nav)",
+    "chosen": [
+      "Find a company: empty",
+      "Industry: All industries",
+      "Has a system shaped like: Zendesk (select highlighted)",
+      "Tarnwell Group still Not started"
+    ],
+    "run": "",
+    "case": "",
+    "template": "",
+    "system": ""
+  },
+  "regions": [
+    {
+      "id": "header",
+      "heading": "",
+      "kind": "header"
+    },
+    {
+      "id": "breadcrumb",
+      "heading": "",
+      "kind": "nav"
+    },
+    {
+      "id": "intro",
+      "heading": "Simulated companies",
+      "kind": "header"
+    },
+    {
+      "id": "facts",
+      "heading": "",
+      "kind": "card"
+    },
+    {
+      "id": "find",
+      "heading": "",
+      "kind": "filters"
+    },
+    {
+      "id": "companies",
+      "heading": "Companies with a system shaped like Zendesk",
+      "kind": "table"
+    }
+  ],
+  "controls": [
+    {
+      "id": "logo",
+      "kind": "link",
+      "label": "Sicaya",
+      "region": "header",
+      "state": "",
+      "options": [],
+      "designTarget": "Company.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "The Sicaya mark and name go to the home page of the app, the Companies list."
+      },
+      "why": "The design points it at Company.dc.html, a stand-in on the canvas; in the app the brand mark goes home, and home is Companies (journey A lands there)."
+    },
+    {
+      "id": "nav-companies",
+      "kind": "link",
+      "label": "Companies",
+      "region": "header",
+      "state": "on (aria-current=page)",
+      "options": [],
+      "designTarget": "Companies.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "Main nav tab, current page (white text, gold underline). Clicking it reloads Companies with no filters."
+      },
+      "why": "Design target Companies.dc.html is this page."
+    },
+    {
+      "id": "nav-templates",
+      "kind": "link",
+      "label": "Templates",
+      "region": "header",
+      "state": "",
+      "options": [],
+      "designTarget": "Templates.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/templates",
+        "detail": "Opens the Templates page (screen 8)."
+      },
+      "why": "Design target Templates.dc.html maps to /templates."
+    },
+    {
+      "id": "nav-runs",
+      "kind": "link",
+      "label": "Runs",
+      "region": "header",
+      "state": "",
+      "options": [],
+      "designTarget": "Run.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/runs",
+        "detail": "Opens the list of runs (new page)."
+      },
+      "why": "Design target Run.dc.html is one run; the brief gives the Runs nav its own list at /runs."
+    },
+    {
+      "id": "find-company",
+      "kind": "input",
+      "label": "Find a company",
+      "region": "find",
+      "state": "empty, no placeholder",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "filter",
+        "route": "",
+        "detail": "Narrows the table as you type to companies whose name or What it is contains the text, ignoring case. The other filters still apply."
+      },
+      "why": "A search field over the list (journey B: search)."
+    },
+    {
+      "id": "industry",
+      "kind": "select",
+      "label": "Industry",
+      "region": "find",
+      "state": "All industries",
+      "options": [
+        "All industries",
+        "Banking",
+        "Insurance",
+        "Telecom",
+        "Healthcare",
+        "Government and public sector",
+        "Retail and restaurants",
+        "Manufacturing",
+        "Oil, gas and energy",
+        "Utilities",
+        "Logistics and ports",
+        "Airlines and airports",
+        "Education"
+      ],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "filter",
+        "route": "",
+        "detail": "Narrows the table to companies whose industry is the chosen option; All industries removes the narrowing. Companies with no industry (the five Tarnwell Group companies, Lanchuan Group, Rongxi Group) show only under All industries."
+      },
+      "why": "The options match the industry field the back end holds for each company."
+    },
+    {
+      "id": "shaped-like",
+      "kind": "select",
+      "label": "Has a system shaped like",
+      "region": "find",
+      "state": "Zendesk",
+      "options": [
+        "Any product",
+        "Salesforce",
+        "HubSpot",
+        "Zendesk",
+        "Intercom",
+        "ZoomInfo",
+        "Gong",
+        "Nooks",
+        "Onfire",
+        "Workday",
+        "HiBob",
+        "Deel",
+        "Okta",
+        "Entra",
+        "SAP",
+        "Stripe",
+        "Google Ads",
+        "Google Analytics",
+        "Search Console",
+        "Semrush",
+        "Reddit Ads",
+        "YouTube Analytics",
+        "Webflow",
+        "LinkedIn",
+        "Jira/Confluence",
+        "Asana",
+        "monday.com",
+        "ClickUp",
+        "Linear",
+        "Shortcut",
+        "Airtable",
+        "Notion",
+        "Slack",
+        "Microsoft Teams",
+        "Gmail",
+        "Google Calendar",
+        "Zoom",
+        "Twilio",
+        "Google Drive",
+        "Box",
+        "Dropbox",
+        "SharePoint",
+        "S3",
+        "GitHub",
+        "GitLab",
+        "Bitbucket",
+        "CircleCI",
+        "LaunchDarkly",
+        "Temporal",
+        "Figma",
+        "Datadog",
+        "Grafana",
+        "Groundcover",
+        "Sentry",
+        "PagerDuty",
+        "Elasticsearch",
+        "Wiz",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Cloudflare",
+        "Nutanix",
+        "vSphere",
+        "Snowflake",
+        "ClickHouse",
+        "Postgres",
+        "MySQL"
+      ],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies?product=zendesk",
+        "detail": "Choosing a product goes to /companies?product=:productId (here zendesk) and narrows the table to companies that have a system shaped like it; the select is then drawn highlighted (navy border, #F6EDCB fill). Choosing Any product goes to /companies, the unfiltered list."
+      },
+      "why": "The brief routes ?product=<id> to this page; the shown state is Zendesk chosen."
+    },
+    {
+      "id": "all-products",
+      "kind": "link",
+      "label": "All 66 products",
+      "region": "find",
+      "state": "",
+      "options": [],
+      "designTarget": "NamedSystems.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/named-systems",
+        "detail": "Opens the Named systems page (screen 16)."
+      },
+      "why": "Design target NamedSystems.dc.html maps to /named-systems."
+    },
+    {
+      "id": "own-company",
+      "kind": "link",
+      "label": "A company of your own",
+      "region": "find",
+      "state": "",
+      "options": [],
+      "designTarget": "YourCompany.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/new",
+        "detail": "Opens the steps to make a company of your own (screen 12)."
+      },
+      "why": "Design target YourCompany.dc.html maps to /companies/new."
+    },
+    {
+      "id": "company-link",
+      "kind": "link",
+      "label": "Tarnwell Group",
+      "region": "companies",
+      "state": "",
+      "options": [],
+      "designTarget": "CompanyNamed.dc.html",
+      "rows": "The one row shown (Tarnwell Group); every row of a filtered list has it.",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/tarnwell",
+        "detail": "Opens Tarnwell Group on its Overview tab, with its named doors (screen 13)."
+      },
+      "why": "Design target CompanyNamed.dc.html is Tarnwell Group at /companies/tarnwell."
+    },
+    {
+      "id": "start-company",
+      "kind": "button",
+      "label": "Start",
+      "region": "companies",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "The one row shown; any row whose status is Not started has it.",
+      "behaviour": {
+        "type": "api",
+        "route": "",
+        "detail": "POST /api/companies/tarnwell/start. The status cell then shows the green Running chip in place of Not started and the button; the filter stays."
+      },
+      "why": "Same control as on screen 7; a started company shows Running everywhere."
+    },
+    {
+      "id": "clear-filter",
+      "kind": "link",
+      "label": "Clear the filter",
+      "region": "companies",
+      "state": "",
+      "options": [],
+      "designTarget": "Companies.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "Goes to /companies with no filter: the full list of 19 (screen 7), search empty and Industry back to All industries."
+      },
+      "why": "Design target Companies.dc.html is the unfiltered list."
+    }
+  ],
+  "data": {
+    "tables": [
+      {
+        "id": "companies",
+        "region": "companies",
+        "columns": [
+          "Company",
+          "What it is",
+          "Systems",
+          "Operations",
+          "Templates",
+          "Named systems",
+          "Status"
+        ],
+        "rows": [
+          [
+            "Tarnwell Group\nSimulated",
+            "The systems of a company's finance and HR departments",
+            "11",
+            "529",
+            "Finance, 18\nHR, 18\nProcurement, 18\nSales, 19\nCustomer service, 18\nLegal, 18\nMarketing, 29",
+            "support as Zendesk or Intercom,\nsales as Salesforce or HubSpot,\npeople as Workday or HiBob,\nledger, payables, receivables and procurement as SAP",
+            "Not started\nStart"
+          ]
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "label": "Companies",
+        "value": "19",
+        "region": "facts"
+      },
+      {
+        "label": "Systems",
+        "value": "158",
+        "region": "facts"
+      },
+      {
+        "label": "Operations",
+        "value": "3,724",
+        "region": "facts"
+      },
+      {
+        "label": "Reachable through",
+        "value": "MCP and OpenAPI",
+        "region": "facts"
+      },
+      {
+        "label": "Result count",
+        "value": "1 of 19 companies",
+        "region": "companies"
+      }
+    ],
+    "lists": [
+      {
+        "id": "industry-options",
+        "region": "find",
+        "items": [
+          "All industries",
+          "Banking",
+          "Insurance",
+          "Telecom",
+          "Healthcare",
+          "Government and public sector",
+          "Retail and restaurants",
+          "Manufacturing",
+          "Oil, gas and energy",
+          "Utilities",
+          "Logistics and ports",
+          "Airlines and airports",
+          "Education"
+        ]
+      },
+      {
+        "id": "product-options-ungrouped",
+        "region": "find",
+        "items": [
+          "Any product"
+        ]
+      },
+      {
+        "id": "products-sales-and-customer-service",
+        "region": "find",
+        "items": [
+          "Sales and customer service",
+          "Salesforce",
+          "HubSpot",
+          "Zendesk",
+          "Intercom",
+          "ZoomInfo",
+          "Gong",
+          "Nooks",
+          "Onfire"
+        ]
+      },
+      {
+        "id": "products-people-pay-and-identity",
+        "region": "find",
+        "items": [
+          "People, pay and identity",
+          "Workday",
+          "HiBob",
+          "Deel",
+          "Okta",
+          "Entra"
+        ]
+      },
+      {
+        "id": "products-finance",
+        "region": "find",
+        "items": [
+          "Finance",
+          "SAP",
+          "Stripe"
+        ]
+      },
+      {
+        "id": "products-marketing-and-web",
+        "region": "find",
+        "items": [
+          "Marketing and web",
+          "Google Ads",
+          "Google Analytics",
+          "Search Console",
+          "Semrush",
+          "Reddit Ads",
+          "YouTube Analytics",
+          "Webflow",
+          "LinkedIn"
+        ]
+      },
+      {
+        "id": "products-work-tools",
+        "region": "find",
+        "items": [
+          "Work tools",
+          "Jira/Confluence",
+          "Asana",
+          "monday.com",
+          "ClickUp",
+          "Linear",
+          "Shortcut",
+          "Airtable",
+          "Notion"
+        ]
+      },
+      {
+        "id": "products-chat-mail-calls-and-meetings",
+        "region": "find",
+        "items": [
+          "Chat, mail, calls and meetings",
+          "Slack",
+          "Microsoft Teams",
+          "Gmail",
+          "Google Calendar",
+          "Zoom",
+          "Twilio"
+        ]
+      },
+      {
+        "id": "products-files",
+        "region": "find",
+        "items": [
+          "Files",
+          "Google Drive",
+          "Box",
+          "Dropbox",
+          "SharePoint",
+          "S3"
+        ]
+      },
+      {
+        "id": "products-engineering",
+        "region": "find",
+        "items": [
+          "Engineering",
+          "GitHub",
+          "GitLab",
+          "Bitbucket",
+          "CircleCI",
+          "LaunchDarkly",
+          "Temporal",
+          "Figma"
+        ]
+      },
+      {
+        "id": "products-operations-and-monitoring",
+        "region": "find",
+        "items": [
+          "Operations and monitoring",
+          "Datadog",
+          "Grafana",
+          "Groundcover",
+          "Sentry",
+          "PagerDuty",
+          "Elasticsearch",
+          "Wiz"
+        ]
+      },
+      {
+        "id": "products-cloud-and-infrastructure",
+        "region": "find",
+        "items": [
+          "Cloud and infrastructure",
+          "AWS",
+          "Azure",
+          "GCP",
+          "Cloudflare",
+          "Nutanix",
+          "vSphere"
+        ]
+      },
+      {
+        "id": "products-data",
+        "region": "find",
+        "items": [
+          "Data",
+          "Snowflake",
+          "ClickHouse",
+          "Postgres",
+          "MySQL"
+        ]
+      },
+      {
+        "id": "tarnwell-named-systems",
+        "region": "companies",
+        "items": [
+          "support as Zendesk or Intercom,",
+          "sales as Salesforce or HubSpot,",
+          "people as Workday or HiBob,",
+          "ledger, payables, receivables and procurement as SAP"
+        ]
+      }
+    ],
+    "codes": [
+      {
+        "label": "system names in the Named systems cell (Space Mono)",
+        "value": "support, sales, people, ledger, payables, receivables, procurement"
+      },
+      {
+        "label": "product id in the URL (proposed slug of the product name)",
+        "value": "zendesk"
+      },
+      {
+        "label": "company id of the row",
+        "value": "tarnwell"
+      }
+    ],
+    "marks": [
+      {
+        "text": "Simulated",
+        "where": "the company Tarnwell Group in the table"
+      },
+      {
+        "text": "Proposal",
+        "where": "the note under the table"
+      }
+    ]
+  },
+  "text": [
+    "Sicaya",
+    "Companies",
+    "Agent templates",
+    "Runs",
+    "Companies",
+    "Companies",
+    "Simulated companies",
+    "19 simulated companies. Every system of every company can be reached through MCP and OpenAPI.",
+    "Companies",
+    "19",
+    "Systems",
+    "158",
+    "Operations",
+    "3,724",
+    "Reachable through",
+    "MCP and OpenAPI",
+    "Find a company",
+    "Industry",
+    "All industries",
+    "Has a system shaped like",
+    "Zendesk",
+    "All 66 products",
+    "A company of your own",
+    "Companies with a system shaped like Zendesk",
+    "Company",
+    "What it is",
+    "Systems",
+    "Operations",
+    "Templates",
+    "Named systems",
+    "Status",
+    "Tarnwell Group",
+    "Simulated",
+    "The systems of a company's finance and HR departments",
+    "11",
+    "529",
+    "Finance, 18",
+    "HR, 18",
+    "Procurement, 18",
+    "Sales, 19",
+    "Customer service, 18",
+    "Legal, 18",
+    "Marketing, 29",
+    "support as Zendesk or Intercom,",
+    "sales as Salesforce or HubSpot,",
+    "people as Workday or HiBob,",
+    "ledger, payables, receivables and procurement as SAP",
+    "Not started",
+    "Start",
+    "1 of 19 companies",
+    "Clear the filter",
+    "Proposal",
+    "Which system answers as which product is a proposal. No named door is built."
+  ],
+  "apiNeeds": [
+    "GET /api/companies?product=:productId (or the full list plus each company's named systems): the companies that have a system shaped like that product, with a Named systems cell for each (system name, the products it answers as).",
+    "The product list for the select: 66 products in 11 groups, in the screen's order, each with an id usable in ?product= (design/named-systems.json holds the names and groups but no ids).",
+    "The total for the count line (19) and the filtered count (1).",
+    "The Proposal note text served as data with the named systems.",
+    "POST /api/companies/:id/start, as on screen 7."
+  ],
+  "openQuestions": [
+    "Product ids: named-systems.json has no ids; proposed lowercase slug of the name (zendesk, jira-confluence, monday-com). Lead to confirm.",
+    "Screen 7 has no product select, no All 66 products link and no Named systems column, but screen 15 does. Proposed: show them only when ?product is set. Then how does the user reach the filter from /companies? Only from Named systems (screen 16)?",
+    "With a product chosen the page drops the section Where a company runs; proposed to keep that difference.",
+    "For a product that only fits a new system (no company has it), proposed empty state: \"0 of 19 companies\" with Clear the filter and a line that no company has a system shaped like it yet."
+  ],
+  "leadNotes": [
+    "Ids, routes and contracts: README.md wins over this spec where they differ.",
+    "The select \"Has a system shaped like\" and the link \"All 66 products\" are always on /companies (ruling 7)."
+  ]
+}

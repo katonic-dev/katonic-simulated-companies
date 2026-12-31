@@ -1,0 +1,49 @@
+// Cases (screen 3). Owned by builder A2.
+//   GET /companies/:id/case-sets                       { sets: CaseSet[], latest } in the order of the company's cases;
+//                                                      latest = the set of the company's latest run (screen 3 opens on it)
+//   GET /companies/:id/case-proofs?runs=<id>,<id>      CaseProofs: the finished cases of each run with a true proof
+// The results per case are B1's GET /companies/:id/case-results?set=; a run starts with B1's POST /runs.
+import { defineRoutes, HttpError } from '../context';
+import { realSet } from '../real/cases';
+import { isReal } from '../real/mode';
+import { listRuns, settleRuns } from '../runs/engine';
+import type { CaseProofs, CaseSet } from '../../shared/types';
+
+export default defineRoutes((router, { store }) => {
+  router.get('/companies/:id/case-sets', (req, res) => {
+    const company = store.companies.get(req.params.id);
+    if (!company) throw new HttpError(404, 'There is no such company.');
+    const counts = new Map<string, number>();
+    for (const c of company.cases ?? []) if (c.set) counts.set(c.set, (counts.get(c.set) ?? 0) + 1);
+    const home = company.startsFrom ?? company.id;
+    const real = isReal(store, company.id);
+    const sets: CaseSet[] = [...counts].map(([id, count]) => {
+      const t = store.templates.get(id);
+      return { id, name: t?.name ?? id, count, runnable: !!t && (t.companyId === home || t.companyId === company.id), ...(real ? { realRunnable: !!realSet(company.id, id) } : {}) };
+    });
+    // The set of the latest run on this company: what screen 3 shows when the address names no set.
+    settleRuns(store);
+    const setOf = new Map((company.cases ?? []).map((c) => [c.id, c.set]));
+    const latestRun = listRuns(store)
+      .filter((r) => r.companyId === company.id)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
+    const latest = latestRun ? (latestRun.cases.map((c) => setOf.get(c.caseId)).find((x) => x && counts.has(x)) ?? null) : null;
+    res.json({ sets, latest });
+  });
+
+  router.get('/companies/:id/case-proofs', (req, res) => {
+    if (!store.companies.has(req.params.id)) throw new HttpError(404, 'There is no such company.');
+    settleRuns(store);
+    const ids = typeof req.query.runs === 'string' ? req.query.runs.split(',').filter(Boolean) : [];
+    const runs = listRuns(store);
+    const proofs: CaseProofs['proofs'] = {};
+    for (const id of ids) {
+      const run = runs.find((r) => r.id === id && r.companyId === req.params.id);
+      if (!run) continue;
+      proofs[id] = run.cases
+        .filter((c) => (c.status === 'pass' || c.status === 'fail') && c.outcome?.proof && !(c.outcome.proof as { none?: boolean }).none)
+        .map((c) => c.caseId);
+    }
+    res.json({ proofs } satisfies CaseProofs);
+  });
+});

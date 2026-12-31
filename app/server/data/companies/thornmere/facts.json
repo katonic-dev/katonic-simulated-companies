@@ -1,0 +1,29 @@
+{
+  "_source": "design/spec/Company.json, data.facts (region facts). Written by tools/seed-company-overview.ts.",
+  "facts": [
+    {
+      "label": "Systems",
+      "value": "18",
+      "kind": "number",
+      "basis": "150px"
+    },
+    {
+      "label": "Operations",
+      "value": "330",
+      "kind": "number",
+      "basis": "150px"
+    },
+    {
+      "label": "Templates that work here",
+      "value": "31",
+      "kind": "number",
+      "basis": "200px"
+    },
+    {
+      "label": "Reachable through",
+      "value": "MCP and OpenAPI",
+      "kind": "lead",
+      "basis": "200px"
+    }
+  ]
+}

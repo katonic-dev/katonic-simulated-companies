@@ -1,0 +1,157 @@
+{
+  "_source": "The seed of katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, demo-insurer/insurer/seed*.py, called with the company date 2026-11-26 by tools/seed-connect.ts, grouped by system as seed.py composes them.",
+  "sets": [
+    {
+      "id": "rt_returns",
+      "idField": "return_id",
+      "records": [
+        {
+          "return_id": "RET-8800",
+          "kind": "premium",
+          "name": "Half-yearly premium return",
+          "regulator": "Meridia Insurance Authority",
+          "period_start": "2025-11-30",
+          "period_end": "2026-05-29",
+          "due_on": "2026-06-29",
+          "status": "filed",
+          "filed_on": "2026-06-21",
+          "filed_by": null,
+          "lines": [
+            {
+              "line": "P1",
+              "label": "Premium written on new business and renewals",
+              "prepared": 15052
+            },
+            {
+              "line": "P2",
+              "label": "Premium returned on cancellations",
+              "prepared": 0
+            },
+            {
+              "line": "P3",
+              "label": "Premium change on other transactions",
+              "prepared": 0
+            },
+            {
+              "line": "P4",
+              "label": "Net premium written (P1 + P2 + P3)",
+              "prepared": 15052
+            },
+            {
+              "line": "P5",
+              "label": "Motor policies in force at the end of the period",
+              "prepared": 10
+            },
+            {
+              "line": "P6",
+              "label": "Home policies in force at the end of the period",
+              "prepared": 12
+            }
+          ],
+          "corrections": [],
+          "review_drafts": [],
+          "currency": "USD"
+        },
+        {
+          "return_id": "RET-8801",
+          "kind": "premium",
+          "name": "Half-yearly premium return",
+          "regulator": "Meridia Insurance Authority",
+          "period_start": "2026-05-30",
+          "period_end": "2026-11-25",
+          "due_on": "2026-12-02",
+          "status": "prepared",
+          "filed_on": null,
+          "filed_by": null,
+          "lines": [
+            {
+              "line": "P1",
+              "label": "Premium written on new business and renewals",
+              "prepared": 18221
+            },
+            {
+              "line": "P2",
+              "label": "Premium returned on cancellations",
+              "prepared": 0
+            },
+            {
+              "line": "P3",
+              "label": "Premium change on other transactions",
+              "prepared": 90.41
+            },
+            {
+              "line": "P4",
+              "label": "Net premium written (P1 + P2 + P3)",
+              "prepared": 18311.41
+            },
+            {
+              "line": "P5",
+              "label": "Motor policies in force at the end of the period",
+              "prepared": 22
+            },
+            {
+              "line": "P6",
+              "label": "Home policies in force at the end of the period",
+              "prepared": 27
+            }
+          ],
+          "corrections": [],
+          "review_drafts": [],
+          "currency": "USD"
+        },
+        {
+          "return_id": "RET-8802",
+          "kind": "claims",
+          "name": "Half-yearly claims return",
+          "regulator": "Meridia Insurance Authority",
+          "period_start": "2026-05-30",
+          "period_end": "2026-11-25",
+          "due_on": "2026-11-25",
+          "status": "prepared",
+          "filed_on": null,
+          "filed_by": null,
+          "lines": [
+            {
+              "line": "C1",
+              "label": "Motor claims reported in the period",
+              "prepared": 17
+            },
+            {
+              "line": "C2",
+              "label": "Home claims reported in the period",
+              "prepared": 22
+            },
+            {
+              "line": "C3",
+              "label": "Claim payments issued, indemnity",
+              "prepared": 6000
+            },
+            {
+              "line": "C4",
+              "label": "Claim payments issued, expense",
+              "prepared": 350
+            },
+            {
+              "line": "C5",
+              "label": "Claim payments voided or stopped in the period",
+              "prepared": 0
+            },
+            {
+              "line": "C6",
+              "label": "Net claims paid (C3 + C4 - C5)",
+              "prepared": 6350
+            },
+            {
+              "line": "C7",
+              "label": "Case reserves outstanding at the end of the period",
+              "prepared": 260865
+            }
+          ],
+          "corrections": [],
+          "review_drafts": [],
+          "currency": "USD"
+        }
+      ]
+    }
+  ]
+}
