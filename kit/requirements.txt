@@ -1,0 +1,3 @@
+# The kit itself. The company you test on has its own requirements.txt in its folder.
+pyyaml>=6
+requests>=2.31
