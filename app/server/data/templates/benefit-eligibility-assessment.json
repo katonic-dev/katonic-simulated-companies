@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/benefit-eligibility-assessment (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/benefit-eligibility-assessment (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "benefit-eligibility-assessment",
   "kindLabel": "Workflow",
   "description": "Reads the evidence of a hardship assistance application in its own words, payslips, bank statements, the tenancy agreement, the identity card and a guardian's letter, and checks the application against the eligibility rules EL-1 to EL-9, one row for each rule with the finding and the records and words it rests on. The benefits system works out every month, sum, age and date. It keeps the amount applied for apart from any amount awarded, names a vulnerable household member in a row of its own, and turns missing evidence into numbered questions for the applicant. It prepares the assessment for the benefits officer and awards nothing.",

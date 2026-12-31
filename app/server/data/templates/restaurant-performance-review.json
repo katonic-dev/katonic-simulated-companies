@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/restaurant-performance-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/restaurant-performance-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "restaurant-performance-review",
   "kindLabel": "Chat agent",
   "description": "Sets a restaurant's sales, labour and food waste for a period against its plan and its peer group, and lists where it departs under the company's own rules, with the figures. It saves the review as a draft. It gives no reason the figures do not give and no conclusion about any colleague. The area manager draws the conclusions and agrees the actions with the restaurant.",

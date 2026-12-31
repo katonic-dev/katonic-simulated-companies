@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:telecom/agents/order-fallout (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:telecom/agents/order-fallout (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
   "id": "order-fallout",
   "kindLabel": "Workflow",
   "description": "Each morning, reads the orders the system's clock counts as stopped and those near their limit, with the notes people wrote on them, finds from each step's message, what the inventory holds and the notes where each order stopped and why, puts the orders that one cause stopped in one row, and prepares a draft fallout list for the order desk with a fix proposed for each. A model reads the notes, with the exact words each reading rests on; the clock stays the system's, and code holds every quote to the records and writes every row. Staff can ask for one order by its id, and the day of the list. It retries no step, cancels no order, assigns no port and tells no customer anything.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:energy/agents/well-intervention-candidate-list (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/varrowby.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:energy/agents/well-intervention-candidate-list (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/varrowby.json (the company's OpenAPI operations, same catalogue)",
   "id": "well-intervention-candidate-list",
   "kindLabel": "Workflow",
   "description": "For one monthly screen of the Tolland Deep field, sets out each well against the intervention candidate rules WIR-1 to WIR-4 as the hydrocarbons system measured them: decline against expected decline, recent interventions with their cost, and the test that confirms the rate. It lists the candidate wells for the production engineer and proposes none.",

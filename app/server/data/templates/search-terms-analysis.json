@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/search-terms-analysis (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/search-terms-analysis (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "search-terms-analysis",
   "kindLabel": "Chat agent",
   "description": "Reads a month of the online shop's search log, lists what shoppers searched for and did not find, and groups those terms by what the shoppers seem to have wanted, with the number of searches behind each group. It saves the analysis as a draft. It changes nothing in the shop. The e-commerce team decides what to change.",

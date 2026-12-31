@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:legal/agents/obligation-register (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:legal/agents/obligation-register (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "obligation-register",
   "kindLabel": "Chat agent",
   "description": "For one signed contract, or for today, sets out what the company must do under its signed customer agreements and active procurement contracts: each obligation with its contract, clause and owner, the due date the legal system works out, and whether it is due soon, not due, overdue, done, done late or waiting on an event. A done record with no evidence is a control point in a row of its own, accusing no one. Renewal, notice and price review dates are left to the procurement renewal watch. It prepares the register for commercial counsel and the obligation owners. It marks nothing done and writes to no counterparty.",

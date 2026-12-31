@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/member-policy-qa (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/member-policy-qa (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "member-policy-q-a",
   "kindLabel": "Chat agent",
   "description": "Answers a member's question about their own cover from the table of benefits of their own scheme, in one of four states: covered, covered with conditions, not covered, needs a person. Where the scheme's documents are silent it never infers cover: it says a person will answer and records a call-back request.",

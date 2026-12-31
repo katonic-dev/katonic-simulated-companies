@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/store-procedures-qa (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/store-procedures-qa (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "store-procedures-q-a",
   "kindLabel": "Chat agent",
   "description": "Answers a store or restaurant colleague's question from the company's own Store Procedures Manual, with the procedure and clause cited, and says so when the manual is silent. It informs. Anything the manual does not cover goes to the restaurant manager.",

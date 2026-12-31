@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/cloud-rightsizing-list (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/cloud-rightsizing-list (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "cloud-rightsizing-list",
   "kindLabel": "Workflow",
   "description": "Reads the monthly rightsizing scan of a cloud account against the rightsizing rules IT-RZ-1 to IT-RZ-5, one row for each resource the scan found, with its size, its use over 14 days, the saving a month and its owner: shut down, resize, no change or rules silent, so that the cloud cost lead puts a complete list to the owners. It resizes, stops and deletes no resource.",

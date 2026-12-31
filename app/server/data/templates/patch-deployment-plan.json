@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/patch-deployment-plan (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/patch-deployment-plan (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "patch-deployment-plan",
   "kindLabel": "Workflow",
   "description": "Reads a security update on device management's list against the patch rules IT-PD-1 to IT-PD-5, one row for each: the devices of the pilot, early and broad rings and the day each ring is set for, whether a critical update reaches every ring within 7 days, and the exception of each device held back. It names the devices of a ring that have not taken the update, with who holds them, so that the end-user computing engineer decides the roll-out. It sends out no update and ranks none.",

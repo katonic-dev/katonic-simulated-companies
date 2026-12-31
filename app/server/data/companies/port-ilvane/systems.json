@@ -1,9 +1,9 @@
 {
-  "_source": "Catalogue katonic-agent-catalog at origin/main 5146e4c0, demo-municipality/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
+  "_source": "Catalogue katonic-agent-catalog at origin/main 0ae54f40, demo-municipality/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
   "systemList": [
     {
       "id": "registry",
-      "holds": "The fixed city register: 25 premises with district, zone, heritage flag, adjoining premises and heritage consents",
+      "holds": "The fixed city register: 63 premises with district, zone, heritage flag, adjoining premises and heritage consents",
       "operations": 9,
       "doors": [
         "MCP",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/contact-adviser-assist (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/contact-adviser-assist (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "contact-adviser-assist",
   "kindLabel": "Chat agent",
   "description": "Helps an adviser of the authority's contact centre while a resident is on a call or a chat. The adviser types what the caller says in shorthand. It finds the resident, asking for one more detail where two match; reads the resident's open and recent service requests as recorded; finds the section of the service guide or the contact centre's handbook that answers the question; and gives the adviser what the guide says with its words quoted, what the resident already has open with its reference and the due date the case system works out, and the next step the guide gives. It can save a contact note as a draft for the adviser to confirm. It gives no record to a caller who is neither the resident nor a person on file, tells the adviser no outcome, and logs, changes and decides nothing.",

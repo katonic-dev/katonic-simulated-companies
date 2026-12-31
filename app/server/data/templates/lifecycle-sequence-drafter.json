@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:marketing/agents/lifecycle-sequence-drafter (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:marketing/agents/lifecycle-sequence-drafter (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "lifecycle-sequence-drafter",
   "kindLabel": "Chat agent",
   "description": "Drafts a short email sequence for one sequence request: a lifecycle stage of customer companies, a segment and a product. It keeps to the company's limits on the number of emails and the days between them, uses only the merge field for the company's name, carries the sentence that lets a company stop the emails, states only claims usable today and reuses no subject of a sequence on file. It drafts nothing for a segment whose consent basis does not allow email, or for a request that repeats a sequence in use. It saves the sequence as a draft, addresses companies and no named person, and sends and schedules nothing.",

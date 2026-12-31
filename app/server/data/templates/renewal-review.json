@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/renewal-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/renewal-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "renewal-review",
   "kindLabel": "Workflow",
   "description": "Before a policy's period ends, reads the renewal the way an underwriting assistant does: the expiring terms, the claims of the period, and the broker's letters and the claim notes on the renewal's file. It sets out each change in the risk they report and each note that disagrees with the claims record, with the words and the renewal rule each bears on. Every sum and loss ratio stays the system's. Code checks each quote and figure, applies the rules and chooses the proposal. The underwriter decides the terms: the agent never renews, quotes, offers or refuses terms and never contacts a broker.",

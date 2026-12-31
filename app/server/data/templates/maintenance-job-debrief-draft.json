@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:manufacturing/agents/maintenance-job-debrief-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tessmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:manufacturing/agents/maintenance-job-debrief-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tessmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "maintenance-job-debrief-draft",
   "kindLabel": "Workflow",
   "description": "'Reads a finished maintenance job, the technician''s notes, the parts issued and the labour booked, and drafts the",

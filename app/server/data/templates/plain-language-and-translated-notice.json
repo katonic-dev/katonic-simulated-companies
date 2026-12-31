@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/plain-language-and-translated-notice (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/plain-language-and-translated-notice (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "plain-language-and-translated-notice",
   "kindLabel": "Workflow",
   "description": "Reads a notice or a letter the authority is about to send to a resident and writes it in plain English and in the language the resident reads, as the contact team recorded it, for the officer named on the notice to read and send. For every fact of the notice, each date, amount, reference, address and deadline, the thing the resident must do, the right of appeal and where to send it, it gives the words of the notice that hold it and the words of each version that hold it. A sentence that can be read two ways goes to the officer as a question. The case system gives the written forms of each date and amount in each language, the days to each date and the reading measures. It sends nothing and decides nothing.",

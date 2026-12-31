@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:procurement/agents/contract-renewal-watch (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:procurement/agents/contract-renewal-watch (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "contract-renewal-watch",
   "kindLabel": "Chat agent",
   "description": "Each working day, or for one contract, sets out each active contract whose notice date falls in the next 60 days: the renewal type, the end date, the notice period, the notice date worked out in calendar or working days as the contract says, the next term against the five years a contract may run, the spend of the last twelve months against the yearly value, and any price review falling due. Spend more than 10.0% above the yearly value is named as a control point in a row of its own, accusing no one. It prepares the watch for the category manager named on each contract. It renews nothing, gives no notice and writes to no supplier.",

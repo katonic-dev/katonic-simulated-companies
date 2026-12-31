@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:legal/agents/ip-renewal-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:legal/agents/ip-renewal-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "ip-renewal-check",
   "kindLabel": "Chat agent",
   "description": "For one right of the company's register, or each week for the company's date, sets out each trade mark, patent, design and domain name whose renewal falls in the next 90 days, is in its grace period or has lapsed, with the renewal date the legal system works out against the registry's; a right held in a person's name, as a control point in a row of its own; and a right of a kind the rules do not hold. It prepares the check for IP counsel. It renews, transfers and instructs nothing.",

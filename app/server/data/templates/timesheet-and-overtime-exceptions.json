@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:hr/agents/timesheet-and-overtime-exceptions (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:hr/agents/timesheet-and-overtime-exceptions (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "timesheet-and-overtime-exceptions",
   "kindLabel": "Workflow",
   "description": "Each Monday, for the week before, sets out every exception on the week's closed time sheets against the time rules TO-1 to TO-7: hours over the weekly limit, overtime not pre-approved, a late entry and an early exit beyond the grace period, each in a row of its own, a missing day, a rest between shifts that is too short, and the overtime to pay with its split at the threshold of the assignment's conditions, as the system works it out. A time sheet and a second record that disagree, a roster the conditions say nothing on, and a note withheld as holding personal details each take a row of their own. It prepares the exceptions for the line managers and payroll. It approves no overtime, corrects no time sheet and pays nothing.",

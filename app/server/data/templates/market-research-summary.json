@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:marketing/agents/market-research-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:marketing/agents/market-research-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "market-research-summary",
   "kindLabel": "Chat agent",
   "description": "Answers one research request from the market notes and competitor records the company holds: each finding in plain sentences with the records it rests on, every figure and quotation as the record gives it. It names a note that is old, unverified or a competitor's own statement as such, gives both figures where two notes disagree, says so where nothing on file answers the request, and writes no profile of a person. It runs the company's report check, corrects once and saves the report as a draft for the person who asked. It sends nothing.",

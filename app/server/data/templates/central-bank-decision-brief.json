@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:banking/agents/central-bank-decision-brief (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:banking/agents/central-bank-decision-brief (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
   "id": "central-bank-decision-brief",
   "kindLabel": "Workflow",
   "description": "After a rate decision by the central bank, reads the new policy statement beside the one before it, the governor's press conference and the bank's own treasury file, and drafts a brief for the treasury committee: what changed in the wording, sentence against sentence with both quoted, what the decision says about the path ahead, and where the bank's rate view on file differs. The system gives every figure: the rate, the change in basis points, the odds the futures prices imply and the days to the next meeting. It gives no trading advice and forecasts nothing: the head of treasury decides.",

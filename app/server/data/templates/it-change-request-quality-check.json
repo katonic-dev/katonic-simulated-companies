@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/it-change-request-quality-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/it-change-request-quality-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "it-change-request-quality-check",
   "kindLabel": "Workflow",
   "description": "Reads a change request against the quality rules IT-CQ-1 to IT-CQ-6 before its risk check, one row for each: what it changes, the risk given, how it was tested, how it is backed out, who carries the work out and who approved it. It lists what is met and not met, so that the change manager decides whether the request goes on to the risk check or back to the requester. It approves nothing, rejects nothing and sends nothing back.",

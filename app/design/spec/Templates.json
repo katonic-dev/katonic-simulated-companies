@@ -165,10 +165,11 @@
         "Data and analytics 34",
         "Risk and compliance 36",
         "China (Simplified Chinese) 6",
-        "Taiwan (Traditional Chinese) 4"
+        "Taiwan (Traditional Chinese) 4",
+        "Japan (Japanese) 5"
       ],
       "designTarget": "#",
-      "rows": "25 pack links in three groups: Industries 12, Departments 11, Languages 2. Insurance differs: it is the current pack.",
+      "rows": "26 pack links in three groups: Industries 12, Departments 11, Languages 2. Insurance differs: it is the current pack.",
       "behaviour": {
         "type": "filter",
         "route": "/templates?pack=:packId, e.g. /templates?pack=insurance",
@@ -490,7 +491,7 @@
     "facts": [
       {
         "label": "library summary",
-        "value": "639 agent templates in 25 packs. Run one as it is, or copy it and change it. Each comes with its cases.",
+        "value": "644 agent templates in 26 packs. Run one as it is, or copy it and change it. Each comes with its cases.",
         "region": "intro"
       },
       {
@@ -545,7 +546,8 @@
         "region": "packs",
         "items": [
           "China (Simplified Chinese) 6",
-          "Taiwan (Traditional Chinese) 4"
+          "Taiwan (Traditional Chinese) 4",
+          "Japan (Japanese) 5"
         ]
       },
       {
@@ -717,7 +719,7 @@
     "/",
     "Insurance",
     "Agent templates",
-    "An agent template is a ready-made agent you can read here, with its instructions, its systems and its cases. 639 agent templates in 25 packs.",
+    "An agent template is a ready-made agent you can read here, with its instructions, its systems and its cases. 644 agent templates in 26 packs.",
     "Packs",
     "Industries",
     "Banking",
@@ -772,6 +774,8 @@
     "6",
     "Taiwan (Traditional Chinese)",
     "4",
+    "Japan (Japanese)",
+    "5",
     "Insurance",
     "31 templates, built against Thornmere Mutual Insurance (simulated)",
     "Find a template",
@@ -944,7 +948,7 @@
     "Deploy on Katonic"
   ],
   "apiNeeds": [
-    "The pack list in its three groups (Industries, Departments, Languages), each pack with an id, its name and its template count, in the screen's order, and the library totals (639 templates, 25 packs).",
+    "The pack list in its three groups (Industries, Departments, Languages), each pack with an id, its name and its template count, in the screen's order, and the library totals (644 templates, 26 packs).",
     "For a pack: its heading, the line under it (\"31 templates, built against Thornmere Mutual Insurance (simulated)\"), its areas in order for the Area select, and its templates in order with id, name, area, what it does, kind (Workflow or Chat) and case count.",
     "Insurance must serve the 31 rows exactly as drawn; other packs from the catalogue by a tools\\ script, or an empty state saying this demo build holds no data for that pack yet.",
     "Search and area filtering may run in the page over the served rows; no write call is needed on this page."

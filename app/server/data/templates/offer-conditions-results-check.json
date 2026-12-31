@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:education/agents/offer-conditions-results-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:education/agents/offer-conditions-results-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
   "id": "offer-conditions-results-check",
   "kindLabel": "Workflow",
   "description": "Reads a conditional offer against the results and any English test score received, and lists every condition of the offer as met, not met, still awaited or cannot tell, with the minimum and the result received. The admissions officer decides; the agent never confirms, changes or withdraws an offer.",

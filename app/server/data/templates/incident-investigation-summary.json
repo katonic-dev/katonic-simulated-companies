@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:energy/agents/incident-investigation-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/varrowby.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:energy/agents/incident-investigation-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/varrowby.json (the company's OpenAPI operations, same catalogue)",
   "id": "incident-investigation-summary",
   "kindLabel": "Workflow",
   "description": "For an incident on the Tolland Alpha installation, drafts the investigation summary from the report, statements and actions as the HSE system measured them against the investigation rules IS-1 to IS-5: the timeline, each statement in its own words, the time of the key event, the actions and the notification to the regulator. It saves the draft for the investigation lead and closes nothing.",

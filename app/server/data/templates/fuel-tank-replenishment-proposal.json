@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:energy/agents/fuel-tank-replenishment-proposal (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/varrowby.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:energy/agents/fuel-tank-replenishment-proposal (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/varrowby.json (the company's OpenAPI operations, same catalogue)",
   "id": "fuel-tank-replenishment-proposal",
   "kindLabel": "Workflow",
   "description": "For the stock position of one service station on one day, sets out each tank against the replenishment rules FRP-1 to FRP-4 as the retail system measured them: days of cover, run-out date, the order the rules give and what each booked delivery does to the tank. It proposes the orders for the supply planner and places none.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:legal/agents/data-subject-request-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:legal/agents/data-subject-request-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "data-subject-request-preparation",
   "kindLabel": "Chat agent",
   "description": "For a person's request for their personal data (access or erasure), sets out the identity check, the reply's due date in calendar days, the records in scope by system from the personal data index, each record that may be withheld, each record kept by a retention rule for an erasure, and each record under a legal hold, as the legal system works them out. It names systems, kinds of record and counts, never a record's contents or another person a record names, and a record under a legal hold is a control point in a row of its own. It prepares the request for privacy counsel. It answers no one, and withholds, erases and sends nothing.",

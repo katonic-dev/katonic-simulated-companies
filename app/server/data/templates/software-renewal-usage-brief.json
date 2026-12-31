@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/software-renewal-usage-brief (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/software-renewal-usage-brief (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "software-renewal-usage-brief",
   "kindLabel": "Workflow",
   "description": "Reads a software renewal, a product whose yearly term nears its end, against the renewal rules IT-RN-1 to IT-RN-5, one row for each: the seats in use, the seats assigned to no one, the contract's minimum, the vendor's notice date and the cost of the new term against the term before. It gives the seats proposed and what they cost, so that the contract owner decides the seats renewed. It renews nothing and writes to no vendor.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:utilities/agents/work-order-enrichment (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:utilities/agents/work-order-enrichment (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "work-order-enrichment",
   "kindLabel": "Chat agent",
   "description": "For a work order, gathers what the utility's records hold: the asset and its history, the crew's skills against the skills the work needs, the materials in stock at the crew's depot, the switching plan the work needs and the outage it came from, and adds a summary for the planner. It schedules nothing and assigns no one.",

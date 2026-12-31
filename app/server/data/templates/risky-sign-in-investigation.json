@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:security/agents/risky-sign-in-investigation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:security/agents/risky-sign-in-investigation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
   "id": "risky-sign-in-investigation",
   "kindLabel": "Workflow",
   "description": "Reads one risky sign-in investigation, one account's sign-in records over a window with their places, devices and multi-factor events, with each of the sign-in risk rules SE-RS-1 to SE-RS-5 measured, and drafts an investigation note on the account: risk found, not enough records or no risk found for each rule, with the sign-ins as evidence. It is about the account, not the person. It draws no conclusion about the person and revokes nothing.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/public-consultation-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/public-consultation-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "public-consultation-summary",
   "kindLabel": "Workflow",
   "description": "Reads every response to a public consultation as the resident, the business, the body or the petition wrote it, and prepares the summary for the engagement lead. A model gives each response's stance on each question and the themes it raises, each in the response's own words, and proposes a theme the consultation did not list where several responses raise it. It notices a campaign letter sent many times with small changes, a body's support that sets conditions, irony, a response in another language, a response about something else and words aimed at a model. The council system counts the responses by theme and by question and stance, counts each campaign once, sets the late responses apart and counts each petition's signatures. It recommends no decision and publishes nothing.",

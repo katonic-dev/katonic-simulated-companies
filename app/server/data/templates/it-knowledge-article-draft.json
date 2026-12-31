@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/it-knowledge-article-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/it-knowledge-article-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "it-knowledge-article-draft",
   "kindLabel": "Workflow",
   "description": "Drafts a how-to page from the work notes of a resolved ticket put forward as an article candidate, against the article rules IT-KA-1 to IT-KA-5, one row for each: what the person sees, why it happens, what the person does, how to tell it worked, and whether the help pages already hold a page on the topic. A model picks, for the symptom, the cause, the steps and the check, the one work note that says it, with the words of that note it rests on; the service desk system measures every pick and reads the page the candidate names. The knowledge manager checks the article and decides whether it is published. It publishes nothing and changes no page.",

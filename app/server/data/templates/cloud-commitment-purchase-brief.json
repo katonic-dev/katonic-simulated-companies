@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/cloud-commitment-purchase-brief (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/cloud-commitment-purchase-brief (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "cloud-commitment-purchase-brief",
   "kindLabel": "Workflow",
   "description": "Reads a commitment proposal, capacity of one size in one cloud account to buy ahead for 12 months, against the commitment rules IT-CM-1 to IT-CM-5, one row for each: the steady use, what the rightsizing list leaves out, the commitments held, the cost with its saving and break-even, and who approves. It gives the units to commit and what they cost, so that the IT finance manager decides. It buys nothing.",

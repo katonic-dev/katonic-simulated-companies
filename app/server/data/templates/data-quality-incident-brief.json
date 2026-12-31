@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:data-analytics/agents/data-quality-incident-brief (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:data-analytics/agents/data-quality-incident-brief (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
   "id": "data-quality-incident-brief",
   "kindLabel": "Workflow",
   "description": "Reads a quality incident opened from a monitor's alert, with the monitor's readings, the run log, the change log and the lineage, and prepares the brief against the rules DT-QI-1 to DT-QI-4: the first bad run, the likely cause with its evidence, and the affected tables and dashboards with their owners, so that the data engineer acts from a complete picture. It changes no data, reruns nothing and tells no one.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/personalisation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/personalisation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "personalisation",
   "kindLabel": "Chat agent",
   "description": "Works out which products to suggest to one loyalty member from what the member viewed and bought, inside the rules the marketing team sets: no suggestion without consent, no age-restricted line unless the age check is passed, nothing from an excluded category, at most five. It saves the suggestions as a draft. It shows a shopper nothing. The marketing team sets the rules and approves each release.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:utilities/agents/customer-outage-notification (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:utilities/agents/customer-outage-notification (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "customer-outage-notification",
   "kindLabel": "Chat agent",
   "description": "For an outage, lists who must be told under the notice rules, with how each is told, the rule, the last time to send and the standing the system gives, and writes each notice and each life-support or priority phone call from the template the system names. It prepares the notices for the duty manager. It sends nothing and calls no one.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/permit-drawing-figures-extraction (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/permit-drawing-figures-extraction (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "permit-drawing-figures-extraction",
   "kindLabel": "Workflow",
   "description": "Reads the drawing sheets submitted with a building permit application and drafts the figures they show (plot area, footprint, height, storeys, setbacks, parking), each with the sheet and the sentence it comes from, set beside the figure the applicant gave on the form. It never accepts or validates the application: the building control officer checks the figures before Building Permit Review uses them.",

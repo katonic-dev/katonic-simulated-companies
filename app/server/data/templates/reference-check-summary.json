@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:hr/agents/reference-check-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:hr/agents/reference-check-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "reference-check-summary",
   "kindLabel": "Workflow",
   "description": "For one offer made subject to references, reads the references received against the offer's conditions RK-1 to RK-5 and summarises them for the HR business partner: whether two written references are in, one from the most recent employer, whether the 36 months before the offer are confirmed, and whether each reference agrees with the application on the employer, the title and the dates. It flags each gap and each contradiction, shows both accounts of a contradiction and chooses neither, and names a note withheld as holding personal details in a row of its own. It confirms no offer, contacts no referee and changes no record.",

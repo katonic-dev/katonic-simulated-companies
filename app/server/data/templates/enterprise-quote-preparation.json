@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:telecom/agents/enterprise-quote-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:telecom/agents/enterprise-quote-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
   "id": "enterprise-quote-preparation",
   "kindLabel": "Workflow",
   "description": "When a business customer's requirement arrives, reads the documents it came with (the email, a site list or a request for quote, a supplier form, a note of the account manager) beside the site lines keyed from them, checks each address with the inventory, and prepares a draft quote for the account manager and the pricing desk. A model reads the documents and says what each asks, with the exact words it rests on; code holds every quote, id and figure to the records, writes every row and price from the system's fields and chooses the proposal. It gives no discount, prices nothing of its own and sends nothing.",

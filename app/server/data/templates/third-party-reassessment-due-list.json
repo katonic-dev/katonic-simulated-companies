@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:risk-compliance/agents/third-party-reassessment-due-list (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:risk-compliance/agents/third-party-reassessment-due-list (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
   "id": "third-party-reassessment-due-list",
   "kindLabel": "Workflow",
   "description": "Reads a relationship owner's third parties against the third-party register, their tiers, their last assessments, the third-party incidents and the contract changes, and prepares the reassessment due list, one row for each third party: the day its cycle falls due by tier, and the serious incident or change of scope after its last assessment that brings a reassessment forward. The marks are overdue, triggered, due soon or not due. Certificate and insurance expiry stay with the procurement team's own check. It starts no assessment and sets no tier.",

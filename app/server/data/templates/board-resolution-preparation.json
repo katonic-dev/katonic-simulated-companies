@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:legal/agents/board-resolution-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:legal/agents/board-resolution-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "board-resolution-preparation",
   "kindLabel": "Chat agent",
   "description": "For one decision requested of a board, places it against the delegation of authority (reserved to the board, or delegated and to whom), drafts the written resolution on the company's form where the board decides, names every director who signs, and names any director with a declared interest in the party as a control point, as the legal system works them out. It prepares the board resolution preparation for the general counsel. It passes, signs and files no resolution and calls no meeting of the board.",

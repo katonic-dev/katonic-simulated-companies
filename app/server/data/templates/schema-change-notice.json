@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:data-analytics/agents/schema-change-notice (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:data-analytics/agents/schema-change-notice (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
   "id": "schema-change-notice",
   "kindLabel": "Workflow",
   "description": "Reads an approved schema change and the consumers it breaks, and drafts the notice against the rules DT-CN-1 to DT-CN-4: what changes and the day it takes effect, each table, dashboard and model feature that breaks with its owner, and how a consumer migrates, so that the change owner edits and sends it. It sends nothing and applies no change.",

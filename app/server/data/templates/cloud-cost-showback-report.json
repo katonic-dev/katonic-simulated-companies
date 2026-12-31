@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/cloud-cost-showback-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/cloud-cost-showback-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "cloud-cost-showback-report",
   "kindLabel": "Workflow",
   "description": "Reads the monthly showback run of a cloud account against the showback rules IT-SB-1 to IT-SB-4 and prepares the allocation, one row for each line: each cost centre with its cost, its share of the account's shared charges and its manager, the untagged cost on a line of its own, and a cost whose tag names no cost centre: allocated, untagged, untagged above the limit, tag not valid or rules silent, so that the IT finance manager signs off a complete report. It signs nothing off, changes no tag and moves no cost.",

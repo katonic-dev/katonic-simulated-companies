@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:hr/agents/salary-benchmark-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:hr/agents/salary-benchmark-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "salary-benchmark-check",
   "kindLabel": "Workflow",
   "description": "For one salary proposal, a new hire's offer, a pay review or a promotion, checks the proposed salary against the benchmark rules SB-1 to SB-5: the band for the grade and the location, the full-time equivalent of a part-time salary, where the salary sits against the band, and whether the grade proposed agrees with the register, as the system works them out. It flags an out-of-band salary with the amount over or under, shows both accounts where the grade disagrees, and says where a band cannot be told. It prepares the check for the reward manager. It sets, approves and changes no salary.",

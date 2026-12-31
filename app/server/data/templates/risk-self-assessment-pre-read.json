@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:risk-compliance/agents/risk-self-assessment-pre-read (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:risk-compliance/agents/risk-self-assessment-pre-read (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
   "id": "risk-self-assessment-pre-read",
   "kindLabel": "Workflow",
   "description": "Reads a risk unit's self-assessment against its last one, the incident log, the key risk indicators, the issues and the test results of its controls, and prepares the pre-read, one row for each risk of the unit's register: the rating of the last self-assessment, what changed since and the gaps of the register (an owner no longer in the register, a review overdue, a risk with no control, a possible duplicate). The marks are register gap, new, changed or no change, so that the unit head sets each rating from a complete picture. It sets no rating and changes no risk.",

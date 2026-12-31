@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:telecom/agents/regulatory-monitoring (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:telecom/agents/regulatory-monitoring (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
   "id": "telecom-regulatory-monitoring",
   "kindLabel": "Workflow",
   "description": "Each week reads what the operator's two regulators have published since the last run, as each regulator published it, sets each publication beside the obligations register and the rules it cites, and drafts an impact note for the compliance officer: which obligation a publication bears on, what changes and for whom, which is a consultation only, which no obligation covers, which names an annex it did not come with, and which feed could not be read. A model reads the texts and says what changes, with the words of both texts; code holds every quote, id and figure to the records, writes every row and date from the system's fields and chooses the proposal. It changes no obligation and no procedure, and tells no owner.",

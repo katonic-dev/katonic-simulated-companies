@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/shift-handover (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/shift-handover (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "shift-handover",
   "kindLabel": "Chat agent",
   "description": "Drafts the handover note for the next shift from the day's log of a store or a restaurant: what happened, what is still open, and what needs doing first. Every line rests on an entry of the log, and nothing is added that the log does not hold. It saves the note as a draft. The outgoing manager checks and signs it.",

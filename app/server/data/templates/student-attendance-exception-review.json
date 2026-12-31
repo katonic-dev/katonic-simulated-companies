@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:education/agents/attendance-exception-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:education/agents/attendance-exception-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
   "id": "student-attendance-exception-review",
   "kindLabel": "Workflow",
   "description": "For one month, sets out every monitored student's attendance against the attendance rules AR-1 to AR-5, one row for each student with the percentage and the standing the records system works out: clear, the first threshold, the second threshold, or cannot tell where too many registers are missing. It lists the exceptions for the student attendance officer. It contacts no student, warns no one and withdraws no one.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:marketing/agents/competitor-brief (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:marketing/agents/competitor-brief (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "competitor-brief",
   "kindLabel": "Chat agent",
   "description": "Sets out what the company's marketing system holds about one competitor: its product lines, the prices the company has read with their source and date, what named employees have observed, and the closed deals of the sales system that name it. It judges no competitor, recommends no price and changes nothing.",

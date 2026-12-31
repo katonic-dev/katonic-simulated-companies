@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:banking/agents/third-party-risk-assessment (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:banking/agents/third-party-risk-assessment (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
   "id": "third-party-risk-assessment",
   "kindLabel": "Workflow",
   "description": "Reads a supplier's evidence the way a third-party risk analyst does: the answers to the bank's questionnaire, the assurance report or certificate, the continuity test, the contract extract and the other documents the supplier sent, against each requirement of the bank's standard MTB-STD-041 that applies to the supplier's tier. For each requirement it gives a mark, the supplier's answer and the words of the documents the mark rests on. Code holds every quote, date and figure to the documents and the audit system's dates, and proposes by the bank's rule. It approves no supplier: the third-party risk officer recommends, and the Risk Committee or the Head of Procurement approves.",

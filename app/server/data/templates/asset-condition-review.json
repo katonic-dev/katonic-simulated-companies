@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:utilities/agents/asset-condition-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:utilities/agents/asset-condition-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "asset-condition-review",
   "kindLabel": "Chat agent",
   "description": "For an inspection round that has closed, sets out for each asset what the inspection, the tests, the failures and the open work orders show, the health index the utility's assets system works out under the condition rules, and the one rule that applies with its mark. It prepares the review for the asset manager. It raises no work order and changes no asset record.",

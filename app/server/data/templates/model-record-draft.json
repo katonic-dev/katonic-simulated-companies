@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:data-analytics/agents/model-record-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:data-analytics/agents/model-record-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
   "id": "model-record-draft",
   "kindLabel": "Workflow",
   "description": "Reads a model record request with the registry entry of one model version, and drafts the model record against the rules DT-MR-1 to DT-MR-6: intended use, training data, metrics for each segment, limits and owner, each filled from the registry or marked blank, so that the model owner fills the blanks and signs. It signs no record and fills no blank.",

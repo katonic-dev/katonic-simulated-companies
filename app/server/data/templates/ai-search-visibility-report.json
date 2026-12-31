@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:marketing/agents/ai-search-visibility-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:marketing/agents/ai-search-visibility-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "ai-search-visibility-report",
   "kindLabel": "Chat agent",
   "description": "Reports how often the company and its competitors are named and cited by the answer engines for the buyer questions the team tracks, from the captures the company's marketing system holds: the counts and rates for a month, by engine, by competitor and by page, the gaps in the system's order and every caution, and saves the report as a draft. It also sets out one tracked question, month by month. It gives no cause for a change, promises no ranking and no citation, and publishes and sends nothing.",

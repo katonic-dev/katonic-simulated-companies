@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/certificate-and-endorsement-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/certificate-and-endorsement-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "certificate-and-endorsement-preparation",
   "kindLabel": "Workflow",
   "description": "Prepares the certificate of insurance from a certificate request, or the endorsement wording from a change request, from the insurer's own templates and the policy as it stands on the date asked. A reader reads the request in the requester's words and the policy wording with its endorsements, and says whether the policy holds each thing asked, quoting both. Code checks every quote, name, limit and date against the servicing system, and the certificate shows only what the policy holds. The servicing officer issues every document. The agent never issues a document, changes a policy or contacts a customer, a broker or a certificate holder.",

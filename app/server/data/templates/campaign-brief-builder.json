@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:marketing/agents/campaign-brief-builder (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:marketing/agents/campaign-brief-builder (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "campaign-brief-builder",
   "kindLabel": "Chat agent",
   "description": "Writes a draft campaign brief from one campaign request in the company's brief template: the objective, product, audience segment, channel, budget and dates as the request holds them, one to three key messages that each rest on a claim usable today, what will be counted, and the past campaigns for the same product with their figures and cautions. It writes no brief where the request lacks a required input or its product is not promoted, and says what is missing. A brief holds no target and promises no result. It starts, schedules and books nothing, and sets no budget.",

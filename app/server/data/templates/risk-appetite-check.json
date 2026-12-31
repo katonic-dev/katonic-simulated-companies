@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/risk-appetite-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/risk-appetite-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "risk-appetite-check",
   "kindLabel": "Chat agent",
   "description": "Says in a sentence where a described risk stands against the insurer's appetite statement: within appetite, outside appetite, or to be referred, with the numbered rule that says so, quoted. Where no rule names the risk it says the statement is silent and sends the question to an underwriter. An appetite answer is not a decision on a risk: the agent never accepts, declines or quotes.",

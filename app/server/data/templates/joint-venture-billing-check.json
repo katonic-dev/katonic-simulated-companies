@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:energy/agents/joint-venture-billing-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/varrowby.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:energy/agents/joint-venture-billing-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/varrowby.json (the company's OpenAPI operations, same catalogue)",
   "id": "joint-venture-billing-check",
   "kindLabel": "Workflow",
   "description": "For a joint interest billing received from the operator of the Harl North venture, sets out each charge against the operating agreement and the approved budgets, the billing rules JV-1 to JV-4, as the hydrocarbons system measured them: the category, the budget left, the overhead and the company's share. It lists the charges to query for the joint venture accountant and pays nothing.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:data-analytics/agents/data-governance-council-pack (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:data-analytics/agents/data-governance-council-pack (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
   "id": "data-governance-council-pack",
   "kindLabel": "Workflow",
   "description": "Reads a monthly council pack with the agenda items the governance office logged from the data issue log, the quality scorecards, the policy exceptions and the open access and lineage gaps, and lists against the rules DT-GC-1 to DT-GC-4 each item as a decision needed, a decision carried over from an earlier pack, or for noting, so that the chief data officer and the council decide. It decides no item and sends no pack.",

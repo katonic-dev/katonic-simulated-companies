@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:legal/agents/matter-budget-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:legal/agents/matter-budget-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "matter-budget-report",
   "kindLabel": "Chat agent",
   "description": "Each month, once for each open matter with a budget, or for one matter and month by hand, sets out each phase's budget against the spend the law firms invoiced to the month's end, within, near or over, the matter's total and the month's spend, as the legal system works them out. A firm billing the matter with no engagement on it is named as a control point in a row of its own, accusing no one, and spend in a phase the budget does not hold is marked rules silent. It prepares the report for the matter's responsible lawyer. It changes no budget and pays nothing.",

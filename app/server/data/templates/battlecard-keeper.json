@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:marketing/agents/battlecard-keeper (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:marketing/agents/battlecard-keeper (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "battlecard-keeper",
   "kindLabel": "Chat agent",
   "description": "Says which of the company's competitor battlecards are stale and why, as the marketing system works it out, and for a stale card drafts an update in which every section names the records it rests on. It flags a price on the card that disagrees with the competitor record, names an unverified note and a competitor's own statement as such, and states no win rate where fewer than 3 closed deals name the competitor. It saves the update as a draft and never changes the card or its review date. It names no person at a competitor and scores no salesperson.",

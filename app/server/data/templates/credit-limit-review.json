@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:finance/agents/credit-limit-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:finance/agents/credit-limit-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "credit-limit-review",
   "kindLabel": "Chat agent",
   "description": "Reviews a request to set or raise a customer's credit limit when it is logged, one row for each credit rule: the request, the exposure and the headroom the system works out, days sales outstanding, late payments in the 12 months, any invoice more than 60 days past due, the approver's credit authority, whether the customer is new, the credit insurance cap and a statement of account that gives another balance. An approver over their authority, or the person who asked, is named as a control point in a row of its own, accusing no one. It prepares the review for the credit controller. It sets no limit, extends no credit and contacts no customer.",

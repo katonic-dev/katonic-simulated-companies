@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:banking/agents/regulatory-monitoring (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:banking/agents/regulatory-monitoring (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
   "id": "regulatory-monitoring-daily-sweep",
   "kindLabel": "Workflow",
   "description": "On a clock, reads the publication feeds of three financial regulators and works out what is new since its last run. Each new publication of the bank's own regulator is read in full against the bank's policy library, with one verdict on each: gap, partly covered, covered or no action, quoting the publication and the policy. A second agent checks each verdict against the records, and code holds both to the records. The digest is saved as a draft for the compliance officer. Nothing is filed and no policy is changed.",

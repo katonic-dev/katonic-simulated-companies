@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:marketing/agents/editorial-calendar-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:marketing/agents/editorial-calendar-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "editorial-calendar-check",
   "kindLabel": "Chat agent",
   "description": "Reads the editorial calendar and the briefs written for its slots and says, as the company's marketing system holds them on the company date, what is planned, which slots are open or have no brief, which have no owner, which briefs cannot be written as they stand, and what is late. It changes no date, assigns no one, and schedules and publishes nothing.",

@@ -1,7 +1,7 @@
 // Print part of a design screen as JSX, to stay exact while building a page.
 //
 //   node tools/screen-to-jsx.ts <Screen> [selector | heading text] [--up N] [--all]
-//   npm run screen-to-jsx -- Companies "All 19 companies"
+//   npm run screen-to-jsx -- Companies "All 20 companies"
 //
 // <Screen>    a file name in design/screens without .dc.html: Company, Connect, Cases, Main, ProofFailed,
 //             Compare, Companies, Templates, Template, Run, LookInside, YourCompany, CompanyNamed,

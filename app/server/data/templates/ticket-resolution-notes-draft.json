@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/ticket-resolution-notes-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/ticket-resolution-notes-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "ticket-resolution-notes-draft",
   "kindLabel": "Workflow",
   "description": "Drafts the resolution note of a resolved ticket from the work notes its technician kept, against the resolution rules IT-RS-1 to IT-RS-4, one row for each: the cause, the fix, whether the person who raised it confirmed it works, and whether it was resolved within the target of its priority. A model picks, for the cause, the fix and the confirmation, the one work note that says it, with the words of that note it rests on; the service desk system measures every pick and works out the time to resolve on the ticket's clock. The technician who holds the ticket checks the note and closes the ticket. It writes nothing on the ticket and closes nothing.",

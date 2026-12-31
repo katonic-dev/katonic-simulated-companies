@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/grant-application-screening (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/grant-application-screening (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "grant-application-screening",
   "kindLabel": "Workflow",
   "description": "Reads the documents of a grant application to the community fund in their own words and screens it against the fund criteria GC-1 to GC-9, one row for each criterion with the finding and the records and words it rests on. The documents are the project proposal, the budget, the match funding letter, the governing document and the latest accounts. The grants system works out every sum, share, date and day. The agent keeps the amount applied for apart from any amount awarded and names each staff member who declared an interest in the applicant in a row of their own, which changes who decides and never the screening. It prepares the screening for the grants panel secretary and awards nothing.",

@@ -1,5 +1,5 @@
 {
-  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, folder demo-china-company, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
+  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 0ae54f40711c2e3280843f7e333bfa10710e873d, folder demo-china-company, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
   "systems": {
     "registry": {
       "tools": [
@@ -21,7 +21,11 @@
         "list_disputes",
         "read_legal_records",
         "list_contract_reviews",
-        "save_contract_review"
+        "save_contract_review",
+        "get_contract_procedures",
+        "get_contract_progress",
+        "save_contract_reply",
+        "send_contract_reply"
       ]
     },
     "finance": {
@@ -32,31 +36,45 @@
         "get_expense_claim_review",
         "read_finance_records",
         "list_expense_claim_reviews",
-        "save_expense_claim_review"
+        "save_expense_claim_review",
+        "get_expense_procedures",
+        "get_expense_claim_progress",
+        "list_expense_vouchers",
+        "decide_expense_claim",
+        "post_expense_voucher"
       ]
     },
     "office": {
       "tools": [
         "get_document_rules",
+        "get_document_procedures",
         "list_documents",
         "get_document",
         "get_document_check",
+        "get_document_progress",
         "list_issued_documents",
         "read_office_records",
         "list_document_checks",
-        "save_document_check"
+        "save_document_check",
+        "sign_document",
+        "register_issued_document"
       ]
     },
     "marketing": {
       "tools": [
         "get_copy_rules",
+        "get_copy_procedures",
         "list_copy_drafts",
         "get_copy_draft",
         "get_copy_review",
         "list_products",
         "read_marketing_records",
         "list_copy_reviews",
-        "save_copy_review"
+        "save_copy_review",
+        "get_copy_progress",
+        "list_copy_schedule",
+        "decide_copy_draft",
+        "schedule_copy_release"
       ]
     },
     "procurement": {
@@ -68,7 +86,14 @@
         "get_bid_review",
         "read_procurement_records",
         "list_bid_reviews",
-        "save_bid_review"
+        "save_bid_review",
+        "get_tender_procedures",
+        "get_tender_progress",
+        "list_supplier_letters",
+        "save_bid_clarification",
+        "send_bid_clarification",
+        "decide_bid",
+        "decide_tender"
       ]
     },
     "service": {
@@ -79,7 +104,11 @@
         "get_ticket_review",
         "read_service_records",
         "list_ticket_reviews",
-        "save_ticket_review"
+        "save_ticket_review",
+        "get_service_procedures",
+        "get_ticket_progress",
+        "decide_ticket_request",
+        "send_ticket_reply"
       ]
     }
   },

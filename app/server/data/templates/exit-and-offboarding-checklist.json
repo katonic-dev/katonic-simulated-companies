@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:hr/agents/exit-and-offboarding-checklist (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:hr/agents/exit-and-offboarding-checklist (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "exit-and-offboarding-checklist",
   "kindLabel": "Workflow",
   "description": "When a resignation or an end date is recorded, sets out from the records each leaving step under the leaving rules OB-1 to OB-9: the notice by the contract against the last day, the holiday owed or overtaken on the last day with its amount, the handover, each asset allocated, the access removal due on the last day, the final pay and its payroll month, the exit interview offer and the final statement, each reported done with who and when, open, due today or late as the system works it out, and never verified. A final statement marked ready while an asset is still allocated is a control point in a row of its own, and a note withheld is a personal data point. It prepares the check for the HR operations officer. It completes, marks and pays nothing.",

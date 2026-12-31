@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:hr/agents/candidate-screening-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:hr/agents/candidate-screening-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "candidate-screening-summary",
   "kindLabel": "Workflow",
   "description": "When a candidate's application to a requisition is complete, sets out each numbered criterion of the requisition as met, not met or not shown, from the application, the documents the recruiter recorded as seen, the references and the panel's recorded interview scores against the expected rating set before the interview, each as the people system works it out. It gives no overall score, no ranking and no word about the person, and a question that asks for a protected trait is refused with a set sentence. It prepares the summary for the hiring manager. It shortlists, rejects and interviews no one.",

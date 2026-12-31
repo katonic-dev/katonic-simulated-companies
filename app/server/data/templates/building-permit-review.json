@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/building-permit-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/building-permit-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "building-permit-review",
   "kindLabel": "Workflow",
   "description": "Reads the drawing sheets, the documents and the objections of a building permit application in their own words and checks it against the authority's building rules BR-1 to BR-9, one row for each rule with the finding, the system's sums and the records and words it rests on. It sets out each matter an objection raises in the objector's words, with whether a building rule covers it. The licensing system works out every figure, margin and date. It prepares the review for the building control officer. It issues no permit and weighs no objection.",

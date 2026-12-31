@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/partner-quality (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/partner-quality (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "partner-quality",
   "kindLabel": "Workflow",
   "description": "Reviews one of the insurer's partners (a claims administrator, a repair network or a supplier) against its contract each month. The system measures every service level and every credential, and its results decide the review. A model reads the partner's monthly report, its complaint log and its certificates, and writes beside a service level or a credential what they show, with their words: a reason given for a missed level, the same fault again and again, a certificate that names another legal entity. Code checks each quote, date, figure and id and keeps every result the system's. The supplier manager decides what follows. The agent suspends no partner, ends no contract, applies no penalty and writes to no partner.",

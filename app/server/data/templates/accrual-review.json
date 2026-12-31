@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:finance/agents/accrual-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:finance/agents/accrual-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "accrual-review",
   "kindLabel": "Chat agent",
   "description": "At a month's end, reads the purchase order lines still open at the month's last day with their goods receipts, service confirmations and the quantity invoiced, and lists the accruals to book at the order's price, the lines the requester recorded as received with no support, the receipts over the order and the lines that cannot be valued, each with the system's sentence, then the accruals added up by entity. It prepares the review for the management accountant. It books no accrual and posts no journal.",

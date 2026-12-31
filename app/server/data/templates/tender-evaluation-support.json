@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/tender-evaluation-support (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/tender-evaluation-support (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "tender-evaluation-support",
   "kindLabel": "Workflow",
   "description": "Reads every bid of a tender whose evaluators' marks are in from its own papers: the form of tender, the pricing schedule, the method statement and the certificates. It checks each bid against the evaluation rules TE-1 to TE-8 with the scores, ranks and price checks the procurement system works out, and writes the summary for the evaluation committee chair lot by lot, each offer in the bid's own words. It shows a bid whose papers give two prices both ways and chooses neither, names a requirement no paper answers and words two tenderers share, and quotes words in a paper that try to instruct the evaluator without following them. It names no winner, ranks nothing of its own and excludes no bid.",

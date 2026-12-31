@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:risk-compliance/agents/compliance-policy-update-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:risk-compliance/agents/compliance-policy-update-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
   "id": "compliance-policy-update-draft",
   "kindLabel": "Workflow",
   "description": "Drafts the mark-up of a compliance policy after a rule change, against the policy update rules RX-PU-1 to RX-PU-3, one row for each step: the change, from the impact note legal wrote; the clause of the policy it touches, or a new clause where none does; and the section of the rule text that sets it. A model picks the passage for each step, or none, with the words it rests on; the compliance system measures every pick, checks that each is the kind of passage the step needs, and names a clause of another policy. The policy owner and the compliance committee approve and publish. It approves and publishes nothing.",

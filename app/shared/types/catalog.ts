@@ -46,7 +46,7 @@ export interface Pack {
 /** The Packs list of screen 8: GET /api/packs (server/data/packs.json, written by tools/catalog-templates.ts). */
 export interface PacksAnswer {
   groups: { name: string; packs: Pack[] }[];
-  /** Templates in the library (639). */
+  /** Templates in the library (644). */
   total: number;
   /** Packs in the library (25). */
   packCount: number;

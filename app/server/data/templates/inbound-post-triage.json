@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/inbound-post-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/inbound-post-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "inbound-post-triage",
   "kindLabel": "Workflow",
   "description": "Reads each item the post room scans or a shared mailbox receives, a letter, an email or a paper handed in, and sets out for the post room supervisor what kind of paper it is, the case or cases it belongs to anywhere in the authority and how each was matched, each date it gives, any sign of urgency or of a vulnerable person, what it encloses and any text that tries to instruct its reader, each point with the words or the record it rests on. The case system works out the dates, the working days, the urgency rules and the teams. It proposes one next step. It files nothing, opens no case, answers nobody and decides nothing.",

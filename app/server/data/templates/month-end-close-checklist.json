@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:finance/agents/month-end-close-checklist (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:finance/agents/month-end-close-checklist (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "month-end-close-checklist",
   "kindLabel": "Chat agent",
   "description": "For a month, sets out each close task that is not plain done: its owner, its due date worked out from its working day, whether it is done with its evidence, a dependency on a task still open, whether a reconciliation named as evidence ties, and the lock date, which is set last; the lock date always takes a row, and the last row gives the working days of the close left. A lock date set before the other tasks were done is a control point in a row of its own, accusing no one. It prepares the review for the finance controller. It marks nothing done, names no owner and sets no lock date.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:energy/agents/safety-system-override-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/varrowby.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:energy/agents/safety-system-override-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/varrowby.json (the company's OpenAPI operations, same catalogue)",
   "id": "safety-system-override-review",
   "kindLabel": "Workflow",
   "description": "For the override and inhibit register of one area of the Tolland Alpha installation, sets out each override, inhibit and bypass of a safety system against the override rules SBR-1 to SBR-5 as the operations system measured them: authorisation, risk assessment, compensating measures, expiry and the systems the rules cover. It lists each one overdue, unauthorised or without a measure for the area authority and removes nothing.",

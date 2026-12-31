@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:procurement/agents/savings-tracker-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:procurement/agents/savings-tracker-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "savings-tracker-check",
   "kindLabel": "Chat agent",
   "description": "For one month that has ended, reads each savings claim the buyers recorded against the purchase order it names, one row for each claim: supported by its order, overstated, with no order behind it, or with no baseline price so that it cannot be told, as the system works them out. It prepares the check for the procurement lead. It corrects no claim and reports no saving.",

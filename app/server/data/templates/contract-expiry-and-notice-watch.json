@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:legal/agents/contract-expiry-and-notice-watch (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:legal/agents/contract-expiry-and-notice-watch (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "contract-expiry-and-notice-watch",
   "kindLabel": "Chat agent",
   "description": "For one term contract, or for every contract of the register on a given day, sets out the last day to give notice of non-renewal (the end date less the notice period), whether that day is within 90 days, has passed with no notice, or a notice is already given, and which contracts end without renewing, as the legal system works them out. It prepares the contract notice watch for commercial counsel. It sends no notice, renews or ends no contract and writes to no counterparty.",

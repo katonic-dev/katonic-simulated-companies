@@ -134,7 +134,7 @@ test('two visitors in two browsers: a company one of them starts is still "Not s
     await otherPage.goto('/companies');
     await expect(otherPage.getByRole('button', { name: 'Visitor visitor-ui' })).toBeVisible();
     const theirs = otherPage.getByRole('main').locator('table tbody tr').filter({ hasText: 'Larkstone Telecom' });
-    await expect(otherPage.getByRole('main').locator('table tbody tr')).toHaveCount(19);
+    await expect(otherPage.getByRole('main').locator('table tbody tr')).toHaveCount(20);
     await expect(theirs).toContainText('Not started');
     await expect(theirs.getByRole('button', { name: 'Start Larkstone Telecom' })).toBeVisible();
 
@@ -308,7 +308,7 @@ test.describe('without a server', () => {
       expect(lines.some((l) => l.includes('is not valid. It was moved to')), id).toBe(true);
       // The visitor starts from the starting data, and what the file held is still there for a person to read.
       expect(status(store, 'tarnwell'), id).toBe('not-started');
-      expect(store.companies.size, id).toBe(19);
+      expect(store.companies.size, id).toBe(20);
       expect(fs.existsSync(stateFile(id)), id).toBe(false);
       expect(asideFiles(id), id).toHaveLength(1);
       expect(fs.readFileSync(path.join(dir, port, asideFiles(id)[0]), 'utf8'), id).toBe(text);

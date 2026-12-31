@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:security/agents/security-alert-triage-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:security/agents/security-alert-triage-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
   "id": "security-alert-triage-preparation",
   "kindLabel": "Workflow",
   "description": "Proposes the triage of one alert of the queue, against the triage rules SE-AT-1 to SE-AT-7, one row for each: the activity, a known task, the host and account, the related events, the similar closed cases, a proposed verdict and a proposed severity, each citing its records. A model reads the alert and its events as text and picks the activity and whether a known task is named from closed lists, each with the words it rests on; the monitoring system measures every pick, gives the host's context, the events within 60 minutes and the similar cases within 90 days, and works out the verdict and the severity. It never closes or reclassifies the alert; the analyst does.",

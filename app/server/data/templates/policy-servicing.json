@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/policy-servicing (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/policy-servicing (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "policy-servicing",
   "kindLabel": "Chat agent",
   "description": "For servicing staff. Reads a mid-term change request in the requester's words, finds each change asked and anything missing, and prepares the change: which numbered servicing rule each change touches, the premium adjustment as the system works it out, and any gap in cover. The servicing officer decides and makes the change. The agent never changes a policy, charges or returns a premium, cancels a policy or contacts a customer or a broker. It does not prepare renewal documents.",

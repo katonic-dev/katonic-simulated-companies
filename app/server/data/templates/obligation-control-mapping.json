@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:risk-compliance/agents/obligation-control-mapping (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:risk-compliance/agents/obligation-control-mapping (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
   "id": "obligation-control-mapping",
   "kindLabel": "Workflow",
   "description": "Reads a business line's obligations from the obligations register against the control library and the links between them, and prepares the mapping review, one row for each obligation: the controls linked to it, a link to a retired obligation, or, for a live obligation with no control, the controls that share its topic, proposed for a link; with the controls linked to no live obligation across the library. The marks are retired link, no control or linked. The control owner accepts each link. It makes, accepts and removes no link.",

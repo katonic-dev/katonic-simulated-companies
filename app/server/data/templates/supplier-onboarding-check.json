@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:procurement/agents/supplier-onboarding-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:procurement/agents/supplier-onboarding-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "supplier-onboarding-check",
   "kindLabel": "Chat agent",
   "description": "Checks a prospective supplier's onboarding check when it is submitted, one row for each check: the documents held and their expiry dates, the insurance cover, the screening record as the screening service recorded it, the bank's letter confirming the account, any vendor or other prospective supplier already holding the same account, any declaration of interest that names an owner or the registered address, and the country of registration. A screening result other than no match, a shared account and a matching declaration are each named as a control point in a row of its own, accusing no one. It prepares the check for the procurement lead. It onboards no supplier, blocks none and asks the supplier for nothing.",

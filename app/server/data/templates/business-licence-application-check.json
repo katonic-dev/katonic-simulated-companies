@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/business-licence-application-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/business-licence-application-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "business-licence-application-check",
   "kindLabel": "Workflow",
   "description": "Reads the documents of a business licence application in their own words and checks the application against the authority's licence rules LR-1 to LR-9, one row for each rule with the finding and the records and words it rests on. The documents are the identity card, the lease, the insurance, the hygiene certificate, the floor plan and the waste contract. It asks the applicant for what is missing. The licensing system works out every date, window and fee. It prepares the check for the licensing officer. It grants, refuses and conditions nothing.",

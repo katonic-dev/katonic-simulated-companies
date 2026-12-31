@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:risk-compliance/agents/gifts-and-conflicts-declaration-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:risk-compliance/agents/gifts-and-conflicts-declaration-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
   "id": "gifts-and-conflicts-declaration-review",
   "kindLabel": "Workflow",
   "description": "Reads a week's gift, hospitality and conflict declarations against the thresholds, the vendor and customer lists and the live tenders, and prepares the week's review, one row for each declaration: the other party as the lists hold it, the value against the threshold, the manager's approval on file, and any live tender that names the party as a bidder. The marks are live tender, missing approval, over threshold or within. It lists declarations and reaches no view about the person who made them.",

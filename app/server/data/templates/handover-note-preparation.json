@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:customer-service/agents/handover-note-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:customer-service/agents/handover-note-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "handover-note-preparation",
   "kindLabel": "Chat agent",
   "description": "For one handover from one adviser to another, reads every item handed over and sets out, as the support system works them out, each item's state against the handover time, in the order of its time due: done, open, overdue, waiting on the customer, or cannot tell where no time due is recorded. It changes no item and no owner: the adviser taking over works the items and the team leader decides any change of owner.",

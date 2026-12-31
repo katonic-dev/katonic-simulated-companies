@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/product-change-analyst (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/product-change-analyst (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "product-change-analyst",
   "kindLabel": "Chat agent",
   "description": "Takes a proposed product change, by its id or described in words, reads the proposal in the proposer's words and the clauses of every item the product catalogue's trace reaches, and writes what stands in the way: each conflict and each open question tied to an item and one of its clauses, with both sets of words quoted, saved as a draft for the proposer. It invents no dependency and it does not say whether the change should be made: the product committee decides.",

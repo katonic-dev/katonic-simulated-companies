@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:banking/agents/loan-application-intake (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:banking/agents/loan-application-intake (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
   "id": "loan-application-intake",
   "kindLabel": "Workflow",
   "description": "Checks a loan application pack against the documents the bank's lending policy requires for the product. It reads each document in its own words, scan notes too, and lists what is missing and what differs, with the words each finding rests on and the questions to ask the applicant. The lending system works out every sum. It approves and declines nothing: the list goes to the loan officer.",

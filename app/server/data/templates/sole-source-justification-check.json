@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:procurement/agents/sole-source-justification-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:procurement/agents/sole-source-justification-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "sole-source-justification-check",
   "kindLabel": "Chat agent",
   "description": "Checks a request to buy from one supplier without competition, one row for each check: the reason given against the four reasons the rules allow, the evidence the reason needs, the market check, the value against the limit, who recorded the market check and who decides, the earlier sole sources to the same supplier, and the supplier in the register. Earlier sole sources that together pass the limit are named as a control point in a row of their own, accusing no one. It prepares the check for the category manager. It approves nothing and asks no supplier for anything.",

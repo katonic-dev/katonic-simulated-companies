@@ -1,5 +1,5 @@
 {
-  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, folder demo-company-it, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
+  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 0ae54f40711c2e3280843f7e333bfa10710e873d, folder demo-company-it, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
   "systems": {
     "servicedesk": {
       "tools": [
@@ -18,6 +18,10 @@
         "get_change_risk_review",
         "list_change_risk_checks",
         "save_change_risk_check",
+        "get_servicedesk_authority_rules",
+        "decide_change_request",
+        "close_ticket",
+        "reopen_ticket",
         "get_evidence_rules",
         "list_it_controls",
         "list_evidence_records",
@@ -60,6 +64,9 @@
         "get_problem_candidate_review",
         "list_problem_record_proposals",
         "save_problem_record_proposal",
+        "publish_help_page",
+        "open_problem_record",
+        "send_major_incident_update",
         "get_change_quality_rules",
         "get_change_quality_review",
         "list_change_quality_checks",
@@ -104,6 +111,10 @@
         "get_contractor_scan_accounts",
         "list_contractor_expiry_reviews",
         "save_contractor_expiry_review",
+        "get_identity_authority_rules",
+        "record_access_approval",
+        "grant_access_request",
+        "decide_access_holding",
         "get_joiner_rules",
         "get_joiner_request_review",
         "list_joiner_packs",
@@ -137,6 +148,9 @@
         "get_compliance_scan_review",
         "list_compliance_exception_lists",
         "save_compliance_exception_list",
+        "get_assets_authority_rules",
+        "decide_device_exception",
+        "decide_software_renewal",
         "get_patch_rules",
         "list_rings",
         "list_updates",
@@ -180,7 +194,9 @@
         "list_restore_tests",
         "get_backup_report_review",
         "list_backup_reviews",
-        "save_backup_review"
+        "save_backup_review",
+        "get_operations_authority_rules",
+        "open_alert_ticket"
       ]
     },
     "cloud": {
@@ -199,6 +215,9 @@
         "get_commitment_proposal_review",
         "list_commitment_purchase_briefs",
         "save_commitment_purchase_brief",
+        "get_cloud_authority_rules",
+        "decide_commitment_proposal",
+        "sign_off_showback_run",
         "get_rightsizing_rules",
         "list_cloud_resources",
         "get_rightsizing_scan_review",

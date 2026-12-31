@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:hr/agents/payroll-change-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:hr/agents/payroll-change-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "payroll-change-review",
   "kindLabel": "Workflow",
   "description": "Reviews a payroll change when it is submitted against the pay elements, the grade table, the payroll calendar and the payroll rules PC-1 to PC-7: the new salary's position in the grade's band, the component and its dates, the back pay the system works out against the figure entered, the approver's limit for the yearly amount, the approver against the employee and the submitter, the payroll month the change falls in, and the reason with the record behind it. An approver who is also the employee changed or the submitter is a control point, and a note withheld as holding personal details a personal data point, each in a row of its own, accusing no one. It prepares the review for the payroll officer. It approves, applies and changes no pay.",

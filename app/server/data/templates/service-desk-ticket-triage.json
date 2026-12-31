@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/service-desk-ticket-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/service-desk-ticket-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "service-desk-ticket-triage",
   "kindLabel": "Workflow",
   "description": "Proposes the triage of a new ticket that nobody has triaged, against the triage rules IT-TR-1 to IT-TR-5, one row for each: the category, the impact, the urgency, the priority and the support group. A model picks the category, the impact and the urgency from the service desk's closed lists, each with the words of the ticket it rests on; the service desk system measures every pick and gives the priority from the matrix and the group of the category. The service desk lead accepts or changes the triage. It sets nothing on the ticket and assigns it to no one.",

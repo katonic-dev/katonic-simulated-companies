@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/citizen-correspondence-reply (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/citizen-correspondence-reply (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "citizen-correspondence-reply",
   "kindLabel": "Workflow",
   "description": "For a case ready for a reply, reads the resident's letters and the records and drafts the reply sentence by sentence, each sentence with the records it rests on and the words it quotes. A second agent checks each sentence against the records and marks it supported, not supported or a promise no record holds. Code holds both to the case as read and to the reply standards of the service guide. The team leader approves the reply, and only then is it recorded as sent. It sends nothing and closes nothing.",

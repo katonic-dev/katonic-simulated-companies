@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:security/agents/security-incident-severity-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:security/agents/security-incident-severity-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
   "id": "security-incident-severity-check",
   "kindLabel": "Workflow",
   "description": "Reads one security incident with the facts its lead holds, and measures each severity criterion of the incident response standard on those facts: met, not met, or unknown where a fact is not yet known. It proposes the severity of the highest level with a criterion met, and says where an unknown fact could raise it. Data of exactly 100 people that has left the company counts for the highest level. It sets no severity.",

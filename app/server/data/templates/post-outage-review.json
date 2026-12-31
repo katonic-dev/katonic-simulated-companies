@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:utilities/agents/post-outage-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:utilities/agents/post-outage-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "post-outage-review",
   "kindLabel": "Chat agent",
   "description": "For a restored outage, sets out the timeline from the utility's records, lists the gaps the system finds against the notice rules and the estimates, and drafts the review in the utility's review format for the network operations manager. It gives a cause only as the crew recorded it and records nothing.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/customer-service (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/customer-service (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "customer-service",
   "kindLabel": "Chat agent",
   "description": "Drafts a reply to each customer ticket from the company's help articles and past cases, with the article cited, and says so when no article answers the question. It saves the reply as a draft. A member of the care team sends every reply.",

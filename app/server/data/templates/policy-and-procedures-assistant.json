@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:banking/agents/policy-and-procedures-assistant (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:banking/agents/policy-and-procedures-assistant (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
   "id": "policy-and-procedures-assistant",
   "kindLabel": "Chat agent",
   "description": "Answers staff questions from the bank's own policies and procedures, with a citation for each statement. Says so when the documents do not hold the answer. It takes no action and decides nothing.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:customer-service/agents/customer-context (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:customer-service/agents/customer-context (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "customer-context",
   "kindLabel": "Chat agent",
   "description": "For a customer, and the contact on the line where one is named, gathers into one view the contacts of the last 90 days by channel, each open ticket with its first response and resolution due, each order of the 90 days on time, late or due, each promised update, an open complaint, whether the contact is authorised and the preferred contact, as the support system works them out. A contact who is not authorised is named as a control point in a row of its own, accusing no one. It prepares the view for the adviser. It changes nothing and shares nothing.",

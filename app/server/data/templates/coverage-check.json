@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/coverage-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/coverage-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "coverage-check",
   "kindLabel": "Workflow",
   "description": "Sets a loss against the policy wording: the clause that covers, the exclusions, the limits, the deductible, the conditions and the endorsements, each with its clause number, in the clause's own words and with the words of the file it rests on, and says where the wording is silent. Code holds every clause, quote and figure to the records and takes the position by the pack's rule. It gives a reading for the adjuster. It never accepts or declines a claim.",

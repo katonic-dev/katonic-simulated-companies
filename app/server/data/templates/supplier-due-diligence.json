@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/supplier-due-diligence (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/supplier-due-diligence (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "supplier-due-diligence",
   "kindLabel": "Workflow",
   "description": "Before an award, reads the papers of one supplier for one tender in their own words, the tax clearance certificate, the certificate of insurance with its schedule, the supplier's declaration and the letters on its past contracts, and checks the supplier against the due diligence rules SD-1 to SD-7, one row for each rule with the finding and the records and words it rests on. The procurement system works out every date, cover, day, count and look-up. A staff member whose declaration matches an owner by identifier is named in a row of their own with whether they sit on the evaluation committee; a match by name alone is shown as not a match. It prepares the check for the procurement officer and excludes, clears and approves no supplier.",

@@ -1,0 +1,59 @@
+{
+  "_source": "Catalogue katonic-agent-catalog at origin/main 0ae54f40, demo-japan-company/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
+  "systemList": [
+    {
+      "id": "registry",
+      "holds": "グループ会社3社（MNG-）、部署10件（MND-）、記録に登場する社員（MNE-）、取引先（MNP-）",
+      "operations": 7,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "legal",
+      "holds": "契約審査基準（KSK-）、契約回答手続（KST-）、審査待ちの契約書（MNC-）、係争案件（MNK-）、下書きとして保存した契約レビューメモと相手方への回答案（KTH-）、回答の送信の記録",
+      "operations": 12,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "finance",
+      "holds": "経費精算規程（SSK-）、経費精算手続（SST-）、社員が提出した経費精算申請と証憑（SSN-）、仮払金（KBR-）、下書きとして保存した経費精算チェック結果、承認記録（SNK-）、仕訳（SWK-）",
+      "operations": 12,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "approval",
+      "holds": "決裁権限表を含む稟議規程（RGK-）、稟議手続（RGT-）、定型文（TKB-）、各部署が起案した稟議書（RGS-）、予算台帳（YSN-）、下書きとして保存した稟議書チェック結果、統制上の確認、回付、予算の引当の記録",
+      "operations": 14,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "office",
+      "holds": "文書作成規程（BSK-）、標準表現（HYG-）、文書管理手続（BST-）、文書発信簿（HSB-）、チェック待ちの文書案（BSA-）、下書きとして保存した文書チェック結果、文書番号の付し直しの記録（BNH-）",
+      "operations": 11,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "service",
+      "holds": "アフターサービス規程（ASK-）、アフターサービス手続（AST-）、顧客台帳（KKD-）、製品台帳（SHN-）、受注（JCU-）、問い合わせチケット（TOI-）、下書きとして保存した対応メモ、対応の決定（KTE-）、返信（HNS-）、訪問の手配（HMN-）、完了の記録",
+      "operations": 13,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/leaver-access-and-asset-checklist (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/leaver-access-and-asset-checklist (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "leaver-access-and-asset-checklist",
   "kindLabel": "Workflow",
   "description": "Reads one leaver record and every item of the leaver against the leaver rules IT-LV-1 to IT-LV-5, one row for each account, each account the leaver owns, each device, each seat and the mailbox: done, to do, overdue or rules silent, with the day each item is due, so that the identity administrator acts from a complete picture. It disables nothing and takes nothing back.",

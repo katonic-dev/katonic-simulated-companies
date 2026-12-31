@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:data-analytics/agents/schema-change-impact-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:data-analytics/agents/schema-change-impact-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
   "id": "schema-change-impact-report",
   "kindLabel": "Workflow",
   "description": "Reads a proposed change to a column of a table, with the column-level lineage and the use of each downstream asset, and lists every downstream table, dashboard and model feature against the rules DT-SI-1 to DT-SI-3: whether it breaks, its owner and how often it was used over the last 30 days, so that the change approver decides from a complete picture. It applies no change and tells no owner.",

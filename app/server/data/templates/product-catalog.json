@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/product-catalog (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/product-catalog (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "product-catalog",
   "kindLabel": "Chat agent",
   "description": "Drafts the description and the image tags of a new product to the company's style guide, from the supplier's specification and from the image descriptions the photo studio wrote. It works from those descriptions as text and says plainly that it has seen no image. It copies the allergen statement word for word and never works one out. It saves the description as a draft. A content lead publishes it.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/cloud-cost-anomaly-note (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/cloud-cost-anomaly-note (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "cloud-cost-anomaly-note",
   "kindLabel": "Workflow",
   "description": "Reads the daily cost report of a cloud account against the cost anomaly rules IT-CA-1 to IT-CA-4, one row for each cost line the report lists, with the cost, the average of the 14 days before, the deployment or tag change that matches and who the note goes to: matched, no match, within range or rules silent, so that the cloud cost lead knows each cost that broke its range and why. It changes no resource and no tag, and sends no note.",

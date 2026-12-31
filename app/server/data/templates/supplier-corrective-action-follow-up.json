@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:manufacturing/agents/supplier-corrective-action-follow-up (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tessmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:manufacturing/agents/supplier-corrective-action-follow-up (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tessmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "supplier-corrective-action-follow-up",
   "kindLabel": "Workflow",
   "description": "'For one supplier, sets out from the QMS each corrective action request that is open or recently closed:",

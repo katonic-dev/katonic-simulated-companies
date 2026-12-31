@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:aviation/agents/disruption-recovery-options-brief (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/wrenmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:aviation/agents/disruption-recovery-options-brief (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/wrenmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "disruption-recovery-options-brief",
   "kindLabel": "Workflow",
   "description": "Lays out one disrupted flight's three recovery options, delay until the aircraft is back, swap to the spare aircraft, and cancel and rebook, each measured against the curfews, the crew's duty, the spare's seats and hold, and the seats free on later flights. It prepares the brief for the operations control manager. It chooses no option.",

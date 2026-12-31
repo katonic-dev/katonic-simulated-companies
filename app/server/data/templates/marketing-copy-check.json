@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:china/agents/marketing-copy-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/lanchuan.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:china/agents/marketing-copy-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/lanchuan.json (the company's OpenAPI operations, same catalogue)",
   "id": "marketing-copy-check",
   "kindLabel": "Workflow",
   "description": "对品牌营销部为小红书（图文笔记）和抖音（短视频口播稿）拟写、提交校核的文案草稿，按公司的营销文案管理规定 YXR-1 至 YXR-7 逐项列出营销系统的校核结果：促销价与立减金额、促销期与计划发布日期、产品参数、所用卖点、促销说明、标题字数和话题标签个数、审核人，另列仅凭登记就能看出的促销价与立减金额不一致之处。文案阅读者阅读标题、正文、话题标签和拟稿说明，找出禁用词、没有卖点依据的功效宣称、与登记不一致的数字、与其他品牌的比较和不合渠道的语气，写出发现并引用原文，只为标出的原文拟写改写；代码核对每条引文、数字和改写，保留规则的提议，只能从严调整，整理校核稿，然后把校核意见保存为草稿交品牌专员。它不发布、不排期、不审核通过也不退回文案，也不从头另写文案。",

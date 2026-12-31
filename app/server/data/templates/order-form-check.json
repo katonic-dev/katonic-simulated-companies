@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:sales/agents/order-form-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:sales/agents/order-form-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "order-form-check",
   "kindLabel": "Chat agent",
   "description": "Checks an order form a customer returned, one row for each check: the lines against the accepted quote, the customer's name against the register, the signatory, the date signed against the quote's valid-until date, the payment terms, the deal approval a discount above 5.0% needs, the company's countersignature and any clause added by hand. A countersignature by the deal's own owner is named as a control point in a row of its own, accusing no one. It prepares the check for the deal desk manager. It books nothing and signs nothing.",

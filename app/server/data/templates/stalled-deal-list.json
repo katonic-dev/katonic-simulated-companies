@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:sales/agents/stalled-deal-list (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:sales/agents/stalled-deal-list (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "stalled-deal-list",
   "kindLabel": "Chat agent",
   "description": "Each Monday, once for each account owner, or for one owner by hand, lists every open opportunity of the owner in order of close date: its stage, its close date, its last activity and the days since it against the stage's limit, as the sales system works them out. A close date that has passed, an activity recorded more than 7 days after its date, the activities and the calendar giving a different last date, and a deal on hold each take the mark the rules give, accusing no one. It prepares the list for the sales director. It contacts no one and changes no deal.",

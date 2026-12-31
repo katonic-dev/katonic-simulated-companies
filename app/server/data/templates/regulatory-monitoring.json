@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/regulatory-monitoring (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/regulatory-monitoring (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "regulatory-monitoring",
   "kindLabel": "Workflow",
   "description": "Reads one publication of a regulator the insurer names, and every earlier item its text names, against the obligations register. It writes in its own words what changes, for which obligation and which owner, quoting the publication and the register entry. It says when a publication is only a consultation, when it is for a line of business the insurer does not write, when it repeats an earlier item, when it withdraws what an obligation rests on, and when no obligation matches. Code checks every quote, id, owner and figure, and every date and count of days is the system's. The regulatory change owner decides. The agent gives no legal opinion, changes nothing in the register and never answers a regulator.",

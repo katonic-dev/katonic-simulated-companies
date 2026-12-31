@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:procurement/agents/maverick-buyer-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:procurement/agents/maverick-buyer-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "maverick-buyer-report",
   "kindLabel": "Chat agent",
   "description": "For one month that has ended, reads the card and other spend outside a purchase order across every cost centre, groups the lines outside the agreed routes by cost centre, supplier and category, and lists the repeat buying: three or more lines of one group, off contract or with no contract, as the system works it out. It names the records only and prepares the report for the procurement lead. It blocks no card and writes to no one.",

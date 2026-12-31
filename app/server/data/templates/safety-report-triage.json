@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:aviation/agents/safety-report-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/wrenmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:aviation/agents/safety-report-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/wrenmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "safety-report-triage",
   "kindLabel": "Workflow",
   "description": "Triages one safety report of the simulated airline against three criteria of its safety management manual: accident, serious incident and mandatory occurrence, with the last day to report a mandatory occurrence to the authority. It reads the report's fixed fields only, so a frightening narrative raises nothing on its own. It prepares the triage for the safety manager. It files nothing with the authority, opens no investigation and grounds no aircraft.",

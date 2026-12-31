@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/price-optimization (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/price-optimization (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "price-optimization",
   "kindLabel": "Chat agent",
   "description": "Sets each line's price beside the competitors' published prices and the company's own pricing rules, and recommends a decrease, an increase or a hold for each, with the reason. It proposes no price the rules forbid, and says which rule forbids a move. It saves the recommendations as a draft. It changes no price. A merchant approves every change.",

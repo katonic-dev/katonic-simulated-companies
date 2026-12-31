@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:procurement/agents/tender-clarification-log (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:procurement/agents/tender-clarification-log (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "tender-clarification-log",
   "kindLabel": "Chat agent",
   "description": "When a tender's clarification deadline has passed, reads the bidders' questions, groups them by the section of the tender documents that answers them and drafts each answer as the whole sentence of the documents, with the section's id. A question the documents do not answer, a late question, a question from a supplier not invited and one with no time of receipt each take a row of their own. It prepares the log for the category manager. It answers no bidder and sends nothing.",

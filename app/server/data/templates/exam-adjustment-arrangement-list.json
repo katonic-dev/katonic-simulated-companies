@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:education/agents/exam-adjustment-arrangements (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:education/agents/exam-adjustment-arrangements (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
   "id": "exam-adjustment-arrangement-list",
   "kindLabel": "Workflow",
   "description": "Reads the adjustments recorded for students sitting a school's draft exam timetable, with the exam each student sits and what the room booked provides, and lists for each student the arrangements due and whether the room provides them: provided, not provided, not yet approved or cannot tell. The exams officer arranges the rooms and the disability adviser approves adjustments; the agent never grants or changes an adjustment and books no room.",

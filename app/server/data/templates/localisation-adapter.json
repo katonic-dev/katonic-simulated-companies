@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:marketing/agents/localisation-adapter (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:marketing/agents/localisation-adapter (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "localisation-adapter",
   "kindLabel": "Chat agent",
   "description": "Adapts one approved source asset for another market, for one localisation request. It writes in the market's language, uses the market's glossary and none of the terms it bars, writes figures and dates as the market writes them, and gives a claim in the market's own wording where one is set. A claim the market does not allow, or that is not usable today, is removed and named. It adds no claim and no figure, and lists every change of substance in a compliance note. It localises nothing from a source asset that is not approved, saves the text as a draft and publishes nothing.",

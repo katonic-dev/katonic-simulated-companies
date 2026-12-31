@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:utilities/agents/tariff-and-service-qa (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:utilities/agents/tariff-and-service-qa (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "tariff-and-service-q-a",
   "kindLabel": "Chat agent",
   "description": "Answers a question from a customer or a member of staff about the tariffs, the charges and the service terms, from the utility's own numbered sections only, with the section after every statement. Every reply is in one of four answer states: answered, partly answered, not in the documents, or the documents disagree. Every rate and fee is the section's own figure. It changes no tariff, no bill and no account, and waives no fee.",

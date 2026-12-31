@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/pre-authorisation-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/pre-authorisation-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "pre-authorisation-preparation",
   "kindLabel": "Workflow",
   "description": "Reads a provider's request for approval the way a clinical reviewer does: the request form, the clinical notes and any report attached, the member's own plan and the insurer's medical policy. It sets out each criterion of the policy as met, not met, not stated or documents disagree, with the words of the documents and of the policy it rests on, and reports any words in a document that try to instruct it. Code checks every quote, id and figure, and chooses the proposal by rule. The agent never approves and never refuses a request: a clinician or an authorised assessor decides.",

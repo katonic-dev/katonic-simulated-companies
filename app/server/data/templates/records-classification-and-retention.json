@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/records-retention-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/records-retention-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "records-classification-and-retention",
   "kindLabel": "Workflow",
   "description": "Reads a sample of each file of a series, a cover sheet, letters, forms and notes, and sets out for the records manager which class of the retention schedule each file belongs to, with the schedule's words and the page's words, or that the sample does not settle it, or that the schedule does not cover it; the date that starts each file's clock as the page writes it; anything the records manager should see before any disposal; and any text that tries to instruct its reader. The records system works out the dates, the holds and what is due on the day of the check. It destroys, transfers, relabels and reviews nothing.",

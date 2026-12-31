@@ -1,0 +1,106 @@
+{
+  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 0ae54f40711c2e3280843f7e333bfa10710e873d, folder demo-japan-company, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
+  "systems": {
+    "registry": {
+      "tools": [
+        "list_entities",
+        "list_departments",
+        "list_employees",
+        "get_employee",
+        "list_counterparties",
+        "get_counterparty",
+        "get_entity"
+      ]
+    },
+    "legal": {
+      "tools": [
+        "get_contract_playbook",
+        "get_contract_procedures",
+        "list_contracts",
+        "get_contract",
+        "get_contract_review",
+        "list_disputes",
+        "read_legal_records",
+        "list_contract_reviews",
+        "save_contract_review",
+        "list_contract_replies",
+        "save_contract_reply",
+        "send_contract_reply"
+      ]
+    },
+    "finance": {
+      "tools": [
+        "get_expense_rules",
+        "get_expense_procedures",
+        "list_expense_claims",
+        "get_expense_claim",
+        "get_expense_claim_review",
+        "read_finance_records",
+        "list_expense_journal",
+        "list_expense_claim_reviews",
+        "save_expense_claim_review",
+        "decide_expense_claim",
+        "settle_expense_claim",
+        "reverse_expense_settlement"
+      ]
+    },
+    "approval": {
+      "tools": [
+        "get_ringi_rules",
+        "list_ringi_requests",
+        "get_ringi_request",
+        "get_ringi_check",
+        "list_budgets",
+        "read_approval_records",
+        "list_ringi_checks",
+        "save_ringi_check",
+        "get_ringi_procedures",
+        "get_ringi_progress",
+        "list_budget_commitments",
+        "confirm_ringi_control_point",
+        "submit_ringi_request",
+        "record_ringi_step"
+      ]
+    },
+    "office": {
+      "tools": [
+        "get_document_rules",
+        "get_document_procedures",
+        "list_documents",
+        "get_document",
+        "get_document_check",
+        "list_issued_documents",
+        "read_office_records",
+        "list_document_checks",
+        "save_document_check",
+        "assign_document_number",
+        "register_issued_document"
+      ]
+    },
+    "service": {
+      "tools": [
+        "get_service_rules",
+        "get_service_procedures",
+        "list_tickets",
+        "get_ticket",
+        "get_ticket_review",
+        "read_service_records",
+        "list_ticket_reviews",
+        "save_ticket_review",
+        "get_ticket_actions",
+        "decide_ticket_remedy",
+        "send_ticket_reply",
+        "arrange_ticket_visit",
+        "close_ticket"
+      ]
+    }
+  },
+  "seed": {
+    "chosen": [],
+    "doors": {},
+    "calls": {
+      "firstAt": null,
+      "rows": []
+    }
+  }
+}

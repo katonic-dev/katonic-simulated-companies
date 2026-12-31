@@ -1,10 +1,10 @@
 {
-  "_source": "Catalogue katonic-agent-catalog at origin/main 5146e4c0, demo-company-risk-compliance/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
+  "_source": "Catalogue katonic-agent-catalog at origin/main 0ae54f40, demo-company-risk-compliance/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
   "systemList": [
     {
       "id": "compliance",
       "holds": "The compliance system: the business lines of the company's profile, and beside them the regulator publications, the obligations register, the policy library, the attestation campaigns, the declarations and the speak-up and investigation records the agents read",
-      "operations": 47,
+      "operations": 50,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -13,7 +13,7 @@
     {
       "id": "risk",
       "holds": "The risk system: the risk units that keep a risk register, and beside them the risks, the key risk indicators, the self-assessments, the incident log and the notification rules the agents read",
-      "operations": 24,
+      "operations": 27,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -22,7 +22,7 @@
     {
       "id": "controls",
       "holds": "The control testing system: the control library with each control's owner, and beside it the test calendar, the test scripts, the evidence store, the automated control checks and the issue tracker the agents read",
-      "operations": 36,
+      "operations": 39,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -31,7 +31,7 @@
     {
       "id": "thirdparty",
       "holds": "The third-party risk system: the register of third parties with their tier and owner, and beside it the intake requests, the due diligence files, the assessments and the contracts the agents read",
-      "operations": 24,
+      "operations": 27,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -40,7 +40,7 @@
     {
       "id": "audit",
       "holds": "The internal audit system: the audit universe with each area's owner, and beside it the engagements, the workpapers, the request lists, the issues and the methodology the agents read",
-      "operations": 38,
+      "operations": 41,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -49,7 +49,7 @@
     {
       "id": "privacy",
       "holds": "The privacy and AI governance system: the system inventory with each system's owner, and beside it the data maps, the records of processing, the AI system inventory and the files the agents read",
-      "operations": 36,
+      "operations": 39,
       "doors": [
         "MCP",
         "OpenAPI"

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:risk-compliance/agents/issue-remediation-plan-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:risk-compliance/agents/issue-remediation-plan-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
   "id": "issue-remediation-plan-draft",
   "kindLabel": "Workflow",
   "description": "Drafts a remediation plan for an issue raised against a control, against the plan rules RX-IR-1 to RX-IR-3, one row for each step: the cause, from the issue's own notes; the action, from a past plan for a similar finding; and the evidence that would show it done, from the same. A model picks the passage for each step, or none, with the words it rests on; the control testing system measures every pick, checks that a past plan is for the same control or a control on the same topic, and names a past plan whose finding was raised again. The issue owner sets the dates and commits. It sets no date and commits no one.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:education/agents/student-outcomes-threshold (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:education/agents/student-outcomes-threshold (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
   "id": "student-outcomes-threshold-report",
   "kindLabel": "Workflow",
   "description": "Reads the register's counts of each programme's entrants by status for a school and a mode of study, and sets each programme's continuation and completion rates against the regulator's thresholds: at or above, below, too few to judge or cannot tell. It names no student and never changes a programme; the quality committee decides.",

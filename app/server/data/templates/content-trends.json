@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:marketing/agents/content-trends (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:marketing/agents/content-trends (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "content-trends",
   "kindLabel": "Chat agent",
   "description": "Says which sections of the company's website and which published pieces are rising, falling, steady or too little to say, with the six months' figures and the change, by the marketing system's three-month rule. It flags a piece whose views rise while its enquiries fall. It gives no cause and does not say what to write next.",

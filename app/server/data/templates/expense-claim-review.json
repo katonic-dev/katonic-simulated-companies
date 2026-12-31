@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:finance/agents/expense-claim-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:finance/agents/expense-claim-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "expense-claim-review",
   "kindLabel": "Chat agent",
   "description": "Reviews an expense claim when it is submitted, one row for each line and each check: the expense policy limit for the claimant's grade, the receipt held, the daily meal limit, mileage at the policy rate, the days from the expense to the claim, the approver against the register and the approval matrix, and a split claim. An approver who is the claimant, or not the claimant's manager, and a split claim are named as control points in rows of their own, accusing no one. It prepares the review for the expenses team lead. It approves nothing, pays nothing and changes no line.",

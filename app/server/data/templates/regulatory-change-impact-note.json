@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:legal/agents/regulatory-change-impact-note (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:legal/agents/regulatory-change-impact-note (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "regulatory-change-impact-note",
   "kindLabel": "Chat agent",
   "description": "For one rule change logged by the legal team, sets out when it comes into force (within 90 days, later, or already in force), each policy of the register it touches by a shared topic with the sections that touch it, its owner and its next review, and each section no policy covers, as the legal system works them out. It prepares the regulatory change note for the general counsel. It changes no policy and does not say whether the company complies.",

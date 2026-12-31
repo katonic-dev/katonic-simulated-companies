@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/it-problem-record-proposal (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/it-problem-record-proposal (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "it-problem-record-proposal",
   "kindLabel": "Workflow",
   "description": "Reads a problem candidate, a configuration item the service desk's trend scan flagged with the tickets it listed, against the problem rules IT-PB-1 to IT-PB-4, one row for each: three incidents within 30 days, a P1 incident, an open problem record on the item, and the changes whose work ended in the 3 days before an incident. It proposes whether a problem record is opened, or the incidents added to the open one, so that the problem manager decides. It opens nothing and adds nothing.",

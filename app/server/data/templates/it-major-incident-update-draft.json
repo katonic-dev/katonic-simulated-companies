@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/it-major-incident-update-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/it-major-incident-update-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "it-major-incident-update-draft",
   "kindLabel": "Workflow",
   "description": "Drafts the next update of an open major incident from the log of its incident call since the last update, against the update rules IT-MU-1 to IT-MU-5, one row for each: where things stand, who is affected, what is done next, what people can do meanwhile, and whether the update is within the hour of the last one. A model picks, for each of the first four, the one log entry that says it, with the words of that entry it rests on; the service desk system measures every pick and counts the minutes since the last update. The major incident manager checks the update and sends it. It sends nothing and gives no time by which the service will be back.",

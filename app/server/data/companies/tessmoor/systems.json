@@ -1,10 +1,10 @@
 {
-  "_source": "Catalogue katonic-agent-catalog at origin/main 5146e4c0, demo-manufacturer/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
+  "_source": "Catalogue katonic-agent-catalog at origin/main 0ae54f40, demo-manufacturer/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
   "systemList": [
     {
       "id": "erp",
       "holds": "Master data: plants, lines, work centres, people with their skills, items, suppliers, customers",
-      "operations": 50,
+      "operations": 55,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -13,7 +13,7 @@
     {
       "id": "qms",
       "holds": "Quality management: specifications, gauges, rework instructions, non-conformance reports with their measurements, the plant procedures, and the other quality records the agents read",
-      "operations": 71,
+      "operations": 77,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -22,7 +22,7 @@
     {
       "id": "cmms",
       "holds": "Maintenance management: assets with their criticality and isolation points, spare parts, permits to work and maintenance work orders",
-      "operations": 32,
+      "operations": 37,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -31,7 +31,7 @@
     {
       "id": "mes",
       "holds": "Manufacturing execution: stoppages with their reason codes, production and scrap counts, batch records and shift logs",
-      "operations": 36,
+      "operations": 38,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -40,7 +40,7 @@
     {
       "id": "ehs",
       "holds": "Environment, health and safety: safety incident reports, witness statements and reports to the regulator",
-      "operations": 6,
+      "operations": 9,
       "doors": [
         "MCP",
         "OpenAPI"

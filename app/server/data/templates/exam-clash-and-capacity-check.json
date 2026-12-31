@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:education/agents/exam-clash-capacity-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:education/agents/exam-clash-capacity-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
   "id": "exam-clash-and-capacity-check",
   "kindLabel": "Workflow",
   "description": "Reads a school's draft exam timetable against the exam timetabling rules ECR-1 to ECR-4, with the student groups registered on each module and the rooms, and lists each student group with two exams at once or back to back, each room too small for the students registered and each exam that cannot be checked. The exams officer decides; the agent never changes the timetable or books a room.",

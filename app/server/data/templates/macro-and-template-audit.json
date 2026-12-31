@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:customer-service/agents/macro-and-template-audit (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:customer-service/agents/macro-and-template-audit (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "macro-and-template-audit",
   "kindLabel": "Chat agent",
   "description": "For one set of reply templates, reads every template and sets out, as the support system works them out, each policy value the template quotes against the value in force and its last review against the 180 days allowed. A template that quotes a policy the list does not hold, or has no review recorded, cannot be told. It changes no template: the service quality lead decides each change.",

@@ -43,7 +43,7 @@ test('the head of the list: no small label over the heading, and its line says w
   await page.goto('/templates');
   await expect(page.locator('main h1')).toHaveText('Agent templates');
   await expect(page.locator('main .page-label')).toHaveCount(0);
-  await expect(page.locator('main .page-head .intro')).toHaveText(/^An agent template is a ready-made agent you can read here, .* 639 agent templates in 25 packs\.$/);
+  await expect(page.locator('main .page-head .intro')).toHaveText(/^An agent template is a ready-made agent you can read here, .* 644 agent templates in 26 packs\.$/);
   await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toHaveText(/^Agent templates\s*\/\s*Insurance$/);
   await page.goto('/templates?pack=no-such-pack');
   await expect(page.locator('main h1')).toHaveText('Agent templates');
@@ -52,8 +52,8 @@ test('the head of the list: no small label over the heading, and its line says w
 
 test('the back end serves the packs and the rows', async ({ request }) => {
   const packs = await (await request.get('/api/packs')).json();
-  expect(packs.total).toBe(639);
-  expect(packs.packCount).toBe(25);
+  expect(packs.total).toBe(644);
+  expect(packs.packCount).toBe(26);
   expect(packs.groups.map((g: { name: string }) => g.name)).toEqual(['Industries', 'Departments', 'Languages']);
   const items = packs.groups.flatMap((g: { packs: { name: string; count: number }[] }) => g.packs.map((p) => `${p.name} ${p.count}`));
   expect(items).toEqual(spec.controls.find((c: { id: string }) => c.id === 'pack').options);
@@ -63,8 +63,8 @@ test('the back end serves the packs and the rows', async ({ request }) => {
     expect(templates.length, p.name).toBe(p.count);
     sum += templates.length;
   }
-  expect(sum).toBe(639);
-  expect((await (await request.get('/api/templates?pack=all')).json()).templates).toHaveLength(639);
+  expect(sum).toBe(644);
+  expect((await (await request.get('/api/templates?pack=all')).json()).templates).toHaveLength(644);
   expect((await (await request.get('/api/templates')).json()).templates).toHaveLength(31);
 });
 

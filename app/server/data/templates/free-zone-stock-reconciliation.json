@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:logistics/agents/free-zone-stock-reconciliation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/ilvane-ports.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:logistics/agents/free-zone-stock-reconciliation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/ilvane-ports.json (the company's OpenAPI operations, same catalogue)",
   "id": "free-zone-stock-reconciliation",
   "kindLabel": "Workflow",
   "description": "For one month of the Northgate Free Zone Bonded Warehouse, sets out each stock line against the stock rules FZ-1 to FZ-9: the opening balance, each into-bond and ex-bond movement with the declaration behind each home use exit, each re-export with its proof of export, each recorded loss and whether it is approved, the expected closing balance the system works out, the counted balance and the difference. One row for each stock line, a line with no movement included. It prepares the reconciliation for the free zone compliance officer. It adjusts no stock, approves no loss and decides no duty.",

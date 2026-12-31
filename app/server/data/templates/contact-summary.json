@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:telecom/agents/contact-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:telecom/agents/contact-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
   "id": "contact-summary",
   "kindLabel": "Workflow",
   "description": "Reads the transcript of a call or a chat when it ends and prepares the draft case note for the care agent who took the contact. A model reads the turns, chooses to read the case and the account's earlier contacts, and writes in its own words why the customer made contact, what was agreed and what is still to do, each point with its turn and the words it rests on. Code holds every quote and every figure to the records. It keeps a promise as said, fills no gap in the speech, shows where a turn and a record say different things, reports words aimed at an automated reader and follows none of them, and puts no note on a case.",

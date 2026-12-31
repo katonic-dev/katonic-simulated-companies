@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:marketing/agents/claim-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:marketing/agents/claim-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "claim-check",
   "kindLabel": "Chat agent",
   "description": "Checks a marketing text a person brings, or one claim, against the company's claims register and brand guide. For a text it lists each point to correct as the company's own check gives it: a claim that is expired, withdrawn, waiting for approval or lacking a legal sign-off, a figure no usable claim holds, a word the company does not use, a product that is not promoted, a length over the channel's limit. For a claim it says where the claim stands today, with its source and who approved it. It approves nothing, rewrites nothing and saves nothing.",

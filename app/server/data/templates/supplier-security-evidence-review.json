@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:security/agents/supplier-security-evidence-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:security/agents/supplier-security-evidence-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
   "id": "supplier-security-evidence-review",
   "kindLabel": "Workflow",
   "description": "Reviews the security evidence a supplier sent: its independent assurance report, its certificate and the summary of its penetration test. A model reads the report's scope and the auditor's exceptions and picks the service the company buys that the scope excludes, and the control area an exception was noted in, or none; the security assurance system measures each pick, checks the report's period, the certificate and the test against the day of the review, and writes one standard follow-up question for each thing found. It never writes to a supplier or accepts its evidence.",

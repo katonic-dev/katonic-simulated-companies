@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:hr/agents/job-requisition-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:hr/agents/job-requisition-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "job-requisition-check",
   "kindLabel": "Workflow",
   "description": "Checks a job requisition when it is raised against the requisition rules RQ-1 to RQ-7: the position on the register, the salary range against the grade's band, the approver's limit for the yearly cost, the approver against the requester, the cost centre's headcount, job-related criteria and the leaver a replacement names. A criterion that names a protected trait is a fairness point, and an approver who is also the requester a control point, each in a row of its own, accusing no one. It prepares the check for the HR business partner. It approves no requisition, changes no criterion and opens no vacancy.",

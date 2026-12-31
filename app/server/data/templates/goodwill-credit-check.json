@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:customer-service/agents/goodwill-credit-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:customer-service/agents/goodwill-credit-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "goodwill-credit-check",
   "kindLabel": "Chat agent",
   "description": "For one goodwill credit proposed to a customer, reads it and sets out, as the support system works them out, the proposer's limit by their role, the customer's goodwill credits in the 365 days up to the day proposed with this one, the reason against the reasons the rule allows, and the ticket it names. It credits nothing: the team leader approves a credit within the limits and the customer service lead decides one over a limit.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/visit-and-case-note-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/visit-and-case-note-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "visit-and-case-note-draft",
   "kindLabel": "Workflow",
   "description": "Reads the transcript of a home visit or an interview an officer recorded and drafts the case note and the list of actions for the officer to correct and sign: who was present, the purpose, what the resident said in their own words, what the officer observed, what was agreed, each action with its owner and its date as spoken, the concerns raised under the standard's headings, consent to share given or refused for each body, the turns that differ, what the standard asks for and the visit does not give, and what it left out and why. Each part rests on the words of its turn. The case system reads every date and counts the days. It files nothing, refers no one and decides nothing.",

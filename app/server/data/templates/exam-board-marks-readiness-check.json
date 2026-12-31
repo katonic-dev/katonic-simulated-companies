@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:education/agents/exam-board-marks-readiness (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:education/agents/exam-board-marks-readiness (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
   "id": "exam-board-marks-readiness-check",
   "kindLabel": "Workflow",
   "description": "Reads every module an exam board will consider, with the marks entered, the moderation record and the log of mark changes, and lists each module as ready, marks missing, not moderated, changed after moderation or cannot tell. The exam board decides; the agent never changes a mark or decides progression.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:utilities/agents/new-connection-application-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:utilities/agents/new-connection-application-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "new-connection-application-check",
   "kindLabel": "Chat agent",
   "description": "Sets an application for a new electricity connection against the utility's connection checklist, one row for each item: the documents, the load asked against the headroom of the transformer that would supply it, and whether the premises is already connected, from the measure the utility's network system works out. It prepares the check for the connections engineer. It approves nothing and quotes no charge.",

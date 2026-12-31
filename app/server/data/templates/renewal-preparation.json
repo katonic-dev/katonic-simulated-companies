@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:sales/agents/renewal-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:sales/agents/renewal-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "renewal-preparation",
   "kindLabel": "Chat agent",
   "description": "Each day, once for each maintenance subscription whose notice date falls in the next 90 days, or for one subscription by hand, sets out its renewal as the sales system works it out: the term and the notice date, the renewal type, the usage against the visits included, the price after the index uplift and its cap of 5.0%, the open support cases and any change to the usage record. A usage record changed by the account's owner after it closed is named as a control point, accusing no one. Where the subscription record and the signed contract differ, both notice dates stand. It prepares the renewal for the renewals manager. It renews nothing, sends nothing to the customer and changes no price.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:data-analytics/agents/dashboard-summary-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:data-analytics/agents/dashboard-summary-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
   "id": "dashboard-summary-draft",
   "kindLabel": "Workflow",
   "description": "Drafts the written summary of a published edition of an operational dashboard, against the summary rules DT-DS-1 to DT-DS-6, one row for each: the headline, the note that explains it, whether every figure of that note is in the edition, the other movements and the metric definitions. A model picks the headline cell and the note, each with the words of the edition it rests on; the reporting and metrics system measures every pick, checks every number of the note against the edition's cells, and ties every other figure to its cell. The report owner edits and sends it. Finance reports stay with the finance pack. It sends nothing.",

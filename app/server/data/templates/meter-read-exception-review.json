@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:utilities/agents/meter-read-exception-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:utilities/agents/meter-read-exception-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "meter-read-exception-review",
   "kindLabel": "Chat agent",
   "description": "For a batch of meter reads the validation rules held back, sets out for each exception what the records show: the read, the rule it failed, the system's measure against the meter's daily average, the reads before it, the work orders on the meter and the accounts on the usage point, and proposes one action. It prepares the review for the meter data team. It accepts, estimates or edits no read and sends no one.",

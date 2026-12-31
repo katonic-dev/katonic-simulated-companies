@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:aviation/agents/stand-allocation-plan-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/wrenmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:aviation/agents/stand-allocation-plan-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/wrenmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "stand-allocation-plan-check",
   "kindLabel": "Workflow",
   "description": "Checks one day's stand plan at the home base: each aircraft against the largest wingspan its stand takes, any closure of the stand that day, and at least 15 minutes to the turns either side on the same stand. It prepares the check for the stand planner. It moves no allocation.",

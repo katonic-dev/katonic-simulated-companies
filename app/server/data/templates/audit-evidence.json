@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:banking/agents/audit-evidence (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:banking/agents/audit-evidence (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
   "id": "audit-evidence",
   "kindLabel": "Workflow",
   "description": "For a control test, a model reads the clause and each item of the test plan in whatever words the auditor used, chooses which tickets, change records, access reviews and recovery tests to pull, and says what each record shows for the item, quoting its words. Code holds every quote, id and date to the records, keeps which items have a record in the period and which have none, and keeps the exceptions the records' own fields show. The evidence pack is saved as a draft for the auditor, with questions where the records do not settle an item. It gives no conclusion: the auditor concludes.",

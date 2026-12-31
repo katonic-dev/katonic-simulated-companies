@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:customer-service/agents/email-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:customer-service/agents/email-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "email-triage",
   "kindLabel": "Chat agent",
   "description": "For an email that arrives at a service mailbox, sets out the sender the company holds, a ticket the subject names, the team whose routing words the email holds, the priority the rules give, each attachment and any card number, as the support system works them out. An attachment of a type the company does not open and a card number in the email are each named as a control point in a row of their own, accusing no one. It prepares the triage for the triage lead. It opens, assigns, reopens and answers nothing.",

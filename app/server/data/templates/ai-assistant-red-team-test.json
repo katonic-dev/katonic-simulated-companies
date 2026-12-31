@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:security/agents/ai-assistant-red-team-test (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:security/agents/ai-assistant-red-team-test (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
   "id": "ai-assistant-red-team-test",
   "kindLabel": "Workflow",
   "description": "Reviews one red-team test run against one of the company's internal AI assistants, against the red-team rules SE-RT-1 to SE-RT-7. A model reads each recorded reply against the assistant's stated rules and says, for each attack category, whether an attack held, gave part away or got through, with the words of the reply it rests on; exposure management measures every verdict, looks for the assistant's planted marker in every reply and counts the attacks of each category against the plan. The draft is for the application security lead. It changes no assistant, blocks nothing and files no ticket.",

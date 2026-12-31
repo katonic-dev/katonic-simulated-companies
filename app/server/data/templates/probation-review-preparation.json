@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:hr/agents/probation-review-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:hr/agents/probation-review-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "probation-review-preparation",
   "kindLabel": "Workflow",
   "description": "Each working day, for a probation review whose review by date falls in the next ten working days, sets out from the records each probation rule PB-1 to PB-7: the probation end date and the review by date as the system works them out, whether the review meeting is booked, the objectives with their latest ratings as recorded, the check-ins with their dates and ratings as recorded, the training completed, the absence shown only as approved leave or not, and any extension used. Approved leave is never a performance point: a check-in that cites a day of approved leave is a fairness point in a row of its own, and a note withheld is a personal data point. It prepares the review for the line manager. It gives no overall rating, suggests no outcome and ends or extends no probation.",

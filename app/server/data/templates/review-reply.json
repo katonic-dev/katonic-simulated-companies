@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/review-reply (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/review-reply (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "review-reply",
   "kindLabel": "Chat agent",
   "description": "Drafts a reply to a public review in the brand's voice, and marks a review that describes a safety or legal matter for a person, with no reply drafted. It saves the reply or the mark as a draft. A person posts every reply, and a marked review goes to the Customer Relations Lead first.",

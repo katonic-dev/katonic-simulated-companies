@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:marketing/agents/campaign-results-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:marketing/agents/campaign-results-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "campaign-results-summary",
   "kindLabel": "Chat agent",
   "description": "Sets out the results of one campaign as the company's marketing system holds them: what was spent against the budget, the leads counted, the cost for each lead, the deals the records link to it and every caution the system gives, and saves the summary as a draft. For all campaigns it gives the totals by channel. It gives no cause, judges no campaign, recommends no budget and names no person as a lead.",

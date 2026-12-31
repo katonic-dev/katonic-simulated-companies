@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:banking/agents/client-meeting-brief (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:banking/agents/client-meeting-brief (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
   "id": "client-meeting-brief",
   "kindLabel": "Workflow",
   "description": "For each of a relationship manager's meetings the next day, reads the client's record, what the client holds and owes, the notes of earlier contact and the press, and writes one brief: the news and the points to handle with care, each with the words it rests on, and the bank's own figures. It gives no investment advice, changes nothing, contacts no one and saves the brief as a draft.",

@@ -22,7 +22,7 @@
       "checkpoints": [
         { "id": "04", "shot": "04-b-companies-search-thornmere.png", "title": "Search finds Thornmere", "go": "/companies",
           "do": "Type thornmere in Find a company.",
-          "see": "One row, Thornmere Mutual Insurance. The line 1 of 19 companies." },
+          "see": "One row, Thornmere Mutual Insurance. The line 1 of 20 companies." },
         { "id": "05", "shot": "05-b-companies-filter-industry-telecom.png", "title": "Industry filter, then Clear the filter",
           "do": "Empty the search. Industry: Banking, then Telecom. Then Clear the filter.",
           "see": "Banking: one row, Meridian Trust Bank. Telecom: Larkstone Telecom. Clear the filter: all 19 rows again." },

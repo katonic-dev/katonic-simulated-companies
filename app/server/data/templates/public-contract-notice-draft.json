@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/public-contract-notice-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/public-contract-notice-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "public-contract-notice-draft",
   "kindLabel": "Workflow",
   "description": "Reads the papers of an awarded and signed contract in their own words (the award decision record, the contract's front sheet and schedule of prices, the evaluation report's summary and any standstill letter) and drafts the contract details notice the notice rules CN-1 to CN-9 ask for, field by field, each field resting on the papers' words. The procurement system works out every sum and date. The agent shows both values where papers differ, proposes what the rules let be withheld with the rule's words, and asks the procurement officer what to settle. It never publishes the notice and decides no exemption.",

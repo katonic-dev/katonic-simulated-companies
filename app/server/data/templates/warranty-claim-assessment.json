@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:manufacturing/agents/warranty-claim-assessment (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tessmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:manufacturing/agents/warranty-claim-assessment (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tessmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "warranty-claim-assessment",
   "kindLabel": "Workflow",
   "description": "For a warranty claim, sets out from the QMS whether the failure falls in the unit's two-year warranty from",

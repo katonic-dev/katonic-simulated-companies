@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/device-compliance-exception-list (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/device-compliance-exception-list (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "device-compliance-exception-list",
   "kindLabel": "Workflow",
   "description": "Reads a compliance scan of the plant's shared devices against the compliance rules IT-DC-1 to IT-DC-4, one row for each device the scan found, with who keeps it and the rule it fails: in order, bring into compliance, exception ended, exception not valid or rules silent, so that the IT compliance lead decides from a complete picture. It approves, renews and ends no exception and changes no device.",

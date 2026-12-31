@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/delivery-discrepancy (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/delivery-discrepancy (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "delivery-discrepancy",
   "kindLabel": "Chat agent",
   "description": "Sets a delivery note against the purchase order, the goods received and the supplier's invoice, lists what does not match with each difference as an amount net of tax, and drafts the claim to the supplier. It saves the claim as a draft. A receiving or accounts lead sends every claim.",

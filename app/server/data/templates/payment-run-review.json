@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:finance/agents/payment-run-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:finance/agents/payment-run-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "payment-run-review",
   "kindLabel": "Chat agent",
   "description": "For the payment run proposed for a day, sets out each payment named by the vendor with its invoices, due dates and the early-payment discount the system works out, then the vendors with a bank change in the last 30 days or a change request open, a payment over the finance controller's limit, a vendor invoice number that appears twice, and the run total against the cash available, one row for each payment and one for each finding. Each control point is a row of its own, accusing no one. It prepares the review for the finance controller. It releases nothing, removes no payment and moves no money.",

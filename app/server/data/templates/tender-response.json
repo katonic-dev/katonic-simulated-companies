@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:telecom/agents/tender-response (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:telecom/agents/tender-response (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
   "id": "tender-response",
   "kindLabel": "Workflow",
   "description": "For a tender, reads the buyer's document, finds each question, searches the approved answers and certificates, and prepares the draft response for the bid manager. A model reads the document and the sources and says of each question whether a source answers it, is only close, or is at odds with another, with the exact words it rests on, and reports what the document asks beyond its questions and any words in it aimed at an automated reader. Code holds every quote, id and figure to the records, marks each question by the system's dates, copies each answer from its source and chooses the proposal. It writes nothing from general knowledge, names no customer as a reference and submits nothing.",

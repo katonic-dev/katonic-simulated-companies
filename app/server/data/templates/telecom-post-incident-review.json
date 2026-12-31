@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:telecom/agents/post-incident-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:telecom/agents/post-incident-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
   "id": "telecom-post-incident-review",
   "kindLabel": "Workflow",
   "description": "Writes the first draft of a post-incident review from the operator's records: the timeline with a source for every entry, what was affected, the cause as the records give it, the decisions taken, the gaps and the actions proposed, in the seven sections of the operator's review format. A model reads the bridge notes, tickets and alarms and writes each finding with the exact words of its records; code holds every quote and figure to the records. It prepares the review for the incident manager. It names no cause the records do not show, blames nobody and sends the review to no one.",

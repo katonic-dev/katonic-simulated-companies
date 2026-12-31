@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:telecom/agents/trouble-ticket-enrichment (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:telecom/agents/trouble-ticket-enrichment (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
   "id": "trouble-ticket-enrichment",
   "kindLabel": "Workflow",
   "description": "Sets out what the operator's records hold about a trouble ticket: the alarms around it and where each one sits, the changes on the same equipment, what depends on that equipment, the other open tickets and the similar past tickets. A model reads the ticket's notes against the alarms, changes, inventory and past tickets it chooses to read, and writes the points worth a look, what a note says that a record contradicts and what was not done, each with the ids and the exact words of its records; code holds every id, quote and figure to the read of the ticket. It prepares the summary for the engineer who owns the ticket. It names no cause as found, closes nothing and adds nothing to the ticket.",

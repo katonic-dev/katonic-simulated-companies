@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/underwriting-referral-memo (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/underwriting-referral-memo (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "underwriting-referral-memo",
   "kindLabel": "Workflow",
   "description": "Drafts the referral memo for a risk an underwriter has raised. A model agent reads the referral as it was raised and the papers on it, chooses its own searches of the earlier referred risks by class, rule and word, reads the notes on each one's file, and compares each with this risk in its own words, with the words of both records quoted and where a precedent differs. The authority check stays the system's: whether a referral is needed, the rules that force it and the grade. Code checks every id, quote and figure. It recommends no decision: an underwriter with the authority decides.",

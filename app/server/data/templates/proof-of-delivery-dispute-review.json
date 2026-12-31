@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:logistics/agents/proof-of-delivery-dispute-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/ilvane-ports.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:logistics/agents/proof-of-delivery-dispute-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/ilvane-ports.json (the company's OpenAPI operations, same catalogue)",
   "id": "proof-of-delivery-dispute-review",
   "kindLabel": "Workflow",
   "description": "When a customer disputes a delivery, answers each fact the customer disputes (delivered, on time, complete, undamaged, signed by an authorised person) yes, no or unknown from the records under the delivery rules PD-1 to PD-8: the delivery event, the vehicle tracker's times inside the customer's geofence, the signature and photo present, the printed name against the customer's authorised receivers, and the driver's and the consignee's notes. It checks that a proof is present and never judges whether a signature is genuine. It prepares the review for the customer service team leader. It settles nothing, credits nothing and writes nothing to the customer.",

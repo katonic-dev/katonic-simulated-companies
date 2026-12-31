@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:healthcare/agents/coding-query-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/halverne.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:healthcare/agents/coding-query-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/halverne.json (the company's OpenAPI operations, same catalogue)",
   "id": "coding-query-review",
   "kindLabel": "Workflow",
   "description": "For a coding query a coder has raised with a clinician, sets out the coder's question, each document on the encounter with its state, version and authenticator, the codes already on the encounter with the documentation the code table requires for each, and whether the query is still open, overdue, answered by the clinician or overtaken by an amended document, as the revenue system measured each against the coding rules CO-1 to CO-6. It shows an answer of record and a final document that disagree both ways and chooses neither. It prepares the review for the coding manager, never suggests a code and never replaces a clinician's answer.",

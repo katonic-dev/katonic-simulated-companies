@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:hr/agents/absence-pattern-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:hr/agents/absence-pattern-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "absence-pattern-review",
   "kindLabel": "Workflow",
   "description": "As at a date, reads every employee's absence records over the 26 weeks before it against the absence triggers AB-1 to AB-5 and lists who has reached a trigger and which one: three spells of sickness absence, eight working days of sickness absence, or any day of unauthorised absence, with the spells and working days the system counts. An absence with no last day is named as one that cannot be told, and a note withheld as holding personal details takes a row of its own. It prepares the review for the line managers and the HR officer. It starts no review meeting and changes no record.",

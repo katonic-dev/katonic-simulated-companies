@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:telecom/agents/complaint-handling (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:telecom/agents/complaint-handling (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
   "id": "telecom-complaint-handling",
   "kindLabel": "Workflow",
   "description": "Prepares the draft response to a complaint for the complaints officer: whether the record is a complaint under the complaints code, its category, the timeline with a source for every entry, where each date of the code stands by the system's count, the draft response and the log entry. Three model agents read the complaint, draft the response and check every sentence; code holds every quote, id and figure to the records and writes every row and date. Where the customer record says the customer is recorded as vulnerable, that marker stands first in the draft and in the proposal. It sends nothing, offers no refund and no amount, and does not say who is right where two records disagree.",

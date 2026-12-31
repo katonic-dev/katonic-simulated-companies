@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:marketing/agents/account-profile (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:marketing/agents/account-profile (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "account-profile",
   "kindLabel": "Chat agent",
   "description": "Sets out one customer company joined across the company's sources: what the sales system, web analytics, the session recording tool, the customer data platform, the support system and the campaign records each hold about it, each fact with its source, saying where a source holds nothing. It is a profile of a company: it names no person, gives no contact detail, scores no account and recommends no approach.",

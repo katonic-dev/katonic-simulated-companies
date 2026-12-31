@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:banking/agents/business-onboarding (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:banking/agents/business-onboarding (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
   "id": "business-onboarding",
   "kindLabel": "Workflow",
   "description": "Reads a company's registry extract, articles and ownership declaration as documents, with their scan notes, and prepares the account opening file: each fact with the line it was read from, the form compared with the documents, the ownership chain drawn down to the people behind it with every share worked out by the onboarding system, every gap listed and never filled in, and every director, owner and former name screened, each hit weighed from its list entry. A member of staff approves or declines every account. The agent opens none and declines none.",

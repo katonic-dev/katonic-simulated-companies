@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:data-analytics/agents/data-set-access-request-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:data-analytics/agents/data-set-access-request-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
   "id": "data-set-access-request-check",
   "kindLabel": "Workflow",
   "description": "Reads a request for read access to a table, with the requester's department and role, the table's classification and the access policy, and prepares the check against the rules DT-AR-1 to DT-AR-4: whether the policy allows it, the least access that meets the stated purpose, whether its duration is within the policy, and the approvals required, so that the data owner decides. It never grants access.",

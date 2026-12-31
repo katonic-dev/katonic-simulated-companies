@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:banking/agents/sanctions-alert-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:banking/agents/sanctions-alert-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
   "id": "sanctions-alert-review",
   "kindLabel": "Workflow",
   "description": "Reads a screening alert the way a compliance analyst does: the customer's record, the watchlist entry with its aliases and remarks, the notes in the customer's file, the contact history and the closing notes of earlier alerts. It sets out each field (name and aliases, date of birth, nationality, place of birth, identity number, address) beside the screening system's own comparison, and each point that bears on the match, with the words it rests on. Code recommends clear or escalate by the bank's rule. It closes no alert: a compliance officer decides every alert.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:telecom/agents/fraud-detection (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:telecom/agents/fraud-detection (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
   "id": "telecom-fraud-detection",
   "kindLabel": "Workflow",
   "description": "Each night, reads the accounts the screening put up, each already measured against the operator's written fraud patterns, sets the notes on each account and the letters and statements on file for it beside what the system measured, and prepares a draft referral list for the fraud desk. A model reads the notes and letters and says how each bears on the measures, with the exact words it rests on, and reports words aimed at an automated reader; code holds every quote, id and figure to the records, writes every row and chooses each proposed step. A pattern met on the account of a customer the operator's record marks as recorded as vulnerable is not proposed for referral: a person looks first. It accuses nobody, suspends no line, blocks no number and contacts no customer.",

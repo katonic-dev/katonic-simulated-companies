@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/investigation-case-file (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/investigation-case-file (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "investigation-case-file",
   "kindLabel": "Chat agent",
   "description": "For a claim referred to the investigations desk, builds the case file: the parties, their earlier claims, the links between them (a shared phone number, address, bank account, repairer or witness) and the public notices that name a person on the claim, each with its source. It states what the records show and leaves the judgement to the investigator. It never says that a person did wrong.",

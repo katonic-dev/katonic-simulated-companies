@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:telecom/agents/churn-prediction (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:telecom/agents/churn-prediction (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
   "id": "churn-prediction",
   "kindLabel": "Workflow",
   "description": "Each week, for one segment, reads the lines on which the operator's customer system gives one leaving measure or more as met, sets the notes and the records of each line beside what the system measured, reads the conditions of the approved retention offers against the system's facts, and prepares a draft retention list for the retention team. A customer the operator's record marks as recorded as vulnerable gets no offer. It says what the records show and never that a customer will leave. It contacts no customer and sends no offer.",

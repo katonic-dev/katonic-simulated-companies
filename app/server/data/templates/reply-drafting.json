@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:customer-service/agents/reply-drafting (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:customer-service/agents/reply-drafting (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "reply-drafting",
   "kindLabel": "Chat agent",
   "description": "For a ticket waiting on the service team, sets out when the reply is due, whether the writer of the customer's latest message is an authorised contact, the order line by line, the delivery records, the help articles that are current, any refund or credit record and each promise not yet kept, as the support system works them out, and drafts the reply to the latest message, citing each current article by its id. A writer who is not an authorised contact is named as a control point in a row of its own, accusing no one. It sends nothing: the adviser who owns the ticket edits and sends the reply.",

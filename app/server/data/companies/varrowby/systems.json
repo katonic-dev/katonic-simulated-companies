@@ -1,10 +1,10 @@
 {
-  "_source": "Catalogue katonic-agent-catalog at origin/main 5146e4c0, demo-energy/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
+  "_source": "Catalogue katonic-agent-catalog at origin/main 0ae54f40, demo-energy/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
   "systemList": [
     {
       "id": "operations",
       "holds": "The people of the Tolland Alpha installation with their competencies",
-      "operations": 20,
+      "operations": 27,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -13,7 +13,7 @@
     {
       "id": "integrity",
       "holds": "The wells and equipment with their integrity programme, inspection and test records and deferrals, and the programme rules IP-1 to IP-4",
-      "operations": 34,
+      "operations": 36,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -22,7 +22,7 @@
     {
       "id": "hydrocarbons",
       "holds": "The Tolland Deep partners",
-      "operations": 42,
+      "operations": 47,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -31,7 +31,7 @@
     {
       "id": "hse",
       "holds": "Contractors' prequalification submissions and the requirements PQ-1 to PQ-6",
-      "operations": 22,
+      "operations": 26,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -40,7 +40,7 @@
     {
       "id": "retail",
       "holds": "The service stations",
-      "operations": 15,
+      "operations": 18,
       "doors": [
         "MCP",
         "OpenAPI"

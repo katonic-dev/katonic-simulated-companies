@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:telecom/agents/wholesale-agreement-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:telecom/agents/wholesale-agreement-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
   "id": "wholesale-agreement-review",
   "kindLabel": "Workflow",
   "description": "When a partner operator sends a roaming, interconnect or wholesale access agreement for review, sets it against Larkstone's standard terms on each point of the review checklist, with the agreement's words and the standard's beside each other, and prepares the review for the wholesale manager and the legal team. A model reads the agreement clause by clause and writes each point with the exact words it rests on; code holds every quote, reference and figure to the records, finds what figures can show, and chooses the proposal. It accepts and rejects no clause and proposes no wording.",

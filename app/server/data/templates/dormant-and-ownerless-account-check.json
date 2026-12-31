@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:security/agents/dormant-and-ownerless-account-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:security/agents/dormant-and-ownerless-account-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
   "id": "dormant-and-ownerless-account-check",
   "kindLabel": "Workflow",
   "description": "Reads one account check, a list of the directory's accounts with their last sign-in, holder or owner, against the leaver list, and lists each account with a mark and the proposed action: holder has left, no owner, dormant, already disabled or active. A person's account is dormant at 60 days without a sign-in, a service account at 90. It disables nothing and changes no owner.",

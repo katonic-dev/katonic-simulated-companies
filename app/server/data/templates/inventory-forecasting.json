@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/inventory-forecasting (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/inventory-forecasting (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "inventory-forecasting",
   "kindLabel": "Chat agent",
   "description": "Forecasts each line's stock need from its recent sales under the company's own replenishment rules, finds the lines that run out before their next delivery and the lines that are overstocked, and drafts a replenishment plan with a purchase order for each supplier. It saves the plan as a draft. It places no order. A buyer approves the plan.",

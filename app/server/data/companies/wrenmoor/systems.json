@@ -1,10 +1,10 @@
 {
-  "_source": "Catalogue katonic-agent-catalog at origin/main 5146e4c0, demo-airline/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
+  "_source": "Catalogue katonic-agent-catalog at origin/main 0ae54f40, demo-airline/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
   "systemList": [
     {
       "id": "operations",
       "holds": "Operations control: the stations with their slots, curfews and distances, the fleet with its seats and cargo capacity, the flights with their times, status, cause and events, the schedule change requests with their slots, curfews, connections and rotation measured, the cargo bookings with their weight, load, dangerous goods and documents checked, each day's catering uplift measured against the meals ordered, each week's late departures with their delay codes measured against the delay and its events, each day's fuel uplifts reconciled across the litres planned, uplifted and invoiced, the slot series at each slot-coordinated station with their usage this season, the recovery cases of disrupted flights with each option measured, and the cargo enquiries forwarders sent with the cargo tariff, the surcharges and the dangerous goods list",
-      "operations": 41,
+      "operations": 45,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -12,8 +12,8 @@
     },
     {
       "id": "passenger",
-      "holds": "The passenger desk: the bookings with their passengers, journeys, rebookings and compensation paid, the compensation and baggage claims with the charter's rules, the bags' tracing records, the open delayed bag files of each station with the next step of the tracing procedure, the bookings of cancelled flights waiting for a new seat with the seats free on later flights, and the passenger policy PSP-1 to PSP-30, searched by any word",
-      "operations": 18,
+      "holds": "The passenger desk: the bookings with their passengers, journeys, rebookings and compensation paid, the compensation and baggage claims with the charter's rules, the bags' tracing records, the open delayed bag files of each station with the next step of the tracing procedure, the bookings of cancelled flights waiting for a new seat with the seats free on later flights, the ledger of payments with the passenger desk's rules PDA-1 to PDA-6, and the passenger policy PSP-1 to PSP-30, searched by any word",
+      "operations": 26,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -21,8 +21,8 @@
     },
     {
       "id": "crew",
-      "holds": "Crew management: the crew members, the duty limits DL-1 to DL-3 and the duty records, with each month's duties measured against the limits, and the draft rosters of the months ahead, measured against the same limits before they are published, and each crew member's qualifications measured against a window of 60 days",
-      "operations": 14,
+      "holds": "Crew management: the crew members, the duty limits DL-1 to DL-3 and the duty records, with each month's duties measured against the limits, and the draft rosters of the months ahead, measured against the same limits before they are published, changed one planned duty at a time and published by a named member of staff, and each crew member's qualifications measured against a window of 60 days",
+      "operations": 17,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -30,8 +30,8 @@
     },
     {
       "id": "engineering",
-      "holds": "Maintenance and safety: the deferred defects of each aircraft with the deferral categories and any extension, each aircraft's open deferrals measured against their last days, the maintenance programme with each aircraft's hours, cycles and task history measured against the due window, the planned checks with the job cards, stores and directives that make up each work package, the technical log entries checked for the fields each needs, the defects of the last 60 days on each aircraft grouped by system chapter against the repeat rule, the monthly tally of occurrences by event category measured against the alert level of the twelve months before, the ground damage events checked for the steps that follow damage, the new airworthiness directives with their text and the parts installed on the fleet with their serial numbers and modifications, and the safety reports with the triage criteria measured from their fixed fields",
-      "operations": 38,
+      "holds": "Maintenance and safety: the deferred defects of each aircraft with the deferral categories, any extension and any closure, each aircraft's open deferrals measured against their last days, the maintenance programme with each aircraft's hours, cycles and task history measured against the due window, the planned checks with the job cards, stores and directives that make up each work package, the technical log entries checked for the fields each needs, the defects of the last 60 days on each aircraft grouped by system chapter against the repeat rule, the monthly tally of occurrences by event category measured against the alert level of the twelve months before, the ground damage events checked for the steps that follow damage, the new airworthiness directives with their text and the parts installed on the fleet with their serial numbers and modifications, the safety reports with the triage criteria measured from their fixed fields and any filing with the authority, and the rules for extending a deferral, closing a defect and filing a report",
+      "operations": 42,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -39,8 +39,8 @@
     },
     {
       "id": "airport",
-      "holds": "The home base: the ground handling service levels SLA-1 to SLA-5 with the handler's monthly records, each month measured against the targets, the turnaround milestones of each departure measured against the standard times, the stands with their size limits and closures and each day's stand plan checked against them, and the terminal's tenants with their leases, meter readings, turnover statements and invoices",
-      "operations": 17,
+      "holds": "The home base: the ground handling service levels SLA-1 to SLA-5 with the handler's monthly records, each month measured against the targets, the turnaround milestones of each departure measured against the standard times, the stands with their size limits and closures and each day's stand plan checked against them, and the terminal's tenants with their leases, meter readings, turnover statements, invoices and credit notes",
+      "operations": 19,
       "doors": [
         "MCP",
         "OpenAPI"

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:education/agents/admission-application-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:education/agents/admission-application-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
   "id": "admission-application-check",
   "kindLabel": "Workflow",
   "description": "Checks an application for the next intake against the programme's entry requirements ER-1 to ER-7, one row for each: the qualification converted to points by the table of qualifications, the required subject, the English language test, the documents, the age on the start date, the closing date and the portfolio. It lists what is met, not met and missing, so that the admissions tutor decides from a complete picture. It makes no offer and rejects nothing.",

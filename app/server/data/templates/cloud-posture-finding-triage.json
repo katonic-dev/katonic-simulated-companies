@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:security/agents/cloud-posture-finding-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:security/agents/cloud-posture-finding-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
   "id": "cloud-posture-finding-triage",
   "kindLabel": "Workflow",
   "description": "Reads one cloud posture scan with its findings, the tags of each resource and each exposure path, and drafts a ranked list: exposed with sensitive data first, then exposed, then sensitive data, then routine, each with its owner from the resource's owner tag and the fix written on its check. A path counts as exposed only where it starts at the internet. It applies no fix.",

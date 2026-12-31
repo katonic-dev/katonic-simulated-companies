@@ -1,10 +1,10 @@
 {
-  "_source": "Catalogue katonic-agent-catalog at origin/main 5146e4c0, demo-port/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
+  "_source": "Catalogue katonic-agent-catalog at origin/main 0ae54f40, demo-port/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
   "systemList": [
     {
       "id": "registry",
-      "holds": "The fixed register every system reads: 76 parties (PTY-1101 to PTY-1140 from group 1, PTY-1150 to PTY-1169 from group 2, PTY-1170 to PTY-1185 from group 3), the simulated countries QO, QV and QW, with their kind (shipping lines, a vessel operator, customers, customs brokers, road and rail carriers), 20 vessels with length overall and maximum draught, the six berths with their limits, the ten yard blocks, the bonded warehouse, nine depots and the simulated location codes, 21 drivers (DRV-601 to DRV-620 and DRV-640) and 20 vehicles, and a container number check",
-      "operations": 11,
+      "holds": "The fixed register every system reads: 76 parties (PTY-1101 to PTY-1140 from group 1, PTY-1150 to PTY-1169 from group 2, PTY-1170 to PTY-1185 from group 3), the simulated countries QO, QV and QW, with their kind (shipping lines, a vessel operator, customers, customs brokers, road and rail carriers), 20 vessels with length overall and maximum draught, the six berths with their limits, the ten yard blocks, the bonded warehouse, nine depots and the simulated location codes, 21 drivers (DRV-601 to DRV-620 and DRV-640) and 20 vehicles, the 17 members of staff who decide (STF-901 to STF-917) with their roles, and a container number check",
+      "operations": 13,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -13,7 +13,7 @@
     {
       "id": "terminal",
       "holds": "Vessel calls with their pre-arrival notices, documents, dangerous goods manifests and stowage plans and the berth rules BR-1 to BR-9",
-      "operations": 39,
+      "operations": 46,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -22,7 +22,7 @@
     {
       "id": "customs",
       "holds": "Import declarations with their document sets and certificates, the simulated tariff, import tax and country list with CU-1 to CU-9",
-      "operations": 27,
+      "operations": 30,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -31,7 +31,7 @@
     {
       "id": "freight",
       "holds": "Shipments with their events and exceptions, the customer contracts and EX-1 to EX-9",
-      "operations": 45,
+      "operations": 52,
       "doors": [
         "MCP",
         "OpenAPI"

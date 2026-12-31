@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:aviation/agents/slot-and-schedule-change-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/wrenmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:aviation/agents/slot-and-schedule-change-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/wrenmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "slot-and-schedule-change-review",
   "kindLabel": "Workflow",
   "description": "Reviews one schedule change request of the simulated airline against six constraints: the slot at the departure and the arrival station, the curfew at each, the connections at the home base and the aircraft rotation. A movement at a curfew's end is allowed, and a connection exactly on the minimum connection time holds. It prepares the review for the network planning manager. It moves no flight and files or gives back no slot.",

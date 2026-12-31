@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:marketing/agents/case-study-drafter (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:marketing/agents/case-study-drafter (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "case-study-drafter",
   "kindLabel": "Chat agent",
   "description": "Drafts a case study for one case study request from the interview notes, the outcome records and the quotes on file. Every figure is the figure of an outcome record, named by its id. Only an approved quote is used as a quote; a pending quote is shown with the mark for a pending consent and listed as pending, and a refused quote is left out. The customer company is named only where it has consented to a case study, and is otherwise described as the request describes it. It names no person, promises no result, saves the case study as a draft, and contacts no customer.",

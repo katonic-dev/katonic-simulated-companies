@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:security/agents/reported-phishing-email-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:security/agents/reported-phishing-email-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
   "id": "reported-phishing-email-triage",
   "kindLabel": "Workflow",
   "description": "Proposes the triage of an email an employee reported, against the triage rules SE-PH-1 to SE-PH-7, one row for each: what it asks, who it claims to be, the pressure, the sender and headers, the gateway's verdicts, the verdict and the other recipients of the same campaign. A model reads the email as text and picks what it asks, who it claims to be and whether it presses the reader from closed lists, each with the words of the email it rests on; the mail protection system measures every pick, finds the indicators in the sender checks, the reply-to, the sender's history and the gateway's stored scan verdicts, and works out the verdict: phishing, spam, safe or simulation. It never opens a link or an attachment, purges mail or blocks a sender.",

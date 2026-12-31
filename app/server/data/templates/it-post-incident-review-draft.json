@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/it-post-incident-review-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/it-post-incident-review-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "it-post-incident-review-draft",
   "kindLabel": "Workflow",
   "description": "Drafts the post-incident review of a major incident from the notes of its review meeting, against the review rules IT-PR-1 to IT-PR-4, one row for each: what went well, what went badly, the action, and whether the review is within 5 working days of the day the incident was resolved. A model picks, for each of the first three, the one meeting note that says it, with the words of that note it rests on; the service desk system measures every pick, turns back words that name a person, and counts the working days. The major incident manager checks the review and sends it. It writes no review on the record, approves nothing and sends nothing.",

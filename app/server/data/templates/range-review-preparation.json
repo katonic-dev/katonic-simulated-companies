@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/range-review-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/range-review-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "range-review-preparation",
   "kindLabel": "Chat agent",
   "description": "Prepares the pack for the range review of a category: sales, margin, shelf space and availability for each line, with the lines that fall below the company's own thresholds listed, each with the threshold and its stock cover. It saves the pack as a draft. It proposes no listing and no delisting. The buying team decides.",

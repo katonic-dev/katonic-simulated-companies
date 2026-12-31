@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:data-analytics/agents/data-quality-rule-proposal (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:data-analytics/agents/data-quality-rule-proposal (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
   "id": "data-quality-rule-proposal",
   "kindLabel": "Workflow",
   "description": "Reads a column profile of a table, with each column's usage and its daily history of empty and duplicate values, and proposes a check for each critical column against the rules DT-QR-1 to DT-QR-4, with the history behind each threshold: unique for the key, accepted values for a short code column, and a limit on empty values for the others, so that the data owner approves the checks. It switches no check on.",

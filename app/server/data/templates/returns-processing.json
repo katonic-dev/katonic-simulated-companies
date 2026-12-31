@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/returns-processing (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/returns-processing (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "returns-processing",
   "kindLabel": "Chat agent",
   "description": "Checks a return request against the company's returns policy, says which condition it meets or fails, and prepares the proposal and the message to the customer. It saves the assessment as a draft. It approves no return, refuses none and issues no refund. A person in the care team decides.",

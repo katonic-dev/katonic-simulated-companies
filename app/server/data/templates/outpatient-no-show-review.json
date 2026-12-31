@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:healthcare/agents/outpatient-no-show-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/halverne.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:healthcare/agents/outpatient-no-show-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/halverne.json (the company's OpenAPI operations, same catalogue)",
   "id": "outpatient-no-show-review",
   "kindLabel": "Workflow",
   "description": "For a week of outpatient clinics, sets out each appointment that was not attended against the missed appointment rules NS-1 to NS-4: not counted where the hospital or the patient cancelled it before; a patient to rebook; a patient at the discharge threshold after a second missed appointment in a row in the same pathway, except a child or a flagged patient, who is rebooked; or cannot tell where no record shows the patient was told. It prepares the review for the outpatient manager. It books, cancels and discharges no one; the consultant decides discharge.",

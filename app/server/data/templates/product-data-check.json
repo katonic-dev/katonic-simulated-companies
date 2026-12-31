@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/product-data-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/product-data-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "product-data-check",
   "kindLabel": "Chat agent",
   "description": "Sets each product listing against the supplier's specification and lists each attribute that is missing or does not match: net quantity, pack size, allergen statement and country of origin. Allergen findings come first. It saves the check as a draft. It corrects no listing and works no allergen out. A content lead corrects the listing.",

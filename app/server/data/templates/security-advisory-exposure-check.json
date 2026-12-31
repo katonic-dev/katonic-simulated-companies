@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:security/agents/security-advisory-exposure-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:security/agents/security-advisory-exposure-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
   "id": "security-advisory-exposure-check",
   "kindLabel": "Workflow",
   "description": "Checks one published advisory against the asset inventory: whether the company runs the affected product in an affected version, with the matching assets listed. A model reads the advisory's text and picks the product from the products of the inventory, the version that fixes the weakness from the versions the text names, and whether the text says attacks have been seen; the exposure register measures each pick and lists every asset that runs the product below the fixed version, with its owner. It never raises a fix or changes an asset.",

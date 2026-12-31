@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:sales/agents/deal-approval-pack (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:sales/agents/deal-approval-pack (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "deal-approval-pack",
   "kindLabel": "Chat agent",
   "description": "For an opportunity whose quote needs a decision, sets out the quote the approval is for, the discount and the approver the discount matrix names, the margin, the payment terms, any term the quote adds and whether the approver is independent of the deal, as the sales system works them out. An approver who owns the deal or prepared the quote is named as a control point in a row of its own, accusing no one. When the records allow a decision, it drafts the approval pack. The workflow stops for the approver the matrix names, who approves or declines; only on approval is the approval recorded, in the approver's name. It approves nothing and changes no quote.",

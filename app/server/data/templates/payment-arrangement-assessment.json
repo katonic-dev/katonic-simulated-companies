@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:utilities/agents/payment-arrangement-assessment (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:utilities/agents/payment-arrangement-assessment (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "payment-arrangement-assessment",
   "kindLabel": "Chat agent",
   "description": "For a customer's request to pay a debt in instalments, checks the account against the arrangement policy, one row for each rule with the system's measure, and sets out the instalment options the system works out. It prepares the assessment for the care agent. It agrees no arrangement, waives no fee and never proposes a disconnection.",

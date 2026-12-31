@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/incident-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/incident-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "incident-report",
   "kindLabel": "Chat agent",
   "description": "Turns a colleague's account of an accident or an incident into the report form, and lists what the company's procedure says must happen next, each step with its clause and who must be told. It saves the form as a draft. It makes no safety decision and gives no view on who was at fault. A manager checks and submits the report.",

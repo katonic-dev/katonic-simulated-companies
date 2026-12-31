@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/promotion-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/promotion-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "promotion-review",
   "kindLabel": "Chat agent",
   "description": "Reviews a finished promotion against its plan: what sold, what it displaced on neighbouring lines, what it cost and what it added to or took from profit, with every figure. It saves the review as a draft. It draws no conclusion about what to do next. The category manager draws the conclusions.",

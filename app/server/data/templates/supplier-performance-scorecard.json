@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:procurement/agents/supplier-performance-scorecard (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:procurement/agents/supplier-performance-scorecard (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "supplier-performance-scorecard",
   "kindLabel": "Chat agent",
   "description": "For one vendor and one calendar quarter, sets out its scorecard: on-time delivery against the promised dates, quality as the quantity accepted on receipt, invoice accuracy as the invoices matched first time, each against its target, and the weighted score with the action band it falls in, all as the procurement system works them out. A goods receipt recorded by the purchase order's requester or approver is named as a control point in a row of its own, accusing no one. It prepares the scorecard for the category manager. It changes no vendor's status and writes to no supplier.",

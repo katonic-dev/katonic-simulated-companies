@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:healthcare/agents/clinical-audit-sample-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/halverne.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:healthcare/agents/clinical-audit-sample-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/halverne.json (the company's OpenAPI operations, same catalogue)",
   "id": "clinical-audit-sample-check",
   "kindLabel": "Workflow",
   "description": "For an audit sample marked ready for checking, sets out each sampled record against each audit standard with the result the quality system sets (compliant, not compliant, missing, unclear, not applicable), and each standard's percentage against its target as the system works it out. A preliminary document is not final and proves nothing. A flagged patient is named in a row of their own. It prepares the check for the clinical audit lead. It passes and fails nothing.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:marketing/agents/proposal-answer-drafter (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:marketing/agents/proposal-answer-drafter (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "proposal-answer-drafter",
   "kindLabel": "Chat agent",
   "description": "Drafts the answers to one proposal request, the questionnaire a customer company sent with a request for proposal. Each answer rests on an approved answer of the company's library, a claim of the register or a product fact, and names the record. An answer that rests on a stale or a withdrawn approved answer is marked for review, and a question no record answers is listed as unanswered, with no answer made up. It states no price, discount or contract term and promises no result. It saves the answers as a draft and submits nothing to the customer.",

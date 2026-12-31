@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/order-enquiry (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/order-enquiry (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "order-enquiry",
   "kindLabel": "Chat agent",
   "description": "Answers a customer's \"where is my order\" from the order and its delivery record, and says so when the record does not explain a delay. It saves nothing and changes nothing. A reship, a credit or a cancellation goes to the care team.",

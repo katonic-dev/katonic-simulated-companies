@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:data-analytics/agents/metric-definition-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:data-analytics/agents/metric-definition-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
   "id": "metric-definition-draft",
   "kindLabel": "Workflow",
   "description": "Drafts the specification of a measure in use that the semantic layer does not define, against the metric definition rules DT-MD-1 to DT-MD-7, one row for each: the business term, the formula, whether the formula matches the source SQL and every BI calculation, the grain and filters, the owner and a description. A model picks the term from the glossary and the formula from the expressions of the SQL and the calculations, each with the words it rests on; the reporting and metrics system measures every pick, checks the formula against the SQL, and gives the rest from the records. The metric owner approves. It never publishes or certifies a metric.",

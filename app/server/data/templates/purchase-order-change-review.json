@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:procurement/agents/purchase-order-change-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:procurement/agents/purchase-order-change-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "purchase-order-change-review",
   "kindLabel": "Chat agent",
   "description": "Reviews a request to change an issued purchase order, one row for each change asked and each check: each line before and after against what is already received and invoiced, the cumulative change against the order as first approved, whether re-approval is needed and the approver's limit, who requested the change and who decides it, and, for an order from an award, the next-ranked quote. A change requested by the person who decides it, or one that takes the order above the next-ranked quote, is named as a control point in a row of its own, accusing no one. It prepares the review for the buyer named on the order. It changes no order and asks no supplier for anything.",

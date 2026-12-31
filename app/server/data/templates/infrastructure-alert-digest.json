@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/infrastructure-alert-digest (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/infrastructure-alert-digest (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "infrastructure-alert-digest",
   "kindLabel": "Workflow",
   "description": "Reads a night's alert report from monitoring and lists its alerts as groups, by configuration item and time, one row for each group: set aside where it began and cleared inside a maintenance window, add to the incident where one is open on the item, ticket suggested, no ticket or rules silent, with a suggested ticket for each group that calls for one, so that the infrastructure lead decides what is opened. It opens no incident and acts on no alert.",

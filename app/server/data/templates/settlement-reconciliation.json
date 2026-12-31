@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:telecom/agents/settlement-reconciliation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:telecom/agents/settlement-reconciliation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
   "id": "settlement-reconciliation",
   "kindLabel": "Workflow",
   "description": "When a partner operator's monthly settlement statement arrives, sets it beside the operator's own records of the same traffic, row by row, and prepares the differences for the settlement analyst with the likely cause the records point to. Every figure and every mark is the wholesale system's. A model reads the partner's mails on the statement and the earlier disputes with the partner for a likely cause, with the exact words it rests on, and chooses whether to read the agreement's rates and an earlier statement. It raises no dispute, pays nothing and writes nothing to the partner.",

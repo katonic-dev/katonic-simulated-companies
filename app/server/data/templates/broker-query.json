@@ -1,5 +1,5 @@
 {
-  "_source": "design/spec/Template.json (screen 9); all instructions lines from catalogue origin/main 5146e4c0:insurance/agents/broker-query/instructions.md",
+  "_source": "design/spec/Template.json (screen 9); all instructions lines from catalogue origin/main 0ae54f40:insurance/agents/broker-query/instructions.md",
   "id": "broker-query",
   "kindLabel": "Chat agent",
   "description": "Answers a broker's question on a policy or a claim of the broker's own clients, with the source of each fact. It tells a broker nothing about a record that is not in that broker's book, and it never gives a reserve, a note on a file or anything about a review of a file. Where the records are silent it says so and saves a call-back request for a person.",

@@ -345,7 +345,7 @@
     {
       "id": "report-figure-reconciliation-2",
       "ref": null,
-      "checks": "Company connected, two dashboards that differ in a filter and in timing, fully explained",
+      "checks": "Company connected, two dashboards whose gap comes from a filter and from timing, fully explained",
       "set": "report-figure-reconciliation"
     },
     {
@@ -705,7 +705,7 @@
     {
       "id": "schema-change-impact-report-2",
       "ref": null,
-      "checks": "Company connected, dropping a column that a table, two dashboards and a model feature depend on",
+      "checks": "Company connected, dropping a column that a table, three dashboards and a model feature depend on",
       "set": "schema-change-impact-report"
     },
     {
@@ -993,7 +993,7 @@
     {
       "id": "lineage-gap-check-2",
       "ref": null,
-      "checks": "Company connected, a table built by a job not on file, a dashboard with a read the graph lacks, and dashboards broken by the table they read",
+      "checks": "Company connected, a table built by a job not on file, two dashboards with a read the graph lacks, and dashboards broken by the table they read",
       "set": "lineage-gap-check"
     },
     {

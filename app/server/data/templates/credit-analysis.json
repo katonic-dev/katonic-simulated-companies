@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:banking/agents/credit-analysis (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:banking/agents/credit-analysis (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
   "id": "credit-analysis",
   "kindLabel": "Workflow",
   "description": "Reads the documents of a loan application in their own words, the notes to the accounts too, and writes the points of the credit memo: what the loan is for and whether the figures support it, the trend, what each ratio the lending policy names means for this case, where the documents differ, the notes that bear on repayment and the customer's exposure to the bank, each with its sources. The lending system works out every ratio. The credit officer decides. The agent approves and declines nothing.",

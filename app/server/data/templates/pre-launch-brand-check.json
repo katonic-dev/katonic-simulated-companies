@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:marketing/agents/pre-launch-brand-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:marketing/agents/pre-launch-brand-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "pre-launch-brand-check",
   "kindLabel": "Chat agent",
   "description": "Checks one draft asset that waits for approval against the company's brand guide and its pre-launch rules, as the marketing system works the check out: each rule broken by its id, with the words that break it or the sentence that is missing, or nothing to correct where the asset is clean. It saves the check as a draft. It also lists the draft assets that wait, and gives the text of a rule. It never rewrites an asset, approves nothing and publishes nothing: a named person approves and a person publishes.",

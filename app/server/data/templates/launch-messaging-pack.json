@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:marketing/agents/launch-messaging-pack (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:marketing/agents/launch-messaging-pack (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "launch-messaging-pack",
   "kindLabel": "Chat agent",
   "description": "Drafts the positioning and the messages for one launch from the product facts the company's marketing system holds for it. Every message rests on a usable fact of the launch, named by its id with its source. A fact with no source, one waiting for approval and one whose claim is not usable today are left out, and the pack says so. It addresses only segments whose consent basis allows a marketing use, says when a pack is past its due date, and writes none for a launch that holds no usable fact. It saves the pack as a draft, and announces, publishes and sends nothing.",

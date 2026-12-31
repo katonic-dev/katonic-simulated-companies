@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:procurement/agents/supplier-insurance-and-certificate-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:procurement/agents/supplier-insurance-and-certificate-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "supplier-insurance-and-certificate-check",
   "kindLabel": "Chat agent",
   "description": "For one supplier, reads the certificates it holds against those its supply kind needs, one row for each kind: in date, expiring within 60 days, expired, missing, or held with no valid-until date so that it cannot be told, as the system works them out. It prepares the check for the supplier onboarding officer. It writes to no supplier, asks for no certificate and blocks or approves no supplier.",

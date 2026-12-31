@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/claim-pack-completeness (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/claim-pack-completeness (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "claim-pack-completeness",
   "kindLabel": "Workflow",
   "description": "Compares a claim's documents with the checklist for its claim type. A model chooses which documents to open and writes, in its own words with the document's words quoted, what is missing, what cannot be read and what is on file but does not show what it must, such as an estimate for another vehicle or a police reference with no report. Code holds every quote, date, figure and id to the file and chooses the proposal. A claims handler decides what is asked of the customer: the agent writes to nobody.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:telecom/agents/predictive-maintenance (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:telecom/agents/predictive-maintenance (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
   "id": "predictive-maintenance",
   "kindLabel": "Workflow",
   "description": "Each week, for one region or for all regions, reads the equipment whose readings the operator's performance system flags and prepares a maintenance proposal for the maintenance planners. The readings, the trends and the comparison with the fault history stay the system's. A model reads the site notes and the changes at each site beside them and says, with the exact words it rests on, whether a note bears a reading out, explains it away or disagrees with the record; code holds every quote and id to the records, writes every row and chooses the proposal. It says what the records show, never that a fault will happen, and raises no work order.",

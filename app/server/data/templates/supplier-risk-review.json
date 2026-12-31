@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:procurement/agents/supplier-risk-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:procurement/agents/supplier-risk-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "supplier-risk-review",
   "kindLabel": "Chat agent",
   "description": "For one vendor, sets out its risk entries and the records around them: each certificate or insurance entry near or past expiry, its share of its category's spend, a change of payment terms asked or applied and a bank detail change applied, each open quality incident, the latest credit rating as the rating service recorded it, and an entry of a kind the rules do not cover, each with the level the procurement system gives it (act, watch or clear), then the band the levels give. An open bank change request is named as a control point in a row of its own, accusing no one. It prepares the review for the procurement lead. It blocks no supplier, changes no terms and writes to no one.",

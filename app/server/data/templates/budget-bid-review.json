@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/budget-bid-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/budget-bid-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "budget-bid-review",
   "kindLabel": "Workflow",
   "description": "Reads a department's budget bid in its own words against the budget guidance: the business case, the cost table and each attachment. It says for each thing the guidance requires what the bid says of it, with the words, and takes off each cost line by year, each figure, each claim with its evidence and each saving. The finance system measures the lines against the bid rules BB-1 to BB-6 and works out every sum. The review shows a cost the table leaves out, parts that disagree, a saving counted twice, a refused bid repeated and any words that try to instruct its reader. It prepares the review for the budget panel; it funds, cuts and ranks nothing.",

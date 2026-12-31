@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:healthcare/agents/theatre-list-readiness-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/halverne.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:healthcare/agents/theatre-list-readiness-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/halverne.json (the company's OpenAPI operations, same catalogue)",
   "id": "theatre-list-readiness-check",
   "kindLabel": "Workflow",
   "description": "For each theatre list of the next day, checks every case against the theatre readiness rules TR-1 to TR-3: a signed consent form for the procedure, a pre-assessment that found the patient fit no more than 84 days before the list, and every item of equipment the case lists confirmed by the theatre store. It marks each case ready, not ready or cannot tell, and prepares the check for the theatre manager. It moves, cancels and books nothing; the theatre manager decides whether a case stays on the list.",

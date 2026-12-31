@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:sales/agents/commission-statement-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:sales/agents/commission-statement-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "commission-statement-check",
   "kindLabel": "Chat agent",
   "description": "Checks one month's commission statement of one payee against the commission plan when the sales coordinator issues it: one row for each deal the payee closed won in the month, with the commission the plan gives against the statement's line, then the total and who prepared the statement, as the sales system works them out. A deal missing from the statement or a line that differs is named; a statement prepared or last changed by its own payee is a control point, accusing no one. It prepares the check for the sales director. It pays nothing and changes no statement.",

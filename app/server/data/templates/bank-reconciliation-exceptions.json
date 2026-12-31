@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:finance/agents/bank-reconciliation-exceptions (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:finance/agents/bank-reconciliation-exceptions (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "bank-reconciliation-exceptions",
   "kindLabel": "Chat agent",
   "description": "For one bank account and one statement date, sets out each bank line the system did not match and each ledger item not yet on the statement: the one candidate with an identical reference and the differences, a bank fee with no entry, an unknown receipt, a timing difference within its days or overdue, a transfer between the company's own accounts seen on one side only, a match a person made between amounts that differ, and the unexplained difference the system works out, which must be USD 0.00 before the account is reconciled. A transfer on one side only is a control point in a row of its own, accusing no one. It prepares the review for the treasury accountant. It matches nothing, enters nothing and says whose a receipt is to no one.",

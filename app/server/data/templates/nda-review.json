@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:legal/agents/nda-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:legal/agents/nda-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "nda-review",
   "kindLabel": "Chat agent",
   "description": "For an NDA received from a counterparty, sets out each term the legal playbook requires, present or missing, each term against its playbook position (standard, fallback or beyond the fallback), each clause on a topic the playbook does not hold, and whether the counterparty is the other side of an open matter of the company, as the legal system works them out, with the playbook's standard wording as a draft reply for each term that is not standard. A counterparty in an open matter is named as a control point in a row of its own, accusing no one. It prepares the review for commercial counsel. It accepts no term, signs nothing and sends nothing.",

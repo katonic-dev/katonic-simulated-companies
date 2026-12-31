@@ -53,7 +53,7 @@ test('templates: the list, one template, and 404', async ({ request }) => {
 
 test('GET /api/companies?product= keeps only the companies that carry the product', async ({ request }) => {
   const all = await (await request.get('/api/companies')).json();
-  expect(all.companies.length).toBe(19);
+  expect(all.companies.length).toBe(20);
   const none = await (await request.get('/api/companies?product=no-such-product')).json();
   expect(none.companies).toEqual([]);
 });

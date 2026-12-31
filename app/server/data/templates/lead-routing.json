@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:sales/agents/lead-routing (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:sales/agents/lead-routing (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "lead-routing",
   "kindLabel": "Chat agent",
   "description": "For a lead marked sales-ready, sets out the kind of lead, the segment, the territory, any account already held with the lead's web domain, the owners the routing rules name with the open leads each holds, and the owner the rules propose, as the sales system works them out. An owner proposed who qualified the lead is named as a control point in a row of its own, accusing no one. It prepares the routing for the sales operations manager. It assigns no lead and writes to no one.",

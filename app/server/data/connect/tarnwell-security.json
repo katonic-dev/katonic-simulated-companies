@@ -1,5 +1,5 @@
 {
-  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, folder demo-company-security, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
+  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 0ae54f40711c2e3280843f7e333bfa10710e873d, folder demo-company-security, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
   "systems": {
     "monitoring": {
       "tools": [
@@ -23,6 +23,9 @@
         "get_data_loss_alert_review",
         "list_data_loss_triage_notes",
         "save_data_loss_triage_note",
+        "get_monitoring_authority_rules",
+        "decide_containment_ask",
+        "settle_alert",
         "get_escalation_rules",
         "get_escalation_question",
         "get_escalation_review",
@@ -64,6 +67,9 @@
       "tools": [
         "list_severity_levels",
         "get_severity_level",
+        "get_incidents_authority_rules",
+        "set_incident_severity",
+        "close_incident",
         "get_fact_sheet_rules",
         "get_incident_fact_sheet",
         "list_incident_fact_sheets",
@@ -87,6 +93,9 @@
       "tools": [
         "list_reply_wordings",
         "get_reply_wording",
+        "get_mail_authority_rules",
+        "confirm_email_verdict",
+        "send_reporter_replies",
         "get_reporter_reply_rules",
         "get_confirmed_verdict_replies",
         "list_reporter_reply_sets",
@@ -111,6 +120,10 @@
         "get_advisory_review",
         "list_advisory_exposure_notes",
         "save_advisory_exposure_note",
+        "get_exposure_authority_rules",
+        "decide_exception_request",
+        "accept_fix_shortlist",
+        "record_retest_result",
         "get_exception_rules",
         "get_exception_request_review",
         "list_exception_review_memos",
@@ -142,6 +155,10 @@
       "tools": [
         "list_privileged_roles",
         "get_privileged_role",
+        "get_access_authority_rules",
+        "decide_privileged_assignment",
+        "decide_checked_account",
+        "decide_group_change",
         "get_account_check_rules",
         "get_account_check_accounts",
         "list_account_check_lists",
@@ -177,6 +194,9 @@
         "get_quarter_pack_review",
         "list_board_report_narratives",
         "save_board_report_narrative",
+        "get_assurance_authority_rules",
+        "release_questionnaire_answers",
+        "sign_off_supplier_evidence",
         "search_security_pages",
         "get_security_page",
         "get_questionnaire_rules",

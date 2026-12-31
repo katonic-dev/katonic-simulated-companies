@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:energy/agents/equipment-failure-cause-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/varrowby.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:energy/agents/equipment-failure-cause-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/varrowby.json (the company's OpenAPI operations, same catalogue)",
   "id": "equipment-failure-cause-draft",
   "kindLabel": "Workflow",
   "description": "For one equipment failure, drafts its cause map against the failure cause rules EFC-1 to EFC-3: a model picks, for each possible cause of the failure mode as the failure mode library gives them, the record that shows it with the words it rests on, or none; the integrity system measures every pick and says whether the failure is a repeat failure. The reliability engineer accepts or rejects the cause map. It closes no failure.",

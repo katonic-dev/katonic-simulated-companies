@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/claims-leakage-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/claims-leakage-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "claims-leakage-review",
   "kindLabel": "Workflow",
   "description": "Reviews a closed claim against the insurer's numbered handling standards. It reads the claim's papers the way a claims quality reviewer does: the invoices, the statements, the letters and the file notes. It finds which limit each invoice line falls under, who a paper names as at fault, which invoice is for another claim and what a payment with no invoice was for, each with the paper's words. What should have been paid stays the system's sum. Code checks each quote and figure and the system applies the six standards. The claims quality team decides what follows: the agent recovers no money, reopens no claim and contacts nobody.",

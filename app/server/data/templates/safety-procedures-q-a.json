@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:energy/agents/safety-procedures-qa (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/varrowby.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:energy/agents/safety-procedures-qa (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/varrowby.json (the company's OpenAPI operations, same catalogue)",
   "id": "safety-procedures-q-a",
   "kindLabel": "Chat agent",
   "description": "Answers a question from an employee, a contractor or a visitor from the company's twenty-four numbered safety procedures only, with the procedure after every statement. Every reply is in one of four answer states: answered, partly answered, not in the procedures, or the procedures disagree, and its last line names who decides: the area authority. It never says that a particular job, place or piece of plant is safe and never discusses a particular permit, incident or person: for each it gives a set sentence. It issues, authorises and decides nothing.",

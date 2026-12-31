@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:security/agents/threat-intelligence-briefing (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:security/agents/threat-intelligence-briefing (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
   "id": "threat-intelligence-briefing",
   "kindLabel": "Workflow",
   "description": "Drafts the weekly threat intelligence briefing from the three reports stored for the week. A model reads each report and picks the technique of the company's list it describes, or none; the security monitoring system measures each pick, says whether the technique is in one of the company's threat profiles and with what priority, names the detection rules tagged with it, and lists the points for the briefing, the high priority ones first, each citing its report. It never issues a briefing or changes a rule.",

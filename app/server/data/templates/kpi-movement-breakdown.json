@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:data-analytics/agents/kpi-movement-breakdown (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:data-analytics/agents/kpi-movement-breakdown (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
   "id": "kpi-movement-breakdown",
   "kindLabel": "Workflow",
   "description": "Reads a metric's monthly series by region and channel, and prepares the breakdown of its change between two months against the rules DT-KM-1 to DT-KM-4: the total change, the share of it each region and each channel contributed, and the members that moved against the total, so that the analyst writes the explanation. It states contribution, not cause.",

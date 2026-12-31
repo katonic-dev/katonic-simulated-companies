@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:data-analytics/agents/model-registry-gap-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:data-analytics/agents/model-registry-gap-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
   "id": "model-registry-gap-review",
   "kindLabel": "Workflow",
   "description": "Reads a registry gap review of one environment, with each model version deployed to it, and checks each against the rules DT-RG-1 to DT-RG-4: an owner, a validation where production or a pilot needs one, and a signed model record, and lists each gap with what is on file, so that the machine learning lead decides. It changes no registry entry and no deployment.",

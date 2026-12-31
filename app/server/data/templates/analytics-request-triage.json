@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:data-analytics/agents/analytics-request-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:data-analytics/agents/analytics-request-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
   "id": "analytics-request-triage",
   "kindLabel": "Workflow",
   "description": "Prepares the triage note of a new request in the analytics queue, against the triage rules DT-AT-1 to DT-AT-5, one row for each: the request type, an existing report that may answer it, the data needed and a size. A model picks the type from the fixed list and the report from the dashboard inventory, each with the words of the request it rests on; the reporting and metrics system measures every pick, gives the tables the report reads with their certification, and sizes the type. The analytics lead assigns or declines. It assigns nothing.",

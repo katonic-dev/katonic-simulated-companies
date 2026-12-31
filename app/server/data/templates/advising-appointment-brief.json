@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:education/agents/advising-appointment-brief (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:education/agents/advising-appointment-brief (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
   "id": "advising-appointment-brief",
   "kindLabel": "Workflow",
   "description": "Reads a student's advising record and open requests when an advising appointment is booked, and prepares a one-page brief of facts for the advisor under the brief rules ADB-1 to ADB-5: progress in credits, the deadlines within 14 days, any hold and any open request. It gives no risk rating and contacts no student.",
