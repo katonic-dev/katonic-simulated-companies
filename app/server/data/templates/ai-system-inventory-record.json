@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:risk-compliance/agents/ai-system-inventory-record (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:risk-compliance/agents/ai-system-inventory-record (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
   "id": "ai-system-inventory-record",
   "kindLabel": "Workflow",
   "description": "Drafts the inventory record of an AI system found with no record, against the inventory record rules RX-AN-1 to RX-AN-4, one row for each field: the purpose, the owner, the data and the vendor, from the sources it was found in (procurement lines, the cloud agent registry, project documents and business-unit survey answers). A model picks the passage for each field, or none, with the words it rests on; the privacy system measures every pick and checks the owner against the register, personal data against the processing records and the vendor against the third-party register. The AI governance lead accepts each record. It writes nothing in the inventory.",

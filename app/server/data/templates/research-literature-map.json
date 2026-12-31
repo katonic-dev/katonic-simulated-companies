@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:education/agents/research-literature-map (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:education/agents/research-literature-map (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
   "id": "research-literature-map",
   "kindLabel": "Workflow",
   "description": "Maps what came after one paper of the university library's index for a researcher or research student: the paper's main contributions with the words quoted, each later work the index records as citing it grouped by what it does with the paper (extend, apply, test, dispute) with a quote from its abstract, and the open questions those abstracts name. The system gives every count and year. It writes no part of a thesis and grades no work: the researcher and the supervisor decide what to pursue.",

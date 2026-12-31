@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:telecom/agents/planned-work-notification (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:telecom/agents/planned-work-notification (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
   "id": "planned-work-notification",
   "kindLabel": "Workflow",
   "description": "For an approved change, lists everyone a notice of planned work is owed to, with the notice term of each contract and the last day each notice may go, and writes each notice from the template the system names. A model reads the notice clause of each contract for who must get the notice and what it must hold, quoted, and names what a clause asks beyond the template for the service manager. It prepares the notices for the service manager. It sends nothing and moves no work.",

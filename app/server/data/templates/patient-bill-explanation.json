@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:healthcare/agents/patient-bill-explanation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/halverne.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:healthcare/agents/patient-bill-explanation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/halverne.json (the company's OpenAPI operations, same catalogue)",
   "id": "patient-bill-explanation",
   "kindLabel": "Workflow",
   "description": "For a patient who asks about a bill, sets out what the letter must hold under the billing rules BL-1 to BL-7 against what the records show: each bill line with what the payer paid and what the patient owes, an amount not covered in the payer's words, an amount carried by the organisation under the contract, the payments, the balance, the payment plan, the due date, a holding letter while the payer has not finished, an amount the bill and the claim response give differently, the patient's contact preference and the patient's question. It drafts a plain letter for the billing team leader, who approves it and sends it. It sends nothing and changes no amount.",

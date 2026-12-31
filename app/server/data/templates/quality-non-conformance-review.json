@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:manufacturing/agents/quality-non-conformance-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tessmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:manufacturing/agents/quality-non-conformance-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tessmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "quality-non-conformance-review",
   "kindLabel": "Workflow",
   "description": "For a non-conformance report, sets out from the QMS each measurement against the specification, whether",
@@ -83,7 +83,7 @@
       "## The marks",
       "- within: the measurement is within the specification, a value exactly on a limit included.",
       "- outside: the measurement is outside the specification, by the amount the system gives.",
-      "- cannot tell: the gauge was due for calibration before the day of the measurement, so the value proves neither way.",
+      "- cannot tell: the gauge was due for calibration before the day of the measurement, so the value proves neither way; or the QMS does not hold the specification the report names, so nothing that rests on it can be told.",
       "- recorded: the point is given as the records hold it.",
       "- missing: no containment is recorded on the report.",
       "- on file: a released rework instruction is held for the part and the characteristic.",

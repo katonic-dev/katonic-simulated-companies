@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:aviation/agents/catering-uplift-reconciliation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/wrenmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:aviation/agents/catering-uplift-reconciliation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/wrenmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "catering-uplift-reconciliation",
   "kindLabel": "Workflow",
   "description": "Reconciles one day's catering uplift from the simulated airline's home base: for each departure, the meals the caterer loaded against the meals ordered, one for each passenger who flew and each crew member, with up to two spares allowed. Exactly the spares allowed matches. It prepares the reconciliation for the catering accountant. It pays, credits and queries no one.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:legal/agents/dispute-file-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:legal/agents/dispute-file-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "dispute-file-summary",
   "kindLabel": "Chat agent",
   "description": "For a dispute matter, sets out from its file alone the claim, the issues the pleadings name, each deadline the orders set with the days the legal system works out, the next hearing, each letter of the other side that waits for a reply, and any document marked privileged that the correspondence log shows as sent outside, as a control point in a row of its own, accusing no one. It prepares the summary for disputes counsel. It gives no view on the merits, files nothing and writes to no one.",

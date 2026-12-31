@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:energy/agents/installation-shift-handover (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/varrowby.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:energy/agents/installation-shift-handover (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/varrowby.json (the company's OpenAPI operations, same catalogue)",
   "id": "installation-shift-handover",
   "kindLabel": "Workflow",
   "description": "For the log of one shift on the Tolland Alpha installation, drafts the handover note from the shift handover rules SHR-1 to SHR-5 as the operations system measured them: the permits live at the end of the shift, the overrides in force, the standing alarms, the production against its target and the events recorded. It lists what the incoming supervisor must act on and closes nothing.",

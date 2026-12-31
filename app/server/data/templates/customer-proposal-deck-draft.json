@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:sales/agents/customer-proposal-deck-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:sales/agents/customer-proposal-deck-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "customer-proposal-deck-draft",
   "kindLabel": "Workflow",
   "description": "Drafts the proposal deck for one open deal as an outline of slides: what the customer asked for, what we offer, the price, delivery and service, references and next steps. It reads the deal, the account's orders, open cases and notes of customer meetings, the customer's request document, the approved quote and the reference customers that may be named, and each point names the record it rests on with the record's words. The sales system gives every price, total, discount and date. Code refuses a figure that is not the system's, a reference customer not cleared to be named and a point with no record behind it. The draft is saved for the seller, who edits and sends it. It sends nothing and changes no deal or quote.",

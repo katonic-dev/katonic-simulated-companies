@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:sales/agents/inbound-lead-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:sales/agents/inbound-lead-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "inbound-lead-check",
   "kindLabel": "Chat agent",
   "description": "For a lead that arrives from the web form, a trade show list or a call, sets out the kind of enquiry, the country, the company's size, the industry, the contact's consent, the email domain, the competitor list, any account or open lead already held for the company, and the fit score with its band, as the sales system works them out. A lead whose web domain is on the competitor list is named as a control point in a row of its own, accusing no one. It prepares the check for the sales development lead. It contacts no one and assigns the lead to no one.",

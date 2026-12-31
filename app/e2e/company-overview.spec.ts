@@ -1,4 +1,4 @@
-// Builder A1. The Overview of a company, /companies/:id (screens 1 and 13), for all 19 companies and a company of
+// Builder A1. The Overview of a company, /companies/:id (screens 1 and 13), for all 20 companies and a company of
 // your own. Run alone: E2E_PORT=8862 npx playwright test e2e/company-overview.spec.ts
 import fs from 'node:fs';
 import path from 'node:path';
@@ -153,7 +153,7 @@ test('Tarnwell Group: every control does its behaviour, Start reaches the back e
 
 test('every company: its systems add up to screen 7, and its page shows them', async ({ page, request }) => {
   const { companies } = await (await request.get('/api/companies')).json();
-  expect(companies).toHaveLength(19);
+  expect(companies).toHaveLength(20);
   for (const row of companies as { id: string; systems: number; operations: number }[]) {
     const { company } = await (await request.get(`/api/companies/${row.id}`)).json();
     expect(company.systemList.length, row.id).toBe(row.systems);

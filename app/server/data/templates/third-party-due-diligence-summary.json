@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:risk-compliance/agents/third-party-due-diligence-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:risk-compliance/agents/third-party-due-diligence-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
   "id": "third-party-due-diligence-summary",
   "kindLabel": "Workflow",
   "description": "Summarises one third party's non-security due diligence file against the due diligence rules RX-DD-1 to RX-DD-6, one row for each: the ownership and legal entity record, the financial statements, the continuity plan, the subcontractor list, and the audit and exit clauses of the contract. A model picks the passage that says each point, or none for a gap, with the words it rests on; the third-party risk system measures every pick, checks the company number against the vendor master and the dates of the statements and the plan. Security documents are left for the security team. The third-party risk analyst rates the third party. It gives no rating and no recommendation.",

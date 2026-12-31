@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:finance/agents/budget-variance-commentary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:finance/agents/budget-variance-commentary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "budget-variance-commentary",
   "kindLabel": "Chat agent",
   "description": "For a cost centre and a closed month, sets out each account line's budget, actual, variance and percent as the receivables system works them out, which lines the threshold names, the explanations on record with their parts added up by the system, and what is left unexplained, then writes a short commentary from those records only. A stop line over budget is named as a control point in a row of its own, accusing no one. It prepares the commentary for the finance business partner. It adds no reason of its own, changes no budget and posts nothing.",

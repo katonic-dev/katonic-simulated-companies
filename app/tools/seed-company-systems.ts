@@ -50,10 +50,10 @@ interface ReadmeSystem {
   operations: number;
 }
 
-/** The systems table of a README: the first table whose head is System | Path | What it holds | Operations (or 系统/系統). */
+/** The systems table of a README: the first table whose head is System | Path | What it holds | Operations (or 系统/系統/システム). */
 function readmeSystems(md: string): ReadmeSystem[] {
   const lines = md.split(/\r?\n/);
-  const head = lines.findIndex((l) => /^\|\s*(System|系统|系統)\s*\|/.test(l));
+  const head = lines.findIndex((l) => /^\|\s*(System|系统|系統|システム)\s*\|/.test(l));
   if (head < 0) throw new Error('No systems table.');
   const out: ReadmeSystem[] = [];
   for (let i = head + 2; i < lines.length && lines[i].startsWith('|'); i++) {

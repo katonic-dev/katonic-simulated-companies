@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:data-analytics/agents/sensitive-data-access-recertification (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:data-analytics/agents/sensitive-data-access-recertification (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
   "id": "sensitive-data-access-recertification",
   "kindLabel": "Workflow",
   "description": "Reads the grants of read access on one data owner's restricted and personal tables, when each was last used and the holder's department then and now, and lists against the rules DT-RA-1 to DT-RA-4 each grant in use, each unused for 90 days or more, and each whose holder's role has changed, so that the data owner revokes or keeps each. It changes no grant.",

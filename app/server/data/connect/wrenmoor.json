@@ -1,5 +1,5 @@
 {
-  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, folder demo-airline, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
+  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 0ae54f40711c2e3280843f7e333bfa10710e873d, folder demo-airline, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
   "systems": {
     "operations": {
       "tools": [
@@ -16,10 +16,14 @@
         "get_schedule_change_review",
         "list_schedule_change_reviews",
         "save_schedule_change_review",
+        "decide_schedule_change",
+        "list_schedule_decision_rules",
         "list_cargo_bookings",
         "get_cargo_exception_review",
         "list_cargo_exception_reviews",
         "save_cargo_exception_review",
+        "move_cargo_booking",
+        "list_cargo_move_rules",
         "get_catering_reconciliation",
         "list_catering_reconciliations",
         "save_catering_reconciliation",
@@ -65,7 +69,15 @@
         "list_seats_free",
         "get_rebooking_options",
         "list_rebooking_options_drafts",
-        "save_rebooking_options_draft"
+        "save_rebooking_options_draft",
+        "list_passenger_desk_rules",
+        "decide_compensation_claim",
+        "decide_baggage_claim",
+        "list_passenger_payments",
+        "pay_passenger_claim",
+        "void_passenger_payment",
+        "confirm_rebooking",
+        "declare_bag_lost"
       ]
     },
     "crew": {
@@ -83,7 +95,10 @@
         "list_qualifications",
         "get_qualification_expiry_list",
         "list_qualification_expiry_lists",
-        "save_qualification_expiry_list"
+        "save_qualification_expiry_list",
+        "list_roster_rules",
+        "change_planned_duty",
+        "publish_roster"
       ]
     },
     "engineering": {
@@ -125,7 +140,11 @@
         "list_installed_parts",
         "get_directive_applicability_inputs",
         "list_directive_applicability_packs",
-        "save_directive_applicability_pack"
+        "save_directive_applicability_pack",
+        "list_engineering_control_rules",
+        "grant_deferral_extension",
+        "close_deferred_defect",
+        "file_occurrence_report"
       ]
     },
     "airport": {
@@ -138,6 +157,8 @@
         "get_tenant_billing_check",
         "list_tenant_billing_checks",
         "save_tenant_billing_check",
+        "issue_tenant_credit_note",
+        "list_tenant_credit_rules",
         "list_turnarounds",
         "get_turnaround_delay_review",
         "list_turnaround_delay_reviews",

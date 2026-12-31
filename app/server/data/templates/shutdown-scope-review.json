@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:energy/agents/shutdown-scope-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/varrowby.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:energy/agents/shutdown-scope-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/varrowby.json (the company's OpenAPI operations, same catalogue)",
   "id": "shutdown-scope-review",
   "kindLabel": "Workflow",
   "description": "For a planned shutdown, sets out each item of its work list against the scope rules SS-1 to SS-4 as the integrity system measured them: late additions without an approved scope change, items with no justification, justifications that do not stand, and categories the rules do not cover. It lists them for the shutdown manager and removes nothing.",

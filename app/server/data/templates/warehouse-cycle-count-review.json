@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:logistics/agents/warehouse-cycle-count-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/ilvane-ports.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:logistics/agents/warehouse-cycle-count-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/ilvane-ports.json (the company's OpenAPI operations, same catalogue)",
   "id": "warehouse-cycle-count-review",
   "kindLabel": "Workflow",
   "description": "When a cycle count of the distribution centre is closed, sets out each line's count against the book stock under the count rules WC-1 to WC-6: the recount where there is one, the variance both ways with its value, and the tolerance, and lists each line short or surplus over tolerance, each item not on the book and each line that cannot be compared, with the sentence of the operator's freight system. It prepares the review for the warehouse manager. It adjusts no book stock and writes nothing off.",

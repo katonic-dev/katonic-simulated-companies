@@ -1,5 +1,5 @@
 {
-  "_source": "design/screens/Templates.dc.html (screen 8: groups, names, counts, totals); folders checked against catalogue origin/main 5146e4c0; companies from server/data/companies.json",
+  "_source": "design/screens/Templates.dc.html (screen 8: groups, names, counts, totals); folders checked against catalogue origin/main 0ae54f40; companies from server/data/companies.json",
   "groups": [
     {
       "name": "Industries",
@@ -238,10 +238,19 @@
           "companyId": "rongxi",
           "companyName": "Rongxi Group (榕汐集團)",
           "catalogFolder": "taiwan"
+        },
+        {
+          "id": "japan-japanese",
+          "name": "Japan (Japanese)",
+          "group": "Languages",
+          "count": 5,
+          "companyId": "minatoba",
+          "companyName": "Minatoba Group (湊葉グループ)",
+          "catalogFolder": "japan"
         }
       ]
     }
   ],
-  "total": 639,
-  "packCount": 25
+  "total": 644,
+  "packCount": 26
 }

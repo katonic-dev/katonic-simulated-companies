@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:banking/agents/management-reporting (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:banking/agents/management-reporting (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
   "id": "management-reporting",
   "kindLabel": "Chat agent",
   "description": "Answers a question on the finance warehouse in plain language, shows the query it ran, and drafts the commentary. It only reads. It says so when the warehouse does not hold the answer, and it never invents a figure.",

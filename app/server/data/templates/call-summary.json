@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:customer-service/agents/call-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:customer-service/agents/call-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "call-summary",
   "kindLabel": "Chat agent",
   "description": "After a call, drafts the after-call note from the transcript: the reason for the call, what was agreed and what is open, each with the lines it rests on, beside the support system's check of the call, the identity check before the first account detail, each order or ticket the call named, each commitment the adviser made against the follow-up recorded for it, any promise of money or goods, a part not recorded and a third party. A refund, credit or replacement promised with no record behind it is named as a control point in a row of its own, accusing no one. It records nothing on the ticket.",

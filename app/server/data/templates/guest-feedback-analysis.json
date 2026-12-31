@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/guest-feedback-analysis (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/guest-feedback-analysis (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "guest-feedback-analysis",
   "kindLabel": "Chat agent",
   "description": "Reads a period's guest comments from the company's feedback system, sets aside any that describe illness, injury, an allergic reaction, a foreign object or a legal matter for the care lead, groups the rest into themes by restaurant, counts them and quotes the comments behind each theme. Operations staff check the themes and decide what to change.",

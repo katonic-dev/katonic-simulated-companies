@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:telecom/agents/data-subject-request (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:telecom/agents/data-subject-request (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
   "id": "data-subject-request",
   "kindLabel": "Workflow",
   "description": "When a person asks to see or erase the data the operator holds on them, reads the letter the request came as, in the person's own words, sets it against the privacy procedure and the map of systems that hold personal data, and drafts the assembly for the privacy officer: which records are in scope, which concern other people, and which are kept by law and until when. A model reads the letter and the complaint notes and says what is asked, with the exact words it rests on; code holds every quote and figure to the records, writes every row from the system's counts and dates and chooses the proposal. It releases nothing, erases nothing, confirms nobody's identity and writes to nobody.",

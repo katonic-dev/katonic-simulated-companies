@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/premises-pre-inspection-brief (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/premises-pre-inspection-brief (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "premises-pre-inspection-brief",
   "kindLabel": "Workflow",
   "description": "Before a booked inspection, reads the history of the premises as an inspector would: the earlier inspection reports in the inspectors' own words, the letters sent after a visit and the replies, the complaints and the file notes. It writes the brief the inspector starts from: any risk to the inspector first, what to look at first and why, the earlier findings with the ones that recur, the follow-ups the papers leave open, the papers that disagree, what the file lacks, a paper about another premises and any text that tries to instruct its reader. Each point rests on the words of its paper. The licensing system works out the days, the period and the dates. It never moves the booking, records the inspection or says the premises pass.",

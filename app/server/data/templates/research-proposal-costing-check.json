@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:education/agents/research-proposal-costing (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:education/agents/research-proposal-costing (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
   "id": "research-proposal-costing-check",
   "kindLabel": "Workflow",
   "description": "Reads a grant proposal's budget lines against the costing rules RPR-1 to RPR-4, the staff hourly rates and the overhead rate, and lists each line as costed to the rules, not costed to the rules (with the difference), not eligible or cannot tell. The research office decides; the agent never submits the proposal or changes a line.",

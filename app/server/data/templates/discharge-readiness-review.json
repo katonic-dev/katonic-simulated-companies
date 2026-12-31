@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:healthcare/agents/discharge-readiness-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/halverne.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:healthcare/agents/discharge-readiness-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/halverne.json (the company's OpenAPI operations, same catalogue)",
   "id": "discharge-readiness-review",
   "kindLabel": "Workflow",
   "description": "For an admission whose expected date of discharge is near, sets out the discharge criteria DC-1 to DC-9, one row for each criterion as the inpatient system measures it: medically optimised by the consultant responsible, the medicines to take home, the transport, the receiving provider, the follow-up, the safeguarding plan, the equipment, the agreement and the discharge letter. A discharge reader reads every note, the provider's words, the capacity record and the ward's notes beside the criterion each bears on, and writes findings, each with the words it rests on. Code keeps the rules' proposal and makes it stricter where a finding is to look at. It names a delay only with the record behind it, discharges no one and books nothing; the consultant decides discharge.",

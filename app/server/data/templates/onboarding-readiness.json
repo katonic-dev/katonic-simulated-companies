@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:hr/agents/onboarding-readiness (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:hr/agents/onboarding-readiness (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "onboarding-readiness",
   "kindLabel": "Workflow",
   "description": "Each working day, for a starter whose start date falls in the next ten working days, sets out each onboarding task ON-1 to ON-8 with its owner, its due date and what the records show (done, reported done, open, due today, late), with the working days to the start date and one proposed action per task, each as the people system works it out, so that the onboarding coordinator chases the right person first. A note withheld as holding personal details is named in a row of its own and never described. It completes no task, orders nothing and moves no start date.",

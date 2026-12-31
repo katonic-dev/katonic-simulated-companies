@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/first-notice-of-loss-intake (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/first-notice-of-loss-intake (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "first-notice-of-loss-intake",
   "kindLabel": "Workflow",
   "description": "Takes a new loss report as the reporter wrote it, finds the policy, and prepares the claim file: the claim type, the date of the loss, the place, what happened, whether a person was injured and whether another party was involved, each with the words of the report it rests on. Code holds every quote, the policy, every date and figure to the records. The claims system says whether the policy was in force on the date of the loss. A claims handler decides: registration waits for the handler's approval.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:security/agents/noisy-detection-rule-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:security/agents/noisy-detection-rule-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
   "id": "noisy-detection-rule-report",
   "kindLabel": "Workflow",
   "description": "Reads one monthly detection review, a group of detection rules with the alerts each closed in the month, with every rule measured against the noise rules SE-NR-1 to SE-NR-4: the closed alerts, the false positives and their share. It drafts a report of the rules that are noisy or for review, noisiest first, each with its most common false positive and a proposed tuning, so that the detection engineer decides which to tune. It tunes no rule, switches none off and closes no alert.",

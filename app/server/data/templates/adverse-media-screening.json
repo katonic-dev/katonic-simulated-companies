@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:banking/agents/adverse-media-screening (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:banking/agents/adverse-media-screening (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
   "id": "adverse-media-screening",
   "kindLabel": "Chat agent",
   "description": "Searches the bank's press archive for a named subject and reports what it finds, each point with its article id and the address of the article's page, saying for each whether it is adverse and about the subject, about someone else with the same name, or neutral. The save checks every quote and every identifying detail, and refuses a match on the name alone. A compliance analyst judges what is relevant.",

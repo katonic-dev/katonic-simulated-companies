@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:customer-service/agents/complaint-response-drafting (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:customer-service/agents/complaint-response-drafting (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "complaint-response-drafting",
   "kindLabel": "Chat agent",
   "description": "For a complaint, sets out the acknowledgement and the final response due, the timeline of every contact on its ticket, the records behind each point raised, the remedy asked against the complaints handler's limit, whether the handler is the person complained about and the referral wording, as the support system works them out, and drafts the final response. A handler who is the person complained about is named as a control point in a row of its own, accusing no one. The workflow stops for the complaints handler, or the customer service lead where the remedy is above the handler's limit, who approves or declines; only on approval is the response recorded as sent, in the approver's name. It sends nothing.",

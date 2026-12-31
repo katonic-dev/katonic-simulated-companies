@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:utilities/agents/outage-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:utilities/agents/outage-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "outage-triage",
   "kindLabel": "Chat agent",
   "description": "Sets out what the utility's records hold about an outage the control room has opened: where the calls sit on the network, the device every call is fed through, the control system's events on it, what the meters at the calling premises report, the customers and life-support customers behind the device, and earlier outages on it. It prepares the triage for the control room engineer. It names no cause and operates nothing.",

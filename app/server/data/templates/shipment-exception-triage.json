@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:logistics/agents/shipment-exception-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/ilvane-ports.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:logistics/agents/shipment-exception-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/ilvane-ports.json (the company's OpenAPI operations, same catalogue)",
   "id": "shipment-exception-triage",
   "kindLabel": "Workflow",
   "description": "When an exception is raised on a shipment (late, damaged, held or short), sets it out against the exception rules EX-1 to EX-9, one row for each point: the kind and its evidence, the promised time, the hours late from actual events only, who holds the shipment, the customer's contract promise and claim threshold, any dangerous goods on board in a row of its own, and the earlier exceptions on the lane. It gives the one route the rules give. It prepares the triage for the operations controller. It reroutes nothing, opens no claim and tells the customer nothing.",

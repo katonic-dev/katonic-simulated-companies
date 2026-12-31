@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/complaint-handling (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/complaint-handling (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "complaint-handling",
   "kindLabel": "Workflow",
   "description": "Reads a new complaint in the customer's own words and tests what it says against the records: the claims on the policy, the letters sent to the customer, the earlier complaints and the complaints procedure. A second agent drafts the reply letter, each sentence tied to a record, and a third checks every sentence. Code holds all three to the records, the conduct system gives every date, and the result is a draft for the complaints officer, who decides and sends. Nothing is upheld, rejected, sent or paid.",

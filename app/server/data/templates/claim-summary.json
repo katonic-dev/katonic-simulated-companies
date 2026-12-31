@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/claim-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/claim-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "claim-summary",
   "kindLabel": "Workflow",
   "description": "Writes the summary an adjuster reads first: the loss, the policy and whether it was in force, the documents, the amounts, the people, recovery and the open points, each in its own words with the words of the file it rests on. Where two records disagree it shows both and chooses neither. Code holds every quote, figure, date and id to the records. It gives no view on cover, fault or fraud: the adjuster decides.",

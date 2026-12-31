@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/member-enquiry-briefing (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/member-enquiry-briefing (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "member-enquiry-briefing",
   "kindLabel": "Workflow",
   "description": "For one enquiry a councillor has sent about a matter in their ward, gathers what the authority's records say into a briefing for the officer named on it, with a draft reply. Each of the member's questions comes with the service requests, the service guide and the earlier enquiries that answer it and their words, and what the records do not show. The case system works out when the reply is due, each request's dates, the wards, the consents on file and the earlier enquiries. The draft reply holds nothing the consent rule bars and promises no outcome. It sends nothing and changes no case.",

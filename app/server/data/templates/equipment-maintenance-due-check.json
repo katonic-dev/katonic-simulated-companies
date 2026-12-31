@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:logistics/agents/equipment-maintenance-due-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/ilvane-ports.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:logistics/agents/equipment-maintenance-due-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/ilvane-ports.json (the company's OpenAPI operations, same catalogue)",
   "id": "equipment-maintenance-due-check",
   "kindLabel": "Workflow",
   "description": "For a group of cranes and yard vehicles, reads each item's hour meter against the maintenance schedule's service interval under the maintenance rules EM-1 to EM-6, and lists what is due and what is overdue, each with the hours since service and the sentence of the operator's terminal system. It prepares the check for the maintenance planner. It books no service and takes no equipment out of use.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:data-analytics/agents/report-figure-reconciliation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:data-analytics/agents/report-figure-reconciliation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
   "id": "report-figure-reconciliation",
   "kindLabel": "Workflow",
   "description": "Reads two reports that show different figures for the same measure and month, how each reads it and the effect of each difference as the warehouse measured it, and prepares the reconciliation against the rules DT-RC-1 to DT-RC-6: the part of the gap made by filters, timing, date basis, source table and definition, and what is left unexplained, so that the analyst rules which figure is right. It rules on neither figure.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:china/agents/bid-document-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/lanchuan.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:china/agents/bid-document-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/lanchuan.json (the company's OpenAPI operations, same catalogue)",
   "id": "bid-document-review",
   "kindLabel": "Workflow",
   "description": "公司作为采购方发起招标，对供应商递交的一份投标文件，按公司招标管理办法 ZBR-1 至 ZBR-8 逐条列出采购系统的衡量结果：递交时间、资格证明文件、投标保证金、投标有效期、投标总价与报价明细的合计、最高限价、交货期和商务偏离表声明的偏离，每条标为符合、逾期递交、未提交、不符合、报价计算不一致、超出最高限价或有声明偏离，并为每条不符合的办法附上条文。投标文件阅读者逐段阅读投标函、商务偏离表、技术响应、报价附注和供应商附言，对照招标项目的技术要求和付款条件，写出未声明的偏离、附加在报价上的条件和与登记数字不一致的文字，并引用原文；代码核对每条引文和数字，保留规则的提议，只能从严调整，然后把审查意见保存为草稿交采购专员。它不评分、不排序、不接受或否决投标，不说由谁中标，也不联系供应商。",

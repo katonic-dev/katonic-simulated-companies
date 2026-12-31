@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:education/agents/timetable-clash-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:education/agents/timetable-clash-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
   "id": "timetable-clash-review",
   "kindLabel": "Workflow",
   "description": "Checks a school's draft timetable against the timetabling rules TT-1 to TT-6, one row for each: clashes of rooms, of staff and of student groups, room sizes, events that cannot be checked and kinds of event the rules do not cover, each naming every event concerned. It lists the clashes for the timetabling officer. It moves no event and books no room.",

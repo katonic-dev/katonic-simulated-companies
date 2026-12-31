@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:procurement/agents/goods-receipt-discrepancy-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:procurement/agents/goods-receipt-discrepancy-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "goods-receipt-discrepancy-review",
   "kindLabel": "Chat agent",
   "description": "When a goods receipt note is posted, reads it against the purchase order it names, one row for each order line: matched, within, short, over, a wrong item, or a line with no count that cannot be told, each with the value of the difference at the order's price as the system works it out. It prepares the review for the buyer. It returns no goods, changes no order and writes to no supplier.",

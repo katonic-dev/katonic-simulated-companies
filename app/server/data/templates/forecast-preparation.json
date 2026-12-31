@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:sales/agents/forecast-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:sales/agents/forecast-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "forecast-preparation",
   "kindLabel": "Chat agent",
   "description": "Each Friday, once for each account owner, or for one owner and the quarter running by hand, sets out the owner's forecast as the sales system works it out: the quota, what is closed won, the commit with the stage of each committed deal, the best case and the pipeline, the forecast and the gap to the quota, and the owner's call against the forecast. A call submitted by someone other than the owner is named as a control point, accusing no one. Where the quota record and the quota letter differ, or a deal runs over several years, both figures stand. It prepares the forecast for the sales director. It submits and changes no call and no deal.",

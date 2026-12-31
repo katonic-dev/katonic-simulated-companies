@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:customer-service/agents/vulnerable-customer-flag-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:customer-service/agents/vulnerable-customer-flag-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "vulnerable-customer-flag-review",
   "kindLabel": "Chat agent",
   "description": "For one conversation with a customer, reads it whole and proposes, for the customer service lead to decide, whether the customer may need a vulnerable customer flag: each indicator with the line the customer, or a person speaking for them, said it in, and the handling step of each indicator word for word. A part not recorded cannot be told, a flag already on file is never doubled, and a risk of harm goes to the lead the same day. It sets no flag and never labels the customer.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:manufacturing/agents/inspection-readiness-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tessmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:manufacturing/agents/inspection-readiness-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tessmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "inspection-readiness-check",
   "kindLabel": "Workflow",
   "description": "'Reads an inspection lot due from the QMS, its inspection plan and the specification revision of each",

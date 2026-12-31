@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:security/agents/board-security-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:security/agents/board-security-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
   "id": "board-security-report",
   "kindLabel": "Workflow",
   "description": "Drafts the narrative of the quarter's security report to the board from the quarter pack: the incidents of the quarter, the operational figures and three risks of the security risk register. A model reads each risk owner's assessment and picks the direction it gives, rising, steady, falling or not said; the security assurance system measures each pick, writes the incidents and the figures beside the quarter before, and lists the points for the board. The head of information security approves and presents it. It never approves or sends a report.",

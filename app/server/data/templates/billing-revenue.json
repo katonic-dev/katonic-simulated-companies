@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:telecom/agents/billing-and-revenue (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:telecom/agents/billing-and-revenue (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
   "id": "billing-revenue",
   "kindLabel": "Workflow",
   "description": "After a bill cycle closes, reads the run that sets what the rating gives beside what was billed, groups the rows by the likely cause their records show, and prepares draft findings for the revenue assurance team. Every amount and every total is the billing system's, and every group is code's. A model reads the billing change tickets and rating rule notes linked to the run and says what each gives for a row, with the exact words it rests on. It corrects no bill and says of no difference that it is an error.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:finance/agents/vendor-bank-change-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:finance/agents/vendor-bank-change-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "vendor-bank-change-check",
   "kindLabel": "Chat agent",
   "description": "Checks a request to change a vendor's bank details when it is logged: the change asked first, as a control point in a row of its own, then one row for each vendor rule VB-1 to VB-9 with the fraud signal the records hold or the system's sentence that none is held: how the request came, the callback to the number on file, the new account's country, a payment due soon, an earlier change, the sender's email domain, the account holder, two records that disagree and what the request asks. It gives only the last four digits of any account and says nothing about who sent the request. It prepares the check for the vendor master team lead. It changes no bank detail, holds no payment and calls no one.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:telecom/agents/scam-report-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:telecom/agents/scam-report-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
   "id": "scam-report-triage",
   "kindLabel": "Workflow",
   "description": "Each morning, reads the reports customers made of a suspicious call or message in the last seven days, sets each sender against the blocking procedure with the system's own counts, and prepares a draft triage for the fraud desk. A model reads the wordings the customers gave, classes each report with the exact words it rests on, says for each sender why it is or is not put up for a blocking request, and reports words aimed at an automated reader; code holds every quote, id and figure to the records, writes every row and mark and drafts each blocking request. It blocks no number and no sender and submits no request.",

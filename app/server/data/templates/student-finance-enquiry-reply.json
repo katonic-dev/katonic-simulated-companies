@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:education/agents/student-finance-enquiry-reply (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:education/agents/student-finance-enquiry-reply (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
   "id": "student-finance-enquiry-reply",
   "kindLabel": "Workflow",
   "description": "Reads a student's question to the student finance office with the fee account, the awards notified, the payments and any aid application, and drafts a reply that gives, for each topic the student asks about, the finance system's own sentence with every amount and the record it comes from. The student finance officer decides what is sent; the agent sends nothing, changes no account and never says whether aid will be given.",

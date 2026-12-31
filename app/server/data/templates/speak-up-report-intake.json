@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:risk-compliance/agents/speak-up-report-intake (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:risk-compliance/agents/speak-up-report-intake (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
   "id": "speak-up-report-intake",
   "kindLabel": "Workflow",
   "description": "Drafts the intake summary of a speak-up report against the intake rules RX-SU-1 to RX-SU-4, one row for each: what happened, when and where, who is concerned, by role, and a category from the fixed list K1 to K8. The compliance system removes names, telephone numbers, mail addresses and staff numbers in code before the report is read. A model picks the passage for each fact, or none, with the words it rests on; the system measures every pick, turns a missing fact into a question for the reporter through the speak-up line, and names a pick that describes the reporter. The ethics and investigations lead decides how the report is handled. It never identifies or contacts the reporter, and does not judge whether the report is true.",

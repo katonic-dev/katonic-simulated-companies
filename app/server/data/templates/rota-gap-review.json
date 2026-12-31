@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:healthcare/agents/rota-gap-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/halverne.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:healthcare/agents/rota-gap-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/halverne.json (the company's OpenAPI operations, same catalogue)",
   "id": "rota-gap-review",
   "kindLabel": "Workflow",
   "description": "For a week's ward rota, sets each ward at each grade against its staffing establishment by the rota rules RS-1 to RS-4: every shift filled, bank and agency staff counting at their own grade; the shifts left short, a healthcare assistant never counting toward a registered nurse's shift; or cannot tell where the ward's rota is not published. It lists the unfilled shifts by ward and grade for the staffing manager. It books and asks no one; the staffing manager decides how a shift is covered.",

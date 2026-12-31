@@ -1,5 +1,5 @@
 {
-  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, folder demo-manufacturer, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
+  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 0ae54f40711c2e3280843f7e333bfa10710e873d, folder demo-manufacturer, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
   "systems": {
     "erp": {
       "tools": [
@@ -52,7 +52,12 @@
         "get_alternate_proposal",
         "get_substitution_check",
         "list_substitution_checks",
-        "save_substitution_check"
+        "save_substitution_check",
+        "get_erp_decision_rules",
+        "list_reservations",
+        "release_production_order",
+        "act_on_exception_message",
+        "decide_engineering_change"
       ]
     },
     "qms": {
@@ -127,7 +132,13 @@
         "get_compliance_scope",
         "get_declaration_gaps",
         "list_declaration_gap_lists",
-        "save_declaration_gap_list"
+        "save_declaration_gap_list",
+        "get_qms_decision_rules",
+        "record_containment",
+        "record_disposition",
+        "send_supplier_notice",
+        "record_effectiveness_check",
+        "decide_warranty_claim"
       ]
     },
     "cmms": {
@@ -163,7 +174,12 @@
         "get_job_debrief",
         "get_job_debrief_check",
         "list_debrief_drafts",
-        "save_debrief_draft"
+        "save_debrief_draft",
+        "get_cmms_decision_rules",
+        "list_permits_to_work",
+        "issue_permit_to_work",
+        "schedule_work_order",
+        "decide_maintenance_request"
       ]
     },
     "mes": {
@@ -203,7 +219,9 @@
         "get_lot",
         "get_lot_trace",
         "list_lot_traces",
-        "save_lot_trace"
+        "save_lot_trace",
+        "get_mes_decision_rules",
+        "decide_batch_release"
       ]
     },
     "ehs": {
@@ -213,7 +231,10 @@
         "get_safety_incident",
         "get_incident_review",
         "list_incident_reviews",
-        "save_incident_review"
+        "save_incident_review",
+        "get_ehs_decision_rules",
+        "record_regulator_report",
+        "record_days_lost"
       ]
     }
   },

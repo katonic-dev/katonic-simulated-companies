@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:utilities/agents/vegetation-work-prioritisation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:utilities/agents/vegetation-work-prioritisation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "vegetation-work-prioritisation",
   "kindLabel": "Chat agent",
   "description": "For a vegetation patrol of an overhead feeder, ranks the spans for cutting from the clearance measured on each span and the tree faults recorded on it, under the vegetation rules the utility's assets system applies, with the reason for each span. It prepares the cutting list for the vegetation manager. It raises no work order and books no crew.",

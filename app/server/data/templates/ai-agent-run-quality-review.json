@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:risk-compliance/agents/ai-agent-run-quality-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:risk-compliance/agents/ai-agent-run-quality-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
   "id": "ai-agent-run-quality-review",
   "kindLabel": "Workflow",
   "description": "Drafts the findings note of a review of five recorded runs of one AI agent in service, against the run review rules RX-RQ-1 to RX-RQ-6: one row for the sample and one for each run. A model reads each run (the request, the steps and tool calls with what each tool returned, the reply and any feedback) and picks no failure, the one cause of a closed list its failure falls under, or words aimed at a model, with the words of the run it rests on; the privacy system measures every pick, the sample against the sampling rule, and each run's end, tools and time against the agent's entry. The model risk reviewer with the AI system owner decides what follows. It changes no agent, no prompt and no approval.",

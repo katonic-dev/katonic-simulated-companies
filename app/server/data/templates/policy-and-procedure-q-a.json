@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:telecom/agents/policy-and-procedure-qa (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:telecom/agents/policy-and-procedure-qa (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
   "id": "policy-and-procedure-q-a",
   "kindLabel": "Chat agent",
   "description": "Answers a member of staff's question from the operator's own staff policies and procedures, with the document and the section after every statement, in one of four states: answered, the policies disagree, the policies are silent, or a set refusal. It decides no case: a question about the person's own case or a customer's goes to the team the policy names. It fills no gap from general knowledge.",

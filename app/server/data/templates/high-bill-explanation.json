@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:utilities/agents/high-bill-explanation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:utilities/agents/high-bill-explanation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "high-bill-explanation",
   "kindLabel": "Chat agent",
   "description": "For a bill a customer says is too high, sets each change against the bill before and the bill of the same period a year before, from the comparison the utility's customer system works out, and drafts a letter that explains it in plain words. It prepares the explanation for the care agent. It changes no bill, offers no credit and names no cause the records do not show.",

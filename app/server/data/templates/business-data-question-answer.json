@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:data-analytics/agents/business-data-question-answer (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:data-analytics/agents/business-data-question-answer (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
   "id": "business-data-question-answer",
   "kindLabel": "Workflow",
   "description": "Drafts the answer to a business question asked in plain words, against the answer rules DT-QA-1 to DT-QA-5, one row for each: the metric, the breakdown, the period, the query and the answer. A model picks the metric, the breakdown and the period from the semantic model's closed lists, each with the words of the question it rests on; the reporting and metrics system writes the query from the metric's definition, checks that it reads only tables an answer may read, and only then runs it. The answer comes back with its query, the tables it read and the metric's caveat. An analyst checks it before anyone shares it.",

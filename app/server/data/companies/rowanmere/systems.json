@@ -1,10 +1,10 @@
 {
-  "_source": "Catalogue katonic-agent-catalog at origin/main 5146e4c0, demo-retailer/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
+  "_source": "Catalogue katonic-agent-catalog at origin/main 0ae54f40, demo-retailer/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
   "systemList": [
     {
       "id": "stores",
       "holds": "The group's eight stores and twelve restaurants: town, street, area, area manager, franchisee",
-      "operations": 11,
+      "operations": 12,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -12,8 +12,8 @@
     },
     {
       "id": "foodsafety",
-      "holds": "The food safety plan (version 5.0), each restaurant's monthly temperature, cleaning and delivery records, and the monthly review",
-      "operations": 8,
+      "holds": "The food safety plan (version 5.0), each restaurant's monthly temperature, cleaning and delivery records, and the monthly review, with the food safety lead's decisions on a unit",
+      "operations": 9,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -30,8 +30,8 @@
     },
     {
       "id": "purchasing",
-      "holds": "Suppliers, purchase orders, goods received, supplier invoices and the matches saved on them",
-      "operations": 20,
+      "holds": "Suppliers, purchase orders, goods received, supplier invoices with the matches saved on them and the supplier's answers to queries, and the supplier payment rules (version 1.0)",
+      "operations": 24,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -39,8 +39,8 @@
     },
     {
       "id": "property",
-      "holds": "Nine store and restaurant leases, each with its full text in numbered clauses, and the summaries saved on them",
-      "operations": 8,
+      "holds": "Nine store and restaurant leases, each with its full text in numbered clauses, the summaries saved on them and the notice given to end one early",
+      "operations": 10,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -57,8 +57,8 @@
     },
     {
       "id": "tills",
-      "holds": "180 refunds, voids and discounts for the last full month, the company's four till rules, and the audits saved on the month",
-      "operations": 4,
+      "holds": "180 refunds, voids and discounts for the last full month, the company's four till rules, the audits saved on the month, and the auditor's review of a row",
+      "operations": 5,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -67,7 +67,7 @@
     {
       "id": "orders",
       "holds": "The online shop's 43 orders with their deliveries and carrier scans, ten return requests and the returns policy (version 3.0), and four orders flagged for a fraud review, with each customer's earlier orders",
-      "operations": 14,
+      "operations": 16,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -75,8 +75,8 @@
     },
     {
       "id": "catalogue",
-      "holds": "The online shop's sixty product listings in eight categories, the supplier's specification for each, the style guide for descriptions (version 1.3), twelve new products with their image descriptions as text, and a month of the shop's search log",
-      "operations": 12,
+      "holds": "The online shop's sixty product listings in eight categories, the supplier's specification for each, the style guide for descriptions (version 1.3), twelve new products with their image descriptions as text, and a month of the shop's search log, with the corrections made to a listing",
+      "operations": 13,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -84,8 +84,8 @@
     },
     {
       "id": "stock",
-      "holds": "Stock on hand and thirteen weeks of sales for sixty lines in the eight stores, each line's supplier, lead time and open orders, the replenishment rules (version 2.1), eight stock counts with loss and the stock loss tolerance (version 1.4), and four batches with the stores and online orders that received them",
-      "operations": 15,
+      "holds": "Stock on hand and thirteen weeks of sales for sixty lines in the eight stores, each line's supplier, lead time and open orders, the replenishment rules (version 2.1), eight stock counts with loss and the stock loss tolerance (version 1.4), and four batches with the stores and online orders that received them, and the counts and the closure of a recall",
+      "operations": 17,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -111,8 +111,8 @@
     },
     {
       "id": "people",
-      "holds": "Next week's draft rosters of four restaurants and two stores, with colleagues by id and role, the working time and staffing rules (version 1.2), and the checks saved on each roster",
-      "operations": 5,
+      "holds": "Next week's draft rosters of four restaurants and two stores, with colleagues by id and role, the working time and staffing rules (version 1.2), and the checks saved on each roster, with the changes made to a shift",
+      "operations": 6,
       "doors": [
         "MCP",
         "OpenAPI"

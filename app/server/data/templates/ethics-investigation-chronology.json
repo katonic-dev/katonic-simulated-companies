@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:risk-compliance/agents/ethics-investigation-chronology (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:risk-compliance/agents/ethics-investigation-chronology (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
   "id": "ethics-investigation-chronology",
   "kindLabel": "Workflow",
   "description": "Reads an ethics case's allegations, the investigator's case log and the document register, and prepares the chronology, one row for each allegation: the dated log entries that bear on it, in date order with any undated entry last, and the documents linked to it, or that it has no document yet, with the document index of the case. The marks are no document yet, undated entry or documented. People are named only by role or code. It reaches no finding about anyone.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/refund-and-discount-audit (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/refund-and-discount-audit (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "refund-and-discount-audit",
   "kindLabel": "Chat agent",
   "description": "Reads a period's refunds, voids and discounts from the tills, checks each one against the company's own till rules, and lists every row that falls outside a rule, with the rule it is outside. It saves the audit as a draft. It reaches no conclusion about a colleague and names no person as at fault. An auditor reviews every row.",

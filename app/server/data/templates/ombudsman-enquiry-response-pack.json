@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/ombudsman-enquiry-response-pack (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/ombudsman-enquiry-response-pack (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "ombudsman-enquiry-response-pack",
   "kindLabel": "Workflow",
   "description": "For one enquiry from the ombudsman about a complaint that has been through both stages, reads the ombudsman's letter and the whole complaint file and drafts the authority's account point by point, each sentence with the documents it rests on and the words it quotes. The case system works out the chronology's order, each stage against the complaint rules' time and the documents held and not held. It never sends the pack, offers no remedy and gives no view of the resident.",

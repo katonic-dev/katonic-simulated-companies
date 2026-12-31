@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:banking/agents/member-fund-assistant (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:banking/agents/member-fund-assistant (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
   "id": "member-fund-assistant",
   "kindLabel": "Chat agent",
   "description": "Answers a scheme member's questions about the scheme's funds and the member's own holdings. Every figure comes from a fund fact sheet or from the member's own record, with the fact sheet and its date named. It gives information and never advice. It changes nothing.",

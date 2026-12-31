@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:logistics/agents/shipment-document-discrepancy-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/ilvane-ports.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:logistics/agents/shipment-document-discrepancy-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/ilvane-ports.json (the company's OpenAPI operations, same catalogue)",
   "id": "shipment-document-discrepancy-review",
   "kindLabel": "Workflow",
   "description": "For a complete document set, compares the commercial invoice, the packing list and the issued transport document field by field against the document rules DR-1 to DR-6: the consignee, the marks and numbers, each container number with the check digit the system works out, the package count, the gross weight and the description. Each finding gives the values as printed after each document. A difference on a transport document that is not issued is a note to the shipper, not a discrepancy. It prepares the review for the documentation officer. It corrects no document and sends nothing to the shipper.",

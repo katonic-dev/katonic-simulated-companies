@@ -1,5 +1,5 @@
 {
-  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, folder demo-port, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
+  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 0ae54f40711c2e3280843f7e333bfa10710e873d, folder demo-port, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
   "systems": {
     "registry": {
       "tools": [
@@ -13,6 +13,8 @@
         "get_driver",
         "list_vehicles",
         "get_vehicle",
+        "list_staff",
+        "get_staff_member",
         "check_container_number"
       ]
     },
@@ -24,6 +26,7 @@
         "get_vessel_call_readiness",
         "list_vessel_call_readiness_checks",
         "save_vessel_call_readiness",
+        "decide_vessel_call",
         "list_containers",
         "get_container",
         "get_plan_rules",
@@ -37,6 +40,7 @@
         "get_dangerous_goods_check",
         "list_dangerous_goods_checks",
         "save_dangerous_goods_check",
+        "decide_dangerous_goods_declaration",
         "get_charge_rules",
         "get_customer_contract",
         "list_dispute_cases",
@@ -45,18 +49,23 @@
         "list_dispute_reviews",
         "save_dispute_review",
         "send_dispute_reply",
+        "correct_dispute_invoice",
         "get_release_rules",
         "list_release_requests",
         "get_release_request",
         "get_container_release_check",
         "list_container_release_checks",
         "save_container_release_check",
+        "decide_release_request",
+        "lift_container_hold",
+        "record_container_charge_payment",
         "get_maintenance_rules",
         "list_equipment_groups",
         "get_equipment_group",
         "get_equipment_maintenance_check",
         "list_equipment_maintenance_checks",
-        "save_equipment_maintenance_check"
+        "save_equipment_maintenance_check",
+        "get_terminal_decision_rules"
       ]
     },
     "customs": {
@@ -68,6 +77,7 @@
         "get_declaration_check",
         "list_declaration_checks",
         "save_declaration_check",
+        "file_import_declaration",
         "get_document_rules",
         "list_document_sets",
         "get_document_set",
@@ -77,6 +87,7 @@
         "get_stock_rules",
         "list_stock_movements",
         "get_stock_movement",
+        "decide_stock_loss",
         "get_stock_reconciliation",
         "save_stock_reconciliation",
         "list_stock_reconciliations",
@@ -87,7 +98,8 @@
         "get_hold_account",
         "get_customs_hold_summary",
         "list_customs_hold_summaries",
-        "save_customs_hold_summary"
+        "save_customs_hold_summary",
+        "get_customs_decision_rules"
       ]
     },
     "freight": {
@@ -107,18 +119,23 @@
         "get_carrier_invoice_audit",
         "list_carrier_invoice_audits",
         "save_carrier_invoice_audit",
+        "save_carrier_query",
+        "decide_carrier_invoice",
+        "pay_carrier_invoice",
         "get_delivery_rules",
         "list_delivery_disputes",
         "get_delivery_dispute",
         "get_delivery_dispute_review",
         "list_delivery_dispute_reviews",
         "save_delivery_dispute_review",
+        "settle_delivery_dispute",
         "get_fleet_rules",
         "list_duty_records",
         "get_duty_record",
         "get_driver_and_vehicle_check",
         "save_driver_and_vehicle_check",
         "list_driver_and_vehicle_checks",
+        "decide_duty_record",
         "get_cycle_count_rules",
         "list_cycle_counts",
         "get_cycle_count",
@@ -136,7 +153,9 @@
         "get_reefer_shipment",
         "get_cold_chain_excursion_review",
         "list_cold_chain_excursion_reviews",
-        "save_cold_chain_excursion_review"
+        "save_cold_chain_excursion_review",
+        "decide_reefer_goods",
+        "get_freight_decision_rules"
       ]
     }
   },

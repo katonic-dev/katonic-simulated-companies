@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:utilities/agents/disconnection-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:utilities/agents/disconnection-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "disconnection-review",
   "kindLabel": "Chat agent",
   "description": "For an account proposed for disconnection for arrears, sets the proposal against the protection rules the utility's customer system applies: life support, a payment arrangement kept, a dispute open on the arrears, and the notices with the days before the proposed date, and flags a protected customer. It prepares the review for the credit manager. It disconnects nobody and sends no notice.",

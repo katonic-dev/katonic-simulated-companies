@@ -355,17 +355,17 @@
     "facts": [
       {
         "label": "Companies",
-        "value": "19",
+        "value": "20",
         "region": "facts"
       },
       {
         "label": "Systems",
-        "value": "158",
+        "value": "164",
         "region": "facts"
       },
       {
         "label": "Operations",
-        "value": "3,724",
+        "value": "4,085",
         "region": "facts"
       },
       {
@@ -375,7 +375,7 @@
       },
       {
         "label": "Result count",
-        "value": "1 of 19 companies",
+        "value": "1 of 20 companies",
         "region": "companies"
       }
     ],
@@ -593,13 +593,13 @@
     "Companies",
     "Companies",
     "Simulated companies",
-    "19 simulated companies. Every system of every company can be reached through MCP and OpenAPI.",
+    "20 simulated companies. Every system of every company can be reached through MCP and OpenAPI.",
     "Companies",
-    "19",
+    "20",
     "Systems",
-    "158",
+    "164",
     "Operations",
-    "3,724",
+    "4,085",
     "Reachable through",
     "MCP and OpenAPI",
     "Find a company",
@@ -635,7 +635,7 @@
     "ledger, payables, receivables and procurement as SAP",
     "Not started",
     "Start",
-    "1 of 19 companies",
+    "1 of 20 companies",
     "Clear the filter",
     "Proposal",
     "Which system answers as which product is a proposal. No named door is built."
@@ -651,7 +651,7 @@
     "Product ids: named-systems.json has no ids; proposed lowercase slug of the name (zendesk, jira-confluence, monday-com). Lead to confirm.",
     "Screen 7 has no product select, no All 66 products link and no Named systems column, but screen 15 does. Proposed: show them only when ?product is set. Then how does the user reach the filter from /companies? Only from Named systems (screen 16)?",
     "With a product chosen the page drops the section Where a company runs; proposed to keep that difference.",
-    "For a product that only fits a new system (no company has it), proposed empty state: \"0 of 19 companies\" with Clear the filter and a line that no company has a system shaped like it yet."
+    "For a product that only fits a new system (no company has it), proposed empty state: \"0 of 20 companies\" with Clear the filter and a line that no company has a system shaped like it yet."
   ],
   "leadNotes": [
     "Ids, routes and contracts: README.md wins over this spec where they differ.",

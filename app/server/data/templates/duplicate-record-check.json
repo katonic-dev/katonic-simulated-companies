@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:sales/agents/duplicate-record-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:sales/agents/duplicate-record-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "duplicate-record-check",
   "kindLabel": "Chat agent",
   "description": "For an account, sets out each other account that may be the same company, by web domain, registration number and name, with whether it is a duplicate, which record would survive a merge and the contacts, opportunities and activities a merge would move, as the sales system works them out. Two records that each hold an open opportunity with a different owner are named as a control point in a row of their own, accusing no one. It prepares the check for the sales operations manager. It merges nothing and changes no record.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:banking/agents/fraud-case-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:banking/agents/fraud-case-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
   "id": "fraud-case-summary",
   "kindLabel": "Workflow",
   "description": "Reads a fraud case the way a fraud analyst does: the flagged payments, the notes, the customer's contacts and what they say beside the card's payments, the customer's payments, the devices on the profile and the earlier cases. It writes the account point by point, each point with the words it rests on, and drafts the case summary, the recommended action and a message to the customer. Code recommends block, release or refund by the bank's rules. It blocks, releases and refunds nothing: the fraud analyst decides.",

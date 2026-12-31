@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:education/agents/safeguarding-concern-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:education/agents/safeguarding-concern-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
   "id": "safeguarding-concern-triage",
   "kindLabel": "Workflow",
   "description": "Sets out one safeguarding concern as it was recorded against the safeguarding procedure SP-1 to SP-6: whether it was recorded and passed to the safeguarding lead in time, whether the account, the reporter and the answer on immediate danger are on the record, and whether the procedure covers the person it is about. It hands the note to the safeguarding lead. It never assesses risk, reads the account for meaning or contacts anyone.",

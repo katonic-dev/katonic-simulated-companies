@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:hr/agents/training-compliance-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:hr/agents/training-compliance-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "training-compliance-check",
   "kindLabel": "Workflow",
   "description": "For a month, reads every mandatory training record against the training rules TC-1 to TC-4 and lists each course that is overdue and each that falls due in the month, with the due date the system works out from the latest completion and the course's renewal period. A record with no completion, or a course with no renewal period, is named as one that cannot be told, and a note withheld as holding personal details takes a row of its own. It prepares the list for the line managers and the HR officer. It books no course and changes no record.",

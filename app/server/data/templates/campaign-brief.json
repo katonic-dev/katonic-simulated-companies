@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/campaign-brief (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/campaign-brief (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "campaign-brief",
   "kindLabel": "Chat agent",
   "description": "Drafts a campaign brief in the company's own template from the offer, the audience and last year's results. It takes the audience size from the programme's totals, names the past campaign most like the new one with its figures, and says so when that campaign lost money. It saves the brief as a draft. It sends nothing to any member. The marketing lead owns the brief.",

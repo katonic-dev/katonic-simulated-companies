@@ -222,10 +222,10 @@
     }
   ],
   "agreements": [
-    "Companies facts 19 / 158 / 3,724 equal the sums of the 19 rows",
+    "Companies facts 20 / 164 / 4,085 equal the sums of the 20 rows",
     "Thornmere 18 systems, 330 operations, 31 templates agree on Companies, Company (rows sum 330), YourCompany, Templates",
     "Tarnwell 11 systems, 529 operations (rows sum 529), 138 templates in 7 packs agree on Companies, CompaniesNamed, CompanyNamed",
-    "639 templates in 25 packs equals the Companies rows and the pack list",
+    "644 templates in 26 packs equals the Companies rows and the pack list",
     "servicing 30 tools (Company 30 operations, Connect 30 tool names); support 62 operations = Plain door 62 tools; Zendesk door 34 = 34 tool names",
     "NamedSystems 66 = 10 + 24 + 32 by status and 10+5+5+23+23 by step; the 10 that fit match CompanyNamed Also answers as plus Okta, Entra, Wiz",
     "BQ-7606 pass: Main 9 s, 3 calls, 4 model calls = Run row 8",
@@ -459,7 +459,7 @@
       "gaps": [
         {
           "gap": "No result line or empty state when the search or Industry narrows the list (screen 7)",
-          "proposal": "Under the table, the line of screen 15: '<n> of 19 companies' and the link 'Clear the filter'; with no match the table body reads 'No company matches.'"
+          "proposal": "Under the table, the line of screen 15: '<n> of 20 companies' and the link 'Clear the filter'; with no match the table body reads 'No company matches.'"
         }
       ]
     },
@@ -818,14 +818,14 @@
         "Companies",
         "YourCompany"
       ],
-      "recommended": "'<n> of 19 companies' + Clear the filter; own company joins the list and the counts go up"
+      "recommended": "'<n> of 20 companies' + Clear the filter; own company joins the list and the counts go up"
     },
     {
       "q": "Companies product view drops 'Where a company runs'; empty product",
       "screens": [
         "CompaniesNamed"
       ],
-      "recommended": "Keep the drawn difference; '0 of 19 companies' with Clear the filter"
+      "recommended": "Keep the drawn difference; '0 of 20 companies' with Clear the filter"
     },
     {
       "q": "NamedSystems: filters change counts? Sits on links?",

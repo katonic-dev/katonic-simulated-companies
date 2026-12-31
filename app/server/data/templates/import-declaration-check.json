@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:logistics/agents/import-declaration-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/ilvane-ports.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:logistics/agents/import-declaration-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/ilvane-ports.json (the company's OpenAPI operations, same catalogue)",
   "id": "import-declaration-check",
   "kindLabel": "Workflow",
   "description": "Checks an import declaration the broker team has drafted against the customs rules CU-1 to CU-9, one row for each check: the data elements, the customs value against the invoice total plus freight and insurance, the tariff heading, the packing list, the issued transport document, the origin and any preference with its certificate, an import permit for restricted goods, and the duty and import tax the system works out. Dangerous goods on a declaration are named in a row of their own, first. It prepares the check for the customs broker supervisor. It never changes, chooses or suggests a tariff heading, and files and amends nothing.",

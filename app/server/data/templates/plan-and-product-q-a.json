@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:telecom/agents/plan-and-product-qa (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:telecom/agents/plan-and-product-qa (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
   "id": "plan-and-product-q-a",
   "kindLabel": "Chat agent",
   "description": "For care and shop staff. Answers a member of staff's question about plans, add-ons, roaming, devices and the published terms, from the operator's own catalogue, with the id of the record or the clause after every statement. Every reply is in one of five states: answered, the records disagree, the catalogue and the terms do not say, needs a member of staff, or not a plan or product question. Every price and every cost is the catalogue's own figure. It sells nothing, changes no plan, adds no pass and promises no price.",

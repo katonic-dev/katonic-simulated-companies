@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:customer-service/agents/service-level-breach-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:customer-service/agents/service-level-breach-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "service-level-breach-review",
   "kindLabel": "Chat agent",
   "description": "For one day, reads the open queue the ticketing system recorded at the close of that day and sets out each ticket's first response and resolution against their targets, as the support system works them out: the tickets breached, the tickets about to breach on that day or the next, and the reason for each. A ticket with no priority cannot be told. It escalates and assigns nothing: the team leader decides what to do about each ticket.",

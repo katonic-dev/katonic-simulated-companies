@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:finance/agents/intercompany-reconciliation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:finance/agents/intercompany-reconciliation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "intercompany-reconciliation",
   "kindLabel": "Chat agent",
   "description": "For a month, sets out for each pair of the three entities the balance each holds on the other at the month end, the difference the system works out, and the items that explain it: a settlement in transit, a charge booked in a different month by each side, and a currency difference at the system's rates; then what is left unexplained, against the tolerance. A journal on an intercompany account with no link to its other side is a control point in a row of its own, accusing no one. It prepares the reconciliation for the group reporting accountant. It posts nothing, settles nothing and asks no entity to change anything.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:utilities/agents/switching-plan-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:utilities/agents/switching-plan-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "switching-plan-and-permit-review",
   "kindLabel": "Chat agent",
   "description": "Sets a switching plan submitted for checking against the utility's switching rules SR-1 to SR-8, one row for each rule: what the plan and the system's measure of that rule show, and whether it is met. It prepares the review for the control engineer. It approves nothing, issues no permit and operates nothing.",

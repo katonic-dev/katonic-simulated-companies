@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:healthcare/agents/medical-device-recall-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/halverne.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:healthcare/agents/medical-device-recall-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/halverne.json (the company's OpenAPI operations, same catalogue)",
   "id": "medical-device-recall-check",
   "kindLabel": "Workflow",
   "description": "For a maker's recall notice, sets every device of the notice's maker and model in the device register against the notice's range of serial numbers by the recall rules MD-1 to MD-4: affected, with the ward it is on or the place it is on loan to; not affected; or cannot tell where no serial number is recorded. It lists the affected devices for the medical devices officer. It takes no device out of use and tells no one; the medical devices officer decides what is done with each affected device.",

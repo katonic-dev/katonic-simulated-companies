@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:legal/agents/legal-request-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:legal/agents/legal-request-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "legal-request-triage",
   "kindLabel": "Chat agent",
   "description": "For a request to legal from a member of staff, sets out the request's kind, the information that kind needs (complete, or each item missing), the owner the allocation rule proposes, the response target in working days against any deadline asked, and whether the counterparty or other side is in an open matter of the company, as the legal system works them out. A party named in an open matter is a control point in a row of its own, accusing no one. It prepares the triage for the legal operations manager. It assigns nothing and answers nothing, and gives no legal advice.",

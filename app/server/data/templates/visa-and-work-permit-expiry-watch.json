@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:hr/agents/visa-and-work-permit-expiry-watch (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:hr/agents/visa-and-work-permit-expiry-watch (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "visa-and-work-permit-expiry-watch",
   "kindLabel": "Workflow",
   "description": "From a date, reads every work permit and visa against the permit rules WP-1 to WP-5 and lists each that expires in the next 90 days, with the days to the expiry, the kind's renewal lead time and the latest date to apply, as the system works them out: expired, renewal late, renewal due or renewal applied for. A permit with no expiry date, or of a kind with no lead time, is named as one that cannot be told, and a note withheld as holding personal details takes a row of its own. It prepares the watch for the HR officer. It applies for no renewal and changes no record.",

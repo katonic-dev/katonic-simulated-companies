@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:education/agents/applicant-enquiry-reply (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:education/agents/applicant-enquiry-reply (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
   "id": "applicant-enquiry-reply",
   "kindLabel": "Workflow",
   "description": "Reads an applicant's question with the application's status, the programme's entry requirements and the intake dates, and drafts a reply that gives, for each topic the applicant asks about, the admissions system's own sentence and the record it comes from. The admissions officer decides what is sent; the agent sends nothing, changes no application and never says whether an offer will be made.",

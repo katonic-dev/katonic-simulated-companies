@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:healthcare/agents/waiting-list-validation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/halverne.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:healthcare/agents/waiting-list-validation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/halverne.json (the company's OpenAPI operations, same catalogue)",
   "id": "waiting-list-validation",
   "kindLabel": "Workflow",
   "description": "For one service's waiting list, or one entry of it, sets out each open entry's clock start, weeks waited and weeks to breach from the access system's figures, with the pauses, the appointments and the last activity that touch the clock, and the one action the waiting list rules give. A flagged patient is named in a row of their own. It prepares the validation for the waiting list coordinator. It books, restarts, pauses and removes nothing.",

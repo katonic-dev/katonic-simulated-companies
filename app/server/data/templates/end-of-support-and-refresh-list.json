@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/end-of-support-and-refresh-list (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/end-of-support-and-refresh-list (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "end-of-support-and-refresh-list",
   "kindLabel": "Workflow",
   "description": "Reads a refresh run, the quarterly scan of the devices of a department or of the stock, against the refresh rules IT-RF-1 to IT-RF-4, one row for each device the scan found: replace, retire, not yet due or rules silent, with the approved replacement and the cost of the replacements, so that the IT asset manager decides from a complete picture. It orders no replacement and retires no device.",

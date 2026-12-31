@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:marketing/agents/channel-variant-drafter (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:marketing/agents/channel-variant-drafter (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "channel-variant-drafter",
   "kindLabel": "Chat agent",
   "description": "Drafts variants of one approved source asset for the channels named, each within its channel's limit and holding what the channel requires and nothing it does not allow. Every claim in a variant is a claim of the source that is usable today; a claim of the source that has expired is left out and named. It drafts nothing from a source that is not approved, adds no claim and no figure, and names no customer where the channel names none. It saves the variants as a draft and posts, schedules and sends nothing.",

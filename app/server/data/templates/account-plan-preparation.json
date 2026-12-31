@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:sales/agents/account-plan-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:sales/agents/account-plan-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "account-plan-preparation",
   "kindLabel": "Chat agent",
   "description": "Prepares the account plan of one account when its owner asks: the account and its owner, the contacts with the decision maker, the orders booked in the last 12 months with their total, the support cases open, any case the owner closed, and the open opportunities with their total, as the sales system works them out. A case closed by the account's own owner is named as a control point in a row of its own, accusing no one. It prepares the plan for the sales director. It sends nothing to the customer and changes no record.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:hr/agents/offer-letter-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:hr/agents/offer-letter-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "offer-letter-check",
   "kindLabel": "Workflow",
   "description": "When an offer is drafted, checks it against the offer rules OF-1 to OF-8: its requisition, the salary against the grade's band and the requisition's range, the approver's limit and who drafted it, the start date against the candidate's notice, the contract template, the benefits, the probation and the panel's outcome, each as the people system works it out, with an approver who drafted the offer as a control point in a row of its own, accusing no one. It drafts the covering note to the candidate. The workflow stops for the HR business partner, who approves the offer before the letter is recorded as sent. It sends nothing, changes no salary and makes no offer.",

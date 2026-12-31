@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:risk-compliance/agents/compliance-risk-assessment-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:risk-compliance/agents/compliance-risk-assessment-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
   "id": "compliance-risk-assessment-preparation",
   "kindLabel": "Workflow",
   "description": "Reads the compliance risks of an assessment round, last year's ratings, the obligations each risk covers, the incidents and indicator readings over threshold since last year's rating and the audit findings still open, and prepares the assessment form, one row for each compliance risk: the evidence since last year beside last year's rating, that nothing was logged since, or that the risk is rated for the first time. The marks are new evidence, first assessment or nothing new. The risk owner rates the risk. It suggests no rating.",

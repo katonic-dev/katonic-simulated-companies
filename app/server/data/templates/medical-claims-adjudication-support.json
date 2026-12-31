@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/medical-claims-adjudication-support (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/medical-claims-adjudication-support (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "medical-claims-adjudication-support",
   "kindLabel": "Workflow",
   "description": "For a medical claim the claims engine holds for review: reads the claim as it arrived, its clinical notes and referral, the member's earlier claims, the plan and the medical policy, and says for each hold what the file shows, with the words it rests on. Code checks every quote, id and figure, takes every sum from the system and chooses the suggestion by rule. The assessor decides every held claim. The agent pays nothing and declines nothing.",

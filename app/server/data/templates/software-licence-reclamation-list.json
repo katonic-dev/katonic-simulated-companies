@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/software-licence-reclamation-list (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/software-licence-reclamation-list (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "software-licence-reclamation-list",
   "kindLabel": "Workflow",
   "description": "Reads a reclamation run, the monthly usage scan of one software product, against the reclamation rules IT-SR-1 to IT-SR-3, one row for each seat the scan found: take back, tell the manager first, keep or rules silent, with the year's cost of the seats to take back, so that the IT asset manager decides from a complete picture. It takes no seat back and tells no one.",

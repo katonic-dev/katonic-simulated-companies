@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:legal/agents/signature-packet-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:legal/agents/signature-packet-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "signature-packet-check",
   "kindLabel": "Chat agent",
   "description": "For a packet prepared for signature, sets out whether the final version is the same as the version commercial counsel approved, clause by clause, whether the company's signatory holds signing authority for the kind of agreement, the contracting entity and the yearly value, whether the entity in the signature block is the record's, and whether the signatory also approved the version, as the legal system works them out. A signatory who approved the version is a control point in a row of its own, accusing no one. It prepares the check for commercial counsel. It signs nothing, releases nothing and sends nothing.",

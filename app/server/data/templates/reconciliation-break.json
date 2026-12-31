@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:banking/agents/reconciliation-break (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:banking/agents/reconciliation-break (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
   "id": "reconciliation-break",
   "kindLabel": "Workflow",
   "description": "Gathers both sides of an unmatched item after a reconciliation run, tests each candidate entry against the bank's matching rules in code, and has a model read the statement and ledger narratives that no rule reads: it chooses its own searches, quotes the words each point rests on, gives a likely explanation only where the bank's sums bear it out, and names whom to ask where they do not. Code keeps the rule's proposal (the match, the adjusting entry, the reversal or a referral) and saves it as a draft. It posts nothing.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:education/agents/grant-budget-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:education/agents/grant-budget-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
   "id": "research-grant-budget-check",
   "kindLabel": "Workflow",
   "description": "Checks one research grant's spend against its approved budget and the funder's terms, rules GB-1 to GB-6: the spend under each budget heading against the budget and the funder's 10% tolerance, whether every cost is of a category the terms allow, and whether every transaction falls in the grant period. It lists what the research finance officer must settle. It moves, charges and refuses no cost.",

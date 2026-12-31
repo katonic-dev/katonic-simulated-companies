@@ -1,5 +1,5 @@
 {
-  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, folder demo-company-risk-compliance, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
+  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 0ae54f40711c2e3280843f7e333bfa10710e873d, folder demo-company-risk-compliance, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
   "systems": {
     "compliance": {
       "tools": [
@@ -15,6 +15,9 @@
         "get_attestation_follow_up_review",
         "list_attestation_follow_ups",
         "save_attestation_follow_up",
+        "get_compliance_authority_rules",
+        "decide_declaration",
+        "open_ethics_case",
         "get_declaration_rules",
         "list_tenders",
         "list_customers",
@@ -65,6 +68,9 @@
         "get_committee_review",
         "list_committee_papers",
         "save_committee_paper",
+        "get_risk_authority_rules",
+        "decide_regulator_notification",
+        "set_self_assessment_ratings",
         "get_notification_rules",
         "list_notification_matrix",
         "get_notification_case_review",
@@ -84,6 +90,9 @@
       "tools": [
         "list_controls",
         "get_control",
+        "get_controls_authority_rules",
+        "decide_remediation_action",
+        "raise_control_issue",
         "get_evidence_request_rules",
         "list_test_calendar",
         "list_evidence_store",
@@ -124,6 +133,9 @@
       "tools": [
         "list_third_parties",
         "get_third_party",
+        "get_thirdparty_authority_rules",
+        "decide_intake_request",
+        "rate_third_party",
         "get_diligence_rules",
         "get_diligence_question",
         "get_diligence_review",
@@ -156,6 +168,9 @@
         "get_closure_request_review",
         "list_closure_evidence_packs",
         "save_closure_evidence_pack",
+        "get_audit_authority_rules",
+        "decide_finding_closure",
+        "sign_off_audit_workpaper",
         "get_engagement_planning_rules",
         "list_prior_workpapers",
         "get_engagement_question",
@@ -200,6 +215,9 @@
         "get_classification_request_review",
         "list_ai_classification_preparations",
         "save_ai_classification_preparation",
+        "get_privacy_authority_rules",
+        "conclude_impact_assessment",
+        "classify_ai_system",
         "get_impact_assessment_rules",
         "get_impact_assessment_question",
         "get_impact_assessment_review",

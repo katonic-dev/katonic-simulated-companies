@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:marketing/agents/faq-drafter (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:marketing/agents/faq-drafter (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "faq-drafter",
   "kindLabel": "Chat agent",
   "description": "Drafts the questions and answers for one FAQ request: the questions buyers ask about one product, answered for the product page. Every answer rests on claims of the register that are usable today, names each claim with its source, and keeps within the company's limit of words. A question whose claim is flagged, or that no claim covers, is listed as not answered, with no answer made up. A competitor is named only where a usable claim names it. It promises no result, saves the answers as a draft and publishes nothing.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:finance/agents/duplicate-payment-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:finance/agents/duplicate-payment-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "duplicate-payment-check",
   "kindLabel": "Chat agent",
   "description": "Reads an invoice proposed for payment against every other paid and proposed invoice of the same vendor and lists the likely duplicates by vendor, amount, date and reference: the same number and amount, the same number written another way, the same amount on the same date or within 7 days, each with the system's sentence and the state of the other invoice. An invoice with no number cannot be checked by its number. It prepares the check for the accounts payable officer. It holds, rejects and pays nothing.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/underwriting-support (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/underwriting-support (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "underwriting-support",
   "kindLabel": "Workflow",
   "description": "Reads a broker's submission the way an underwriting assistant does: the form, and each document on file (the broker's presentation, survey notes, a loss history, a valuation). It sets out what the documents say, where they contradict the form and what the guidelines ask, each point with the document's words. Every measured figure stays the system's. Code checks each quote and figure and chooses the next step. The underwriter decides: the agent never accepts, declines, prices or binds a risk and never contacts a broker.",

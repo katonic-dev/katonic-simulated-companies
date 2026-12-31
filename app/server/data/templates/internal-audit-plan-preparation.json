@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:risk-compliance/agents/internal-audit-plan-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:risk-compliance/agents/internal-audit-plan-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
   "id": "internal-audit-plan-preparation",
   "kindLabel": "Workflow",
   "description": "Reads the audit universe, the prior audits, the incidents logged against each area's risks and the findings still open, and prepares the draft audit plan, one row for each area of the scope: in the plan for a risk event since its last audit, for open findings or because its cycle falls due, or out of cycle with the year it falls due; with the audit days of the areas in set against the days available. The marks are risk event, open findings, cycle due or out of cycle. The chief audit executive proposes the plan and the audit committee approves it. It approves no plan.",

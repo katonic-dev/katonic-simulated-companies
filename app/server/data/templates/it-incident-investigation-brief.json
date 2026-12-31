@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/it-incident-investigation-brief (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/it-incident-investigation-brief (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "it-incident-investigation-brief",
   "kindLabel": "Workflow",
   "description": "Drafts the investigation brief of an incident from the reports people and monitors sent in, against the investigation rules IT-IB-1 to IT-IB-5, one row for each: the symptom, when it began, who or what is affected, what was changed just before, and whether the first response was within the target of its priority. A model picks, for the symptom, the start, the reach and the change, the one report that says it, with the words of that report it rests on; the service desk system measures every pick and works out the time to the first response on the incident's clock. The technician who holds the incident investigates from the brief. It names no cause and changes nothing on the incident.",

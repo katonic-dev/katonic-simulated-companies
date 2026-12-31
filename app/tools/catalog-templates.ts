@@ -3,7 +3,7 @@
 //
 //   server/data/packs.json               the Packs list of screen 8: groups, names, counts in the screen's order,
 //                                        each pack with its catalogue folder and the company it is built against
-//   server/data/templates.json           639 templates: the 31 Insurance rows exactly as screen 8 draws them, the
+//   server/data/templates.json           644 templates: the 31 Insurance rows exactly as screen 8 draws them, the
 //                                        other 24 packs from the catalogue (name, area, what it does, kind, cases)
 //   server/data/templates/<id>.json      the detail of screen 9 for every template: Broker Query as screen 9 draws it
 //                                        (design/spec/Template.json) with all its instructions lines from the
@@ -292,7 +292,7 @@ export function packsFromScreen(): { packs: ScreenPack[]; total: number; packCou
     });
   const intro = $('main p').first().text();
   const m = intro.match(/^(\d+) agent templates in (\d+) packs\./);
-  if (!m || packs.length !== 25) throw new Error('The Packs list or the summary line of screen 8 was not found.');
+  if (!m || packs.length !== 26) throw new Error('The Packs list or the summary line of screen 8 was not found.');
   return { packs, total: Number(m[1]), packCount: Number(m[2]) };
 }
 
@@ -323,6 +323,7 @@ const FOLDER: Record<string, string> = {
   'Risk and compliance': 'risk-compliance',
   'China (Simplified Chinese)': 'china',
   'Taiwan (Traditional Chinese)': 'taiwan',
+  'Japan (Japanese)': 'japan',
 };
 
 /* ---------- build ---------- */

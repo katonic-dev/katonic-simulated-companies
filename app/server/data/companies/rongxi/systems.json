@@ -1,5 +1,5 @@
 {
-  "_source": "Catalogue katonic-agent-catalog at origin/main 5146e4c0, demo-taiwan-company/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
+  "_source": "Catalogue katonic-agent-catalog at origin/main 0ae54f40, demo-taiwan-company/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
   "systemList": [
     {
       "id": "registry",
@@ -12,8 +12,8 @@
     },
     {
       "id": "legal",
-      "holds": "合約條款手冊（HYR-1 至 HYR-8）、待審閱的合約（RNC-）、爭議案件（RNZ-）、合約審閱意見草稿",
-      "operations": 8,
+      "holds": "合約條款手冊（HYR-1 至 HYR-8）、待審閱的合約（RNC-）、爭議案件（RNZ-）、合約審閱意見草稿、合約作業程序（HYC-1 至 HYC-4）、回覆草稿、回覆的送出和用印的核准",
+      "operations": 14,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -21,8 +21,8 @@
     },
     {
       "id": "finance",
-      "holds": "公司費用報銷辦法（FYR-1 至 FYR-7）、報銷單及所附統一發票和附註（FYD-）、報銷審核意見草稿",
-      "operations": 7,
+      "holds": "公司費用報銷辦法（FYR-1 至 FYR-7）、報銷單及所附統一發票和附註（FYD-）、報銷審核意見草稿、報銷作業程序（FYC-1 至 FYC-7）、報銷傳票（FYP-）",
+      "operations": 14,
       "doors": [
         "MCP",
         "OpenAPI"
@@ -30,8 +30,8 @@
     },
     {
       "id": "office",
-      "holds": "公文處理規定（WSR-1 至 WSR-8）和公文用語（WSY-1 至 WSY-10）、發文登記（WSF-）、待校核的公文草稿（WSD-）、公文校核意見草稿",
-      "operations": 8,
+      "holds": "公文處理規定（WSR-1 至 WSR-8）和公文用語（WSY-1 至 WSY-10）、發文登記（WSF-）、待校核的公文草稿（WSD-）、公文校核意見草稿、公文作業程序（WSC-1 至 WSC-5）、用印登記（WSS-）",
+      "operations": 16,
       "doors": [
         "MCP",
         "OpenAPI"

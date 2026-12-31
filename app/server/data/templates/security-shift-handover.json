@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:security/agents/security-shift-handover (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:security/agents/security-shift-handover (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
   "id": "security-shift-handover",
   "kindLabel": "Workflow",
   "description": "Reads one shift of the security operations room with the items on its list, and drafts the handover note for the incoming shift lead: each item with its case, what changed during the shift, its owner and its deadline, marked overdue, no owner, due this shift, open or closed. A deadline exactly eight hours after the handover counts as due in the coming shift. It closes no item and names no owner.",

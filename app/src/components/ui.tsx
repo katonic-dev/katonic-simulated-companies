@@ -528,7 +528,7 @@ export function Facts({ label = 'Facts', items }: { label?: string; items: { lab
 const lessMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
- * A whole number ("18", "3,724") that counts up to its value once, when it is first shown. A reader who asks
+ * A whole number ("18", "4,085") that counts up to its value once, when it is first shown. A reader who asks
  * for less motion, a value that is not a whole number, and every later change of the value show at once.
  */
 export function CountUp({ value }: { value: string }) {

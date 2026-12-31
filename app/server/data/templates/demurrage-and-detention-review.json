@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:logistics/agents/demurrage-and-detention-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/ilvane-ports.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:logistics/agents/demurrage-and-detention-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/ilvane-ports.json (the company's OpenAPI operations, same catalogue)",
   "id": "demurrage-and-detention-review",
   "kindLabel": "Workflow",
   "description": "For a customer's dispute of a demurrage or detention charge, sets out under the charge rules DD-1 to DD-9 each container's days counted, each hold, closure or public holiday not counted, the free days, the chargeable days and the charge the terminal system works out, against the invoice and the customer's claim, and drafts a reply to the customer. It prepares the review and the reply for the commercial manager, who approves the reply and sends it. It sends nothing and waives, credits or changes no charge.",

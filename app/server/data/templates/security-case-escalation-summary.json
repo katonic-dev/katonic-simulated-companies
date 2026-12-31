@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:security/agents/security-case-escalation-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:security/agents/security-case-escalation-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
   "id": "security-case-escalation-summary",
   "kindLabel": "Workflow",
   "description": "Drafts the summary a senior analyst needs to take over an escalated case: why it is handed up, what was tried, the open question, the evidence the case holds and the evidence still missing. A model reads the analyst's note and picks, from closed lists, the reason for escalation, the response step of the playbook the note says was taken and the question it leaves; the security monitoring system measures each pick and lists the evidence held and missing from the case and its playbook. It never takes a case over or closes one.",

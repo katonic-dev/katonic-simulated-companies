@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:aviation/agents/fuel-uplift-reconciliation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/wrenmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:aviation/agents/fuel-uplift-reconciliation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/wrenmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "fuel-uplift-reconciliation",
   "kindLabel": "Workflow",
   "description": "Reconciles one day's fuel uplifts across the litres the flight plan asked for, the litres the fuel receipt shows uplifted and the litres the supplier invoiced: the invoice within 1% of the receipt and the uplift within 5% of the plan. It prepares the reconciliation for the fuel manager. It queries no invoice and approves no payment.",

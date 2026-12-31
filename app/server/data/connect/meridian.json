@@ -1,5 +1,5 @@
 {
-  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, folder demo-bank, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
+  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 0ae54f40711c2e3280843f7e333bfa10710e873d, folder demo-bank, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
   "systems": {
     "core": {
       "tools": [
@@ -12,7 +12,9 @@
         "add_contact_note",
         "get_customer_exposure",
         "work_out_account_fees",
-        "check_cited_passages"
+        "check_cited_passages",
+        "list_bank_staff",
+        "get_decision_authorities"
       ]
     },
     "cards": {
@@ -45,6 +47,7 @@
         "list_monitoring_alerts",
         "get_monitoring_alert",
         "save_alert_investigation",
+        "close_monitoring_alert",
         "work_out_alert_sums",
         "get_monitoring_rule",
         "list_customer_alert_history",
@@ -64,6 +67,8 @@
         "list_payment_rules",
         "work_out_payment_figures",
         "save_investigation_reply",
+        "claim_deducted_charge",
+        "send_investigation_reply",
         "list_repair_queue",
         "get_repair_item",
         "get_payment_rule",
@@ -94,7 +99,8 @@
         "work_out_credit_ratios",
         "work_out_intake_figures",
         "get_loan_file",
-        "work_out_loan_figures"
+        "work_out_loan_figures",
+        "decide_loan_application"
       ]
     },
     "fraud": {
@@ -123,7 +129,8 @@
         "search_statement_entries",
         "get_reconciliation_rule",
         "propose_break_resolution",
-        "post_break_resolution"
+        "post_break_resolution",
+        "decide_referred_break"
       ]
     },
     "news": {
@@ -155,7 +162,8 @@
         "read_kyc_review_document",
         "read_review_activity",
         "work_out_review_figures",
-        "work_out_ownership_shares"
+        "work_out_ownership_shares",
+        "decide_compliance_referral"
       ]
     },
     "complaints": {
@@ -213,7 +221,8 @@
         "get_supplier_document",
         "get_supplier_requirements",
         "work_out_supplier_dates",
-        "save_supplier_assessment"
+        "save_supplier_assessment",
+        "decide_supplier_assessment"
       ]
     },
     "itops": {
@@ -306,18 +315,21 @@
         "list_deposit_products",
         "get_deposit_product",
         "get_account_balances",
+        "refund_account_fee",
         "list_account_holds",
         "get_account_hold",
         "release_account_hold",
         "list_standing_orders",
         "get_standing_order",
         "cancel_standing_order",
+        "refund_standing_order_payment",
         "list_direct_debit_mandates",
         "get_direct_debit_mandate",
         "list_direct_debit_collections",
         "cancel_direct_debit_mandate",
         "list_direct_debit_refund_claims",
         "save_direct_debit_refund_claim",
+        "decide_direct_debit_refund_claim",
         "get_account_statement",
         "work_out_account_interest",
         "check_account_servicing"
@@ -335,7 +347,9 @@
         "allocate_loan_receipt",
         "list_arrangement_drafts",
         "save_arrangement_draft",
-        "check_loan_servicing"
+        "agree_loan_arrangement",
+        "check_loan_servicing",
+        "correct_loan_arrears_record"
       ]
     },
     "processing": {
@@ -350,6 +364,7 @@
         "save_chargeback_assessment",
         "decide_chargeback_response",
         "close_unanswered_chargeback",
+        "credit_cardholder",
         "check_card_processing"
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/citizen-case-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/citizen-case-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "citizen-case-triage",
   "kindLabel": "Workflow",
   "description": "Reads a resident's message in their own words, by email, the contact form, a letter or a voicemail, and sets out for the case officer who sent it, each matter it raises with its service, the details the words give and lack, any sign of danger or of a vulnerable resident, and any open request it repeats or follows, each point with the words or the record it rests on. The case system works out the route and the due date of each matter. It proposes one next step. It routes nothing, opens no request and changes no record.",

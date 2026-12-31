@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:customer-service/agents/escalation-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:customer-service/agents/escalation-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "escalation-preparation",
   "kindLabel": "Chat agent",
   "description": "Each morning lists the open tickets that meet an escalation rule (age, repeat contact, a target passed, a promise overdue, a key account's complaint, words of legal action, reopening) with the records behind each, as the support system works them out, for the customer service lead; or checks one ticket. A priority lowered by the ticket's own owner after its target passed is named as a control point in a row of its own, accusing no one. It escalates, reassigns and changes nothing: the customer service lead decides.",

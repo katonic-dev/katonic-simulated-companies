@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:procurement/agents/quote-comparison (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:procurement/agents/quote-comparison (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "quote-comparison",
   "kindLabel": "Chat agent",
   "description": "For a closed request for quotation, sets out each quote received in the order received: whether it came by the closing time, whether it is compliant, and its score on each criterion and weighted, as the procurement system works them out; then whether the required number of compliant quotes was reached. A quote received after the closing time is named as a control point in a row of its own, accusing no one. When the records allow an award, it drafts the award recommendation and the award notice to the supplier. The workflow stops for the category manager, who approves the award before it is recorded in the category manager's name. It awards nothing, raises no purchase order and writes to no supplier.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/it-root-cause-analysis-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/it-root-cause-analysis-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "it-root-cause-analysis-draft",
   "kindLabel": "Workflow",
   "description": "Drafts the root cause analysis of a problem record from the timeline its engineers kept, against the root cause rules IT-RC-1 to IT-RC-5, one row for each: what set the incident off, why it went wrong, how it was noticed, what restored the service, and whether the service was restored within the target of the incident's priority. A model picks, for the trigger, the cause, the detection and the recovery, the one timeline entry that says it, with the words of that entry it rests on; the service desk system measures every pick and works out the time to restore. The problem manager checks the analysis and decides what is done about the cause. It writes nothing on the problem record and closes nothing.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:aviation/agents/crew-duty-time-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/wrenmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:aviation/agents/crew-duty-time-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/wrenmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "crew-duty-time-check",
   "kindLabel": "Workflow",
   "description": "Checks one month's crew duties against the duty limits DL-1 to DL-3 of the airline's flight time limitations scheme: the longest duty period, the shortest rest before a duty and the flight time in the month, for each crew member. Exactly on a limit is at the limit and within it. It prepares the check for the crew control manager. It clears no crew member to fly, stands no one down and changes no roster.",

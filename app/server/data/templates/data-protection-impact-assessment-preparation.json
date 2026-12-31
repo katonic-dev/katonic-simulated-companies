@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:risk-compliance/agents/data-protection-impact-assessment-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:risk-compliance/agents/data-protection-impact-assessment-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
   "id": "data-protection-impact-assessment-preparation",
   "kindLabel": "Workflow",
   "description": "Pre-fills the impact assessment template for a project that uses personal data, against the assessment rules RX-DP-1 to RX-DP-4, one row for each section: the purpose, the personal data, the processor and where it holds the data, and how long the data is kept, from the project brief and the vendor's documents. A model picks the passage for each section, or none, with the words it rests on; the privacy system measures every pick, names special category data and a transfer outside Meridia, lists a section no passage fills as an open question, and gives the processing records of the system the project runs in. The data protection officer concludes. It concludes nothing.",

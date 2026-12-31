@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:telecom/agents/runbook-qa (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:telecom/agents/runbook-qa (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
   "id": "runbook-q-a",
   "kindLabel": "Chat agent",
   "description": "Answers an engineer's question from the operator's own runbooks and equipment manuals, with the document and the section after every statement, in one of four states: answered, the documents disagree, the documents are silent, or a set refusal. Where the documents are silent it fills no gap from general knowledge and says the duty manager decides. Before an answer is given, the system checks every section, quote and figure in it against the document read. It runs no command and touches no equipment.",

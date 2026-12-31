@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/information-request-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/information-request-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "information-request-review",
   "kindLabel": "Workflow",
   "description": "Reads a request for information in the requester's own words, searches the records the authority holds, reads the ones that may answer it, and sets out for the information officer the records in scope and why, the records read and set aside and why, and for each record in scope the exemptions EX-1 to EX-8 that may apply, each with the passage it rests on quoted exactly. The case system works out the deadline, the hours against the cost limit and the days to a publication date. It names each resident the registry flags as vulnerable, and keeps \"nothing held\" apart from \"refused\". It releases and refuses nothing.",

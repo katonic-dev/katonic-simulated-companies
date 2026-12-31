@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:risk-compliance/agents/incident-notification-readiness-pack (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:risk-compliance/agents/incident-notification-readiness-pack (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
   "id": "incident-notification-readiness-pack",
   "kindLabel": "Workflow",
   "description": "Reads an incident reported from any department against the notification rule matrix, and prepares the readiness pack, one row for each regime that may apply: each criterion against the facts held (with the major ICT incident worksheet), the clock and when it runs out, the facts still missing, and the regulator's form filled in from the facts. The marks are criteria met, facts missing or not met. Every regime and regulator is simulated. The compliance officer decides whether to notify. It never decides and never sends.",

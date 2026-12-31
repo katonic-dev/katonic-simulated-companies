@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/food-safety-record-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/food-safety-record-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "food-safety-record-check",
   "kindLabel": "Chat agent",
   "description": "Reads a restaurant's temperature, cleaning and delivery records for a period and lists every reading outside the limits of the company's food safety plan and every entry that is missing, with the plan's section and the dates. The restaurant manager and the food safety lead decide every corrective action. It signs nothing and says nothing about whether food was safe.",

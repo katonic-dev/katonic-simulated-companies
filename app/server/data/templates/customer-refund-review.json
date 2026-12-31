@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:finance/agents/customer-refund-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:finance/agents/customer-refund-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "customer-refund-review",
   "kindLabel": "Chat agent",
   "description": "Reads a customer's refund request against the receipt and the credit note it names: the credit note's customer and amount, the cash left on the receipt, the account the receipt came from against the account to be paid, and the approval against the approver's refund limit. A mismatch or a missing approval is named with the system's sentence, and a request that names no credit note cannot be told. It prepares the review for the credit controller. It pays nothing and approves nothing.",

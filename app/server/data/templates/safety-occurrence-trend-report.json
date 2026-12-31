@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:aviation/agents/safety-occurrence-trend-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/wrenmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:aviation/agents/safety-occurrence-trend-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/wrenmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "safety-occurrence-trend-report",
   "kindLabel": "Workflow",
   "description": "Measures one month's safety occurrences by event category against the alert level of the twelve months before: their average plus two standard deviations. It prepares the report for the safety manager. It opens no investigation and draws no finding.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:data-analytics/agents/master-data-match-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:data-analytics/agents/master-data-match-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
   "id": "master-data-match-review",
   "kindLabel": "Workflow",
   "description": "Reads the candidate match pairs of the master data hub for customers, suppliers or products with the match rules, and prepares against the rules DT-MM-1 to DT-MM-4 a merge or keep proposal for each pair, with its score and the fields that agree, differ or are empty, and names each pair that is unclear, so that the steward merges or keeps each. It never merges.",

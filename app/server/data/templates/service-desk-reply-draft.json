@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/service-desk-reply-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/service-desk-reply-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "service-desk-reply-draft",
   "kindLabel": "Workflow",
   "description": "Drafts the reply to a question a member of staff raised on the service portal, against the reply rules IT-RD-1 to IT-RD-4, one row for each: the IT help page that answers it, the reply in the page's own words, whether the page is one the service desk holds as disagreeing with another, and whether the question names one person's own record. A model picks the page from the closed list of IT help pages, with the words of the ticket the pick rests on; the service desk system measures the pick and gives the page's words. The service desk analyst checks the reply and sends it. It sends nothing and closes nothing.",

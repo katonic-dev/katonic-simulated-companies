@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/software-licence-position (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/software-licence-position (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "software-licence-position",
   "kindLabel": "Workflow",
   "description": "Reads a licence position run, the software inventory of one product, against the position rules IT-LP-1 to IT-LP-3, one row for each install the scan found: covered, no seat, remove or rules silent, with the seats free, the seats short and a year's cost of the seats short, so that the IT asset manager decides from a complete picture. It removes no install and assigns or buys no seat.",

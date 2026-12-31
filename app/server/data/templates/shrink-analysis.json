@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/shrink-analysis (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/shrink-analysis (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "shrink-analysis",
   "kindLabel": "Chat agent",
   "description": "Sets a period's stock loss, by store and by line, against the company's own tolerance, and lists where it departs, with the figures. It adds what the tills hold for those stores, as figures only. It saves the analysis as a draft. It gives no cause and names no person. The loss prevention lead decides what to look into.",

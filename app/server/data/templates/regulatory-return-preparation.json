@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:telecom/agents/regulatory-return-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:telecom/agents/regulatory-return-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
   "id": "regulatory-return-preparation",
   "kindLabel": "Workflow",
   "description": "Prepares a return the operator owes its regulator, item by item of the return's format: the quality of service return of a quarter, or the report of one outage. A model reads the notes of every outage the return rests on and the change records on its equipment, and says whether they show the outage was planned work or a planned test, with the exact words it rests on. Every figure stays the system's, and code writes every row, mark and proposal. It estimates nothing, leaves no record out and settles no term the format leaves open. The compliance officer checks and submits.",

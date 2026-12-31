@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/fraud-detection (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/fraud-detection (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "fraud-detection",
   "kindLabel": "Workflow",
   "description": "Before anything is paid, checks a new claim against the insurer's own numbered indicators and prepares a referral with its reasons for the investigator. The system measures every indicator and its marks decide the proposal. A model reads the claim's documents and the parties' earlier claims, writes beside each indicator what the documents show, with their words, and lists what they show that no indicator measures. Code checks each quote, date, figure and id. It never says that a claim is false or that a person did wrong, and it declines nothing.",

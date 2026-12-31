@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/backup-failure-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/backup-failure-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "backup-failure-review",
   "kindLabel": "Workflow",
   "description": "Reads the backup report of a night for one backup set against the backup rules IT-BK-1 to IT-BK-4, one row for each configuration item of the set, with how the night's run ended and the last restore test: in order, failed, missed, overdue, restore test due or rules silent, so that the infrastructure engineer decides the fix from a complete picture. It runs no backup again and restores nothing.",

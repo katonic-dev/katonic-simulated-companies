@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:aviation/agents/baggage-claim-assessment (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/wrenmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:aviation/agents/baggage-claim-assessment (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/wrenmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "baggage-claim-assessment",
   "kindLabel": "Workflow",
   "description": "Assesses one baggage claim, for a delayed, lost or damaged bag, against the baggage rules BG-1 to BG-5 of the airline's passenger charter: the bag on the booking, the claim agreeing with the bag's tracing record, reported in time, receipts for the dearer items and the limit. It prepares the assessment for the baggage claims officer, who decides the claim. It pays nothing and promises nothing.",

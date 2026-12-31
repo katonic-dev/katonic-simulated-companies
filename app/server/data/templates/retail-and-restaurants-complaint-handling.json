@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/complaint-handling (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/complaint-handling (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "retail-and-restaurants-complaint-handling",
   "kindLabel": "Chat agent",
   "description": "Classifies a complaint under the company's complaints procedure, sets out what happened from the order and the contact history, works out the date the response is due, and drafts the response and the log entry. It saves both as drafts. The Customer Relations Lead approves every response and any goodwill payment.",

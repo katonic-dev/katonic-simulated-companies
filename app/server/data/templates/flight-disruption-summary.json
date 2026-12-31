@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:aviation/agents/flight-disruption-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/wrenmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:aviation/agents/flight-disruption-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/wrenmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "flight-disruption-summary",
   "kindLabel": "Workflow",
   "description": "Summarises one disrupted flight for the duty manager: the flight's status, cause and events as operations control recorded them, and its passengers in groups, those ending their journey at the destination and those connecting to each onward flight, each group marked rebooked, partly rebooked, not rebooked, connection holds, no action needed or cannot tell. It rebooks no one, offers no care and pays no compensation.",

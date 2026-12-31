@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:data-analytics/agents/semantic-model-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:data-analytics/agents/semantic-model-draft (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
   "id": "semantic-model-draft",
   "kindLabel": "Workflow",
   "description": "Reads the query log of one domain over the last 90 days with the tables' keys and the glossary, and drafts a semantic model against the rules DT- SM-1 to DT-SM-4: each join seen in use, each measure and each dimension, with how often each ran and its glossary term and synonyms, and each join that may multiply rows flagged, so that the analytics engineer reviews and merges. It merges and publishes nothing.",

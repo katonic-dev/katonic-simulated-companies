@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/claims-processing (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/claims-processing (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "claims-processing",
   "kindLabel": "Workflow",
   "description": "Sorts a new claim by the sorting rules of the insurer's claims handling guide so that it reaches the right team. A model reads the notes and the documents, reads further where they disagree, and writes in its own words what the file shows on each rule, with the words each point rests on. Code holds every quote, figure, date and id to the records, applies the rules in order and chooses the track. A file that does not settle a rule goes to a handler. A claims handler decides: the agent assigns nothing.",

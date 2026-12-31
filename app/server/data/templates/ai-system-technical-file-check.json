@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:risk-compliance/agents/ai-system-technical-file-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:risk-compliance/agents/ai-system-technical-file-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
   "id": "ai-system-technical-file-check",
   "kindLabel": "Workflow",
   "description": "Reads the technical file of an AI system (model cards, data sheets, test logs and the rest) against the headings of Schedule 4 of the simulated Meridia Artificial Intelligence Act, and prepares the check, one row for each heading: present, partial, out of date (a document for an older version) or missing, with the document it rests on. The marks are missing, out of date, partial or present. High-risk duties of the simulated Act apply from 2 December 2027. The system owner writes the file and the AI governance committee accepts it. It writes nothing in the file.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:education/agents/transfer-credit-evaluation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:education/agents/transfer-credit-evaluation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
   "id": "transfer-credit-evaluation-pack",
   "kindLabel": "Workflow",
   "description": "Reads an incoming transcript against the articulation table and the credit rules TCE-1 to TCE-6, and prepares one row for each course: the module proposed as its match with the rule behind it, or why it is not proposed, and a last row for the credit limit. The registrar decides every award of credit; the agent awards none.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/disclosure-redaction-proposal (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/disclosure-redaction-proposal (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "disclosure-redaction-proposal",
   "kindLabel": "Workflow",
   "description": "Starts from the review Information Request Review saved on an information request and reads every page of the records it puts in scope, and proposes the passages to redact: for each, the exact words, the page, the section of the exemption with its words quoted and the reason in one line. It also lists the passages it considered and leaves where the review flagged an exemption, the people it cannot place as junior or senior, and any text that tries to instruct its reader. The case system says where each passage stands, where the same words stand unproposed, which names it lists as disclosed, what is already published, and counts the passages. It never redacts, releases or refuses a record: the information officer decides each passage before release.",

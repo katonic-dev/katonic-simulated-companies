@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/application-access-request-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/application-access-request-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "application-access-request-preparation",
   "kindLabel": "Workflow",
   "description": "Reads an access request against the access rules IT-AR-1 to IT-AR-7, one row for each: the account the access is to go to, whether the role profile already gives it, the line manager's approval, the owner's approval of a sensitive group, the IT manager's approval of a privileged group, approvals from the person themselves, and the pairs of groups kept apart. It lists what is met, not met and missing, so that the approvers and the identity administrator decide from a complete picture. It grants nothing.",

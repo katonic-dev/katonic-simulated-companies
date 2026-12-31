@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:marketing/agents/paid-media-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:marketing/agents/paid-media-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "paid-media-review",
   "kindLabel": "Chat agent",
   "description": "Reviews one campaign that buys advertising on a search or a social network, as the company's marketing system works it out: the spend against the budget and the pace, each ad group that is over or under, the search terms with wasted spend and the terms to propose as negative terms. It leaves out a term already on the negative list and names a term with little spend as too little to say. Where a wasted term looks off topic it says so as a stated judgement. It saves the review as a draft and changes no bid, budget, ad group or term. It decides no budget and promises no result.",

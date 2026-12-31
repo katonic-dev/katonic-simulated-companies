@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:security/agents/security-playbook-evidence-checklist (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:security/agents/security-playbook-evidence-checklist (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
   "id": "security-playbook-evidence-checklist",
   "kindLabel": "Workflow",
   "description": "Reads one case and the playbook for its alert type, and drafts the evidence checklist: each piece of evidence the playbook requires, marked present, missing or collected too late against the playbook's time limit, and the response steps the playbook names for the analyst. It takes no step, closes no case and contains nothing.",

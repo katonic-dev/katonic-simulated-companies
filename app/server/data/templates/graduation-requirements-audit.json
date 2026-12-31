@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:education/agents/graduation-requirements-audit (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:education/agents/graduation-requirements-audit (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
   "id": "graduation-requirements-audit",
   "kindLabel": "Workflow",
   "description": "Reads a graduation application against the programme's requirements GRQ-1 to GRQ-4, one row for each: the total credits passed, the required modules, the credits of the final year and any hold on the record, each met, unmet, in progress, cannot tell or rules silent. The awards officer decides; the agent clears no student to graduate and confers no award.",

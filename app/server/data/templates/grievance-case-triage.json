@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:hr/agents/grievance-case-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:hr/agents/grievance-case-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "grievance-case-triage",
   "kindLabel": "Workflow",
   "description": "When a grievance is raised, sets out from the records how the grievance rules GR-1 to GR-7 route it: the informal or formal stage, the last dates to acknowledge, to meet or hear and to decide, each met, due, overdue or late as the system works it out in working days, the hearer the rules give and whether that person or the next manager up has a conflict of interest, the specialist route by the category alone, and the other grievances of the last 12 months that name the same people. A note withheld as holding personal details is a personal data point in a row of its own. It prepares the triage for the employee relations lead. It weighs no fact, says nothing on who is right, appoints no hearer and changes no status.",

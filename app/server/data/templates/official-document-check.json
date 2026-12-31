@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:china/agents/official-document-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/lanchuan.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:china/agents/official-document-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/lanchuan.json (the company's OpenAPI operations, same catalogue)",
   "id": "official-document-check",
   "kindLabel": "Workflow",
   "description": "对部门提交综合办公室校核的公文草稿（通知、请示、报告、函或会议纪要），按公司的公文管理办法 GWR-1 至 GWR-7 逐项列出综合办公室系统的校核结果：必备要素、发文字号的格式和顺序号、标题、请示的一文一事、附件、签发层级、成文日期与办理期限，另列发文登记中重号的发文字号作为控制点。公文阅读者逐段阅读正文，从公文管理办法给出的封闭清单中选出文种、问题类别和规范用语，写出发现并引用原文；代码核对每条引文和数字，保留规则的提议，只能从严调整，按所选规范用语整理校核稿，然后把校核意见保存为草稿交办公室文秘。它不编发文字号，不签发，不印发，也不发出任何公文。",

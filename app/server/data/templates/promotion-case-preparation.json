@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:hr/agents/promotion-case-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:hr/agents/promotion-case-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "promotion-case-preparation",
   "kindLabel": "Workflow",
   "description": "For one promotion nomination, reads the employee's records against the promotion criteria PM-1 to PM-6 and drafts the case for the promotion panel with what is met and what is not: the grade step, the time in grade, the two latest yearly ratings, the mandatory training on the day of the nomination, any live formal warning and who nominated, as the system measures them. Where the nomination and the grade history disagree it shows both and chooses neither, where a record is missing it says so, and a note withheld as holding personal details takes a row of its own. It promotes no one and changes no record.",

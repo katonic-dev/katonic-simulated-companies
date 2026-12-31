@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:marketing/agents/search-content-planner (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:marketing/agents/search-content-planner (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "search-content-planner",
   "kindLabel": "Chat agent",
   "description": "Says which pages to refresh and which briefs to write, from the search queries the company's marketing system follows and what it works out from their figures. It tells a page that is decaying from a dip in demand, names two pages of the company's that compete for one query, proposes a brief for a query no page is shown for unless its product is not promoted, and says too little to say where the figures are short. It saves the plan as a draft. It gives no cause, promises no position, no ranking and no number of visits, and changes no page.",

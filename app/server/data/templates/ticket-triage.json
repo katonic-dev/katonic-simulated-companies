@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:customer-service/agents/ticket-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:customer-service/agents/ticket-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "ticket-triage",
   "kindLabel": "Chat agent",
   "description": "For a new ticket, sets out the category against the ticket's words, the priority, the team and the owner the rules propose, the information missing, the order named, any possible duplicate, who raised it and the first response due, as the support system works them out. An order named that is held for another customer is named as a control point in a row of its own, with no detail of it shared and accusing no one. It prepares the triage for the triage lead. It assigns, merges and closes nothing.",

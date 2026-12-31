@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/pricing-analyst (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/pricing-analyst (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "pricing-analyst",
   "kindLabel": "Chat agent",
   "description": "Answers a pricing question on a segment with the pricing system's own calculation: the loss ratio, or the premium change that holds a target loss ratio, with every assumption named with its value and whose it is, the working, and the credibility check. Where a segment has too few claims it says the figure is not reliable and why. It works out no number itself, recommends no rate and files nothing.",

@@ -771,7 +771,7 @@
     {
       "id": "issue-remediation-plan-draft-2",
       "ref": null,
-      "checks": "Company connected, missed call-backs, with a past plan for the same control that held",
+      "checks": "Company connected, call-backs made to the wrong number, with a past plan for the same control that held",
       "set": "issue-remediation-plan-draft"
     },
     {
@@ -789,7 +789,7 @@
     {
       "id": "issue-remediation-plan-draft-5",
       "ref": null,
-      "checks": "Company connected, an audit finding on payroll roles",
+      "checks": "Company connected, time sheet corrections keyed and approved by one person",
       "set": "issue-remediation-plan-draft"
     },
     {

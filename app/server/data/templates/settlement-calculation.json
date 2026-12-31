@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/settlement-calculation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/settlement-calculation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "settlement-calculation",
   "kindLabel": "Workflow",
   "description": "Reads the invoice and estimate lines of a claim against the documents behind them, the policy with its endorsements and the wording, and says for each line which cover, limit or exclusion applies, or that the adjuster must settle it first, quoting the words it rests on. A second agent checks each line. Code holds both to the records, and the claims system does every sum. The result is a draft for the adjuster: nothing is paid, approved or settled.",

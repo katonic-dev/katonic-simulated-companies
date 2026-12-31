@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/legacy-record-to-data (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/legacy-record-to-data (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "legacy-record-to-data",
   "kindLabel": "Workflow",
   "description": "Reads an old planning decision or licence held only as text read off its scan, page by page, against the authority's data standard for its kind, and drafts the data record for the records officer: for each field the value, the words of the scan it rests on, the page, and what is doubtful in words where the scan is doubtful, with the questions for the officer. The records system works out every date, amount and reference, says which are not possible and whether the reference is already in the modern register. It enters nothing in the register and decides nothing.",

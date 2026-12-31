@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:utilities/agents/leak-and-loss-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:utilities/agents/leak-and-loss-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "leak-and-loss-review",
   "kindLabel": "Chat agent",
   "description": "For one month's water balance, sets out for each district metered area what its district meter recorded against the volume billed and the unbilled use authorised, the unexplained loss the utility's network system works out, and the one loss rule that applies, and lists the districts to follow up. It prepares the review for the network loss manager. It raises no leak job and changes no bill.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:education/agents/module-registration-prerequisite-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:education/agents/module-registration-prerequisite-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
   "id": "module-registration-prerequisite-check",
   "kindLabel": "Workflow",
   "description": "Reads a module registration request against the module's prerequisites, the student's timetable and the places left, and lists each prerequisite as held, missing or cannot tell, then any clash with a module the student is registered for, then the places left. The registry officer decides; the agent never registers or removes a student.",

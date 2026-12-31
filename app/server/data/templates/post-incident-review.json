@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:banking/agents/post-incident-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:banking/agents/post-incident-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
   "id": "post-incident-review",
   "kindLabel": "Chat agent",
   "description": "Given a closed incident, plans its own investigation across the IT operations records, stops when it has a root cause the records support or has shown that they cannot settle it, and drafts the review: a timeline with sources, the root cause with the evidence, contributing factors, what went well and proposed actions with no owner. Durations come from the bank's system, which checks every time, quote and duration before it saves the draft. It blames no person.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:data-analytics/agents/training-data-datasheet (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:data-analytics/agents/training-data-datasheet (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
   "id": "training-data-datasheet",
   "kindLabel": "Workflow",
   "description": "Reads a datasheet request for one training data set and drafts its datasheet against the rules DT-DH-1 to DT-DH-7: motivation, composition, collection, known gaps, personal data and owner, each filled from the set and the data catalogue or marked blank, so that the data set owner fills the blanks and publishes. It publishes nothing.",

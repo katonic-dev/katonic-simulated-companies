@@ -143,7 +143,7 @@ test('with no name it does not send and says so; a bad number of days is refused
   await expect(page.getByText('Give the days to the final response as a whole number of at least 1.')).toBeVisible();
   expect(posted).toBe(false);
   const list = await (await request.get('/api/companies')).json();
-  expect(list.companies).toHaveLength(19);
+  expect(list.companies).toHaveLength(20);
 });
 
 test('Make the company saves it through the API, it opens, and it is first in Companies', async ({ page, request }) => {
@@ -167,7 +167,7 @@ test('Make the company saves it through the API, it opens, and it is first in Co
   const first = page.locator('main table tbody tr').first();
   await expect(first).toContainText('Harrow Mutual');
   await expect(first).toContainText('Started from Thornmere Mutual Insurance');
-  await expect(page.getByRole('heading', { name: 'All 20 companies' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'All 21 companies' })).toBeVisible();
   await page.goto('/companies?product=hubspot');
   await expect(page.locator('main table tbody tr')).toHaveCount(2);
   await expect(page.locator('main table tbody tr').first()).toContainText('customers as HubSpot');

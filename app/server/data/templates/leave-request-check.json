@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:hr/agents/leave-request-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:hr/agents/leave-request-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "leave-request-check",
   "kindLabel": "Workflow",
   "description": "Checks a leave request when it is submitted against its leave type and the leave rules LR-1 to LR-8: the days counted on the employee's work week with each public holiday named and left out, the balance after the request as the system works it out, the notice, the longest run, the evidence as a category, the block days with the approvers the list names, the team's cover on each day and the approver named. A medical or family detail is given only as the category the record holds, and a note withheld as holding personal details is a personal data point in a row of its own. It prepares the check for the line manager. It approves, refuses and changes no leave.",

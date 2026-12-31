@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:data-analytics/agents/conflicting-metric-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:data-analytics/agents/conflicting-metric-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
   "id": "conflicting-metric-check",
   "kindLabel": "Workflow",
   "description": "Reads every place a domain's metrics are worked out, in the semantic layer, in dashboards' calculations and in transformations, and lists against the rules DT-MC-1 to DT-MC-3 each name worked out more than one way, each logic shown under more than one name, and each name that is consistent, with every use and its owner, so that the governance office rules. It renames and changes no metric.",

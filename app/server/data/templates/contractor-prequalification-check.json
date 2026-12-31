@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:energy/agents/contractor-prequalification-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/varrowby.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:energy/agents/contractor-prequalification-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/varrowby.json (the company's OpenAPI operations, same catalogue)",
   "id": "contractor-prequalification-check",
   "kindLabel": "Workflow",
   "description": "For a contractor's prequalification submission, sets out the prequalification requirements PQ-1 to PQ-6 as the HSE system measured them on the day of the review: the insurance and HSE certificates, the safety record, the trade certificates and the declaration. It lists what is expired, missing or failed for the contractor HSE adviser and prequalifies no one.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:customer-service/agents/self-service-answer (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:customer-service/agents/self-service-answer (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "self-service-answer",
   "kindLabel": "Chat agent",
   "description": "Answers a general question about the company's service (ordering, delivery, returns, refunds, warranty, invoices, installation, maintenance, complaints) from the published help centre articles KB-1 to KB-40 only, with the article after every statement, and says that it is an AI assistant. Every reply is in one of four answer states: answered, partly answered, not covered, or two articles disagree. It answers nothing about a customer's own account, order, ticket, refund or complaint: it hands those to an adviser with a set sentence and reads no record. It works out no date and no amount, and changes nothing.",

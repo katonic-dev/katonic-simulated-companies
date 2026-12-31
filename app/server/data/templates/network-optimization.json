@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:telecom/agents/network-optimization (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:telecom/agents/network-optimization (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
   "id": "network-optimization",
   "kindLabel": "Workflow",
   "description": "Each week, for one region, reads the traffic readings and the capacity record of every link and prepares capacity recommendations for the capacity planning team. Every standing and figure stays the system's, and code writes every row, recommendation and proposal from them. A model reads the planning notes the planners and engineers wrote beside the links and says, with the exact words it rests on, whether a note bears the figures out, explains what they leave unexplained, disagrees with the capacity record, or bears on nothing; code holds every quote and figure to the records. It moves no traffic and raises no change request.",

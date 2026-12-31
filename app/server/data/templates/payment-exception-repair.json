@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:banking/agents/payment-exception-repair (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:banking/agents/payment-exception-repair (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
   "id": "payment-exception-repair",
   "kindLabel": "Workflow",
   "description": "Reads a payment held in the repair queue, the instruction as the customer gave it and the bank rule that stopped it, chooses how to find the corrected value, and proposes the repair with the record the value came from and its words. Where the records do not settle a value it proposes none and asks the operator or the customer. Code checks every IBAN, BIC and quote against the records. An operator approves every repair. It releases nothing.",

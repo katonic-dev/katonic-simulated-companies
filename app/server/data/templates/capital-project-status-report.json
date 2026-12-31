@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:utilities/agents/capital-project-status-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:utilities/agents/capital-project-status-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "capital-project-status-report",
   "kindLabel": "Chat agent",
   "description": "For a capital project in delivery, sets out each milestone against its baseline with the slippage the utility's assets system works out, and the forecast at completion against the approved budget, and drafts the status report with the slippage shown. It prepares the report for the project sponsor. It changes no plan, budget or order and issues nothing.",

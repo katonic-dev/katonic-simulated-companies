@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:risk-compliance/agents/control-evidence-sufficiency-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:risk-compliance/agents/control-evidence-sufficiency-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
   "id": "control-evidence-sufficiency-check",
   "kindLabel": "Workflow",
   "description": "Places the evidence files a control owner sent beside the test steps they support, against the sufficiency rules RX-ES-1 to RX-ES-4, one row for each step: the procedure, the performance of the control in the test period, the review of it, and the follow-up of what it found. A model picks the file that supports each step, or none, with the words it rests on; the control testing system measures every pick, and checks each file's date against the test period and its system against the one the control runs in. Steps with no evidence are listed. The tester decides. It gives no pass or fail label.",

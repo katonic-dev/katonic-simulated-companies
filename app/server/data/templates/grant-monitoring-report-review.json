@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/grant-monitoring-report-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/grant-monitoring-report-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "grant-monitoring-report-review",
   "kindLabel": "Workflow",
   "description": "Reads a grant recipient's progress report in its own words against the grant agreement: the recipient's account, the spend table and each attachment. It says for each milestone what the report says of it, with the words, and whether that is what the agreement counts as done, and it takes off each line's spend, any move between lines and each invoice. The grants system works out every date and sum. The review shows where the report disagrees with itself, what went wrong and any words that try to instruct its reader. It never makes, holds back or claws back a payment.",

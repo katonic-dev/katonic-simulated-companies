@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:healthcare/agents/nursing-shift-handover-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/halverne.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:healthcare/agents/nursing-shift-handover-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/halverne.json (the company's OpenAPI operations, same catalogue)",
   "id": "nursing-shift-handover-summary",
   "kindLabel": "Workflow",
   "description": "At the end of a ward shift, drafts the handover of one patient's shift for the incoming nurse in the ISBAR sections: identification, situation, background, assessment, recommendation and transfer. A handover reader reads the nursing notes and the doctors' notes and the records they point at, and writes findings, each with the words it rests on. They sit beside one row for each of the nursing handover rules NH-1 to NH-5 as the inpatient system measures them: observation sets, the early warning score, medicines due, orders and devices. Code keeps the rules' proposal and makes it stricter where a finding is to look at. It gives no clinical advice, changes no order and records no administration.",

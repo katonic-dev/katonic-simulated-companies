@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:risk-compliance/agents/control-monitoring-exceptions-digest (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:risk-compliance/agents/control-monitoring-exceptions-digest (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
   "id": "control-monitoring-exceptions-digest",
   "kindLabel": "Workflow",
   "description": "Reads a day's digest of the automated control checks against their runs, the control library and the issue tracker, and prepares the exceptions digest, one row for each check: its control, the control's owner, what the run of the day found, the last good result and, where the check failed or drifted from its baseline, a ticket drafted for the owner. The marks are failed, drifted, not run or passed, so that the control owners decide which tickets are raised. It fixes nothing in a system and raises no ticket.",

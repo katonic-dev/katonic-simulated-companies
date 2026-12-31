@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/it-control-evidence-pack (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/it-control-evidence-pack (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "it-control-evidence-pack",
   "kindLabel": "Workflow",
   "description": "Reads an evidence request, the IT controls an auditor asks to see shown for a period, against the evidence rules IT-CE-1 to IT-CE-4 and prepares the pack, one row for each control: the records that show each item, with their dates and who signed them, and each gap: an item with no record, a record dated outside the period, a record nobody signed. The marks are evidence complete, gap or rules silent, so that the IT compliance lead decides what is submitted. It submits nothing, writes no record and signs none.",

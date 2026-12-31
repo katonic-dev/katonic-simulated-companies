@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/it-asset-register-reconciliation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/it-asset-register-reconciliation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "it-asset-register-reconciliation",
   "kindLabel": "Workflow",
   "description": "Reads a reconciliation run, the asset register set beside what the device management service saw in 30 days, against the register rules IT-RG-1 to IT-RG-3, one row for each device the comparison found a difference on: no change, add a record, confirm the holder or rules silent, so that the IT asset manager decides from a complete picture. It adds and changes no record of the register and asks no one.",

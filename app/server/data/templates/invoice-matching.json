@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/invoice-matching (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/invoice-matching (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "invoice-matching",
   "kindLabel": "Chat agent",
   "description": "Matches a supplier invoice to its purchase order and to the goods received against it, line by line, and lists what does not agree, with each difference as an amount net of tax. It saves the match as a draft for accounts payable. It approves nothing, queries no supplier and pays nothing. A person in accounts payable decides.",

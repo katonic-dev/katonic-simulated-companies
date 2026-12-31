@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:telecom/agents/fault-diagnosis (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:telecom/agents/fault-diagnosis (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
   "id": "fault-diagnosis",
   "kindLabel": "Chat agent",
   "description": "Reads a customer's fault on a home broadband line against the operator's diagnosis procedure, one row for each step, and says which step comes next and why. Where the step is met in full it asks for the line test or the visit the step calls for, and that request waits for the support engineer's approval. It runs nothing, books nothing and names no cause.",

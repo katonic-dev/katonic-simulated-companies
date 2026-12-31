@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:logistics/agents/customer-shipment-qa (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/ilvane-ports.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:logistics/agents/customer-shipment-qa (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/ilvane-ports.json (the company's OpenAPI operations, same catalogue)",
   "id": "customer-shipment-q-a",
   "kindLabel": "Chat agent",
   "description": "Answers a question from a customer or a member of staff about the operator's services, charges and procedures from the customer service guide's forty numbered sections only, with the section after every statement. Every reply is in one of four answer states: answered, partly answered, not in the guide, or the guide disagrees. Any time something is expected to happen is written as estimated. It never says where one shipment is or what one charge is: for that it gives a set sentence and the section on the case team. It books, changes and decides nothing.",

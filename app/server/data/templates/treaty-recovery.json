@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/treaty-recovery (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/treaty-recovery (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "treaty-recovery",
   "kindLabel": "Workflow",
   "description": "Lists the paid claims that reach a treaty's attachment point with no recovery raised, or with too little raised, for a period or for the claims named, each with the term and the system's working. Since the treaty's endorsement, no event id is recorded on a claim: a model reads the claims' words and notes and says which claims are one event under the treaty's term, which are a loss alone, and what the treaty asks for to raise a recovery, each with the words quoted. Code checks every quote, id and figure, and the system measures the hours and does every sum. The reinsurance accountant raises recoveries. The agent never raises a recovery, never books anything and never writes to a reinsurer.",

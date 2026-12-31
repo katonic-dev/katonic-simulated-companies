@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:risk-compliance/agents/audit-sample-selection-proposal (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:risk-compliance/agents/audit-sample-selection-proposal (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
   "id": "audit-sample-selection-proposal",
   "kindLabel": "Workflow",
   "description": "Reads the whole population of an audit test and prepares the sample selection proposal: one row for each set rule run over every item (over the threshold, same person, no approval, repeated), with every item that breaks it, and the sampling method the rules give for the population left, with the count it implies. The marks are exceptions found or none found. The auditor sets the method and the sample. It selects no sample.",

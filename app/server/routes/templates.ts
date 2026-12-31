@@ -1,7 +1,7 @@
 // Templates (screens 8 and 9). Owned by builder C2. Data: server/data/packs.json, templates.json and
 // templates/<id>.json, all written by tools/catalog-templates.ts from the screens and the catalogue.
 // ?pack= takes the pack id (insurance) or the pack name as stored (Insurance); without it, the pack plain /templates
-// shows (Insurance, as screen 8 draws it); ?pack=all gives all 639. Read only: no route here changes state.
+// shows (Insurance, as screen 8 draws it); ?pack=all gives all 644. Read only: no route here changes state.
 import { defineRoutes, HttpError } from '../context';
 import { readSeed, readSeedIfExists } from '../data';
 import type { PacksAnswer, TemplateAnswer, TemplateDetail } from '../../shared/types';

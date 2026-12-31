@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:utilities/agents/reliability-return-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:utilities/agents/reliability-return-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "reliability-return-preparation",
   "kindLabel": "Chat agent",
   "description": "Prepares the quarterly reliability return to the regulator from the outage records, line by line in the regulator's format. Every figure, SAIDI, SAIFI and CAIDI included, is the sum the utility's outage system works out; the return says which interruptions are left out of the indices and why, and what the records do not hold. It prepares the return for the regulatory manager. It files nothing and signs nothing.",

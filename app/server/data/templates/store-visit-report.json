@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/store-visit-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/store-visit-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "store-visit-report",
   "kindLabel": "Chat agent",
   "description": "Turns an area manager's visit checklist and notes into the visit report in the company's format, with each finding tied to the brand standard it rests on. Notes that are too vague to tie to a standard are listed apart for the area manager to clarify. It saves the report as a draft. The area manager signs the report and owns the actions.",

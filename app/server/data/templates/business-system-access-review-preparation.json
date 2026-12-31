@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/business-system-access-review-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/business-system-access-review-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "business-system-access-review-preparation",
   "kindLabel": "Workflow",
   "description": "Reads one access review, the quarter's review of one sensitive or privileged group of a business system, against the access review rules IT- RV-1 to IT-RV-6, one row for each account that holds the group: in order, for the owner, for the IT manager or rules silent, so that the business system owner decides from a complete picture. It removes no access and signs nothing off.",

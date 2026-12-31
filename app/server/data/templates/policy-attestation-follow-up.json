@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:risk-compliance/agents/policy-attestation-follow-up (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:risk-compliance/agents/policy-attestation-follow-up (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
   "id": "policy-attestation-follow-up",
   "kindLabel": "Workflow",
   "description": "Reads a manager's team from the staff list against the attestation records of a campaign and the long leave on file, and prepares the follow-up, one row for each member of the team: their due date (30 days from starting for a joiner after the campaign opened), the attestation on file, or a reminder drafted, and any exception such as long leave. The marks are not attested, exception, not yet due or attested. It proposes no discipline.",

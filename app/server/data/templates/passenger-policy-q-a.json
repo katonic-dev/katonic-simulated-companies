@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:aviation/agents/passenger-policy-qa (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/wrenmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:aviation/agents/passenger-policy-qa (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/wrenmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "passenger-policy-q-a",
   "kindLabel": "Chat agent",
   "description": "Answers a passenger's question from the airline's passenger policy, thirty numbered sections, only, with the section after every statement. Every reply is in one of four answer states: answered, partly answered, not in the policy, or the policy disagrees. It never gives medical advice and never discusses one passenger's own booking, claim, bag or journey: for each it gives a set sentence and the section that says who can help. It books, changes, refunds and decides nothing.",

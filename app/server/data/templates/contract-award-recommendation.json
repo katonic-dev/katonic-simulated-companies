@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:procurement/agents/contract-award-recommendation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:procurement/agents/contract-award-recommendation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "contract-award-recommendation",
   "kindLabel": "Chat agent",
   "description": "For one tender evaluation, reads the bidders' weighted scores and their due-diligence results and drafts the award paper for the approver: each bidder in rank order with its checks, the bidder the rules recommend or none, each evaluator who declared an interest in a row of its own, and the approver the contract's value calls for. It awards nothing and writes to no bidder.",

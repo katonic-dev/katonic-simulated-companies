@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:security/agents/security-policy-and-playbook-qa (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:security/agents/security-policy-and-playbook-qa (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
   "id": "security-policy-and-playbook-q-a",
   "kindLabel": "Chat agent",
   "description": "Answers a question from a member of staff about the company's security rules (reporting a suspicious mail or an incident, labelling and sending data, exceptions to a standard, fixing vulnerabilities, what to do when something happens) from the security pages only, the clauses of the security policy and the playbook pages, with the page after every statement. Every reply is in one of four answer states: answered, partly answered, not in the pages, or the pages disagree. It never looks up or decides one alert, case, incident, request or account: for that it gives a set sentence and the page that names who decides. It works out no date, and isolates, blocks, approves, closes and changes nothing.",

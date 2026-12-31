@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:customer-service/agents/conversation-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:customer-service/agents/conversation-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "conversation-review",
   "kindLabel": "Chat agent",
   "description": "Each Monday reviews the week's sample of calls and chats, or one call or chat when a person asks, against the quality checklist QR-1 to QR-9 as the support system works it out: the identity check before the first account detail, the wrap-up code, each help article sent and whether it is current, each commitment and its follow-up, a refund promised and its record, each hold, the ticket's id given, the wrap-up code against the ticket and a request not to keep the conversation. For a week it gives the gaps by step and topic. It names no adviser and scores no one, and it prepares the review for the quality and training lead.",

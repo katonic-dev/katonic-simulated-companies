@@ -1,5 +1,5 @@
 {
-  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, folder demo-health, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
+  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 0ae54f40711c2e3280843f7e333bfa10710e873d, folder demo-health, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
   "systems": {
     "registry": {
       "tools": [
@@ -9,6 +9,7 @@
         "get_practitioner",
         "list_locations",
         "get_location",
+        "get_decision_rules",
         "list_organisations",
         "get_organisation"
       ]
@@ -34,7 +35,10 @@
         "get_no_show_rules",
         "get_outpatient_no_show_review",
         "list_outpatient_no_show_reviews",
-        "save_outpatient_no_show_review"
+        "save_outpatient_no_show_review",
+        "book_first_appointment",
+        "decide_referral",
+        "restart_waiting_list_clock"
       ]
     },
     "inpatient": {
@@ -45,6 +49,8 @@
         "get_discharge_readiness",
         "list_discharge_readiness_reviews",
         "save_discharge_readiness",
+        "approve_discharge",
+        "sign_off_safeguarding_plan",
         "get_escalation_rules",
         "list_bed_closures",
         "list_capacity_snapshots",
@@ -68,6 +74,7 @@
         "get_rota_gap_review",
         "list_rota_gap_reviews",
         "save_rota_gap_review",
+        "cover_unfilled_shift",
         "get_nursing_handover_rules",
         "get_nursing_shift",
         "get_nursing_handover_case",
@@ -90,12 +97,14 @@
         "get_authorisation_check",
         "list_authorisation_checks",
         "save_authorisation_check",
+        "send_authorisation_request",
         "list_claims",
         "get_claim",
         "get_claim_response",
         "get_denial_review_case",
         "list_denial_reviews",
         "save_denial_review",
+        "decide_claim_denial",
         "list_coding_queries",
         "get_coding_query",
         "get_coding_query_case",
@@ -104,6 +113,7 @@
         "list_bills",
         "get_bill",
         "get_bill_explanation_case",
+        "correct_patient_bill",
         "list_patient_letters",
         "save_patient_letter",
         "send_patient_letter",
@@ -144,7 +154,12 @@
         "get_recall_rules",
         "get_device_recall_check",
         "list_device_recall_checks",
-        "save_device_recall_check"
+        "save_device_recall_check",
+        "decide_privileges_request",
+        "set_incident_harm_level",
+        "record_candour_conversation",
+        "send_board_report",
+        "send_complaint_acknowledgement"
       ]
     }
   },

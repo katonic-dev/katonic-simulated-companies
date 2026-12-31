@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:banking/agents/collections-call-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:banking/agents/collections-call-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
   "id": "collections-call-review",
   "kindLabel": "Workflow",
   "description": "For a recorded collections call, a model reads the transcript against the bank's conduct rules and, with its own look-ups, the loan and its arrears, earlier calls to the customer and earlier promises to pay. It writes each finding with the turns quoted, a mark and what the other records show, and asks the supervisor questions. Code holds every turn time, quote, id and figure to the records, marks the hours of the call, and finds each amount the caller stated that no record holds. The review is saved as a draft. It contacts no customer and never marks a call reviewed: a supervisor does.",

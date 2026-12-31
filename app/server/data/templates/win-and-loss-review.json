@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:sales/agents/win-and-loss-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:sales/agents/win-and-loss-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "win-and-loss-review",
   "kindLabel": "Chat agent",
   "description": "Each month, for the month just ended, or for one month by hand, reviews the deals closed won and closed lost in the month: how many and for how much, one row for each group of outcome and recorded reason with its deals, then the deals with no reason, the reasons recorded late and the deals reopened since, as the sales system works them out. A reason recorded more than 30 days after the close is a control point, accusing no one. It prepares the review for the sales director. It records no reason and changes no deal.",

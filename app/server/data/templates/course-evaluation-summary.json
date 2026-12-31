@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:education/agents/course-evaluation-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:education/agents/course-evaluation-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
   "id": "course-evaluation-summary",
   "kindLabel": "Workflow",
   "description": "Summarises one module's evaluation for the term against the evaluation policy CE-1 to CE-5: the responses, the response rate, the scores, the comments that name a person and any late responses, with one row for each comment theme ET-1 to ET-6 and the students' own words. It withholds what the policy withholds and sends comments that name a person to the quality officer by id. It changes nothing and contacts no one.",

@@ -1,5 +1,5 @@
 {
-  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, folder demo-retailer, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
+  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 0ae54f40711c2e3280843f7e333bfa10710e873d, folder demo-retailer, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
   "systems": {
     "stores": {
       "tools": [
@@ -13,7 +13,8 @@
         "list_incident_accounts",
         "get_incident_account",
         "save_incident_report",
-        "submit_incident_report"
+        "submit_incident_report",
+        "sign_visit_report"
       ]
     },
     "foodsafety": {
@@ -25,7 +26,8 @@
         "save_record_check",
         "request_corrective_actions",
         "record_corrective_action",
-        "sign_monthly_review"
+        "sign_monthly_review",
+        "record_unit_decision"
       ]
     },
     "care": {
@@ -73,7 +75,11 @@
         "list_supplier_questions",
         "get_supplier_question",
         "save_supplier_reply",
-        "send_supplier_reply"
+        "send_supplier_reply",
+        "record_claim_answer",
+        "record_query_answer",
+        "get_payment_rules",
+        "record_invoice_payment"
       ]
     },
     "property": {
@@ -85,7 +91,9 @@
         "get_candidate_site",
         "get_site_rules",
         "get_site_measures",
-        "save_site_assessment"
+        "save_site_assessment",
+        "record_site_decision",
+        "issue_break_notice"
       ]
     },
     "performance": {
@@ -101,7 +109,8 @@
         "get_till_rules",
         "list_till_entries",
         "get_till_audit",
-        "save_till_audit"
+        "save_till_audit",
+        "record_till_review"
       ]
     },
     "orders": {
@@ -119,7 +128,9 @@
         "get_customer_order_history",
         "save_fraud_review",
         "release_flagged_order",
-        "hold_flagged_order"
+        "hold_flagged_order",
+        "record_refund_payment",
+        "record_order_cancellation"
       ]
     },
     "catalogue": {
@@ -135,7 +146,8 @@
         "save_product_data_check",
         "get_search_log",
         "get_search_terms_analysis",
-        "save_search_terms_analysis"
+        "save_search_terms_analysis",
+        "record_listing_correction"
       ]
     },
     "stock": {
@@ -154,7 +166,9 @@
         "list_batches",
         "get_batch_trace",
         "save_recall_pack",
-        "issue_recall_notice"
+        "issue_recall_notice",
+        "record_recall_count",
+        "approve_recall_closure"
       ]
     },
     "pricing": {
@@ -197,7 +211,8 @@
         "get_draft_roster",
         "get_working_time_rules",
         "save_roster_check",
-        "publish_roster"
+        "publish_roster",
+        "record_shift_change"
       ]
     },
     "franchise": {

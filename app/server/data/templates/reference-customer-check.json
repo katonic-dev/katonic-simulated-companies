@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:sales/agents/reference-customer-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:sales/agents/reference-customer-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "reference-customer-check",
   "kindLabel": "Chat agent",
   "description": "Checks a request to use a reference customer when an account executive asks for one: the reference and the kind of use asked for, the customer's consent and whether it is in force and covers that use, the uses in the last 90 days, and who recorded the consent, as the sales system works them out. A reference used twice in the 90 days is overused; consent recorded by the person who now asks is a control point, accusing no one. It prepares the check for the sales operations manager. It asks no customer and arranges nothing.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:finance/agents/fixed-asset-addition-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:finance/agents/fixed-asset-addition-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "fixed-asset-addition-check",
   "kindLabel": "Chat agent",
   "description": "Reads a capital invoice before it is posted, line by line, against the capitalisation rules: the cost that counts (the lines of one asset added up), a repair expensed whatever it costs, an item capitalised at USD 5,000.00 or more with a life of more than one year, and how each line is coded against how the rules say it should be. A line expensed or capitalised wrongly is named, and a line with no useful life cannot be told. It prepares the check for the financial accountant. It recodes nothing and posts nothing.",

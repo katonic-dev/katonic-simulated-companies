@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:legal/agents/litigation-hold-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:legal/agents/litigation-hold-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "litigation-hold-check",
   "kindLabel": "Chat agent",
   "description": "For one legal hold notice, sets out each custodian on the matter's custodian list: whether the notice was sent to them, and whether they acknowledged it within 7 calendar days, as the legal system works it out. A matter with no custodian list on record cannot be checked. It prepares the litigation hold check for disputes counsel. It sends no hold notice or reminder, chases no custodian and releases no hold.",

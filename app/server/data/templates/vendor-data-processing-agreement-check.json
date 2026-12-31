@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:legal/agents/vendor-data-processing-agreement-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:legal/agents/vendor-data-processing-agreement-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "vendor-data-processing-agreement-check",
   "kindLabel": "Chat agent",
   "description": "For one set of data processing terms a vendor sent, sets out each of the company's required data clauses: whether the vendor's terms hold it under the same heading with the required words, hold other words, or leave it out, as the legal system works them out. Terms received without their clauses cannot be checked. It prepares the vendor data terms check for privacy counsel. It agrees or accepts no vendor's terms, sends no markup and writes to no vendor.",

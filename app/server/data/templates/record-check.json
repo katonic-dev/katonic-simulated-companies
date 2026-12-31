@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:sales/agents/record-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:sales/agents/record-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "record-check",
   "kindLabel": "Chat agent",
   "description": "Checks an opportunity's record when it changes, one row for each check: the fields its stage needs, the close date, the amount against the product lines and the latest quote sent, the stage history, the next step, the owner and how often the close date moved later. A close date moved later three or more times in 90 days is named as a control point in a row of its own, accusing no one. It prepares the check for the sales operations manager. It changes no field, no stage and no close date.",

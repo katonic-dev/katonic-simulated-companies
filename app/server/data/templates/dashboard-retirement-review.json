@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:data-analytics/agents/dashboard-retirement-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:data-analytics/agents/dashboard-retirement-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
   "id": "dashboard-retirement-review",
   "kindLabel": "Workflow",
   "description": "Reads the BI inventory of one workspace, with each dashboard's view log and owner, and lists every dashboard against the rules DT-DR-1 to DT-DR-3, each with its owner, its last view, its views in the window and the tables it reads, marked in use, unused or owner missing, so that the BI lead decides what to retire and the owners confirm. It retires, hides and deletes nothing.",

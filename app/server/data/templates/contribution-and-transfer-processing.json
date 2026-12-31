@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:banking/agents/contribution-and-transfer-processing (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:banking/agents/contribution-and-transfer-processing (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
   "id": "contribution-and-transfer-processing",
   "kindLabel": "Workflow",
   "description": "Checks an employer's contribution batch with its covering note, or a member's transfer form as its scan was read. A model reads the note and the form: each field with its line and its doubtful characters, the member the form is for, and every point a person must weigh, quoted. Code holds the reading to the text, the funds system applies the scheme's rules and works out the totals and the days, and code compares the form with the member's record. The check is saved as a draft. It posts nothing and moves no holding.",

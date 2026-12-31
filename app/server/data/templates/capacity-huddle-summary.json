@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:healthcare/agents/capacity-huddle-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/halverne.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:healthcare/agents/capacity-huddle-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/halverne.json (the company's OpenAPI operations, same catalogue)",
   "id": "capacity-huddle-summary",
   "kindLabel": "Workflow",
   "description": "For a day, sets out each ward's beds, beds closed, occupancy and beds free by evening, the day's expected discharges and admissions, the patients medically optimised and still in a bed with the reason the records give, and the escalation level the inpatient system works out, one row for each ward. A flagged delayed patient is named in a row of their own. It prepares the summary for the site manager's morning huddle. It moves no patient, opens no bed and sets no escalation.",

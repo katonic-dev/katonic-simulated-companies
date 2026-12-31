@@ -1,24 +1,31 @@
 {
-  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, folder demo-energy, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
+  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 0ae54f40711c2e3280843f7e333bfa10710e873d, folder demo-energy, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
   "systems": {
     "operations": {
       "tools": [
         "list_people",
         "get_person",
         "get_control_of_work_rules",
-        "get_permit",
         "get_change_procedure",
-        "get_change",
+        "get_operations_authority_rules",
+        "get_permit",
         "get_permit_review_case",
         "list_permit_reviews",
         "save_permit_review",
+        "authorise_permit",
+        "verify_isolation",
+        "close_permit",
+        "get_change",
         "get_change_review_case",
         "list_change_reviews",
         "save_change_review",
+        "record_change_step",
+        "decide_change",
         "get_override_rules",
         "get_override_review_case",
         "list_override_reviews",
         "save_override_review",
+        "decide_override",
         "get_handover_rules",
         "get_shift_handover_case",
         "list_shift_handovers",
@@ -47,6 +54,7 @@
         "get_deferral_check_case",
         "list_deferral_checks",
         "save_deferral_check",
+        "decide_deferral_request",
         "get_annulus_rules",
         "get_annulus_review_case",
         "list_annulus_reviews",
@@ -60,19 +68,22 @@
         "get_cause_map_question",
         "get_cause_map_case",
         "list_cause_maps",
-        "save_cause_map"
+        "save_cause_map",
+        "get_integrity_authority_rules"
       ]
     },
     "hydrocarbons": {
       "tools": [
         "list_partners",
         "get_hydrocarbon_rules",
+        "get_hydrocarbons_authority_rules",
         "get_allocation",
         "get_allocation_reconciliation_case",
         "list_allocation_reconciliations",
         "save_allocation_reconciliation",
         "get_billing",
         "list_budgets",
+        "decide_billing",
         "get_billing_check_case",
         "list_billing_checks",
         "save_billing_check",
@@ -82,6 +93,7 @@
         "save_emissions_return",
         "get_nomination",
         "get_lifting_schedule",
+        "decide_nomination",
         "get_nomination_check_case",
         "list_nomination_checks",
         "save_nomination_check",
@@ -96,6 +108,7 @@
         "get_test_validation_case",
         "list_test_validations",
         "save_test_validation",
+        "decide_well_test",
         "list_interventions",
         "get_candidate_list_case",
         "list_candidate_lists",
@@ -104,6 +117,7 @@
         "get_production_return_case",
         "list_production_returns",
         "save_production_return",
+        "file_production_return",
         "get_meter_review_case",
         "list_meter_reviews",
         "save_meter_review"
@@ -132,7 +146,11 @@
         "get_produced_water_rules",
         "get_discharge_check_case",
         "list_discharge_checks",
-        "save_discharge_check"
+        "save_discharge_check",
+        "list_regulator_notices",
+        "save_regulator_notice",
+        "send_regulator_notice",
+        "get_hse_authority_rules"
       ]
     },
     "retail": {
@@ -151,7 +169,10 @@
         "get_price_rules",
         "get_price_check_case",
         "list_price_checks",
-        "save_price_check"
+        "save_price_check",
+        "place_fuel_order",
+        "change_booked_delivery",
+        "get_retail_authority_rules"
       ]
     }
   },

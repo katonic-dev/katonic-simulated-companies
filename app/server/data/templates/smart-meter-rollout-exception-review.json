@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:utilities/agents/smart-meter-rollout-exception-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:utilities/agents/smart-meter-rollout-exception-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/quillmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "smart-meter-rollout-exception-review",
   "kindLabel": "Chat agent",
   "description": "For a weekly batch of the smart meter rollout, reads the installations that failed, groups them by the cause the installer recorded under the rollout rules the utility's meter data system applies, and lists the revisits needed with what each needs. It prepares the review for the rollout manager. It books no revisit and contacts no customer.",

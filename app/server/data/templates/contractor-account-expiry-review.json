@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/contractor-account-expiry-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/contractor-account-expiry-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "contractor-account-expiry-review",
   "kindLabel": "Workflow",
   "description": "Reads one weekly contractor scan against the contractor rules IT-CT-1 to IT-CT-4, one row for each enabled contractor account the department sponsors: in order, ask the sponsor, disable or rules silent, with the end date and any extension, so that the identity administrator acts from a complete picture. It disables and extends nothing, and asks no sponsor.",

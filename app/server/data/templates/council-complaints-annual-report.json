@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/council-complaints-annual-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/council-complaints-annual-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "council-complaints-annual-report",
   "kindLabel": "Workflow",
   "description": "For one calendar year, reads every complaint with its final reply and its lesson note and prepares the yearly complaints report for the complaints manager. The case system counts: received and taken to stage 2, answered in time against the target, outcomes, by service, the ombudsman, changes made, and the count of each theme the reader proposes. A model reads what residents complained about, in their words, and what the services said they learned, and a second writes the narrative. Each sentence rests on the themes, the system's figures and the words it quotes. It names no resident and no officer, judges no service or person, and publishes nothing.",

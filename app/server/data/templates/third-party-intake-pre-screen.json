@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:risk-compliance/agents/third-party-intake-pre-screen (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:risk-compliance/agents/third-party-intake-pre-screen (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
   "id": "third-party-intake-pre-screen",
   "kindLabel": "Workflow",
   "description": "Reads a request for a new third party against the questions of the inherent risk questionnaire RX-TI-1 to RX-TI-6 and the checks RX-TI-7 and RX-TI-8, and prepares the questionnaire pre-filled from the request's own answers, one row for each: the request's words for each question it answers, each question it leaves open, and whether the vendor master holds the same vendor or a third party already provides a service in the same category. The marks are pre-filled, not answered, possible duplicate or no match, so that the third-party risk analyst sets the tier from a complete picture. It sets no tier and onboards no one.",

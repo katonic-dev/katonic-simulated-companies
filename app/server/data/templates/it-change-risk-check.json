@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/it-change-risk-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/it-change-risk-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "it-change-risk-check",
   "kindLabel": "Workflow",
   "description": "Reads a change request against the change rules IT-CK-1 to IT-CK-5, one row for each: the risk the risk matrix gives, the maintenance window, the change freezes, other changes on the same configuration item at the same time, and the approval the risk needs. It lists what is met, not met and missing, so that the change manager decides from a complete picture. It approves nothing and schedules nothing.",

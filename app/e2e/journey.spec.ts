@@ -45,10 +45,10 @@ test('the journey of the brief, A to I, in one session', async ({ page }) => {
 
   // B. Companies: search, filter, clear; start a company that is not started; open Thornmere.
   const rows = main.locator('table tbody tr');
-  await expect(rows).toHaveCount(19);
+  await expect(rows).toHaveCount(20);
   await page.locator('#find-company').fill('thornmere');
   await expect(rows).toHaveCount(1);
-  await expect(main.getByText('1 of 19 companies')).toBeVisible();
+  await expect(main.getByText('1 of 20 companies')).toBeVisible();
   await page.locator('#find-company').fill('');
   await page.locator('#industry').selectOption('Banking');
   await expect(rows).toHaveCount(1);
@@ -56,7 +56,7 @@ test('the journey of the brief, A to I, in one session', async ({ page }) => {
   await page.locator('#industry').selectOption('Telecom');
   await expect(rows.first()).toContainText('Larkstone Telecom');
   await main.getByRole('link', { name: 'Clear the filter' }).click();
-  await expect(rows).toHaveCount(19);
+  await expect(rows).toHaveCount(20);
   const larkstone = rows.filter({ hasText: 'Larkstone Telecom' });
   await expect(larkstone).toContainText('Not started');
   await larkstone.getByRole('button', { name: 'Start Larkstone Telecom' }).click();
@@ -186,7 +186,7 @@ test('the journey of the brief, A to I, in one session', async ({ page }) => {
   await expect(main.getByRole('heading', { name: 'Harrow Mutual', level: 1 })).toBeVisible();
   await nav(page).getByRole('link', { name: 'Companies' }).click();
   await expect(rows.first()).toContainText('Harrow Mutual');
-  await expect(main.getByRole('heading', { name: 'All 20 companies' })).toBeVisible();
+  await expect(main.getByRole('heading', { name: 'All 21 companies' })).toBeVisible();
   await page.locator('#find-company').fill('harrow');
   await expect(rows).toHaveCount(1);
   await main.getByRole('link', { name: 'Harrow Mutual' }).click();

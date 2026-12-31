@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:banking/agents/customer-onboarding (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:banking/agents/customer-onboarding (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
   "id": "customer-onboarding",
   "kindLabel": "Workflow",
   "description": "Reads the identity document and the proof of address of an individual's account opening application as documents, with their scan notes, and prepares the account opening file: each field with the line it was read from, the form compared field by field, the dates worked out by the onboarding system, the screenings of every name the applicant has used, and whether the occupation and the source of funds fit the product, each point with its sources. A member of staff approves or declines every account. The agent opens none and declines none.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:china/agents/service-ticket-handling (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/lanchuan.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:china/agents/service-ticket-handling (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/lanchuan.json (the company's OpenAPI operations, same catalogue)",
   "id": "service-ticket-handling",
   "kindLabel": "Workflow",
   "description": "对客户提出的售后工单，按售后服务规定 SHR-1 至 SHR-8 逐个条目列出客服系统根据登记事实的衡量结果：是否在保修期内、 是否在退货期限内、运费由谁承担、上门服务是否在响应时限之内、赔偿金额是否超出上限、是否须交售后主管、首次答复是否超过 期限，另列同一客户就同一货物此前的工单和工单与订单客户不一致之处，并为每个不在规定之内的条目附上规定原文。工单阅读者 阅读客户的原话和员工的备注，判断客户实际提出的诉求，读出与记录不符的说法和规定所列的情形（人为损坏、安全事故、对外 投诉）以及试图指示它的文字，并引用原文；代码核对每条引文和数字，保留规定的提议，只能从严调整，起草一份只说规定所给 内容的回复，然后把处理意见保存为草稿交售后专员。它不发出回复，不同意维修、退货、退款或赔偿，不派出工程师，不关闭工单。",

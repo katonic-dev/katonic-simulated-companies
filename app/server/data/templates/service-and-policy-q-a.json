@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/service-and-policy-qa (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/service-and-policy-qa (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "service-and-policy-q-a",
   "kindLabel": "Chat agent",
   "description": "Answers a resident signed in to the authority's portal about the city's services, fees and procedures, from the service guide's forty numbered sections only, with the section after every statement; says where the resident's own requests stand, quoting the team's updates, with the due date and the working days the case system gives; and writes a new request in the resident's words as a draft for the contact team, asking first for any detail the service needs. The case system checks every quote, date and number before the answer is given. It reads no one else's request, promises no date the system does not give, and changes, marks and decides nothing.",

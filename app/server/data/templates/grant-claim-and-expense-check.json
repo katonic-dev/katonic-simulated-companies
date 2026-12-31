@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/grant-claim-and-expense-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/grant-claim-and-expense-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "grant-claim-and-expense-check",
   "kindLabel": "Workflow",
   "description": "Reads a grant recipient's claim for its next payment, the claim form and every invoice, receipt, bank statement, timesheet and email sent with it, against the grant agreement. For each line of the claim it gives the papers that support it with their words, what was bought, the section of the agreement the cost falls under or that none covers it, and what the papers do not show. The grants system works out every sum and date. The check lists what is not supported and the questions for the recipient, and shows where the form and a paper differ and any words that try to instruct its reader. It pays, withholds and recovers nothing.",

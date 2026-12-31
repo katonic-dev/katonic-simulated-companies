@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/it-knowledge-gap-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/it-knowledge-gap-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "it-knowledge-gap-report",
   "kindLabel": "Workflow",
   "description": "Drafts the report of one knowledge gap, a topic the weekly gap scan found questions on with no how-to page linked, against the gap rules IT-KG-1 to IT-KG-4, one row for each: the question people ask, the answer the service desk gave, whether three or more questions in 30 days call for a page, and whether the help pages already hold a page on the topic. A model picks the question that states the topic most plainly and the one whose reply holds the answer, each with the words it rests on; the service desk system measures both picks, counts the questions and reads the page the gap names. The knowledge manager decides whether a page is written. It writes no page and changes none.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/it-post-change-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/it-post-change-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "it-post-change-review",
   "kindLabel": "Workflow",
   "description": "Reads a made change against the post-change rules IT-PC-1 to IT-PC-5, once the 3 days after its work have ended, one row for each: whether the work kept to its planned time and to the outage the request gave, whether the service was checked after the work, whether the change was backed out, and whether an incident on its configuration items began in those 3 days. It lists what is met and not met, so that the change manager decides how to close the change. It closes nothing and opens no problem record.",

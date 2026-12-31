@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:finance/agents/tax-invoice-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:finance/agents/tax-invoice-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "tax-invoice-check",
   "kindLabel": "Chat agent",
   "description": "Reads an incoming tax invoice line by line against the tax rules for the vendor's sales tax registration: 12% on a standard-rated line from a registered vendor, 0% on a zero-rated line, no tax from a vendor not registered, and the tax total. A missing tax line or a wrong one is named with the system's sentence, and an invoice from a vendor with no registration on file cannot be told. It prepares the check for the accounts payable officer. It pays nothing, rejects nothing and writes to no vendor.",

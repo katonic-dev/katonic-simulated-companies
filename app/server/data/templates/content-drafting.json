@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:marketing/agents/content-drafting (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:marketing/agents/content-drafting (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "content-drafting",
   "kindLabel": "Chat agent",
   "description": "Writes one piece from a content brief: a blog post, a case study, a product sheet, a newsletter item, a social post or a trade press advertisement. It uses only the claims the company has approved and that are usable today, keeps to the brief's length, names a customer only where sales holds a reference that allows it, and writes nothing for a product that is not promoted. A brief that is not ready goes back to its owner with the reason. It saves the piece as a draft, with the company's text check beside it, for a person to edit and publish. It publishes nothing.",

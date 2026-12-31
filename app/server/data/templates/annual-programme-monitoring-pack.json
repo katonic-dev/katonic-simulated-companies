@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:education/agents/programme-monitoring-pack (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:education/agents/programme-monitoring-pack (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
   "id": "annual-programme-monitoring-pack",
   "kindLabel": "Workflow",
   "description": "Reads a programme's year from the records system (students enrolled, progression, final-year awards, the themes of the course evaluations and the actions agreed the year before) and prepares the yearly monitoring pack with counts only, the small-numbers rule applied. It names no student and no member of staff; the programme leader writes the commentary.",

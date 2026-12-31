@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/lease-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/lease-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "lease-summary",
   "kindLabel": "Chat agent",
   "description": "Summarises a store or restaurant lease from the company's property records: the term, the rent, the review dates and how the rent is reviewed, the break dates and the notice they need, and who repairs what, each with the clause it rests on. It saves the summary as a draft. The property team checks the summary against the lease.",

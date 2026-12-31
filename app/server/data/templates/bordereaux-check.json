@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/bordereaux-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/bordereaux-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "bordereaux-check",
   "kindLabel": "Workflow",
   "description": "When a bordereau comes in, checks every row against the numbered terms of its binder or treaty and lists the differences for the reinsurance accountant. The system measures every figure and date and adds the totals again. A model reads what the system does not: the words of each row against the terms and endorsements, and against the earlier bordereaux under the same binder, and writes each finding with the row's words and the term's words quoted. Code checks every quote, id and figure. The reinsurance accountant decides what is queried. The agent never rejects a bordereau, never changes a figure and never writes to a coverholder or a reinsurer.",

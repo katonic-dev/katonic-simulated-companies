@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:insurance/agents/compliance-audit (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:insurance/agents/compliance-audit (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/thornmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "compliance-audit",
   "kindLabel": "Workflow",
   "description": "Checks each file of an audit sample against the insurer's own numbered conduct rules and records what it checked, the rules that are met as well. It reads the letters, needs statements and confirmations on each file the way a compliance reviewer does, and writes each finding in its own words, quoting the document and the rule. The counts of days stay the system's. Code checks each quote and figure and applies the rules to what was found. The compliance officer decides what follows: the agent reports nothing, contacts nobody and changes no file.",

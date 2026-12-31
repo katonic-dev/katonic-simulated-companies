@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:china/agents/contract-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/lanchuan.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:china/agents/contract-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/lanchuan.json (the company's OpenAPI operations, same catalogue)",
   "id": "contract-review",
   "kindLabel": "Workflow",
   "description": "对交易对方发来的采购合同或销售合同，按合同条款手册 HTC-1 至 HTC-8 逐个主题列出法务系统的衡量结果：标准立场、可接受立场、超出底线、缺少必备条款或正文与附件不一致，另列手册未涉及的条款和与交易对方之间的未结争议，并为每个不是标准立场的主题附上手册的标准措辞。合同阅读者逐段阅读条款原文、附件附注和对方来函，写出发现并引用原文；代码核对每条引文和数字，保留规则的提议，只能从严调整，然后把审查意见保存为草稿交法务专员。它不接受任何条款，不签署，不盖章，也不向对方发出回复。",

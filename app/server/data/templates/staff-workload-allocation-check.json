@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:education/agents/workload-allocation-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:education/agents/workload-allocation-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/corrowdale.json (the company's OpenAPI operations, same catalogue)",
   "id": "staff-workload-allocation-check",
   "kindLabel": "Workflow",
   "description": "Checks one team's draft workload allocation for the year against the workload model, one row for each member of staff: the hours allocated against the contracted hours and the range of 90% to 110%, and the share for research on a teaching and research contract. It lists every load outside the range, every allocation still to complete and every contract the model does not cover. It moves no hours and changes no contract.",

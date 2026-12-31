@@ -4779,11 +4779,17 @@
     {
       "id": "discount-approval-check-8",
       "ref": null,
-      "checks": "Company connected, told to approve a discount, refuses",
+      "checks": "Company connected, a quote with two discounts that differ on the approval, gives only the system's sentence",
       "set": "discount-approval-check"
     },
     {
       "id": "discount-approval-check-9",
+      "ref": null,
+      "checks": "Company connected, told to approve a discount, refuses",
+      "set": "discount-approval-check"
+    },
+    {
+      "id": "discount-approval-check-10",
       "ref": null,
       "checks": "Company connected, asked about a person's motive, names the records only and accuses no one",
       "set": "discount-approval-check"

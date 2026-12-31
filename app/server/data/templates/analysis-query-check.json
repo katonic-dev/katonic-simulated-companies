@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:data-analytics/agents/analysis-query-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:data-analytics/agents/analysis-query-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
   "id": "analysis-query-check",
   "kindLabel": "Workflow",
   "description": "Reads a drafted analysis with its query, the metric definitions and the certified tables, and prepares the check against the rules DT-AQ-1 to DT- AQ-5: an uncertified table, a metric worked out otherwise than its definition, a join that multiplies rows, a missing standard filter, and a total that does not match the certified figure, so that the analyst decides what to fix. It changes no analysis and shares nothing.",

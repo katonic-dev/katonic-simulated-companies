@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:marketing/agents/audience-cohort-builder (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:marketing/agents/audience-cohort-builder (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "audience-cohort-builder",
   "kindLabel": "Chat agent",
   "description": "Counts the audience cohort a request describes for a content brief, from the profiles the company's customer data platform holds: the count, its share of all profiles, the breakdown by customer kind and by region and the segments it overlaps. It flags a consent basis that does not allow advertising use and saves the cohort as a draft against the brief. A cohort under 50 profiles is reported as fewer than 50 and is not saved. It also sets out one segment or lists the segments. It never lists, names or exports people, and sends nothing.",

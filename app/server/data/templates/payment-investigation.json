@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:banking/agents/payment-investigation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:banking/agents/payment-investigation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
   "id": "payment-investigation",
   "kindLabel": "Workflow",
   "description": "Reads a query about a payment in the words of the customer or the other bank, works out what it asks, traces the payment and its messages, says which bank rule applies, and drafts the reply sentence by sentence, each sentence with the records it rests on. A second agent checks each sentence against the records. Code holds both to the records and to the bank's own figures. It stops before any recall, amendment, return or refund: a payments operator decides what is sent and what is done about the payment.",

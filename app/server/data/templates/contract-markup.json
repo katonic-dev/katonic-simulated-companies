@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:legal/agents/contract-markup (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:legal/agents/contract-markup (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "contract-markup",
   "kindLabel": "Chat agent",
   "description": "For a customer's markup of the company's standard terms of supply, sets out which clauses are unchanged and which are changed, deleted or added, each change against its playbook position (wording changed, standard, fallback or beyond the fallback) with the legal system's figure, and the playbook's standard wording as a draft reply for each change not within the standard. A change the customer's own list does not name is a control point in a row of its own, accusing no one. It prepares the review for commercial counsel. It agrees no clause and sends nothing.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:security/agents/security-operations-metrics-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:security/agents/security-operations-metrics-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
   "id": "security-operations-metrics-report",
   "kindLabel": "Workflow",
   "description": "Reads one reporting period with the case log of the security operations room, and drafts the operational report: the volume of cases, the dispositions of the closed ones with their shares, the median time to triage and to close against their targets, and the backlog with every case older than 7 days named. A median exactly at its target meets it. It changes no case and no target.",

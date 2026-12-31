@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:banking/agents/card-servicing (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:banking/agents/card-servicing (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
   "id": "card-servicing",
   "kindLabel": "Chat agent",
   "description": "For a member of staff on a call about a card. Shows the card's status, recent payments and open disputes, and prepares a block, a replacement or a dispute. It changes nothing until the staff member confirms.",

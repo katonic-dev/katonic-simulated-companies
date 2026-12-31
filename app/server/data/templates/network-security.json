@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:telecom/agents/network-security (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:telecom/agents/network-security (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/larkstone.json (the company's OpenAPI operations, same catalogue)",
   "id": "network-security",
   "kindLabel": "Workflow",
   "description": "Started with a security alert's id, it writes the alert up for the security team: what the logs show, what a past incident like it turned out to be, and what the records do not show, with the system's urgency mark. A model reads the alert's log lines as the logs sent them and the past incidents it chooses, and writes each finding with the exact words of its lines; code holds every quote, figure and id to the records and writes every row. It names no cause and nobody behind an alert, blocks nothing and closes nothing.",

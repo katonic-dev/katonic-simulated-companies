@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:finance/agents/collections-prioritisation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:finance/agents/collections-prioritisation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "collections-prioritisation",
   "kindLabel": "Chat agent",
   "description": "Each Monday, or for a day and an entity a member of staff names, sets out the overdue accounts in the order the receivables system gives, each with its amount overdue, its ageing, its score and the dunning stage due under the collections rules, then the accounts the rules leave out and any payment short within the tolerance, with a control point in a row of its own, accusing no one. For the account first in the order, when a stage is due and its records agree, it drafts the dunning letter. The workflow stops for the credit controller, who approves the letter before it is sent. It sends nothing, writes off nothing and changes no invoice.",

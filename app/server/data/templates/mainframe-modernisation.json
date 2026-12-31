@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:banking/agents/mainframe-modernisation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:banking/agents/mainframe-modernisation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/meridian.json (the company's OpenAPI operations, same catalogue)",
   "id": "mainframe-modernisation",
   "kindLabel": "Workflow",
   "description": "Converts one program of the bank's old system to Python in fixed stages: the rules the program follows, each with its lines quoted and held to the source, tests from the program's recorded job runs, the converted code, and a run of that code by the old system against the tests and every recorded record. A run that fails goes back to the converter once, then stops and says what failed. An engineer reviews every stage and nothing is deployed. Old behaviour that looks like a bug is kept and flagged, never fixed.",

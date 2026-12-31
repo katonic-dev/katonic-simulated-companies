@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:it/agents/joiner-access-and-device-pack (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:it/agents/joiner-access-and-device-pack (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-it.json (the company's OpenAPI operations, same catalogue)",
   "id": "joiner-access-and-device-pack",
   "kindLabel": "Workflow",
   "description": "Reads a joiner request against the joiner rules IT-JN-1 to IT-JN-5, one row for each: when the account may be made and that it stays disabled until the start date, the groups, software and devices of the role profile, extras asked without an access request, and any earlier account of the same person. It gives what is to be made, given and issued, and lists what is met, not met and missing, so that the identity administrator decides from a complete picture. It makes nothing and gives nothing.",

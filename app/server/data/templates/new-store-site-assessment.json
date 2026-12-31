@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/new-store-site-assessment (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/new-store-site-assessment (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "new-store-site-assessment",
   "kindLabel": "Workflow",
   "description": "Compares the candidate sites of one proposal for a new convenience store for the property committee. The property system measures each site against the company's site rules and works out every figure and score from the records the company holds. A model reads the particulars, the landlord's letters and the analyst's notes, and quotes the words that bear on a rule: a different floor area, a restriction on use, a competitor opening held in no record, parking words. Code holds every quote and figure to the records and chooses the proposal by the company's rule. It makes no offer: the property committee decides.",

@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:finance/agents/journal-entry-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:finance/agents/journal-entry-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "journal-entry-review",
   "kindLabel": "Chat agent",
   "description": "For a manual journal submitted for posting with its approval recorded, checks it against the ledger rules, one row for each check in a fixed order: debits against credits, the preparer against the approver, the approver's limit for manual journals on the date approved, the period by the three lock dates, a line on an account that takes automatic postings only, the supporting document, the journal a reversal names, and two flags, round amounts and an entry made outside working hours. Each control point is a row of its own, accusing no one. It prepares the review for the finance controller. It posts nothing, corrects nothing and gives no score.",

@@ -13,12 +13,12 @@ test.beforeEach(async ({ request, page }) => {
 const rows = (page: import('@playwright/test').Page) => page.locator('main table tbody tr');
 
 test('the drawn state of screen 7: every string of the spec in order', async ({ page }) => {
-  await expect(page.getByRole('heading', { name: 'All 19 companies' })).toBeVisible();
-  await expect(rows(page)).toHaveCount(19);
+  await expect(page.getByRole('heading', { name: 'All 20 companies' })).toBeVisible();
+  await expect(rows(page)).toHaveCount(20);
   // Additions (ruling 7): the select "Has a system shaped like" and the link "All 66 products".
   await expect(page.locator('#shaped-like')).toHaveValue('');
   await expect(page.getByRole('link', { name: 'All 66 products' })).toHaveAttribute('href', '/named-systems');
-  await expect(page.getByText('of 19 companies')).toHaveCount(0);
+  await expect(page.getByText('of 20 companies')).toHaveCount(0);
   await expectSpecTextInOrder(page, specText('Companies'));
 });
 
@@ -36,18 +36,18 @@ test('search narrows by name or what it is, the result line counts, Clear the fi
   const find = page.locator('#find-company');
   await find.fill('tarnwell group');
   await expect(rows(page)).toHaveCount(5);
-  await expect(page.getByText('5 of 19 companies')).toBeVisible();
+  await expect(page.getByText('5 of 20 companies')).toBeVisible();
   await find.fill('HOSPITAL');
   await expect(rows(page)).toHaveCount(1);
   await expect(rows(page).first()).toContainText('Halverne Health');
   await find.fill('no such company');
   await expect(rows(page)).toHaveCount(1);
   await expect(rows(page).first()).toHaveText('No company matches.');
-  await expect(page.getByText('0 of 19 companies')).toBeVisible();
+  await expect(page.getByText('0 of 20 companies')).toBeVisible();
   await page.getByRole('link', { name: 'Clear the filter' }).click();
   await expect(find).toHaveValue('');
-  await expect(rows(page)).toHaveCount(19);
-  await expect(page.getByText('of 19 companies')).toHaveCount(0);
+  await expect(rows(page)).toHaveCount(20);
+  await expect(page.getByText('of 20 companies')).toHaveCount(0);
 });
 
 test('Industry narrows to its companies and works with the search', async ({ page }) => {
@@ -59,7 +59,7 @@ test('Industry narrows to its companies and works with the search', async ({ pag
   await industry.selectOption('Insurance');
   await expect(rows(page)).toHaveCount(1);
   await expect(rows(page).first()).toContainText('Thornmere Mutual Insurance');
-  await expect(page.getByText('1 of 19 companies')).toBeVisible();
+  await expect(page.getByText('1 of 20 companies')).toBeVisible();
   await page.locator('#find-company').fill('bank');
   await expect(rows(page).first()).toHaveText('No company matches.');
   await industry.selectOption('All industries');
@@ -78,16 +78,16 @@ test('the product select goes to ?product= and Any product back; the other filte
   await expect(rows(page).first()).toContainText('Tarnwell Group IT systems');
   await expect(rows(page).first()).toContainText('identity as Okta or Entra');
   await shaped.selectOption('gong');
-  await expect(page.getByText('0 of 19 companies')).toBeVisible();
+  await expect(page.getByText('0 of 20 companies')).toBeVisible();
   await expect(rows(page).first()).toHaveText('No company matches.');
   await shaped.selectOption('');
   await expect(page).toHaveURL(/\/companies$/);
-  await expect(rows(page)).toHaveCount(19);
+  await expect(rows(page)).toHaveCount(20);
   // From screen 15, Clear the filter goes to the full list.
   await page.goto('/companies?product=zendesk');
   await page.getByRole('link', { name: 'Clear the filter' }).click();
   await expect(page).toHaveURL(/\/companies$/);
-  await expect(page.getByRole('heading', { name: 'All 19 companies' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'All 20 companies' })).toBeVisible();
 });
 
 test('Start marks a company running, in the list and in the back end', async ({ page, request }) => {
@@ -130,11 +130,11 @@ test('the Companies tab and the logo clear the search and the Industry', async (
   await expect(page).toHaveURL(/\/companies$/);
   await expect(page.locator('#find-company')).toHaveValue('');
   await expect(page.locator('#industry')).toHaveValue('All industries');
-  await expect(rows(page)).toHaveCount(19);
+  await expect(rows(page)).toHaveCount(20);
   await page.locator('#find-company').fill('thorn');
   await page.locator('a.brand').click();
   await expect(page.locator('#find-company')).toHaveValue('');
-  await expect(rows(page)).toHaveCount(19);
+  await expect(rows(page)).toHaveCount(20);
 });
 
 test('choosing a product keeps the search and the Industry', async ({ page }) => {
@@ -143,7 +143,7 @@ test('choosing a product keeps the search and the Industry', async ({ page }) =>
   await expect(page).toHaveURL(/product=zendesk/);
   await expect(page.locator('#industry')).toHaveValue('Banking');
   await expect(rows(page).first()).toHaveText('No company matches.');
-  await expect(page.getByText('0 of 19 companies')).toBeVisible();
+  await expect(page.getByText('0 of 20 companies')).toBeVisible();
   await page.locator('#industry').selectOption('All industries');
   await page.locator('#find-company').fill('group');
   await page.locator('#shaped-like').selectOption('okta');
@@ -197,7 +197,7 @@ test('Start by keyboard keeps focus in the row, on the company name', async ({ p
 test('a long name with no spaces does not widen the Company column', async ({ page, request }) => {
   expect((await request.post('/api/companies', { data: { name: 'A'.repeat(120), startsFrom: 'thornmere' } })).status()).toBe(201);
   await page.reload();
-  await expect(rows(page)).toHaveCount(20);
+  await expect(rows(page)).toHaveCount(21);
   const widths = await page.locator('main table thead th').evaluateAll((ths) => ths.map((th) => th.getBoundingClientRect().width));
   const table = await page.locator('main table').evaluate((t) => t.getBoundingClientRect().width);
   expect(widths[0]).toBeLessThan(table * 0.4);
@@ -205,7 +205,7 @@ test('a long name with no spaces does not widen the Company column', async ({ pa
 
 test('typing fast into the search never loses a character, in the field or the address', async ({ page }) => {
   const find = page.locator('#find-company');
-  await expect(rows(page)).toHaveCount(19);
+  await expect(rows(page)).toHaveCount(20);
   for (let i = 0; i < 8; i++) {
     await find.fill('');
     await expect(page).not.toHaveURL(/q=/);

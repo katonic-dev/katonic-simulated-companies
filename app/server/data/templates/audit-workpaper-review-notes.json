@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:risk-compliance/agents/audit-workpaper-review-notes (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:risk-compliance/agents/audit-workpaper-review-notes (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-risk.json (the company's OpenAPI operations, same catalogue)",
   "id": "audit-workpaper-review-notes",
   "kindLabel": "Workflow",
   "description": "Drafts review notes on an audit workpaper against the steps of the audit method, the review rules RX-WR-1 to RX-WR-5, one row for each: the objective, the procedure, the sample, the evidence and the conclusion. A model picks the passage that shows each step, or none for a missing step, with the words it rests on; the internal audit system measures every pick, checks the sample against the size the method asks, the documents named against the evidence on file, and the conclusion against the exceptions the test sheet recorded. The reviewer signs off. It signs nothing off.",

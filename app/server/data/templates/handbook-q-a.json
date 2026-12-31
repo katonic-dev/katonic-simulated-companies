@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:hr/agents/handbook-qa (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:hr/agents/handbook-qa (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "handbook-q-a",
   "kindLabel": "Chat agent",
   "description": "Answers an employee's question about working at the company (annual leave, probation, working hours, overtime, sick and family care leave, expenses, pay day, flexible working, grievances, resigning, the last day) from the employee handbook's forty numbered sections only, with the section after every statement. Every reply is in one of four answer states: answered, partly answered, not in the handbook, or the handbook disagrees. It never advises on one person's own case and never discusses a protected trait: for each it gives set sentences and the section on contacting the HR team. It works out no date, no balance and no pay figure, and changes nothing.",

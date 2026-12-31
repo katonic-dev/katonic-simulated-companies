@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:security/agents/data-loss-alert-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:security/agents/data-loss-alert-triage (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-security.json (the company's OpenAPI operations, same catalogue)",
   "id": "data-loss-alert-triage",
   "kindLabel": "Workflow",
   "description": "Triages one alert of the data loss tool: a labelled file that left the company, with the reason the sender gave in the sender's own words. A model reads those words and picks the accepted business reason they state, or none, and what the sender says the file holds, each from a closed list; the security monitoring system measures both picks, matches the line of the data handling policy for the file's label and the kind of destination, and proposes a disposition. It draws no conclusion about the sender and never closes an alert.",

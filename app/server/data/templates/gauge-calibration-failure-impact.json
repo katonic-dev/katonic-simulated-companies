@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:manufacturing/agents/gauge-calibration-failure-impact (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tessmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:manufacturing/agents/gauge-calibration-failure-impact (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tessmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "gauge-calibration-failure-impact",
   "kindLabel": "Workflow",
   "description": "'Reads a gauge''s failed calibration from the QMS and every inspection taken with the gauge since its last good",

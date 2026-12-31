@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:data-analytics/agents/lineage-gap-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:data-analytics/agents/lineage-gap-check (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell-data.json (the company's OpenAPI operations, same catalogue)",
   "id": "lineage-gap-check",
   "kindLabel": "Workflow",
   "description": "Reads the lineage graph with the table and job inventories, and lists against the rules DT-LG-1 to DT-LG-4 each critical table of a domain, and each dashboard that reads one, as traced back to source, with missing lineage or with broken lineage, each with its owner and where the chain stops, so that the data steward investigates. It records, repairs and changes no lineage.",

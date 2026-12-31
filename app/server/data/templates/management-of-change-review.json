@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:energy/agents/management-of-change-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/varrowby.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:energy/agents/management-of-change-review (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/varrowby.json (the company's OpenAPI operations, same catalogue)",
   "id": "management-of-change-review",
   "kindLabel": "Workflow",
   "description": "For a change raised on the operations system, sets out the management of change procedure MC-1 to MC-6 as the system measured it: the risk class, each review and approval the class needs, a temporary change's length, the documents to update and the pre-start-up review. It lists the missing reviews and approvals for the change authority and approves nothing.",

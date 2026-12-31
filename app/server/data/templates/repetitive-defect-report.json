@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:aviation/agents/repetitive-defect-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/wrenmoor.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:aviation/agents/repetitive-defect-report (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/wrenmoor.json (the company's OpenAPI operations, same catalogue)",
   "id": "repetitive-defect-report",
   "kindLabel": "Workflow",
   "description": "Groups one aircraft's defects of the last 60 days by system chapter and marks a chapter repetitive when three or more defects fall on it within 15 days, first to last. It prepares the report for the reliability engineer. It decides no engineering action.",

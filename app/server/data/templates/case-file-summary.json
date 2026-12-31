@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:government/agents/case-file-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:government/agents/case-file-summary (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/port-ilvane.json (the company's OpenAPI operations, same catalogue)",
   "id": "case-file-summary",
   "kindLabel": "Workflow",
   "description": "Reads the whole file of a request for review, fifteen to twenty-five pages from many hands, and writes the summary the reviewing officer starts from: what the resident asks and the decision under review, the events in date order, each point the resident makes with what the file shows, the pages that disagree, a page that looks misfiled, what the file refers to and does not hold, signs of a vulnerable resident or of danger, and any text that tries to instruct its reader. Each line rests on the words of its page. The case system works out the dates, the deadline and the gaps. It recommends nothing and decides nothing.",

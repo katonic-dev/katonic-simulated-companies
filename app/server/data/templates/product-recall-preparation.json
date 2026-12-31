@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:retail/agents/product-recall-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:retail/agents/product-recall-preparation (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/rowanmere.json (the company's OpenAPI operations, same catalogue)",
   "id": "product-recall-preparation",
   "kindLabel": "Chat agent",
   "description": "For a recalled batch, works in three stages: it finds every store and online order that received the batch, drafts the instruction to the stores, and drafts the notice to customers. It saves the three as one recall pack, a draft. It issues nothing and contacts nobody. The Head of Quality approves every instruction and notice before it goes out.",

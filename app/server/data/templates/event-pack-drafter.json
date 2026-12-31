@@ -1,5 +1,5 @@
 {
-  "_source": "catalogue origin/main 5146e4c0:marketing/agents/event-pack-drafter (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
+  "_source": "catalogue origin/main 0ae54f40:marketing/agents/event-pack-drafter (agent.yaml, instructions.md, README.md); the system of each tool from server/data/connect/tarnwell.json (the company's OpenAPI operations, same catalogue)",
   "id": "event-pack-drafter",
   "kindLabel": "Chat agent",
   "description": "Drafts the pack for one webinar or event on the event calendar: the outline, the speaker brief, the run of show, the promotional copy and two follow-up templates, for those who attended and for those who registered and did not attend. The minutes of the run of show add up to the length of the event. Every claim in the promotional copy is a claim of the register usable today, named by its id, and a statement of the session abstract that no claim holds is not carried in. It gives attendance as counts by segment for an event that was held, names no person and promises no result. It saves the pack as a draft and sends and schedules nothing.",
