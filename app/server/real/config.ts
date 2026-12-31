@@ -35,12 +35,13 @@ function thornmere(env: Env): RealCompany {
   const port = whole(env, 'SICAYA_THORNMERE_PORT', 8216, 1, 65535);
   return {
     id: 'thornmere',
-    dir: text(env, 'SICAYA_THORNMERE_DIR', '../companies/demo-insurer'),
+    // A path that is not whole is read from the app's folder.
+    dir: path.resolve(process.cwd(), text(env, 'SICAYA_THORNMERE_DIR', '../companies/demo-insurer')),
     python: text(env, 'SICAYA_THORNMERE_PYTHON', 'python'),
     port,
     base: `http://127.0.0.1:${port}`,
     today: '2026-11-26',
-    casesDir: text(env, 'SICAYA_CASES_DIR', 'real/cases'),
+    casesDir: path.resolve(process.cwd(), text(env, 'SICAYA_CASES_DIR', 'real/cases')),
   };
 }
 
