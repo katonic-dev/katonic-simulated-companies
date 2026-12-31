@@ -1,0 +1,4 @@
+# What the kit needs to know about this set of cases.
+company: demo-insurer
+systems: [servicing]
+source: https://github.com/katonic-dev/katonic-agent-catalog/blob/a553c99f10217172de3568fb512f9fdc521ff5a2/insurance/agents/broker-query/tests.yaml

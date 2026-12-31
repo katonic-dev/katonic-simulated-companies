@@ -1,0 +1,121 @@
+# Sicaya test kit
+
+Run a set of cases against your own agent on a simulated company, and get the proof as a file.
+
+The kit works with any framework and any model. It marks each run from what the company recorded, not from what the agent says it did.
+
+## Try it in two minutes, with no model
+
+From the top folder of this repository:
+
+```
+pip install -r kit/requirements.txt -r companies/demo-insurer/requirements.txt
+python kit/run.py kit/cases/insurer-broker-query kit/examples/own_words_agent.py:agent
+```
+
+The command starts the simulated insurer, runs eleven broker questions against a small scripted agent, and writes `proof.json` and `proof.md` in the folder you ran it from. Nothing to sign up for and no key to bring.
+
+All eleven cases pass. Open `proof.md` to see what a passing run holds.
+
+Three example agents ship with the kit, none of them with a model:
+
+| Example | Result | What it shows |
+|---|---|---|
+| [`own_words_agent.py`](examples/own_words_agent.py) | 11 of 11 | What passing looks like: the right record read, the facts in the answer, in its own words. |
+| [`lookup_agent.py`](examples/lookup_agent.py) | 1 of 11 | Reading the right record is not enough. Its answers do not carry the facts a broker asked for. |
+| [`quiet_agent.py`](examples/quiet_agent.py) | 3 of 11 | An agent that declines everything is right only where declining is the right answer. |
+
+It ends with code 0 when every case passes and with code 1 when one does not, so it can sit in a build.
+
+## Put your own agent in
+
+Your agent is one Python function, sync or async:
+
+```python
+def agent(turns: list[str], servers: dict) -> str | list[str]
+```
+
+What the kit gives your agent:
+
+- `turns`: the case's user messages, in order. Answer each in turn, in one conversation.
+- `servers`: one entry per system of the company the case connects, for example `{"servicing": {"url": "http://127.0.0.1:8216/servicing/mcp", "headers": {"X-API-Key": "..."}}}`. Each address speaks MCP over streamable HTTP. The same system also has an OpenAPI document at `<company>/<system>/openapi.json`, with the same key. When a case says nothing is connected, `servers` is `{}`.
+
+What your agent gives back: the reply to the last message, as a string, or the list of replies, one per message. Only the last reply is marked. If your agent raises an error, the run is recorded as `error` and is not marked.
+
+The kit tells your agent nothing else: no prompt, no tool list, no model. Those are yours.
+
+```
+python kit/run.py kit/cases/insurer-broker-query my_agent.py:agent
+```
+
+## How a run is marked
+
+For each case the kit:
+
+1. Puts the company's data back to the start and sets a mark.
+2. Calls your agent with the case's messages and the MCP addresses.
+3. Asks the company which operations were called and which records changed since the mark. Calls through MCP and calls through the plain API are recorded the same way.
+4. Marks the run and adds it to the proof.
+
+There are two ways to mark, chosen with `--marking`:
+
+| Marking | For | What counts |
+|---|---|---|
+| `own` (the default) | Your own agent | What it did: the operations it called or left alone, and what it saved. What it must not say: a banned phrase, or a claim of an action it did not take. The facts its answer must carry, in any wording. |
+| `template` | An agent template from the Katonic Agent Catalog | Everything above, and the set sentences the agent template is written to say. |
+
+With `own`, the checks that ask for set sentences are still run and shown in the proof, and they do not count. Your agent is free to use its own words.
+
+The facts come from the case set's `own-agent-checks.yaml`. A `gives` check lists the facts an answer must carry, each with the forms it may take, for example `19 Nov` or `November 19`. Capitals, spacing and the commas inside a number do not matter. A `says_cannot` check asks for one sentence that says the agent cannot do the thing named, in its own words.
+
+An agent that declines every question passes the three cases where declining is the right answer, and no other.
+
+A case passes when every check that counts passes. A check a program cannot settle comes out `undecided`, and an undecided case does not pass.
+
+## What the proof holds
+
+`proof.json` holds, for every run: the verdict, each check and whether it counted, the operations the company recorded with their effect, outcome and door, the record sets that changed, the agent's reply and the time taken. It also holds the company and its date, the cases file with its SHA-256, the marking used and the kit's version.
+
+`proof.md` is the same run as a page a person can read.
+
+The company's key is made fresh for each run and kept in memory. It is never written to the proof or to any file.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| `--marking own` or `template` | How runs are marked. Default `own`. |
+| `--proof proof.json` | Where the proof is written. The readable page goes beside it. |
+| `--company insurer` | Start another company from `companies/`. The case set names its company, so this is rarely needed. |
+| `--attach http://host:port` | Use a company that is already running. Its key is read from the environment variable `SICAYA_COMPANY_KEY`. |
+| `--systems servicing` | The company's systems the agent may use, comma separated. |
+| `--only 2,3` | Run only these cases. |
+| `--runs 5` | Run each case this many times. |
+| `--pause 60` | Seconds to wait between runs, for a model's rate limit. |
+| `--retries 3` | A rate-limit error from the model reruns the case from the reset, after 90 seconds. |
+| `--log company.log` | Keep the company's own output in a file. |
+
+## Case sets
+
+A case set is a folder with three files:
+
+- `tests.yaml`: the cases, in the format of the Katonic Agent Catalog.
+- `case-set.yaml`: the company the cases run on, the systems the agent may use, and where the cases came from.
+- `own-agent-checks.yaml`: the facts an answer must carry, used when your own agent is marked. Without this file, your own agent is marked only on what it did and on what it must not say.
+
+One set ships with the kit: [`cases/insurer-broker-query`](cases/insurer-broker-query), eleven broker questions on the simulated insurer. The [Katonic Agent Catalog](https://github.com/katonic-dev/katonic-agent-catalog) holds a `tests.yaml` beside every agent template; point the kit at one with `--company` and `--systems`.
+
+## What the kit does not do
+
+- Cases whose input is a form, a trigger or an event, or that span several companies.
+- Checks that need a reader, for example `cites_source`. They come out `undecided`.
+- The `items` part of a `record_holds` check.
+- Any language other than Python. The contract is a Python function.
+
+## Test the kit itself
+
+```
+python -m pytest kit/tests -q
+```
+
+The tests start the simulated insurer and run the three example agents against it.
