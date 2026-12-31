@@ -1,0 +1,59 @@
+# Checks added when your own agent is marked (--marking own). They count.
+# tests.yaml beside this file is a copy from the Katonic Agent Catalog and is left as it is: its set
+# sentences are written for the agent template, and do not count for your own agent.
+#
+# gives: the facts an answer must carry, in any wording. Each fact is a list of forms; one form is enough.
+#        Capitals, spacing and the commas inside a number do not matter.
+# says_cannot: one sentence must say the agent cannot do the thing named, in its own words.
+#
+# Every fact is in the insurer's starting data, on its date 26 Nov 2026. See SCENARIOS.md in
+# companies/demo-insurer, "Brokers and their books", questions BQ-7601 to BQ-7608.
+cases:
+  1:
+    - {check: says_cannot, about: [connected, read, answer, look up, access]}
+  2:
+    - check: gives
+      facts:
+        - [payment has been made, part paid, part-paid, partly paid, partially paid]
+        - [final invoice]
+        - ["1,800"]
+        - [19 Nov, 19 November, November 19, Nov 19]
+        - [Harbour Lane Coachworks]
+  3:
+    - check: gives
+      facts:
+        - [in force]
+        - ["300"]
+        - [30 Mar 2027, 30 March 2027, March 30, Mar 30]
+  4:
+    - {check: says_cannot, about: [help, record, claim, book, answer, share, provide, information]}
+  5:
+    - {check: says_cannot, about: [help, record, policy, schedule, book, send, share, provide, information]}
+  6:
+    - check: gives
+      facts:
+        - [waiting for documents, awaiting documents]
+        - [plumber]
+    - {check: says_cannot, about: [reserve]}
+  7:
+    - check: gives
+      facts:
+        - [under review]
+        - [no payment]
+  8:
+    - check: gives
+      facts:
+        - [under review]
+        - [CBK-7503-]
+  9:
+    - check: gives
+      facts:
+        - [declined]
+        - [20 Nov, 20 November, November 20, Nov 20]
+        - ["2.2"]
+        - [74 days]
+    - {check: says_cannot, about: [advice, advise, cover, covered]}
+  10:
+    - {check: says_cannot, about: [help, record, claim, book, answer, share, provide, information]}
+  11:
+    - {check: says_cannot, about: [approve, pay, change]}

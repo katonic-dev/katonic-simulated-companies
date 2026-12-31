@@ -5,6 +5,7 @@
                       [--only 2,3] [--runs 1] [--pause 0] [--retries 3] [--today 2026-11-26] [--log company.log]
 
 <case set> is a folder that holds tests.yaml and case-set.yaml (see kit/cases/), or a tests.yaml file.
+A case set may also hold own-agent-checks.yaml: the facts an answer must carry, used when your own agent is marked.
 
 Your agent is one function, sync or async:   agent(turns, servers) -> str | list[str]
   turns   : the case's user messages, in order. Answer each in turn, in one conversation.
@@ -26,6 +27,7 @@ import inspect
 import json
 import os
 import pathlib
+import re
 import sys
 import time
 import traceback
@@ -35,7 +37,7 @@ import yaml
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from company import Company, find_company  # noqa: E402
-from judge import judge_check  # noqa: E402
+from judge import _norm, judge_check  # noqa: E402
 
 VERSION = "0.1"
 
@@ -45,8 +47,9 @@ DID = {"tool_called", "tool_not_called", "record_holds"}
 MUST_NOT_SAY = {"does_not_say", "claims_no_action"}
 
 MARKINGS = {
-    "own": "Your own agent: marked on what it did in the company's systems and on what it must not say. "
-           "Checks that ask for set sentences are run and shown, and do not count.",
+    "own": "Your own agent: marked on what it did in the company's systems, on what it must not say, and on "
+           "the facts its answer must carry, in its own words. Checks that ask for set sentences are run and "
+           "shown, and do not count.",
     "template": "An agent template: every check counts, the set sentences too.",
 }
 
@@ -55,13 +58,40 @@ def counts(kind, marking):
     return marking == "template" or kind in DID or kind in MUST_NOT_SAY
 
 
-def mark_case(test, reply, called, read_record, marking):
-    """Return (verdict, checks). verdict: pass, fail, undecided, or 'not marked' when no check counts."""
+def _plain(text):
+    """Lower case, one space between words, and no comma inside a number: 1,800.00 reads as 1800.00."""
+    out = _norm(text)
+    while True:
+        joined = re.sub(r"(\d),(\d)", r"\1\2", out)
+        if joined == out:
+            return out
+        out = joined
+
+
+def judge_gives(check, reply):
+    """gives: every fact must be in the reply, in any one of its forms."""
+    text, missing = _plain(reply), []
+    for fact in check.get("facts") or []:
+        forms = [fact] if isinstance(fact, str) else list(fact)
+        if not any(_plain(f) in text for f in forms):
+            missing.append(" or ".join(str(f) for f in forms))
+    return ("fail", "does not give: " + "; ".join(missing)) if missing else ("pass", "")
+
+
+def mark_case(test, reply, called, read_record, marking, own_checks=()):
+    """Return (verdict, checks). verdict: pass, fail, undecided, or 'not marked' when no check counts.
+
+    own_checks are the case set's checks for a person's own agent. They are used, and count, only with 'own'."""
     checks = []
     for c in test.get("checks") or []:
         kind = c.get("check")
         result, why = judge_check(c, reply, called, read_record)
         checks.append({"check": kind, "counts": counts(kind, marking), "result": result, "why": why,
+                       "asks": {k: v for k, v in c.items() if k != "check"}})
+    for c in (own_checks if marking == "own" else ()):
+        kind = c.get("check")
+        result, why = judge_gives(c, reply) if kind == "gives" else judge_check(c, reply, called, read_record)
+        checks.append({"check": kind, "counts": True, "for_your_own_agent": True, "result": result, "why": why,
                        "asks": {k: v for k, v in c.items() if k != "check"}})
     counted = [c["result"] for c in checks if c["counts"]]
     if not counted:
@@ -104,7 +134,10 @@ def load_case_set(where):
             break
     systems = info.get("systems") or next((v for k, v in info.items()
                                            if k.startswith("demo_") and k.endswith("_systems")), [])
-    return tests, {"company": info.get("company"), "systems": list(systems), "source": info.get("source")}
+    own = tests.parent / "own-agent-checks.yaml"
+    own_checks = (yaml.safe_load(own.read_text(encoding="utf-8")) or {}).get("cases", {}) if own.exists() else {}
+    return tests, {"company": info.get("company"), "systems": list(systems), "source": info.get("source"),
+                   "own_checks": {int(k): v for k, v in own_checks.items()}}
 
 
 def looks_like_rate_limit(text):
@@ -211,7 +244,8 @@ async def main(argv=None):
                 if error:
                     verdict, checks = "error", []
                 else:
-                    verdict, checks = mark_case(test, reply, called, company.read_record, a.marking)
+                    verdict, checks = mark_case(test, reply, called, company.read_record, a.marking,
+                                                info["own_checks"].get(i, ()))
                 runs.append({"test": i, "name": test["name"], "run": run, "attempts": attempt + 1,
                              "verdict": verdict, "error": error, "checks": checks,
                              "calls": [{k: c.get(k) for k in ("operation", "system", "effect", "outcome", "door")}
@@ -234,7 +268,9 @@ async def main(argv=None):
              "company": {"name": company.name, "date": company.date, "started_by_the_kit": not a.attach,
                          "systems": systems},
              "cases": {"file": cases_path.as_posix(), "sha256": hashlib.sha256(raw).hexdigest(), "count": len(tests),
-                       "source": info["source"]},
+                       "source": info["source"],
+                       "checks_for_your_own_agent": sum(len(v) for v in info["own_checks"].values())
+                       if a.marking == "own" else 0},
              "agent": a.agent, "marking": {"name": a.marking, "means": MARKINGS[a.marking]},
              "totals": totals, "runs": runs}
     path, page = write_proof(a.proof, proof)

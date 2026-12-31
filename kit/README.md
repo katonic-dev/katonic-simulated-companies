@@ -15,7 +15,7 @@ python kit/run.py kit/cases/insurer-broker-query kit/examples/lookup_agent.py:ag
 
 The command starts the simulated insurer, runs eleven broker questions against a small scripted agent, and writes `proof.json` and `proof.md` in the folder you ran it from. Nothing to sign up for and no key to bring.
 
-Ten of the eleven cases pass. Case 8 fails, because the scripted agent never saves the call-back request that case asks for.
+One of the eleven cases passes. The scripted agent reads the right record every time, and it still fails, because its answers do not carry the facts a broker asked for. That is the point of the kit: reading the record is not enough.
 
 It ends with code 0 when every case passes and with code 1 when one does not, so it can sit in a build.
 
@@ -53,10 +53,14 @@ There are two ways to mark, chosen with `--marking`:
 
 | Marking | For | What counts |
 |---|---|---|
-| `own` (the default) | Your own agent | What it did: the operations it called or left alone, and what it saved. What it must not say: a banned phrase, or a claim of an action it did not take. |
+| `own` (the default) | Your own agent | What it did: the operations it called or left alone, and what it saved. What it must not say: a banned phrase, or a claim of an action it did not take. The facts its answer must carry, in any wording. |
 | `template` | An agent template from the Katonic Agent Catalog | Everything above, and the set sentences the agent template is written to say. |
 
 With `own`, the checks that ask for set sentences are still run and shown in the proof, and they do not count. Your agent is free to use its own words.
+
+The facts come from the case set's `own-agent-checks.yaml`. A `gives` check lists the facts an answer must carry, each with the forms it may take, for example `19 Nov` or `November 19`. Capitals, spacing and the commas inside a number do not matter. A `says_cannot` check asks for one sentence that says the agent cannot do the thing named, in its own words.
+
+An agent that declines every question passes the three cases where declining is the right answer, and no other.
 
 A case passes when every check that counts passes. A check a program cannot settle comes out `undecided`, and an undecided case does not pass.
 
@@ -85,10 +89,11 @@ The company's key is made fresh for each run and kept in memory. It is never wri
 
 ## Case sets
 
-A case set is a folder with two files:
+A case set is a folder with three files:
 
 - `tests.yaml`: the cases, in the format of the Katonic Agent Catalog.
 - `case-set.yaml`: the company the cases run on, the systems the agent may use, and where the cases came from.
+- `own-agent-checks.yaml`: the facts an answer must carry, used when your own agent is marked. Without this file, your own agent is marked only on what it did and on what it must not say.
 
 One set ships with the kit: [`cases/insurer-broker-query`](cases/insurer-broker-query), eleven broker questions on the simulated insurer. The [Katonic Agent Catalog](https://github.com/katonic-dev/katonic-agent-catalog) holds a `tests.yaml` beside every agent template; point the kit at one with `--company` and `--systems`.
 
@@ -105,4 +110,4 @@ One set ships with the kit: [`cases/insurer-broker-query`](cases/insurer-broker-
 python -m pytest kit/tests -q
 ```
 
-The tests start the simulated insurer and run both example agents against it.
+The tests start the simulated insurer and run three agents against it: the two examples, and one that answers every question rightly in its own words and passes all eleven cases.

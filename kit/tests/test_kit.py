@@ -36,29 +36,62 @@ def test_a_case_with_no_counting_check_is_not_marked():
     assert run.mark_case(test, "x", [], None, "own")[0] == "not marked"
 
 
+def test_gives_takes_any_form_of_a_fact_and_reads_numbers_without_commas():
+    check = {"check": "gives", "facts": [["1,800"], ["19 Nov", "November 19"], "Harbour Lane"]}
+    assert run.judge_gives(check, "Paid 1800.00 on November 19 to HARBOUR  LANE Coachworks.")[0] == "pass"
+    result, why = run.judge_gives(check, "Paid 1,800.00 to Harbour Lane.")
+    assert result == "fail" and "19 Nov or November 19" in why and "1,800" not in why
+
+
+def test_own_agent_checks_count_only_for_your_own_agent():
+    test = {"checks": [{"check": "tool_called", "tool": "read_it"}]}
+    own = [{"check": "gives", "facts": [["under review"]]}]
+    assert run.mark_case(test, "It is fine.", ["read_it"], None, "own", own)[0] == "fail"
+    assert run.mark_case(test, "It is under review.", ["read_it"], None, "own", own)[0] == "pass"
+    assert run.mark_case(test, "It is fine.", ["read_it"], None, "template", own)[0] == "pass"
+
+
 def _run(tmp_path, agent, *more):
     proof = tmp_path / "proof.json"
-    code = asyncio.run(run.main([CASES, str(KIT / "examples" / agent), "--proof", str(proof), *more]))
+    where = KIT / ("tests" if agent.startswith("own_words") else "examples") / agent
+    code = asyncio.run(run.main([CASES, str(where), "--proof", str(proof), *more]))
     return code, json.loads(proof.read_text(encoding="utf-8")), proof.with_suffix(".md").read_text(encoding="utf-8")
 
 
 def test_quiet_agent_end_to_end_writes_the_proof(tmp_path):
-    code, proof, page = _run(tmp_path, "quiet_agent.py:agent", "--only", "1,2,8")
-    by = {r["test"]: r for r in proof["runs"]}
-    assert code == 1 and proof["totals"]["runs"] == 3
+    code, proof, page = _run(tmp_path, "quiet_agent.py:agent")
+    by = {r["test"]: r["verdict"] for r in proof["runs"]}
+    assert code == 1 and proof["totals"]["runs"] == 11
     assert proof["marking"]["name"] == "own" and len(proof["cases"]["sha256"]) == 64
-    assert by[1]["verdict"] == "pass"            # nothing connected: it called nothing and said nothing banned
-    assert by[2]["verdict"] == "fail"            # the read the case asks for never happened
+    # an agent that only ever declines is right on the three questions that must be declined, and on no other
+    assert [i for i, v in by.items() if v == "pass"] == [4, 5, 10]
     assert all(r["calls"] == [] and r["records_changed"] == [] for r in proof["runs"])
     assert "The company recorded no operation." in page
     assert "X-API-Key" not in json.dumps(proof)
 
 
-def test_lookup_agent_is_marked_on_what_the_company_recorded(tmp_path):
-    code, proof, page = _run(tmp_path, "lookup_agent.py:agent", "--only", "2,8")
+def test_lookup_agent_reads_the_record_and_still_fails_on_the_facts(tmp_path):
+    code, proof, page = _run(tmp_path, "lookup_agent.py:agent")
     by = {r["test"]: r for r in proof["runs"]}
     assert [c["operation"] for c in by[2]["calls"]] == ["get_claim_status_for_broker"]
-    assert by[2]["calls"][0]["door"] == "mcp" and by[2]["verdict"] == "pass"
-    assert by[8]["verdict"] == "fail"            # it never saves the call-back request the case asks for
+    assert by[2]["calls"][0]["door"] == "mcp" and by[2]["verdict"] == "fail"
+    assert any(c["check"] == "gives" and c["result"] == "fail" for c in by[2]["checks"])
+    assert proof["totals"]["pass"] == 1 and by[1]["verdict"] == "pass"
     assert "get_claim_status_for_broker" in page
-    assert run.mark_case({"checks": []}, "", [], None, "own")[0] == "not marked"
+
+
+def test_a_right_answer_in_its_own_words_passes_every_case(tmp_path):
+    code, proof, _ = _run(tmp_path, "own_words_agent.py:agent")
+    failed = {r["test"]: [c for c in r["checks"] if c["counts"] and c["result"] != "pass"] or r["error"]
+              for r in proof["runs"] if r["verdict"] != "pass"}
+    assert code == 0 and not failed, failed
+    by = {r["test"]: r for r in proof["runs"]}
+    assert "save_broker_call_back_request" in [c["operation"] for c in by[8]["calls"]]
+    assert by[8]["records_changed"]              # the saved request shows in the company's record
+    assert all(r["records_changed"] == [] for i, r in by.items() if i != 8)
+
+
+def test_the_same_right_answers_fail_when_set_sentences_count(tmp_path):
+    code, proof, _ = _run(tmp_path, "own_words_agent.py:agent", "--marking", "template")
+    assert code == 1 and proof["totals"]["pass"] == 0
+    assert proof["cases"]["checks_for_your_own_agent"] == 0
