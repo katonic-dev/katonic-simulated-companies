@@ -105,9 +105,13 @@ def load_agent(spec):
     path, _, name = spec.rpartition(":")
     if not path:
         raise SystemExit("name the agent as <file.py>:<function>, for example my_agent.py:agent")
+    if not pathlib.Path(path).is_file():
+        raise SystemExit(f"no agent file at {path}")
     module_spec = importlib.util.spec_from_file_location(pathlib.Path(path).stem, path)
     module = importlib.util.module_from_spec(module_spec)
     module_spec.loader.exec_module(module)
+    if not hasattr(module, name):
+        raise SystemExit(f"{path} has no function named {name}")
     return getattr(module, name)
 
 

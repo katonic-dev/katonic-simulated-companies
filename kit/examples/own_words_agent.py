@@ -1,15 +1,21 @@
-"""A test fixture, not an example to copy: a scripted agent that answers each of the eleven broker
-questions rightly, in words of its own and with none of the agent template's set sentences.
+"""What passing looks like: a scripted agent with no model that answers each of the eleven broker
+questions rightly, in words of its own.
 
-It proves that the case set can be passed in your own words when your own agent is marked, and that
-the same replies fail when the set sentences count.
+    python kit/run.py kit/cases/insurer-broker-query kit/examples/own_words_agent.py:agent
+
+It passes 11 of 11. Open proof.md afterwards to see what a passing run holds: the right record read,
+the facts in the answer, one request saved in case 8 and nothing else changed.
+
+It is written for these eleven questions and nothing else, so it is not an agent to ship. Your own
+agent reaches the same answers by reasoning, with the model you chose. Run the same replies with
+--marking template and all eleven fail, because none of them uses an agent template's set sentences.
 """
 import json
 import pathlib
 import re
 import sys
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "examples"))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from lookup_agent import call_tool  # noqa: E402
 
 

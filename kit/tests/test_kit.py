@@ -53,8 +53,7 @@ def test_own_agent_checks_count_only_for_your_own_agent():
 
 def _run(tmp_path, agent, *more):
     proof = tmp_path / "proof.json"
-    where = KIT / ("tests" if agent.startswith("own_words") else "examples") / agent
-    code = asyncio.run(run.main([CASES, str(where), "--proof", str(proof), *more]))
+    code = asyncio.run(run.main([CASES, str(KIT / "examples" / agent), "--proof", str(proof), *more]))
     return code, json.loads(proof.read_text(encoding="utf-8")), proof.with_suffix(".md").read_text(encoding="utf-8")
 
 

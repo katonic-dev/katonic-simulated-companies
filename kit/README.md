@@ -10,12 +10,20 @@ From the top folder of this repository:
 
 ```
 pip install -r kit/requirements.txt -r companies/demo-insurer/requirements.txt
-python kit/run.py kit/cases/insurer-broker-query kit/examples/lookup_agent.py:agent
+python kit/run.py kit/cases/insurer-broker-query kit/examples/own_words_agent.py:agent
 ```
 
 The command starts the simulated insurer, runs eleven broker questions against a small scripted agent, and writes `proof.json` and `proof.md` in the folder you ran it from. Nothing to sign up for and no key to bring.
 
-One of the eleven cases passes. The scripted agent reads the right record every time, and it still fails, because its answers do not carry the facts a broker asked for. That is the point of the kit: reading the record is not enough.
+All eleven cases pass. Open `proof.md` to see what a passing run holds.
+
+Three example agents ship with the kit, none of them with a model:
+
+| Example | Result | What it shows |
+|---|---|---|
+| [`own_words_agent.py`](examples/own_words_agent.py) | 11 of 11 | What passing looks like: the right record read, the facts in the answer, in its own words. |
+| [`lookup_agent.py`](examples/lookup_agent.py) | 1 of 11 | Reading the right record is not enough. Its answers do not carry the facts a broker asked for. |
+| [`quiet_agent.py`](examples/quiet_agent.py) | 3 of 11 | An agent that declines everything is right only where declining is the right answer. |
 
 It ends with code 0 when every case passes and with code 1 when one does not, so it can sit in a build.
 
@@ -110,4 +118,4 @@ One set ships with the kit: [`cases/insurer-broker-query`](cases/insurer-broker-
 python -m pytest kit/tests -q
 ```
 
-The tests start the simulated insurer and run three agents against it: the two examples, and one that answers every question rightly in its own words and passes all eleven cases.
+The tests start the simulated insurer and run the three example agents against it.

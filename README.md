@@ -67,7 +67,7 @@ pip install -r kit/requirements.txt -r companies/demo-insurer/requirements.txt
 python kit/run.py kit/cases/insurer-broker-query my_agent.py:agent
 ```
 
-The kit starts the insurer itself, so there is no company to start first. Your agent is marked on what it did in the insurer's systems, on what it must not say, and on the facts its answer must carry, in its own words. To try the command before you have an agent, put `kit/examples/lookup_agent.py:agent` in its place: it uses no model. [`kit/README.md`](kit/README.md) has the rest.
+The kit starts the insurer itself, so there is no company to start first. Your agent is marked on what it did in the insurer's systems, on what it must not say, and on the facts its answer must carry, in its own words. To try the command before you have an agent, put `kit/examples/own_words_agent.py:agent` in its place: it uses no model and passes all eleven cases. [`kit/README.md`](kit/README.md) has the rest.
 
 ### By hand
 
