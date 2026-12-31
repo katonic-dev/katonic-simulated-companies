@@ -1,0 +1,24 @@
+name: kit
+
+on:
+  push:
+    branches: [main]
+    paths: ["kit/**", ".github/workflows/kit.yml"]
+  pull_request:
+    paths: ["kit/**", ".github/workflows/kit.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r kit/requirements.txt -r companies/demo-insurer/requirements.txt pytest
+      - run: python kit/judge.py
+      - run: python -m pytest kit/tests -q

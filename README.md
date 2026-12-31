@@ -13,6 +13,7 @@ It works with any framework and any model. Your agent stays where you built it. 
 - **The simulated companies**, in [`companies/`](companies/README.md). Every system of every company is an MCP server and an OpenAPI document. The page of that folder lists them all, with their systems, operations and ports.
 - **Cases with right answers.** Each company's `SCENARIOS.md` describes the cases planted in its data and what a right answer holds.
 - **A record of every run.** Each company lists the calls an agent made and the records it changed.
+- **The test kit**, in [`kit/`](kit/README.md). One command runs a set of cases against your agent, marks each one from the company's record, and writes the proof as a file.
 - **One example with no model**, which marks a run from start to end: [`companies/examples`](companies/examples/README.md).
 
 A company runs on a laptop with Python. It needs no platform, no account and no model key.
@@ -21,7 +22,6 @@ A company runs on a laptop with Python. It needs no platform, no account and no 
 
 These are built and not yet published here:
 
-- **The test kit.** One command that runs a set of cases against your agent and marks each one. Until it is here, you run a case by hand, as shown below.
 - **The Sicaya app.** Screens for runs, for the proof of each case and for comparing two runs.
 - **Example agents** to run and to copy.
 
@@ -58,9 +58,20 @@ Or point your agent at one system yourself:
 
 Send the key in the header `X-API-Key`. Add `?effects=read,draft` to an MCP address and it lists no tool that changes a record.
 
-## Test it, by hand for now
+## Test it
 
-These admin routes need the key. Together they mark a run:
+Your agent is one Python function. The test kit runs a set of cases against it and writes the proof:
+
+```
+pip install -r kit/requirements.txt -r companies/demo-insurer/requirements.txt
+python kit/run.py kit/cases/insurer-broker-query my_agent.py:agent
+```
+
+The kit starts the insurer itself, so there is no company to start first. Your agent is marked on what it did in the insurer's systems, on what it must not say, and on the facts its answer must carry, in its own words. To try the command before you have an agent, put `kit/examples/lookup_agent.py:agent` in its place: it uses no model. [`kit/README.md`](kit/README.md) has the rest.
+
+### By hand
+
+The kit uses these admin routes, and you can call them yourself. They need the key. Together they mark a run:
 
 1. `POST /admin/reset` puts the data back to the start.
 2. `POST /admin/mark` sets a point to compare from.
@@ -70,7 +81,7 @@ These admin routes need the key. Together they mark a run:
 
 So two questions are answered by the company and not by the agent: did it call this tool, and did it change the right record and nothing else.
 
-Cases to start with: the eleven broker questions of the insurer. Their messages and right answers are in the [Broker Query agent template](https://github.com/katonic-dev/katonic-agent-catalog/tree/main/insurance/agents/broker-query), in its `tests.yaml`.
+Cases to start with: the eleven broker questions of the insurer, in [`kit/cases/insurer-broker-query`](kit/cases/insurer-broker-query). They come from the [Broker Query agent template](https://github.com/katonic-dev/katonic-agent-catalog/tree/main/insurance/agents/broker-query).
 
 ## Agent templates
 
