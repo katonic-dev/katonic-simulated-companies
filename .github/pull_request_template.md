@@ -4,4 +4,4 @@ For a change to a company, please open your pull request in the Katonic Agent Ca
 
 For a change to anything outside `companies/`, this is the right place. Say what the change is for and how you checked it.
 
-[CONTRIBUTING.md](https://github.com/katonic-dev/katonic-simulated-companies/blob/main/CONTRIBUTING.md) says how.
+[CONTRIBUTING.md](https://github.com/katonic-dev/sicaya/blob/main/CONTRIBUTING.md) says how.
