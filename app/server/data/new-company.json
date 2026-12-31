@@ -1,0 +1,220 @@
+{
+  "_source": "design/screens/YourCompany.dc.html (step 1, step 3, step 5, the side panel), written by tools/seed-named-pages.ts; the Tarnwell Group entry from server/data/companies/tarnwell/named.json",
+  "companies": [
+    {
+      "id": "thornmere",
+      "label": "Thornmere Mutual Insurance (simulated)",
+      "settings": [
+        {
+          "legend": "Who the insurer is",
+          "fields": [
+            {
+              "id": "f-name",
+              "key": "name",
+              "label": "Full name, as on a letterhead",
+              "value": "Thornmere Mutual Insurance",
+              "kind": "text"
+            },
+            {
+              "id": "f-short",
+              "key": "short_name",
+              "label": "Name in running text",
+              "value": "Thornmere",
+              "kind": "text"
+            },
+            {
+              "id": "f-country",
+              "key": "country",
+              "label": "Country it writes in",
+              "value": "Meridia",
+              "kind": "text"
+            },
+            {
+              "id": "f-currency",
+              "key": "currency",
+              "label": "Currency code before every amount",
+              "value": "USD",
+              "kind": "text",
+              "mono": true
+            },
+            {
+              "id": "f-regulator",
+              "key": "regulator",
+              "label": "Insurance regulator",
+              "value": "Meridia Insurance Authority",
+              "kind": "text"
+            },
+            {
+              "id": "f-ombudsman",
+              "key": "ombudsman",
+              "label": "Where an unsettled complaint goes",
+              "value": "Meridia Insurance Ombudsman",
+              "kind": "text"
+            },
+            {
+              "id": "f-grouping",
+              "key": "grouping",
+              "label": "How the digits of an amount are grouped",
+              "value": "thousands",
+              "kind": "select",
+              "options": [
+                "thousands",
+                "lakh"
+              ]
+            },
+            {
+              "id": "f-final",
+              "key": "complaint_final_days",
+              "label": "Days to the final response to a complaint",
+              "value": "30",
+              "kind": "number",
+              "min": 1
+            }
+          ],
+          "key": "INSURER_COMPANY_FILE",
+          "more": "7 more in the same file: four counts of days (acknowledging a complaint, a final response to a vulnerable customer, cooling-off, loss notice), the data protection regulator, and rows of the obligations register and publications of the regulators to restate."
+        },
+        {
+          "legend": "How it runs",
+          "fields": [
+            {
+              "id": "f-today",
+              "key": "INSURER_TODAY",
+              "label": "Company date",
+              "value": "2026-11-26",
+              "kind": "text",
+              "mono": true,
+              "help": "Not set, it is today. The cases are written for 26 Nov 2026."
+            },
+            {
+              "id": "f-auth",
+              "key": "INSURER_AUTH",
+              "label": "Key check",
+              "value": "On",
+              "kind": "select",
+              "options": [
+                "On",
+                "Off"
+              ],
+              "help": "Off is for a laptop only."
+            },
+            {
+              "id": "f-hooks",
+              "key": "INSURER_WEBHOOKS",
+              "label": "Event subscriptions",
+              "value": "",
+              "kind": "text",
+              "mono": true,
+              "help": "Not set: no subscriptions."
+            },
+            {
+              "id": "f-hosts",
+              "key": "INSURER_WEBHOOK_HOSTS",
+              "label": "Hosts events may be sent to",
+              "value": "",
+              "kind": "text",
+              "mono": true,
+              "help": "Not set: on a laptop, any host; on a cluster, only a public https address."
+            },
+            {
+              "id": "f-scheme",
+              "key": "INSURER_PUBLIC_SCHEME",
+              "label": "Scheme in the addresses it prints",
+              "value": "Not forced",
+              "kind": "select",
+              "options": [
+                "Not forced",
+                "https",
+                "http"
+              ]
+            }
+          ],
+          "panel": {
+            "label": "Key",
+            "key": "INSURER_API_KEY",
+            "text": "A key of its own is made when the company starts."
+          }
+        }
+      ],
+      "secondDoors": [
+        {
+          "system": "customers",
+          "products": [
+            "salesforce",
+            "hubspot"
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "system": "customers",
+          "product": "salesforce"
+        }
+      ],
+      "doorsLine": "Every system has two doors: MCP and OpenAPI"
+    },
+    {
+      "id": "tarnwell",
+      "label": "Tarnwell Group (simulated)",
+      "settings": [],
+      "secondDoors": [
+        {
+          "system": "sales",
+          "products": [
+            "salesforce",
+            "hubspot"
+          ]
+        },
+        {
+          "system": "support",
+          "products": [
+            "zendesk",
+            "intercom"
+          ]
+        },
+        {
+          "system": "people",
+          "products": [
+            "workday",
+            "hibob"
+          ]
+        },
+        {
+          "system": "ledger",
+          "products": [
+            "sap"
+          ]
+        },
+        {
+          "system": "payables",
+          "products": [
+            "sap"
+          ]
+        },
+        {
+          "system": "receivables",
+          "products": [
+            "sap"
+          ]
+        },
+        {
+          "system": "procurement",
+          "products": [
+            "sap"
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "system": "sales",
+          "product": "salesforce"
+        },
+        {
+          "system": "support",
+          "product": "zendesk"
+        }
+      ],
+      "doorsLine": "Every system has two doors: MCP and OpenAPI"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# The packages of the app's own Python (real/.venv): what the case worker, the stub agent and the copied agents need.
+# The versions are the ones the own-agent proof used. Install, from the app's folder:
+#   py -3.11 -m venv real/.venv
+#   real/.venv/Scripts/python.exe -m pip install -r real/requirements.txt
+langchain-core==1.9.6
+langchain-mcp-adapters==0.3.2
+langchain-openai==1.8.11
+langgraph==1.3.5
+mcp==1.30.0
+openai==3.74.1
+PyYAML==6.0.5
+requests==2.34.2

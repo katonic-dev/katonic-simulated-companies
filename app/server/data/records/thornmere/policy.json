@@ -1,0 +1,2542 @@
+{
+  "_source": "The seed of katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, demo-insurer/insurer/seed*.py, called with the company date 2026-11-26 by tools/seed-connect.ts, grouped by system as seed.py composes them.",
+  "sets": [
+    {
+      "id": "wordings",
+      "idField": "wording_id",
+      "records": [
+        {
+          "wording_id": "TMI-MOT-01",
+          "title": "Private Motor Policy Wording",
+          "version": "3",
+          "product": "private_motor",
+          "how_to_read": "Section 1 says what is covered. Section 2 says what is not covered. Section 3 gives the most that is paid. Section 4 gives the deductible. Section 5 gives the conditions. Amounts in the policy schedule apply where a clause says so. The wording covers nothing it does not name.",
+          "clauses": [
+            {
+              "clause": "1.1",
+              "section": "What is covered",
+              "heading": "Loss or damage",
+              "text": "We pay for accidental loss of or damage to the insured vehicle."
+            },
+            {
+              "clause": "1.2",
+              "section": "What is covered",
+              "heading": "Theft",
+              "text": "We pay for loss of or damage to the insured vehicle by theft or attempted theft."
+            },
+            {
+              "clause": "1.3",
+              "section": "What is covered",
+              "heading": "Damage to other people's property",
+              "text": "We pay what you are legally liable to pay for damage to another person's property caused by an accident involving the insured vehicle, up to the third party property limit in the schedule."
+            },
+            {
+              "clause": "1.4",
+              "section": "What is covered",
+              "heading": "Windscreen and glass",
+              "text": "We pay to repair or replace broken glass in the windscreen or windows of the insured vehicle."
+            },
+            {
+              "clause": "1.5",
+              "section": "What is covered",
+              "heading": "Hire car",
+              "text": "While the insured vehicle is being repaired after loss or damage we cover, or after its theft, we pay for a hire car."
+            },
+            {
+              "clause": "1.6",
+              "section": "What is covered",
+              "heading": "Personal belongings",
+              "text": "We pay for loss of or damage to personal belongings in the insured vehicle caused by an accident, fire, theft or attempted theft."
+            },
+            {
+              "clause": "1.7",
+              "section": "What is covered",
+              "heading": "Injury to other people",
+              "text": "We pay what you are legally liable to pay for the death of, or injury to, another person caused by an accident involving the insured vehicle."
+            },
+            {
+              "clause": "2.1",
+              "section": "What is not covered",
+              "heading": "No valid licence",
+              "text": "Loss or damage while the insured vehicle is driven by a person who does not hold a valid driving licence."
+            },
+            {
+              "clause": "2.2",
+              "section": "What is not covered",
+              "heading": "Wear and tear",
+              "text": "Wear and tear, mechanical or electrical breakdown, and damage to tyres by braking, punctures, cuts or bursts."
+            },
+            {
+              "clause": "2.3",
+              "section": "What is not covered",
+              "heading": "Hire or reward",
+              "text": "Loss or damage while the insured vehicle is used for hire or reward, or for racing or pace-making."
+            },
+            {
+              "clause": "2.4",
+              "section": "What is not covered",
+              "heading": "Alcohol or drugs",
+              "text": "Loss or damage while the driver is over the legal limit for alcohol or is under the influence of drugs."
+            },
+            {
+              "clause": "2.5",
+              "section": "What is not covered",
+              "heading": "Cleaning and servicing",
+              "text": "The cost of cleaning, valeting and routine servicing."
+            },
+            {
+              "clause": "2.6",
+              "section": "What is not covered",
+              "heading": "Loss of value",
+              "text": "Any loss of value of the insured vehicle after it has been repaired."
+            },
+            {
+              "clause": "3.1",
+              "section": "The most we pay",
+              "heading": "The vehicle",
+              "text": "The most we pay for the insured vehicle is its market value at the date of the loss, and never more than the sum insured in the schedule."
+            },
+            {
+              "clause": "3.2",
+              "section": "The most we pay",
+              "heading": "Windscreen and glass",
+              "text": "The most we pay under clause 1.4 is USD 500 for any one claim."
+            },
+            {
+              "clause": "3.3",
+              "section": "The most we pay",
+              "heading": "Personal belongings",
+              "text": "The most we pay for personal belongings in the insured vehicle is USD 300 for any one claim."
+            },
+            {
+              "clause": "3.4",
+              "section": "The most we pay",
+              "heading": "Hire car",
+              "text": "The most we pay under clause 1.5 is USD 40 a day, for up to 10 days, for any one claim."
+            },
+            {
+              "clause": "4.1",
+              "section": "The deductible",
+              "heading": "The deductible",
+              "text": "The deductible in the schedule is taken once from each claim."
+            },
+            {
+              "clause": "4.2",
+              "section": "The deductible",
+              "heading": "Young driver",
+              "text": "A further USD 300 is taken when the driver at the time of the loss is under 25 years of age."
+            },
+            {
+              "clause": "5.1",
+              "section": "Conditions",
+              "heading": "Telling us",
+              "text": "You must tell us about a loss within 30 days of the date it happened."
+            },
+            {
+              "clause": "5.2",
+              "section": "Conditions",
+              "heading": "The police",
+              "text": "Theft, attempted theft, and any accident in which a person is injured must be reported to the police. You must send us the police report."
+            }
+          ]
+        },
+        {
+          "wording_id": "TMI-HOM-02",
+          "title": "Home Buildings and Contents Policy Wording",
+          "version": "2",
+          "product": "home",
+          "how_to_read": "Section 1 says what is covered. Section 2 says what is not covered. Section 3 gives the most that is paid. Section 4 gives the deductible. Section 5 gives the conditions. Amounts in the policy schedule apply where a clause says so. The wording covers nothing it does not name.",
+          "clauses": [
+            {
+              "clause": "1.1",
+              "section": "What is covered",
+              "heading": "Fire",
+              "text": "We pay for loss or damage caused by fire, lightning or explosion."
+            },
+            {
+              "clause": "1.2",
+              "section": "What is covered",
+              "heading": "Storm or flood",
+              "text": "We pay for loss or damage caused by storm or flood."
+            },
+            {
+              "clause": "1.3",
+              "section": "What is covered",
+              "heading": "Escape of water",
+              "text": "We pay for loss or damage caused by the sudden and accidental escape of water from a fixed water pipe, tank or appliance."
+            },
+            {
+              "clause": "1.4",
+              "section": "What is covered",
+              "heading": "Theft",
+              "text": "We pay for loss or damage caused by theft or attempted theft following forcible and violent entry to or exit from the home."
+            },
+            {
+              "clause": "1.5",
+              "section": "What is covered",
+              "heading": "Alternative accommodation",
+              "text": "When the home cannot be lived in after loss or damage we cover, we pay the reasonable cost of somewhere else to live."
+            },
+            {
+              "clause": "1.6",
+              "section": "What is covered",
+              "heading": "Trace and access",
+              "text": "We pay the cost of finding the source of an escape of water we cover, and of making good the damage done in finding it."
+            },
+            {
+              "clause": "2.1",
+              "section": "What is not covered",
+              "heading": "Gradual damage",
+              "text": "Water that escapes gradually, seepage, rising damp, and any damage that happened over a period of time."
+            },
+            {
+              "clause": "2.2",
+              "section": "What is not covered",
+              "heading": "Unoccupied home",
+              "text": "Loss or damage that happens after the home has been unoccupied for more than 60 days in a row."
+            },
+            {
+              "clause": "2.3",
+              "section": "What is not covered",
+              "heading": "Theft without forced entry",
+              "text": "Theft where there was no forcible and violent entry to or exit from the home."
+            },
+            {
+              "clause": "2.4",
+              "section": "What is not covered",
+              "heading": "Wear and tear",
+              "text": "Wear and tear, and damage caused by pets or vermin."
+            },
+            {
+              "clause": "2.5",
+              "section": "What is not covered",
+              "heading": "Improvements",
+              "text": "The cost of improving the home beyond its condition immediately before the loss."
+            },
+            {
+              "clause": "3.1",
+              "section": "The most we pay",
+              "heading": "Buildings and contents",
+              "text": "The most we pay is the sum insured for buildings and the sum insured for contents in the schedule."
+            },
+            {
+              "clause": "3.2",
+              "section": "The most we pay",
+              "heading": "Single items",
+              "text": "The most we pay for any one item of contents is USD 2,500, unless the item is listed in the schedule."
+            },
+            {
+              "clause": "3.3",
+              "section": "The most we pay",
+              "heading": "Alternative accommodation",
+              "text": "The most we pay under clause 1.5 is 10 percent of the sum insured for buildings."
+            },
+            {
+              "clause": "3.4",
+              "section": "The most we pay",
+              "heading": "Trace and access",
+              "text": "The most we pay under clause 1.6 is USD 1,500 for any one claim."
+            },
+            {
+              "clause": "4.1",
+              "section": "The deductible",
+              "heading": "The deductible",
+              "text": "The deductible in the schedule is taken once from each claim."
+            },
+            {
+              "clause": "4.2",
+              "section": "The deductible",
+              "heading": "Escape of water",
+              "text": "For a claim under clause 1.3 the deductible is USD 500, in place of the deductible in the schedule."
+            },
+            {
+              "clause": "5.1",
+              "section": "Conditions",
+              "heading": "Telling us",
+              "text": "You must tell us about a loss within 30 days of the date it happened."
+            },
+            {
+              "clause": "5.2",
+              "section": "Conditions",
+              "heading": "The police",
+              "text": "Theft or attempted theft must be reported to the police. You must send us the police report."
+            },
+            {
+              "clause": "5.3",
+              "section": "Conditions",
+              "heading": "Damaged items",
+              "text": "Keep damaged items until we have had the chance to see them."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "policies",
+      "idField": "policy_id",
+      "records": [
+        {
+          "policy_id": "POL-2001",
+          "product": "private_motor",
+          "wording_id": "TMI-MOT-01",
+          "wording_version": "3",
+          "holder": "Corwin Ashgrove",
+          "address": "14 Larchfield Row, Marlow Reach, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_vehicle": "Tarn Vale 1.6 saloon, 2022",
+            "registration": "MR-4417-K",
+            "sum_insured": 16500,
+            "deductible": 250,
+            "third_party_property_limit": 1000000,
+            "named_drivers": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-04-30",
+          "period_end": "2027-04-29",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2002",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Elspeth Marrowdene",
+          "address": "3 Weavers Yard, Tallowby, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "3 Weavers Yard, Tallowby, Meridia",
+            "buildings_sum_insured": 310000,
+            "contents_sum_insured": 45000,
+            "deductible": 300,
+            "alternative_accommodation_limit": 31000,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-06-29",
+          "period_end": "2027-06-28",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2003",
+          "product": "private_motor",
+          "wording_id": "TMI-MOT-01",
+          "wording_version": "3",
+          "holder": "Dariusz Kellhaven",
+          "address": "88 Saltmarsh Lane, Port Ilvane, Meridia",
+          "status": "lapsed",
+          "status_note": "The period ended and the policy was not renewed.",
+          "schedule": {
+            "insured_vehicle": "Orrin Bay 2.0 estate, 2019",
+            "registration": "PI-2086-T",
+            "sum_insured": 10500,
+            "deductible": 400,
+            "third_party_property_limit": 1000000,
+            "named_drivers": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2025-11-06",
+          "period_end": "2026-11-05",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2004",
+          "product": "private_motor",
+          "wording_id": "TMI-MOT-01",
+          "wording_version": "3",
+          "holder": "Odalys Fenwright",
+          "address": "27 Cobblers Rise, Port Ilvane, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_vehicle": "Halden Crest 1.8 hatchback, 2023",
+            "registration": "PI-9031-C",
+            "sum_insured": 15000,
+            "deductible": 400,
+            "third_party_property_limit": 1000000,
+            "named_drivers": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-08-23",
+          "period_end": "2027-08-22",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2005",
+          "product": "private_motor",
+          "wording_id": "TMI-MOT-01",
+          "wording_version": "3",
+          "holder": "Bram Tollermoor",
+          "address": "5 Quarry Bank, Marlow Reach, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_vehicle": "Vesper Lane 1.4 hatchback, 2021",
+            "registration": "MR-7720-B",
+            "sum_insured": 12000,
+            "deductible": 300,
+            "third_party_property_limit": 1000000,
+            "named_drivers": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-03-11",
+          "period_end": "2027-03-10",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2006",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Henrietta Quillby",
+          "address": "61 Thistledown Close, Tallowby, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "61 Thistledown Close, Tallowby, Meridia",
+            "buildings_sum_insured": 265000,
+            "contents_sum_insured": 38000,
+            "deductible": 250,
+            "alternative_accommodation_limit": 26500,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-07-29",
+          "period_end": "2027-07-28",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2007",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Aldous Pennicott",
+          "address": "9 Ferrymans Walk, Port Ilvane, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "9 Ferrymans Walk, Port Ilvane, Meridia",
+            "buildings_sum_insured": 240000,
+            "contents_sum_insured": 30000,
+            "deductible": 250,
+            "alternative_accommodation_limit": 24000,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2025-12-31",
+          "period_end": "2026-12-30",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2008",
+          "product": "private_motor",
+          "wording_id": "TMI-MOT-01",
+          "wording_version": "3",
+          "holder": "Marisol Underhay",
+          "address": "40 Hawthorn Steps, Marlow Reach, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_vehicle": "Tarn Vale 1.2 hatchback, 2020",
+            "registration": "MR-3358-D",
+            "sum_insured": 9000,
+            "deductible": 350,
+            "third_party_property_limit": 1000000,
+            "named_drivers": [
+              "Marisol Underhay",
+              "Piers Underhay"
+            ],
+            "currency": "USD"
+          },
+          "endorsements": [
+            {
+              "endorsement_id": "END-2008-1",
+              "title": "Named drivers only",
+              "text": "Cover under clauses 1.1 and 1.2 applies only while the insured vehicle is driven by a person named as a driver in the schedule. This endorsement changes the wording for this policy.",
+              "effective": "2026-06-04"
+            }
+          ],
+          "period_start": "2026-06-04",
+          "period_end": "2027-06-03",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2009",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Teodor Brackwell",
+          "address": "12 Millpond Court, Tallowby, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "12 Millpond Court, Tallowby, Meridia",
+            "buildings_sum_insured": 285000,
+            "contents_sum_insured": 42000,
+            "deductible": 300,
+            "alternative_accommodation_limit": 28500,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-03-31",
+          "period_end": "2027-03-30",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2010",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Yvaine Corrimond",
+          "address": "2 Heron Wharf, Port Ilvane, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "2 Heron Wharf, Port Ilvane, Meridia",
+            "buildings_sum_insured": 355000,
+            "contents_sum_insured": 50000,
+            "deductible": 300,
+            "alternative_accommodation_limit": 35500,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-02-09",
+          "period_end": "2027-02-08",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2011",
+          "product": "private_motor",
+          "wording_id": "TMI-MOT-01",
+          "wording_version": "3",
+          "holder": "Isaura Venn",
+          "address": "33 Candlewick Street, Marlow Reach, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_vehicle": "Halden Crest 1.6 saloon, 2024",
+            "registration": "MR-6104-H",
+            "sum_insured": 19500,
+            "deductible": 300,
+            "third_party_property_limit": 1000000,
+            "named_drivers": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-09-27",
+          "period_end": "2027-09-26",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2012",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Elric Stannaway",
+          "address": "7 Otterburn Gardens, Tallowby, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "7 Otterburn Gardens, Tallowby, Meridia",
+            "buildings_sum_insured": 298000,
+            "contents_sum_insured": 40000,
+            "deductible": 250,
+            "alternative_accommodation_limit": 29800,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-05-10",
+          "period_end": "2027-05-09",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2013",
+          "product": "private_motor",
+          "wording_id": "TMI-MOT-01",
+          "wording_version": "3",
+          "holder": "Ludovic Harrowell",
+          "address": "19 Tanners Row, Port Ilvane, Meridia",
+          "status": "cancelled",
+          "status_note": "Cancelled for non-payment of the premium.",
+          "schedule": {
+            "insured_vehicle": "Orrin Bay 1.6 saloon, 2018",
+            "registration": "PI-5570-M",
+            "sum_insured": 8200,
+            "deductible": 400,
+            "third_party_property_limit": 1000000,
+            "named_drivers": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-05-20",
+          "period_end": "2027-05-19",
+          "cancelled_on": "2026-10-17",
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2014",
+          "product": "private_motor",
+          "wording_id": "TMI-MOT-01",
+          "wording_version": "3",
+          "holder": "Ansel Whitlocke",
+          "address": "52 Beacon Hill, Marlow Reach, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_vehicle": "Vesper Lane 2.0 estate, 2022",
+            "registration": "MR-8842-P",
+            "sum_insured": 17800,
+            "deductible": 300,
+            "third_party_property_limit": 1000000,
+            "named_drivers": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-07-19",
+          "period_end": "2027-07-18",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2015",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Isolde Farrowmere",
+          "address": "4 Kestrel Mews, Tallowby, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "4 Kestrel Mews, Tallowby, Meridia",
+            "buildings_sum_insured": 330000,
+            "contents_sum_insured": 46000,
+            "deductible": 300,
+            "alternative_accommodation_limit": 33000,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [
+            {
+              "endorsement_id": "END-2015-1",
+              "title": "Outbuildings limit",
+              "limit_amount": 1000,
+              "text": "The most we pay for loss or damage to a shed, greenhouse, summer house or other outbuilding in the grounds of the home is USD 1,000 for any one claim. This endorsement changes the wording for this policy.",
+              "effective": "2026-05-10"
+            }
+          ],
+          "period_start": "2026-05-10",
+          "period_end": "2027-05-09",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2016",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Caspian Holloway",
+          "address": "18 Saddlers Walk, Marlow Reach, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "18 Saddlers Walk, Marlow Reach, Meridia",
+            "buildings_sum_insured": 276000,
+            "contents_sum_insured": 39000,
+            "deductible": 300,
+            "alternative_accommodation_limit": 27600,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-06-19",
+          "period_end": "2027-06-18",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2017",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Ottoline Pembrey",
+          "address": "27 Lantern Row, Port Ilvane, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "27 Lantern Row, Port Ilvane, Meridia",
+            "buildings_sum_insured": 248000,
+            "contents_sum_insured": 35000,
+            "deductible": 250,
+            "alternative_accommodation_limit": 24800,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-04-10",
+          "period_end": "2027-04-09",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2018",
+          "product": "private_motor",
+          "wording_id": "TMI-MOT-01",
+          "wording_version": "3",
+          "holder": "Rufus Tregarth",
+          "address": "9 Copper Beech Lane, Marlow Reach, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_vehicle": "Orrin Bay 1.6 hatchback, 2021",
+            "registration": "MR-5268-L",
+            "sum_insured": 11000,
+            "deductible": 300,
+            "third_party_property_limit": 1000000,
+            "named_drivers": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-07-09",
+          "period_end": "2027-07-08",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2019",
+          "product": "private_motor",
+          "wording_id": "TMI-MOT-01",
+          "wording_version": "3",
+          "holder": "Philippa Sandercock",
+          "address": "61 Gull Terrace, Port Ilvane, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_vehicle": "Halden Crest 1.4 estate, 2020",
+            "registration": "PI-7745-R",
+            "sum_insured": 9500,
+            "deductible": 350,
+            "third_party_property_limit": 1000000,
+            "named_drivers": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-01-30",
+          "period_end": "2027-01-29",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2020",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Wendeline Ashcombe",
+          "address": "15 Rookery Lane, Tallowby, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "15 Rookery Lane, Tallowby, Meridia",
+            "buildings_sum_insured": 302000,
+            "contents_sum_insured": 44000,
+            "deductible": 300,
+            "alternative_accommodation_limit": 30200,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [
+            {
+              "endorsement_id": "END-2020-1",
+              "title": "Longer unoccupancy",
+              "text": "For this policy clause 2.2 applies only after the home has been unoccupied for more than 120 days in a row, in place of 60 days. This endorsement changes the wording for this policy.",
+              "effective": "2026-03-21"
+            }
+          ],
+          "period_start": "2026-03-21",
+          "period_end": "2027-03-20",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2022",
+          "product": "private_motor",
+          "wording_id": "TMI-MOT-01",
+          "wording_version": "3",
+          "holder": "Gideon Farrance",
+          "address": "8 Wicker Lane, Marlow Reach, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_vehicle": "Vesper Lane 1.6 saloon, 2024",
+            "registration": "MR-2290-S",
+            "sum_insured": 18500,
+            "deductible": 300,
+            "third_party_property_limit": 1000000,
+            "named_drivers": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-11-20",
+          "period_end": "2027-11-19",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2023",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Barnaby Quenell",
+          "address": "22 Glovers Row, Port Ilvane, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "22 Glovers Row, Port Ilvane, Meridia",
+            "buildings_sum_insured": 262000,
+            "contents_sum_insured": 36000,
+            "deductible": 250,
+            "alternative_accommodation_limit": 26200,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-05-30",
+          "period_end": "2027-05-29",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2024",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Marguerite Dallow",
+          "address": "3 Chandlers Quay, Tallowby, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "3 Chandlers Quay, Tallowby, Meridia",
+            "buildings_sum_insured": 318000,
+            "contents_sum_insured": 41000,
+            "deductible": 250,
+            "alternative_accommodation_limit": 31800,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-07-09",
+          "period_end": "2027-07-08",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2025",
+          "product": "private_motor",
+          "wording_id": "TMI-MOT-01",
+          "wording_version": "3",
+          "holder": "Hollis Varden",
+          "address": "70 Lamplighter Way, Port Ilvane, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_vehicle": "Orrin Bay 1.8 estate, 2022",
+            "registration": "PI-6318-V",
+            "sum_insured": 13500,
+            "deductible": 300,
+            "third_party_property_limit": 1000000,
+            "named_drivers": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-04-30",
+          "period_end": "2027-04-29",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2026",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Rosalind Thackery",
+          "address": "11 Tidewater Row, Port Ilvane, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "11 Tidewater Row, Port Ilvane, Meridia",
+            "buildings_sum_insured": 276000,
+            "contents_sum_insured": 38000,
+            "deductible": 250,
+            "alternative_accommodation_limit": 27600,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-05-10",
+          "period_end": "2027-05-09",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2027",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Perpetua Wrayburn",
+          "address": "6 Lindenfold Crescent, Tallowby, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "6 Lindenfold Crescent, Tallowby, Meridia",
+            "buildings_sum_insured": 289000,
+            "contents_sum_insured": 40000,
+            "deductible": 300,
+            "alternative_accommodation_limit": 28900,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-06-09",
+          "period_end": "2027-06-08",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2028",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Lucan Ferriby",
+          "address": "31 Brackenhurst Road, Marlow Reach, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "31 Brackenhurst Road, Marlow Reach, Meridia",
+            "buildings_sum_insured": 254000,
+            "contents_sum_insured": 36000,
+            "deductible": 250,
+            "alternative_accommodation_limit": 25400,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-04-10",
+          "period_end": "2027-04-09",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2029",
+          "product": "private_motor",
+          "wording_id": "TMI-MOT-01",
+          "wording_version": "3",
+          "holder": "Evander Pollock",
+          "address": "14 Fallowmere Street, Port Ilvane, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_vehicle": "Tarn Vale 1.4 hatchback, 2019",
+            "registration": "PI-3381-W",
+            "sum_insured": 8800,
+            "deductible": 400,
+            "third_party_property_limit": 1000000,
+            "named_drivers": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-06-29",
+          "period_end": "2027-06-28",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2030",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Cressida Ormsby",
+          "address": "2 Saltings Close, Tallowby, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "2 Saltings Close, Tallowby, Meridia",
+            "buildings_sum_insured": 271000,
+            "contents_sum_insured": 39000,
+            "deductible": 250,
+            "alternative_accommodation_limit": 27100,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-07-29",
+          "period_end": "2027-07-28",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2031",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Barnaby Quenell",
+          "address": "9 Mallow Court, Tallowby, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "9 Mallow Court, Tallowby, Meridia",
+            "buildings_sum_insured": 214000,
+            "contents_sum_insured": 28000,
+            "deductible": 250,
+            "alternative_accommodation_limit": 21400,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-08-28",
+          "period_end": "2027-08-27",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2032",
+          "product": "private_motor",
+          "wording_id": "TMI-MOT-01",
+          "wording_version": "3",
+          "holder": "Tamsin Rookwood",
+          "address": "21 Slipway Terrace, Tallowby, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_vehicle": "Halden Crest 1.4 hatchback, 2021",
+            "registration": "TB-5512-N",
+            "sum_insured": 10800,
+            "deductible": 300,
+            "third_party_property_limit": 1000000,
+            "named_drivers": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-06-19",
+          "period_end": "2027-06-18",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2033",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Winifred Alderidge",
+          "address": "5 Orchard Steps, Marlow Reach, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "5 Orchard Steps, Marlow Reach, Meridia",
+            "buildings_sum_insured": 236000,
+            "contents_sum_insured": 31000,
+            "deductible": 250,
+            "alternative_accommodation_limit": 23600,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-02-19",
+          "period_end": "2027-02-18",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2034",
+          "product": "private_motor",
+          "wording_id": "TMI-MOT-01",
+          "wording_version": "3",
+          "holder": "Corentin Halloway",
+          "address": "17 Brindle Lane, Marlow Reach, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_vehicle": "Tarn Vale 1.2 hatchback, 2019",
+            "registration": "MR-6630-J",
+            "sum_insured": 7400,
+            "deductible": 300,
+            "third_party_property_limit": 1000000,
+            "named_drivers": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-08-08",
+          "period_end": "2027-08-07",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2035",
+          "product": "private_motor",
+          "wording_id": "TMI-MOT-01",
+          "wording_version": "3",
+          "holder": "Margery Hartwell",
+          "address": "3 Linnet Close, Tallowby, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_vehicle": "Vesper Lane 1.4 hatchback, 2018",
+            "registration": "TB-2047-E",
+            "sum_insured": 6900,
+            "deductible": 250,
+            "third_party_property_limit": 1000000,
+            "named_drivers": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-03-31",
+          "period_end": "2027-03-30",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2036",
+          "product": "private_motor",
+          "wording_id": "TMI-MOT-01",
+          "wording_version": "3",
+          "holder": "Desmond Arkle",
+          "address": "48 Pier Road, Port Ilvane, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_vehicle": "Orrin Bay 2.0 saloon, 2022",
+            "registration": "PI-8126-G",
+            "sum_insured": 17200,
+            "deductible": 350,
+            "third_party_property_limit": 1000000,
+            "named_drivers": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-05-20",
+          "period_end": "2027-05-19",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2037",
+          "product": "private_motor",
+          "wording_id": "TMI-MOT-01",
+          "wording_version": "3",
+          "holder": "Linnea Brightwater",
+          "address": "9 Kingfisher Row, Marlow Reach, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_vehicle": "Vesper Lane 1.6 hatchback, 2020",
+            "registration": "MR-3318-P",
+            "sum_insured": 11800,
+            "deductible": 300,
+            "third_party_property_limit": 1000000,
+            "named_drivers": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-05-10",
+          "period_end": "2027-05-09",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2038",
+          "product": "private_motor",
+          "wording_id": "TMI-MOT-01",
+          "wording_version": "3",
+          "holder": "Osric Penhallow",
+          "address": "26 Gannet Street, Port Ilvane, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_vehicle": "Orrin Bay 1.8 saloon, 2021",
+            "registration": "PI-4462-B",
+            "sum_insured": 14300,
+            "deductible": 400,
+            "third_party_property_limit": 1000000,
+            "named_drivers": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-04-10",
+          "period_end": "2027-04-09",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2039",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Hester Quarrington",
+          "address": "8 Ropewalk Close, Tallowby, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "8 Ropewalk Close, Tallowby, Meridia",
+            "buildings_sum_insured": 258000,
+            "contents_sum_insured": 37000,
+            "deductible": 250,
+            "alternative_accommodation_limit": 25800,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-06-29",
+          "period_end": "2027-06-28",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2040",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Rowena Castellane",
+          "address": "12 Saltpan Row, Port Ilvane, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "12 Saltpan Row, Port Ilvane, Meridia",
+            "buildings_sum_insured": 296000,
+            "contents_sum_insured": 41000,
+            "deductible": 300,
+            "alternative_accommodation_limit": 29600,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-03-11",
+          "period_end": "2027-03-10",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2041",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Fabian Whitcombe",
+          "address": "40 Larkspur Avenue, Marlow Reach, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "40 Larkspur Avenue, Marlow Reach, Meridia",
+            "buildings_sum_insured": 243000,
+            "contents_sum_insured": 34000,
+            "deductible": 250,
+            "alternative_accommodation_limit": 24300,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-05-30",
+          "period_end": "2027-05-29",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2801",
+          "product": "private_motor",
+          "wording_id": "TMI-MOT-01",
+          "wording_version": "3",
+          "holder": "Ottoline Merrivale",
+          "address": "11 Pilchard Steps, Port Ilvane, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_vehicle": "Tarn Vale 1.6 saloon, 2021",
+            "registration": "PI-3318-R",
+            "sum_insured": 11500,
+            "deductible": 300,
+            "third_party_property_limit": 1000000,
+            "named_drivers": [
+              "Ottoline Merrivale"
+            ],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-07-09",
+          "period_end": "2027-07-08",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2802",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Cordelia Ravenscar",
+          "address": "30 Glasswort Lane, Marlow Reach, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "30 Glasswort Lane, Marlow Reach, Meridia",
+            "buildings_sum_insured": 205000,
+            "contents_sum_insured": 28000,
+            "deductible": 250,
+            "alternative_accommodation_limit": 20500,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-08-18",
+          "period_end": "2027-08-17",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2803",
+          "product": "private_motor",
+          "wording_id": "TMI-MOT-01",
+          "wording_version": "3",
+          "holder": "Florian Tredwell",
+          "address": "9 Cinder Path, Marlow Reach, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_vehicle": "Vesper Lane 1.4 hatchback, 2020",
+            "registration": "MR-2291-C",
+            "sum_insured": 9800,
+            "deductible": 300,
+            "third_party_property_limit": 1000000,
+            "named_drivers": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-04-26",
+          "period_end": "2027-04-25",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2811",
+          "product": "private_motor",
+          "wording_id": "TMI-MOT-01",
+          "wording_version": "3",
+          "holder": "Jocasta Wimberry",
+          "address": "45 Netmakers Row, Port Ilvane, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_vehicle": "Halden Crest 1.8 hatchback, 2022",
+            "registration": "PI-8053-J",
+            "sum_insured": 14500,
+            "deductible": 300,
+            "third_party_property_limit": 1000000,
+            "named_drivers": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-06-09",
+          "period_end": "2027-06-08",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2812",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Leopold Quenningbrook",
+          "address": "8 Foxglove Rise, Marlow Reach, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "8 Foxglove Rise, Marlow Reach, Meridia",
+            "buildings_sum_insured": 232000,
+            "contents_sum_insured": 34000,
+            "deductible": 250,
+            "alternative_accommodation_limit": 23200,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-10-13",
+          "period_end": "2027-10-12",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2813",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Philomena Ashcombe",
+          "address": "21 Tollgate Mews, Marlow Reach, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "21 Tollgate Mews, Marlow Reach, Meridia",
+            "buildings_sum_insured": 248000,
+            "contents_sum_insured": 31000,
+            "deductible": 300,
+            "alternative_accommodation_limit": 24800,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-05-05",
+          "period_end": "2027-05-04",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2814",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Wystan Harcastle",
+          "address": "2 Shepherds Fold, Tallowby, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "2 Shepherds Fold, Tallowby, Meridia",
+            "buildings_sum_insured": 276000,
+            "contents_sum_insured": 37000,
+            "deductible": 250,
+            "alternative_accommodation_limit": 27600,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [],
+          "period_start": "2026-06-19",
+          "period_end": "2027-06-18",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2821",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Seraphina Dunmallow",
+          "address": "13 Lapwing Close, Tallowby, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "13 Lapwing Close, Tallowby, Meridia",
+            "buildings_sum_insured": 225000,
+            "contents_sum_insured": 32000,
+            "deductible": 250,
+            "alternative_accommodation_limit": 22500,
+            "listed_items": [],
+            "currency": "USD",
+            "interested_parties": [
+              "Otterbank Home Loans Ltd"
+            ]
+          },
+          "endorsements": [],
+          "period_start": "2026-08-28",
+          "period_end": "2027-08-27",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2822",
+          "product": "home",
+          "wording_id": "TMI-HOM-02",
+          "wording_version": "2",
+          "holder": "Barnabas Thrupp",
+          "address": "6 Kittiwake Row, Tallowby, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_home": "6 Kittiwake Row, Tallowby, Meridia",
+            "buildings_sum_insured": 220000,
+            "contents_sum_insured": 35000,
+            "deductible": 250,
+            "alternative_accommodation_limit": 22000,
+            "listed_items": [],
+            "currency": "USD"
+          },
+          "endorsements": [
+            {
+              "endorsement_id": "END-2822-1",
+              "title": "Increase in the contents sum insured",
+              "changes": {
+                "contents_sum_insured": 50000
+              },
+              "text": "From the effective date of this endorsement the sum insured for contents is USD 50,000.00 in place of USD 35,000.00. All other terms of the policy are unchanged.",
+              "effective": "2026-10-27"
+            }
+          ],
+          "period_start": "2026-07-29",
+          "period_end": "2027-07-28",
+          "cancelled_on": null,
+          "currency": "USD"
+        },
+        {
+          "policy_id": "POL-2823",
+          "product": "private_motor",
+          "wording_id": "TMI-MOT-01",
+          "wording_version": "3",
+          "holder": "Perpetua Hallowell",
+          "address": "17 Mooring Lane, Port Ilvane, Meridia",
+          "status": "in_force",
+          "status_note": "",
+          "schedule": {
+            "insured_vehicle": "Tarn Vale 1.4 hatchback, 2023",
+            "registration": "PI-4471-H",
+            "sum_insured": 13200,
+            "deductible": 300,
+            "third_party_property_limit": 1000000,
+            "named_drivers": [],
+            "currency": "USD"
+          },
+          "endorsements": [
+            {
+              "endorsement_id": "END-2823-1",
+              "title": "Waiver of rights of recovery, Gullhaven Marina Ltd",
+              "waiver_in_favour_of": "Gullhaven Marina Ltd",
+              "text": "Thornmere Mutual Insurance waives its rights of recovery against Gullhaven Marina Ltd for loss of or damage to the insured vehicle while it is parked at Gullhaven Marina. This endorsement changes the wording for this policy.",
+              "effective": "2026-08-18"
+            }
+          ],
+          "period_start": "2026-08-18",
+          "period_end": "2027-08-17",
+          "cancelled_on": null,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "id": "policy_transactions",
+      "idField": "transaction_id",
+      "records": [
+        {
+          "transaction_id": "PTX-5001",
+          "policy_id": "POL-2001",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-04-30",
+          "created_on": "2026-04-30",
+          "term": 1,
+          "premium_change": 810,
+          "annual_premium_after": 810,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5002",
+          "policy_id": "POL-2002",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-06-29",
+          "created_on": "2026-06-29",
+          "term": 1,
+          "premium_change": 825,
+          "annual_premium_after": 825,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5003",
+          "policy_id": "POL-2003",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2025-11-06",
+          "created_on": "2025-11-06",
+          "term": 1,
+          "premium_change": 570,
+          "annual_premium_after": 570,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5004",
+          "policy_id": "POL-2003",
+          "type": "renewal",
+          "status": "not_taken",
+          "effective_date": "2026-11-06",
+          "created_on": "2026-10-06",
+          "term": 1,
+          "premium_change": 0,
+          "annual_premium_after": 570,
+          "reason": "no_reply_to_the_renewal_offer",
+          "source": "insured",
+          "refund_method": null,
+          "note": "A renewal was offered 30 days before the period ended. It was not taken up, so the policy lapsed.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5005",
+          "policy_id": "POL-2004",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-08-23",
+          "created_on": "2026-08-23",
+          "term": 1,
+          "premium_change": 750,
+          "annual_premium_after": 750,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5006",
+          "policy_id": "POL-2005",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-03-11",
+          "created_on": "2026-03-11",
+          "term": 1,
+          "premium_change": 630,
+          "annual_premium_after": 630,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5007",
+          "policy_id": "POL-2006",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-07-29",
+          "created_on": "2026-07-29",
+          "term": 1,
+          "premium_change": 702,
+          "annual_premium_after": 702,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5008",
+          "policy_id": "POL-2007",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2025-12-31",
+          "created_on": "2025-12-31",
+          "term": 1,
+          "premium_change": 600,
+          "annual_premium_after": 600,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5009",
+          "policy_id": "POL-2008",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-06-04",
+          "created_on": "2026-06-04",
+          "term": 1,
+          "premium_change": 510,
+          "annual_premium_after": 510,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with 1 endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5010",
+          "policy_id": "POL-2009",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-03-31",
+          "created_on": "2026-03-31",
+          "term": 1,
+          "premium_change": 764,
+          "annual_premium_after": 764,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5011",
+          "policy_id": "POL-2010",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-02-09",
+          "created_on": "2026-02-09",
+          "term": 1,
+          "premium_change": 932,
+          "annual_premium_after": 932,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5012",
+          "policy_id": "POL-2011",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-09-27",
+          "created_on": "2026-09-27",
+          "term": 1,
+          "premium_change": 930,
+          "annual_premium_after": 930,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5013",
+          "policy_id": "POL-2012",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-05-10",
+          "created_on": "2026-05-10",
+          "term": 1,
+          "premium_change": 767,
+          "annual_premium_after": 767,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5014",
+          "policy_id": "POL-2013",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-05-20",
+          "created_on": "2026-05-20",
+          "term": 1,
+          "premium_change": 478,
+          "annual_premium_after": 478,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5015",
+          "policy_id": "POL-2013",
+          "type": "cancellation",
+          "status": "issued",
+          "effective_date": "2026-10-17",
+          "created_on": "2026-10-17",
+          "term": 1,
+          "premium_change": -281.56,
+          "annual_premium_after": 478,
+          "reason": "non_payment",
+          "source": "insurer",
+          "refund_method": "pro_rata",
+          "note": "Cancelled for non-payment of the premium, after a notice of cancellation from the billing system.",
+          "by": {
+            "role": "billing supervisor"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5016",
+          "policy_id": "POL-2014",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-07-19",
+          "created_on": "2026-07-19",
+          "term": 1,
+          "premium_change": 862,
+          "annual_premium_after": 862,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5017",
+          "policy_id": "POL-2015",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-05-10",
+          "created_on": "2026-05-10",
+          "term": 1,
+          "premium_change": 863,
+          "annual_premium_after": 863,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with 1 endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5018",
+          "policy_id": "POL-2016",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-06-19",
+          "created_on": "2026-06-19",
+          "term": 1,
+          "premium_change": 726,
+          "annual_premium_after": 726,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5019",
+          "policy_id": "POL-2017",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-04-10",
+          "created_on": "2026-04-10",
+          "term": 1,
+          "premium_change": 652,
+          "annual_premium_after": 652,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5020",
+          "policy_id": "POL-2018",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-07-09",
+          "created_on": "2026-07-09",
+          "term": 1,
+          "premium_change": 590,
+          "annual_premium_after": 590,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5021",
+          "policy_id": "POL-2019",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-01-30",
+          "created_on": "2026-01-30",
+          "term": 1,
+          "premium_change": 530,
+          "annual_premium_after": 530,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5022",
+          "policy_id": "POL-2020",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-03-21",
+          "created_on": "2026-03-21",
+          "term": 1,
+          "premium_change": 805,
+          "annual_premium_after": 805,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with 1 endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5023",
+          "policy_id": "POL-2022",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-11-20",
+          "created_on": "2026-11-20",
+          "term": 1,
+          "premium_change": 890,
+          "annual_premium_after": 890,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5024",
+          "policy_id": "POL-2023",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-05-30",
+          "created_on": "2026-05-30",
+          "term": 1,
+          "premium_change": 681,
+          "annual_premium_after": 681,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5025",
+          "policy_id": "POL-2024",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-07-09",
+          "created_on": "2026-07-09",
+          "term": 1,
+          "premium_change": 805,
+          "annual_premium_after": 805,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5026",
+          "policy_id": "POL-2025",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-04-30",
+          "created_on": "2026-04-30",
+          "term": 1,
+          "premium_change": 690,
+          "annual_premium_after": 690,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5027",
+          "policy_id": "POL-2026",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-05-10",
+          "created_on": "2026-05-10",
+          "term": 1,
+          "premium_change": 718,
+          "annual_premium_after": 718,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5028",
+          "policy_id": "POL-2027",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-06-09",
+          "created_on": "2026-06-09",
+          "term": 1,
+          "premium_change": 754,
+          "annual_premium_after": 754,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5029",
+          "policy_id": "POL-2028",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-04-10",
+          "created_on": "2026-04-10",
+          "term": 1,
+          "premium_change": 669,
+          "annual_premium_after": 669,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5030",
+          "policy_id": "POL-2029",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-06-29",
+          "created_on": "2026-06-29",
+          "term": 1,
+          "premium_change": 502,
+          "annual_premium_after": 502,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5031",
+          "policy_id": "POL-2030",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-07-29",
+          "created_on": "2026-07-29",
+          "term": 1,
+          "premium_change": 718,
+          "annual_premium_after": 718,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5032",
+          "policy_id": "POL-2031",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-08-28",
+          "created_on": "2026-08-28",
+          "term": 1,
+          "premium_change": 545,
+          "annual_premium_after": 545,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5033",
+          "policy_id": "POL-2032",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-06-19",
+          "created_on": "2026-06-19",
+          "term": 1,
+          "premium_change": 582,
+          "annual_premium_after": 582,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5034",
+          "policy_id": "POL-2033",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-02-19",
+          "created_on": "2026-02-19",
+          "term": 1,
+          "premium_change": 602,
+          "annual_premium_after": 602,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5035",
+          "policy_id": "POL-2034",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-08-08",
+          "created_on": "2026-08-08",
+          "term": 1,
+          "premium_change": 446,
+          "annual_premium_after": 446,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5036",
+          "policy_id": "POL-2035",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-03-31",
+          "created_on": "2026-03-31",
+          "term": 1,
+          "premium_change": 426,
+          "annual_premium_after": 426,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5037",
+          "policy_id": "POL-2036",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-05-20",
+          "created_on": "2026-05-20",
+          "term": 1,
+          "premium_change": 838,
+          "annual_premium_after": 838,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5038",
+          "policy_id": "POL-2037",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-05-10",
+          "created_on": "2026-05-10",
+          "term": 1,
+          "premium_change": 622,
+          "annual_premium_after": 622,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5039",
+          "policy_id": "POL-2038",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-04-10",
+          "created_on": "2026-04-10",
+          "term": 1,
+          "premium_change": 722,
+          "annual_premium_after": 722,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5040",
+          "policy_id": "POL-2039",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-06-29",
+          "created_on": "2026-06-29",
+          "term": 1,
+          "premium_change": 683,
+          "annual_premium_after": 683,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5041",
+          "policy_id": "POL-2040",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-03-11",
+          "created_on": "2026-03-11",
+          "term": 1,
+          "premium_change": 772,
+          "annual_premium_after": 772,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5042",
+          "policy_id": "POL-2041",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-05-30",
+          "created_on": "2026-05-30",
+          "term": 1,
+          "premium_change": 636,
+          "annual_premium_after": 636,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5043",
+          "policy_id": "POL-2801",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-07-09",
+          "created_on": "2026-07-09",
+          "term": 1,
+          "premium_change": 610,
+          "annual_premium_after": 610,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5044",
+          "policy_id": "POL-2802",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-08-18",
+          "created_on": "2026-08-18",
+          "term": 1,
+          "premium_change": 532,
+          "annual_premium_after": 532,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5045",
+          "policy_id": "POL-2803",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-04-26",
+          "created_on": "2026-04-26",
+          "term": 1,
+          "premium_change": 542,
+          "annual_premium_after": 542,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5046",
+          "policy_id": "POL-2811",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-06-09",
+          "created_on": "2026-06-09",
+          "term": 1,
+          "premium_change": 730,
+          "annual_premium_after": 730,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5047",
+          "policy_id": "POL-2812",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-10-13",
+          "created_on": "2026-10-13",
+          "term": 1,
+          "premium_change": 620,
+          "annual_premium_after": 620,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5048",
+          "policy_id": "POL-2813",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-05-05",
+          "created_on": "2026-05-05",
+          "term": 1,
+          "premium_change": 620,
+          "annual_premium_after": 620,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5049",
+          "policy_id": "POL-2814",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-06-19",
+          "created_on": "2026-06-19",
+          "term": 1,
+          "premium_change": 710,
+          "annual_premium_after": 710,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5050",
+          "policy_id": "POL-2821",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-08-28",
+          "created_on": "2026-08-28",
+          "term": 1,
+          "premium_change": 594,
+          "annual_premium_after": 594,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with no endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5051",
+          "policy_id": "POL-2822",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-07-29",
+          "created_on": "2026-07-29",
+          "term": 1,
+          "premium_change": 610,
+          "annual_premium_after": 610,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with 1 endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5052",
+          "policy_id": "POL-2823",
+          "type": "new_business",
+          "status": "issued",
+          "effective_date": "2026-08-18",
+          "created_on": "2026-08-18",
+          "term": 1,
+          "premium_change": 678,
+          "annual_premium_after": 678,
+          "reason": null,
+          "source": null,
+          "refund_method": null,
+          "note": "Issued with 1 endorsement.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        },
+        {
+          "transaction_id": "PTX-5053",
+          "policy_id": "POL-2822",
+          "type": "endorsement",
+          "status": "issued",
+          "effective_date": "2026-10-27",
+          "created_on": "2026-10-27",
+          "term": 1,
+          "premium_change": 90.41,
+          "annual_premium_after": 730,
+          "reason": "change_of_sum_insured",
+          "source": "insured",
+          "refund_method": null,
+          "note": "END-2822-1: the annual premium goes from 610.00 to 730.00. 120.00 x 275 / 365 = 90.41 for the rest of the period.",
+          "by": {
+            "role": "policy administration"
+          },
+          "currency": "USD"
+        }
+      ]
+    }
+  ]
+}

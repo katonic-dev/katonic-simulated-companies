@@ -1,0 +1,31 @@
+{
+  "_source": "The words of screens 4, 5, 6 and 10 (design/spec/Main.json, ProofFailed.json, Compare.json, Run.json text and data), copied exactly. Builder B1.",
+  "run": {
+    "whenEnds": "Each case gets a proof page. You can compare this run with another.",
+    "steps": [
+      "The company is set back to its starting data.",
+      "The case is sent to the agent.",
+      "The company's record of calls and changes is read.",
+      "The checks are marked, from the record and from the reply."
+    ]
+  },
+  "proof": {
+    "didNote": "Read from the company's record, not from what the agent says it did.",
+    "missingLabel": "Expected and not found:",
+    "changedNote": "Compared with the company as it stood before the run.",
+    "nothing": "Nothing changed.",
+    "groups": { "record": "What it did · from the record", "reply": "What it said · from the reply" },
+    "source": "The company records every call and every change. The checks read that record and the agent's reply. The record is the same whether the agent comes through MCP or OpenAPI.",
+    "openLabel": "Open the record",
+    "downloadLabel": "Download as a file",
+    "none": "This demo build holds no proof for this case yet."
+  },
+  "compare": {
+    "title": "Two runs of the same case",
+    "empty": "No other run of this case yet.",
+    "didNote": "Read from the company's record.",
+    "cellsNote": "Cells on a gold ground differ between the runs.",
+    "notCalled": "Not called",
+    "nothing": "Nothing changed."
+  }
+}

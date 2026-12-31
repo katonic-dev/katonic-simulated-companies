@@ -1,0 +1,708 @@
+/* Sicaya look, second edition (23 Dec 2026). Loaded last (src/main.tsx), over app.css and the area files.
+   The brand does not change: navy, gold, the cream ground, Libre Baskerville, Inter, Space Mono.
+   What this file adds, after the feedback that the app did not feel premium:
+   1. One depth system: a hairline edge and a layered soft shadow on every raised surface.
+   2. Display type at regular weight, larger and tighter; labels smaller and wider.
+   3. Motion: short, easing out, only on opacity and transform; none for readers who ask for less motion.
+   4. Focal points: the navy band of numbers, the verdict, the track of a run, the sign-in panel.
+   Sizes that tests pin (14px 16px quote, 13 and 14 px lines, 44 px targets, the navy focus ring) are kept. */
+
+:root {
+  --navy-2: #12294D;
+  --navy-3: #1B3763;
+  --navy-deep: #081730;
+  --gold-2: #E7C866;
+  --gold-deep: #B8932A;
+  --hair: rgba(11, 30, 59, 0.08);
+  --hair-strong: rgba(11, 30, 59, 0.14);
+  --well: #F5F3EE;
+  --shadow-xs: 0 1px 2px rgba(11, 30, 59, 0.05);
+  --shadow-sm: 0 1px 2px rgba(11, 30, 59, 0.04), 0 3px 8px -2px rgba(11, 30, 59, 0.06);
+  --shadow-md: 0 1px 2px rgba(11, 30, 59, 0.04), 0 8px 20px -8px rgba(11, 30, 59, 0.12), 0 20px 40px -20px rgba(11, 30, 59, 0.10);
+  --shadow-lg: 0 2px 4px rgba(11, 30, 59, 0.05), 0 14px 32px -10px rgba(11, 30, 59, 0.20), 0 36px 72px -28px rgba(11, 30, 59, 0.22);
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 140ms;
+  --t-med: 240ms;
+}
+
+/* ---------- Base ---------- */
+html { scroll-padding-top: 88px; scrollbar-color: rgba(11, 30, 59, 0.28) transparent; }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+::selection { background: rgba(212, 175, 55, 0.34); color: var(--navy); }
+.page {
+  background:
+    radial-gradient(1100px 440px at 90% -150px, rgba(212, 175, 55, 0.14), transparent 62%),
+    radial-gradient(900px 400px at -6% -130px, rgba(27, 55, 99, 0.11), transparent 62%),
+    var(--ground);
+  background-repeat: no-repeat;
+  font-feature-settings: 'cv11', 'ss03', 'calt';
+}
+.main { padding-top: 36px; padding-bottom: 88px; gap: 28px; }
+a { text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: rgba(11, 30, 59, 0.32); transition: color var(--t-fast) var(--ease), text-decoration-color var(--t-fast) var(--ease); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { border-radius: 4px; }
+
+/* ---------- Top bar: deep navy, a gold hairline, stays in view ---------- */
+.topbar { position: sticky; top: 0; z-index: 30; background: linear-gradient(180deg, #0D2244 0%, #0A1B37 100%); box-shadow: 0 10px 30px -14px rgba(8, 23, 48, 0.55); }
+.topbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, rgba(212, 175, 55, 0), rgba(212, 175, 55, 0.6) 18%, rgba(212, 175, 55, 0.6) 82%, rgba(212, 175, 55, 0)); pointer-events: none; }
+.brand img { transition: transform 600ms var(--ease-out); }
+.brand:hover img { transform: rotate(90deg); }
+.brand span { letter-spacing: -0.01em; }
+.topnav { gap: 4px; align-items: center; }
+.topnav a { position: relative; padding: 8px 14px; border-bottom: 0; border-radius: 999px; transition: color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
+.topnav a:hover { background: rgba(255, 255, 255, 0.07); }
+.topnav a[aria-current='page'] { background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
+.topnav a[aria-current='page']::after { content: ''; position: absolute; left: 16px; right: 16px; bottom: -14px; height: 2px; border-radius: 2px; background: var(--gold); box-shadow: 0 0 14px rgba(212, 175, 55, 0.8); }
+
+/* Account: a gold seal with the user's initials, then the name */
+.account-button { gap: 10px; padding: 4px 10px 4px 4px; border-radius: 999px; transition: color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
+.account-button:hover, .account-button[aria-expanded='true'] { background: rgba(255, 255, 255, 0.08); }
+.account-avatar { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(140deg, var(--gold-2), var(--gold-deep)); color: var(--navy); font-size: 11px; font-weight: 700; letter-spacing: 0.03em; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+.account-avatar::before { content: attr(data-initials); }
+/* The account menu opened before its line is known: Log out must not move when the words arrive. */
+.demo-line-room { min-height: 3lh; }
+.account-panel { top: calc(100% + 10px); width: 280px; border-color: var(--hair); border-radius: 14px; padding: 18px; box-shadow: var(--shadow-lg); transform-origin: top right; }
+
+/* ---------- Page head ---------- */
+.crumbs { align-items: center; }
+.crumbs > span > span[aria-hidden='true'] { color: #A9B3C1; }
+.page-head, .page-head-split > .page-head-main { gap: 14px; }
+.page-label, .step-label, .pair-label, .fact-label, .label-filter, .nav-group-label { font-size: 11px; letter-spacing: 0.12em; }
+.page-label { display: flex; align-items: center; gap: 10px; }
+.page-label::before { content: ''; flex: none; width: 22px; height: 1px; background: linear-gradient(90deg, var(--gold), rgba(212, 175, 55, 0.25)); }
+.h1 { font-weight: 400; font-size: clamp(28px, 1.6vw + 17px, 40px); line-height: 1.14; letter-spacing: -0.022em; text-wrap: balance; }
+.intro { font-size: 16px; line-height: 1.55; }
+.h2 { font-weight: 400; font-size: 22px; line-height: 1.25; letter-spacing: -0.012em; }
+.h2-side { font-weight: 400; font-size: 19px; line-height: 1.3; letter-spacing: -0.01em; }
+.h3 { font-weight: 400; font-size: 18px; letter-spacing: -0.008em; }
+.company-compact-name { font-weight: 400; font-size: 22px; letter-spacing: -0.012em; text-decoration: none; }
+.tabs-record-name { font-weight: 400; }
+
+/* ---------- Raised surfaces: one edge, one shadow ---------- */
+.card, .facts, .empty, .company-way, .catalog-packs, .tabs-controls { border-color: var(--hair); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); }
+.card { padding: 28px; gap: 16px; }
+.card-nav, .catalog-packs { padding: 22px; }
+.company-way { padding: 28px; transition: transform var(--t-med) var(--ease-out), box-shadow var(--t-med) var(--ease-out), border-color var(--t-med) var(--ease); }
+.company-way:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--hair-strong); }
+.panel, .panel-pair, .company-door, .named-key-panel { border-radius: var(--r-md); background: var(--well); box-shadow: inset 0 0 0 1px rgba(11, 30, 59, 0.045); }
+.panel-gold, .panel-pair.panel-gold { background: var(--gold-pale); box-shadow: inset 0 0 0 1px rgba(184, 147, 42, 0.22); }
+.runs-differs { border-radius: var(--r-md); box-shadow: inset 0 0 0 1px rgba(184, 147, 42, 0.22); }
+.runs-missing { border-radius: var(--r-md); box-shadow: inset 0 0 0 1px rgba(196, 30, 58, 0.16); }
+
+/* ---------- Facts: the plain strip, and the navy band of numbers ---------- */
+.facts { padding: 22px 28px; }
+.fact-number { font-weight: 400; font-size: 34px; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
+.facts-hero { position: relative; isolation: isolate; overflow: hidden; border: 0; padding: 30px 34px; gap: 22px 0; color: var(--white); background: radial-gradient(130% 160% at 0% 0%, #1A3765 0%, #0B1E3B 52%, var(--navy-deep) 100%); box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.1); }
+.facts-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.3px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(100deg, transparent 35%, #000 100%); mask-image: linear-gradient(100deg, transparent 35%, #000 100%); opacity: 0.5; }
+.facts-hero::after { content: ''; position: absolute; right: -90px; top: -150px; width: 420px; height: 420px; z-index: -1; background: radial-gradient(closest-side, rgba(212, 175, 55, 0.3), rgba(212, 175, 55, 0)); }
+.facts-hero .fact { padding: 2px 30px; border-left: 1px solid rgba(255, 255, 255, 0.11); gap: 8px; }
+.facts-hero .fact:first-child { padding-left: 0; border-left: 0; }
+.facts-hero .fact-label { color: #A7B6CC; }
+.facts-hero .fact-number { font-size: 46px; color: var(--white); }
+.facts-hero .fact-lead { padding-top: 12px; font-size: 19px; font-weight: 600; color: #F3E3A6; }
+.facts-hero .fact-text { color: var(--white); }
+.facts-hero .fact-note { color: #A7B6CC; }
+@media (max-width: 760px) {
+  .facts-hero { padding: 24px; gap: 20px 24px; }
+  .facts-hero .fact { padding: 0; border-left: 0; }
+  .facts-hero .fact-number { font-size: 36px; }
+}
+
+/* ---------- Tables ---------- */
+.table-wrap { border-color: var(--hair); border-radius: 12px; background: var(--white); scrollbar-width: thin; }
+.t th, .t td { padding: 14px 16px; border-bottom-color: rgba(11, 30, 59, 0.065); transition: background-color var(--t-fast) var(--ease); }
+.t thead th { padding: 11px 16px; font-size: 11px; letter-spacing: 0.1em; background: #FAF9F6; border-bottom-color: var(--hair); }
+.t tbody tr:hover > td, .t tbody tr:hover > th { background: rgba(11, 30, 59, 0.022); }
+.t tbody tr.changed:hover > td, .t tbody tr.changed:hover > th { background: var(--gold-pale); }
+.t tbody tr:hover > td.runs-differs-cell { background: var(--gold-pale); }
+.tabs-cases-card .t td:first-child, .tabs-cases-card .t th:first-child { padding: 0 4px; }
+.cell-link { text-decoration-color: rgba(11, 30, 59, 0.3); }
+.named-company-name { text-decoration: none; }
+.named-company-name:hover { text-decoration: underline; }
+
+/* ---------- Chips, tags, marks, counters ---------- */
+.chip { padding: 3px 11px; letter-spacing: 0.005em; }
+.chip-lg { padding: 5px 13px; }
+.chip-simulated, .chip-progress, .chip-gold, .chip-needs-data { box-shadow: inset 0 0 0 1px rgba(184, 147, 42, 0.28); }
+.chip-running, .chip-fits { box-shadow: inset 0 0 0 1px rgba(45, 106, 79, 0.2); }
+.chip-grey { box-shadow: inset 0 0 0 1px rgba(51, 67, 90, 0.1); }
+.chip-failed { box-shadow: inset 0 0 0 1px rgba(196, 30, 58, 0.16); }
+.chip-proposal { background: linear-gradient(180deg, var(--navy-3), var(--navy)); }
+.chip-running svg { border-radius: 50%; overflow: visible; }
+.tag { border-radius: 6px; padding: 3px 9px; box-shadow: inset 0 0 0 1px rgba(51, 67, 90, 0.08); }
+.tag-gold { box-shadow: inset 0 0 0 1px rgba(184, 147, 42, 0.28); }
+.mark, .verdict { background: linear-gradient(180deg, #38805F, var(--green)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(45, 106, 79, 0.35); }
+.mark-fail, .verdict-fail { background: linear-gradient(180deg, #D5334F, var(--red)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(196, 30, 58, 0.35); }
+.mark { padding: 3px 11px; }
+/* The verdict of a page: the largest mark on it */
+.verdict-row { gap: 14px; }
+.verdict-row .verdict { font-size: 15px; padding: 8px 18px 8px 12px; gap: 8px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 6px 16px -4px rgba(45, 106, 79, 0.5); }
+.verdict-row .verdict-fail { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 6px 16px -4px rgba(196, 30, 58, 0.5); }
+.verdict-row .verdict svg { width: 20px; height: 20px; }
+.verdict-row .runs-score { font-family: var(--serif); font-size: 20px; font-weight: 400; letter-spacing: -0.01em; }
+.counter { border-radius: 8px; padding: 7px 13px; font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 1px rgba(11, 30, 59, 0.05); }
+.counter-pass { box-shadow: inset 0 0 0 1px rgba(45, 106, 79, 0.2); }
+.counter-gold { box-shadow: inset 0 0 0 1px rgba(184, 147, 42, 0.28); }
+.runs-counter-fail { background: #FBE9EC; color: #8E1529; box-shadow: inset 0 0 0 1px rgba(196, 30, 58, 0.16); }
+
+/* ---------- Buttons ---------- */
+.btn { border-radius: var(--r-md); border-color: var(--hair-strong); box-shadow: var(--shadow-xs), inset 0 -1px 0 rgba(11, 30, 59, 0.04); transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
+.btn:hover:not(:disabled):not([aria-disabled='true']) { background: #FBFAF7; border-color: rgba(11, 30, 59, 0.26); box-shadow: 0 1px 2px rgba(11, 30, 59, 0.06), 0 4px 10px -4px rgba(11, 30, 59, 0.14); transform: translateY(-1px); }
+.btn:active:not(:disabled):not([aria-disabled='true']) { transform: translateY(0.5px); box-shadow: var(--shadow-xs); }
+.btn-primary { border-color: var(--navy); background: linear-gradient(180deg, #1A3560 0%, var(--navy) 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 2px rgba(11, 30, 59, 0.3), 0 6px 16px -6px rgba(11, 30, 59, 0.5); }
+.btn-primary:hover:not(:disabled):not([aria-disabled='true']) { background: linear-gradient(180deg, #213F70 0%, #102748 100%); border-color: var(--navy); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 4px rgba(11, 30, 59, 0.3), 0 10px 22px -8px rgba(11, 30, 59, 0.6); }
+.btn-small { border-radius: var(--r-sm); }
+.action-link { display: inline-flex; align-items: center; gap: 6px; }
+/* The arrow is a drawn shape, not a character: a character here would be read out as part of the link's name. */
+.action-link::after { content: ''; flex: none; width: 14px; height: 14px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 7h9.5M8 3.5 11.5 7 8 10.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 7h9.5M8 3.5 11.5 7 8 10.5'/%3E%3C/svg%3E") center / contain no-repeat; transition: transform var(--t-med) var(--ease-out); }
+.action-link:hover::after { transform: translateX(4px); }
+
+/* ---------- Fields ---------- */
+.input { border-radius: var(--r-md); box-shadow: inset 0 1px 2px rgba(11, 30, 59, 0.05); transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
+.input:hover:not(:disabled):not([readonly]) { border-color: #6F6A60; }
+.input:focus-visible { outline: 2px solid var(--navy); outline-offset: 0; border-color: var(--navy); border-radius: var(--r-md); box-shadow: 0 0 0 5px rgba(11, 30, 59, 0.1); }
+select.input { -webkit-appearance: none; appearance: none; padding-right: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%230B1E3B' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5l3.5 3.5 3.5-3.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+.input-readonly { background-color: var(--well); }
+.check { cursor: pointer; }
+.tile, .option, .tabs-door { border-radius: var(--r-md); border-color: var(--hair-strong); background: var(--white); transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease); }
+.tile:hover, .option:hover, .tabs-door:hover { border-color: rgba(11, 30, 59, 0.4); }
+.option-off:hover { border-color: var(--hair-strong); }
+.tile.selected, .option.selected, .tabs-door.selected { background: var(--gold-pale); border-color: var(--navy); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.22); }
+.tabs-toggle { border-radius: var(--r-md); box-shadow: var(--shadow-xs); }
+.tabs-toggle button { transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.tabs-toggle button[aria-pressed='true'] { background: linear-gradient(180deg, #1A3560 0%, var(--navy) 100%); }
+
+/* ---------- Tabs and nav lists ---------- */
+.tabs { gap: 6px; border-bottom-color: var(--hair); }
+.tabs a { padding: 12px 14px; transition: color var(--t-fast) var(--ease), border-color var(--t-med) var(--ease); }
+.tabs a:hover { color: var(--navy); border-bottom-color: rgba(11, 30, 59, 0.16); }
+.tabs a[aria-current='page'] { font-weight: 600; border-bottom-color: var(--gold); }
+.nav-item { border-radius: 8px; transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.nav-item:hover:not([aria-current]) { background: rgba(11, 30, 59, 0.045); color: var(--navy); }
+.nav-item[aria-current] { box-shadow: inset 0 0 0 1px rgba(184, 147, 42, 0.28); }
+
+/* ---------- Code and records: a dark well ---------- */
+.tabs-snippet, .runs-record { background: linear-gradient(180deg, #0E2343, #0A1B37); color: #E4EAF3; border: 0; border-radius: 12px; padding: 18px 20px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), var(--shadow-sm); scrollbar-color: rgba(255, 255, 255, 0.3) transparent; scrollbar-width: thin; }
+.tabs-snippet::selection, .runs-record::selection { background: rgba(212, 175, 55, 0.45); color: var(--white); }
+.catalog-code { border-radius: var(--r-md); background: var(--well); box-shadow: inset 0 0 0 1px rgba(11, 30, 59, 0.045); }
+
+/* ---------- Progress and the track of a run ---------- */
+.runs-progress { gap: 10px; }
+.runs-bar, .bar { height: 8px; background: rgba(11, 30, 59, 0.08); }
+.runs-bar-fill, .bar > div { border-radius: 999px; background: linear-gradient(90deg, var(--green), #46946F); transition: width 700ms var(--ease-out); position: relative; overflow: hidden; }
+.runs-track { display: flex; gap: 6px; counter-reset: seg; }
+.runs-seg { flex: 1 1 0; min-width: 0; height: 36px; border-radius: 9px; display: grid; place-items: center; counter-increment: seg; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--grey-text); background: var(--grey-pale); box-shadow: inset 0 0 0 1px rgba(51, 67, 90, 0.08); transition: background-color 320ms var(--ease), color 320ms var(--ease); }
+.runs-seg::before { content: counter(seg); }
+.runs-seg-pass { color: var(--white); background: linear-gradient(180deg, #38805F, var(--green)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 6px -1px rgba(45, 106, 79, 0.45); }
+.runs-seg-fail { color: var(--white); background: linear-gradient(180deg, #D5334F, var(--red)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 6px -1px rgba(196, 30, 58, 0.45); }
+.runs-seg-running { color: var(--gold-text); background: var(--gold-pale); box-shadow: inset 0 0 0 1.5px var(--gold); }
+.runs-seg-stopped, .runs-seg-none { color: var(--muted); background: repeating-linear-gradient(135deg, #EEF1F5 0 6px, #E3E8EF 6px 12px); }
+.runs-track-dense { gap: 3px; }
+.runs-track-dense .runs-seg { height: 14px; border-radius: 4px; }
+.runs-track-dense .runs-seg::before { content: none; }
+
+/* ---------- Monogram: the seal of a company ---------- */
+.mono-tile { flex: none; display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(145deg, var(--navy-3), var(--navy) 70%); color: var(--gold-2); font-family: var(--serif); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 2px rgba(11, 30, 59, 0.25); }
+.mono-tile::before { content: attr(data-initials); }
+.mono-tile-own { background: linear-gradient(145deg, #FCF6E0, #F0E0A8); color: var(--navy); box-shadow: inset 0 0 0 1px rgba(184, 147, 42, 0.55), 0 1px 2px rgba(11, 30, 59, 0.1); }
+.mono-tile-lg { width: 68px; height: 68px; border-radius: 18px; font-size: 24px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 24px -8px rgba(11, 30, 59, 0.5); }
+.mono-tile-own.mono-tile-lg { box-shadow: inset 0 0 0 1px rgba(184, 147, 42, 0.55), 0 10px 24px -10px rgba(184, 147, 42, 0.55); }
+.company-id { display: flex; align-items: center; gap: 20px; min-width: 0; }
+.company-id-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.company-compact { flex-direction: row; align-items: center; gap: 16px; }
+.company-compact-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.named-company-cell { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.named-company-cell > :last-child { min-width: 0; }
+@media (max-width: 640px) {
+  .company-id { align-items: flex-start; gap: 14px; }
+  .mono-tile-lg { width: 48px; height: 48px; border-radius: 13px; font-size: 17px; }
+}
+
+/* ---------- Loading and empty ---------- */
+.loading { display: inline-flex; align-items: center; gap: 10px; }
+.loading::before { content: ''; width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(11, 30, 59, 0.14); border-top-color: var(--navy); }
+
+/* ---------- Sign in: the panel and the form ---------- */
+.signin-page { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--ground); }
+.signin-hero { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(120% 90% at 20% 0%, #1B3966 0%, #0B1E3B 46%, var(--navy-deep) 100%); }
+.signin-hero .topbar { position: relative; background: transparent; box-shadow: none; }
+.signin-hero .topbar::after { content: none; }
+.signin-art { display: none; }
+.signin-wrap { width: 100%; max-width: 488px; box-sizing: border-box; padding: 56px 24px 64px; gap: 28px; }
+.signin-wrap .h1 { font-size: clamp(30px, 1.4vw + 22px, 42px); }
+.signin-wrap .card { padding: 30px; gap: 18px; box-shadow: var(--shadow-md); }
+.signin-form { gap: 18px; }
+.signin-form .btn, .signin-wrap .card > div > .btn { width: 100%; justify-content: center; min-height: 48px; font-size: 15px; }
+.signin-wrap > .demo-line { text-align: center; }
+/* A hosted copy: the ways to sign in, each a link, with the service's own mark where the app has one, and the note of a sign-in that did not end well. */
+.signin-ways { display: flex; flex-direction: column; gap: 12px; }
+.signin-way { gap: 12px; border-color: #747775; color: #1F1F1F; background: #FFFFFF; }
+/* A sign-in button stays white with its own border when the pointer is on it: the marks of the services stand on white, and Google's rules fix the fill and the stroke. Only the shadow and the lift of .btn answer. */
+.signin-way:hover:not(:disabled):not([aria-disabled='true']) { color: #1F1F1F; background: #FFFFFF; border-color: #747775; }
+/* Google's rule: 10 px between its mark and the words. */
+.signin-way-google { gap: 10px; }
+.signin-way-mark { flex: none; display: block; }
+/* The narrowest phones: the words of a sign-in button stay on one line. */
+@media (max-width: 360px) {
+  .signin-wrap .card > div > .signin-way { padding-inline: 10px; font-size: 14px; }
+}
+.signin-wrap .card > .note { text-align: center; }
+.signin-note { margin: 0; position: relative; padding: 12px 16px 12px 46px; border-radius: var(--r-md); background: #FBE9EC; color: #8E1529; box-shadow: inset 0 0 0 1px rgba(196, 30, 58, 0.16); font-size: 14px; line-height: 1.5; font-weight: 500; overflow-wrap: anywhere; }
+.signin-note::before { content: '!'; content: '!' / ''; position: absolute; left: 14px; top: 13px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: #8E1529; color: #fff; font-size: 13px; font-weight: 700; line-height: 1; }
+@media (min-width: 980px) {
+  .signin-page { grid-template-columns: minmax(0, 1.08fr) minmax(480px, 0.92fr); min-height: 100vh; }
+  .signin-hero { position: sticky; top: 0; height: 100vh; }
+  .signin-hero .topbar-inner { max-width: none; padding: 20px 44px; }
+  .signin-art { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  .signin-wrap { align-self: center; justify-self: center; max-width: 520px; padding: 48px 40px; }
+  /* The form stands in the middle of the page: a line of two rows must not move it when its words arrive. */
+  .signin-wrap > .demo-line { height: 1lh; }
+}
+.signin-art .orbit { fill: none; stroke: rgba(255, 255, 255, 0.11); stroke-width: 1; stroke-dasharray: 2 7; transform-origin: 400px 450px; }
+.signin-art .edge { stroke: rgba(255, 255, 255, 0.1); stroke-width: 1; }
+.signin-art .call { stroke: var(--gold-2); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 10 400; stroke-dashoffset: 410; opacity: 0; filter: drop-shadow(0 0 5px rgba(231, 200, 102, 0.9)); }
+.signin-art .node { fill: #DCE5F2; opacity: 0.85; }
+.signin-art .node-gold { fill: var(--gold-2); opacity: 1; }
+.signin-art .halo { fill: none; stroke: rgba(231, 200, 102, 0.55); stroke-width: 1.2; transform-box: fill-box; transform-origin: center; opacity: 0; }
+.signin-art .core-ring { fill: rgba(11, 30, 59, 0.6); stroke: rgba(231, 200, 102, 0.7); stroke-width: 1.2; }
+.signin-art .core-glow { fill: url(#signin-glow); }
+
+/* ---------- Motion (only for readers who have not asked for less) ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(-6px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(45, 106, 79, 0.5); } 70%, 100% { box-shadow: 0 0 0 7px rgba(45, 106, 79, 0); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes seg-pop { 0% { transform: scale(0.82); opacity: 0.4; } 60% { transform: scale(1.06); } 100% { transform: none; opacity: 1; } }
+@keyframes seg-pulse { 0%, 100% { box-shadow: inset 0 0 0 1.5px var(--gold), 0 0 0 0 rgba(212, 175, 55, 0.45); } 50% { box-shadow: inset 0 0 0 1.5px var(--gold), 0 0 0 5px rgba(212, 175, 55, 0); } }
+@keyframes sheen { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes orbit-turn { to { transform: rotate(360deg); } }
+@keyframes call-run { 0% { stroke-dashoffset: 410; opacity: 0; } 8% { opacity: 1; } 55% { opacity: 1; } 70%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes halo-out { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes glow-breathe { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+@keyframes twinkle { 0%, 100% { opacity: 0.85; } 50% { opacity: 0.35; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* A page arrives: its parts rise in turn, once. */
+  .main > *, .signin-wrap > * { animation: rise 460ms var(--ease-out) backwards; }
+  .main > :nth-child(2), .signin-wrap > :nth-child(2) { animation-delay: 50ms; }
+  .main > :nth-child(3), .signin-wrap > :nth-child(3) { animation-delay: 100ms; }
+  .main > :nth-child(4) { animation-delay: 150ms; }
+  .main > :nth-child(5) { animation-delay: 200ms; }
+  .main > :nth-child(n + 6) { animation-delay: 240ms; }
+  .account-panel { animation: pop-in 180ms var(--ease-out) backwards; }
+  .loading::before { animation: spin 700ms linear infinite; }
+  .loading { animation: fade-in 300ms 250ms var(--ease) backwards; }
+  .chip-running svg { animation: ping 2.2s var(--ease-out) infinite; }
+  .verdict svg path { stroke-dasharray: 30; stroke-dashoffset: 30; animation: draw 520ms 220ms var(--ease-out) forwards; }
+  .runs-seg-pass, .runs-seg-fail { animation: seg-pop 460ms var(--ease-out) backwards; }
+  .runs-seg-running { animation: seg-pulse 1.3s ease-in-out infinite; }
+  .runs-seg:nth-child(2) { animation-delay: 35ms; }
+  .runs-seg:nth-child(3) { animation-delay: 70ms; }
+  .runs-seg:nth-child(4) { animation-delay: 105ms; }
+  .runs-seg:nth-child(5) { animation-delay: 140ms; }
+  .runs-seg:nth-child(6) { animation-delay: 175ms; }
+  .runs-seg:nth-child(7) { animation-delay: 210ms; }
+  .runs-seg:nth-child(8) { animation-delay: 245ms; }
+  .runs-seg:nth-child(9) { animation-delay: 280ms; }
+  .runs-seg:nth-child(10) { animation-delay: 315ms; }
+  .runs-seg:nth-child(11) { animation-delay: 350ms; }
+  .runs-seg:nth-child(n + 12) { animation-delay: 385ms; }
+  .runs-seg-running:nth-child(n) { animation-delay: 0ms; }
+  .runs-bar[data-state='running'] .runs-bar-fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0)); animation: sheen 1.4s linear infinite; }
+  .signin-art .orbit { animation: orbit-turn 140s linear infinite; }
+  .signin-art .orbit-2 { animation-duration: 200s; animation-direction: reverse; }
+  .signin-art .orbit-3 { animation-duration: 260s; }
+  .signin-art .call { animation: call-run 5.2s var(--ease) infinite; }
+  .signin-art .halo { animation: halo-out 3.6s var(--ease-out) infinite; }
+  .signin-art .core-glow { animation: glow-breathe 5s ease-in-out infinite; }
+  .signin-art .node { animation: twinkle 4.8s ease-in-out infinite; }
+  .signin-art .node-gold { animation: none; }
+}
+
+/* ---------- The verdict panel: the head of a proof and of a finished run (components/runs/VerdictPanel.tsx) ----------
+   One navy panel a page. First the heading with the actions beside it, then the verdict, the largest thing on the
+   page. Under them, on a proof, a map of the company the full width of the panel, with the path of the case.
+   Colour has one meaning each: gold is a call the company recorded, green is a pass, red is a fail or a call that
+   was expected and not found. The ground is flat: no shine, no glow. */
+.vp {
+  --vp-soft: #C9D4E4;
+  --vp-mute: #9DAEC6;
+  --vp-line: rgba(255, 255, 255, 0.12);
+  --vp-gold: #E7C866;
+  --vp-green: #2E8560;
+  --vp-red: #D5334F;
+  --vp-red-text: #FF8E9F;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 32px;
+  padding: 34px 40px 28px;
+  border-radius: 20px;
+  background: var(--navy);
+  color: var(--white);
+  box-shadow: var(--shadow-lg);
+}
+.vp :focus-visible { outline-color: var(--white); }
+.vp ::selection { background: rgba(231, 200, 102, 0.4); color: var(--white); }
+/* The label and the heading share the first two rows with the actions; everything after them runs the full width. */
+.vp-main { display: contents; }
+.vp-main > * { grid-column: 1 / -1; min-width: 0; }
+.vp-main > .page-label { grid-column: 1; grid-row: 1; color: var(--vp-mute); }
+.vp-main > .h1 { grid-column: 1; grid-row: 2; margin-top: 12px; }
+.vp .h1 { font-size: clamp(26px, 1vw + 18px, 32px); line-height: 1.18; color: var(--white); }
+.vp[data-heading='long'] .h1 { font-size: 25px; line-height: 1.24; letter-spacing: -0.016em; }
+.vp[data-heading='longest'] .h1 { font-size: 21px; line-height: 1.3; letter-spacing: -0.012em; }
+
+/* The verdict: a disc, the word, the score. The line under them is quieter. */
+.vp .verdict-row { margin-top: 20px; gap: 8px 18px; align-items: center; }
+.vp .verdict-row .verdict, .vp-result { display: inline-flex; align-items: center; gap: 18px; padding: 0; background: none; box-shadow: none; color: var(--white); font-family: var(--serif); font-size: 60px; font-weight: 400; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+.vp .verdict-row .verdict svg, .vp-result svg { flex: none; box-sizing: content-box; width: 26px; height: 26px; padding: 15px; border-radius: 50%; background: var(--vp-green); box-shadow: 0 0 0 6px rgba(46, 133, 96, 0.24); }
+.vp .verdict-row .verdict-fail svg, .vp-result-fail svg { background: var(--vp-red); box-shadow: 0 0 0 6px rgba(213, 51, 79, 0.24); }
+.vp-result { font-size: 44px; letter-spacing: -0.026em; gap: 16px; }
+.vp-result svg { width: 22px; height: 22px; padding: 13px; box-shadow: 0 0 0 5px rgba(46, 133, 96, 0.24); }
+.vp-result-fail svg { box-shadow: 0 0 0 5px rgba(213, 51, 79, 0.24); }
+.vp .verdict-row .runs-score { align-self: flex-end; padding-bottom: 7px; font-family: var(--sans); font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--vp-soft); }
+.vp .runs-marked { flex-basis: 100%; padding-top: 6px; font-size: 14px; color: var(--vp-mute); }
+/* Why a real case has no result: with the verdict, on a line of its own. The text can hold an error message of any shape. */
+.vp .runs-why { flex-basis: 100%; max-width: 78ch; margin: 0; padding-top: 4px; font-size: 15px; line-height: 1.55; color: var(--vp-soft); overflow-wrap: anywhere; }
+.vp .runs-state { gap: 8px 12px; }
+.vp .runs-state .runs-marked { padding-top: 0; }
+.vp .runs-done { font-size: 14px; font-weight: 500; color: var(--vp-soft); }
+.vp .chip { background: rgba(255, 255, 255, 0.1); color: var(--white); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
+
+/* The buttons, on navy, beside the heading */
+.vp-actions { grid-column: 2; grid-row: 1 / span 2; justify-self: end; align-self: start; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.vp .btn { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.24); color: var(--white); box-shadow: none; }
+.vp .btn:hover:not(:disabled):not([aria-disabled='true']) { background: rgba(255, 255, 255, 0.13); border-color: rgba(255, 255, 255, 0.42); box-shadow: none; }
+/* A sentence or an error in real mode, on its own line under the buttons, from the left edge of the first. It adds nothing to the
+   width of the row: no
+   width of its own, and a margin that takes back the gap. */
+.vp .runs-again-off { flex: 1 0 auto; width: 0; min-width: 100%; margin-right: -10px; padding-top: 0; }
+/* An error that comes after a press must not move the heading: on wide screens it hangs under the buttons and takes no room in the row. */
+@media (min-width: 900px) {
+  .vp-actions { position: relative; }
+  .vp .runs-action-error.runs-again-off { position: absolute; top: 100%; left: 0; right: 0; width: auto; min-width: 0; margin: 0; padding-top: 10px; }
+}
+.vp .btn-primary { background: var(--white); border-color: var(--white); color: var(--navy); }
+.vp .btn-primary:hover:not(:disabled):not([aria-disabled='true']) { background: #EDEAE3; border-color: #EDEAE3; color: var(--navy); }
+.vp .runs-copied { padding-top: 6px; color: var(--white); }
+.vp .error-text { color: #FFC2CB; }
+
+/* Run details: the last row of the panel */
+.vp .facts { grid-column: 1 / -1; margin: 26px 0 0; padding: 22px 0 0; gap: 14px 26px; border: 0; border-top: 1px solid var(--vp-line); border-radius: 0; background: none; box-shadow: none; }
+.vp .fact-label { color: var(--vp-mute); }
+.vp .fact-text { color: var(--white); }
+
+/* The map: the agent, the door, the company's systems by name, the line of each call. It is drawn to the width
+   of the panel (VerdictPanel.tsx layoutOf); --vp-inset is where the company's frame starts. */
+.vp-picture { grid-column: 1 / -1; min-width: 0; margin-top: 30px; }
+.vp-path { --vp-inset: 0px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; min-width: 0; }
+.vp-map { display: block; max-width: 100%; height: auto; overflow: visible; }
+.vp-frame { fill: rgba(255, 255, 255, 0.03); stroke: rgba(255, 255, 255, 0.17); stroke-width: 1; }
+.vp-tile { fill: rgba(255, 255, 255, 0.065); stroke: rgba(255, 255, 255, 0.15); stroke-width: 1; }
+.vp-tile-name { fill: #BCC8DB; font-family: var(--sans); font-weight: 500; pointer-events: none; }
+.vp-tile-called { fill: #3A4241; fill: color-mix(in srgb, var(--navy) 78%, var(--vp-gold)); stroke: var(--vp-gold); stroke-width: 1.5; }
+.vp-tile-expected { fill: #27213E; fill: color-mix(in srgb, var(--navy) 86%, var(--vp-red)); stroke: var(--vp-red-text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.vp-tile-name-lit { fill: var(--white); font-weight: 600; }
+.vp-stop-expected .vp-tile-name-lit { fill: var(--vp-red-text); }
+.vp-tile-badge { fill: var(--navy); stroke: var(--vp-gold); stroke-width: 1.5; }
+.vp-stop-expected .vp-tile-badge { stroke: var(--vp-red-text); }
+.vp-tile-no { fill: var(--white); font-family: var(--sans); font-size: 10px; font-weight: 700; pointer-events: none; }
+.vp-route { fill: none; stroke: var(--vp-gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.vp-route-missing { stroke: var(--vp-red-text); stroke-width: 1.7; stroke-dasharray: 1 5; }
+.vp-route-none { stroke: rgba(255, 255, 255, 0.28); stroke-dasharray: 3 5; }
+/* A mark for each call on its system's plate: a dot for a read, a diamond for a call that drafts or changes, a
+   red ring for a call that was expected and not found. The list under the map uses the same three marks. */
+.vp-mark { fill: var(--white); stroke: var(--vp-gold); stroke-width: 2; }
+.vp-mark-write { fill: var(--vp-gold); stroke: var(--white); stroke-width: 1.5; }
+.vp-miss-ring { fill: var(--navy); stroke: var(--vp-red-text); stroke-width: 1.8; }
+/* The dot that runs along the line as the case plays back; it is not there when nothing moves. */
+.vp-call-dot { display: none; fill: var(--white); stroke: var(--vp-gold); stroke-width: 2; offset-rotate: 0deg; }
+.vp-door { fill: var(--navy); stroke: var(--vp-gold); stroke-width: 1.5; }
+.vp-door-missing { stroke: var(--vp-red-text); }
+.vp-door-name, .vp-agent-name, .vp-frame-name { fill: var(--vp-mute); font-family: var(--sans); font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.vp-agent { fill: var(--white); }
+.vp-agent-mark { fill: var(--navy); }
+
+/* The list under the map, in line with the company's frame: a row for each system the case reached, its name
+   first, then its calls in order and any call that was expected and not found */
+.vp-stops { align-self: stretch; margin: 0 0 0 var(--vp-inset); padding: 0; list-style: none; display: grid; grid-template-columns: fit-content(220px) minmax(0, 1fr); gap: 10px 26px; min-width: 0; }
+.vp-stop { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: start; min-width: 0; }
+.vp-stop-name { display: flex; align-items: center; gap: 9px; min-width: 0; font-size: 14px; font-weight: 600; line-height: 20px; overflow-wrap: anywhere; }
+.vp-key { flex: none; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 5px; font-size: 10px; font-weight: 700; line-height: 1; box-sizing: border-box; }
+.vp-key-called { background: rgba(231, 200, 102, 0.24); border: 1.5px solid var(--vp-gold); }
+.vp-key-expected { border: 1.5px dashed var(--vp-red-text); }
+.vp-calls { grid-column: 2; margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 28px; min-width: 0; }
+.vp-call { position: relative; padding-left: 19px; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; min-width: 0; line-height: 20px; }
+.vp-call::before { content: ''; position: absolute; left: 0; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--white); border: 2px solid var(--vp-gold); box-sizing: border-box; }
+.vp-call-write::before { left: 1px; top: 6px; width: 8px; height: 8px; border: 0; border-radius: 1.5px; background: var(--vp-gold); transform: rotate(45deg); }
+.vp-call-missing::before { background: none; border: 1.8px solid var(--vp-red-text); }
+.vp-call-name { min-width: 0; font-family: var(--mono); font-size: 12.5px; overflow-wrap: break-word; }
+.vp-call-note { font-size: 13px; color: var(--vp-mute); }
+.vp-call-missing .vp-call-note { color: var(--vp-red-text); font-weight: 500; }
+.vp-caption { margin: 0 0 0 var(--vp-inset); font-size: 13px; color: var(--vp-mute); }
+
+/* A finished run: the result and one square a case on one line, the state and the counts on the next */
+.vp-run-row { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+.vp-of-run .h1 { font-size: 24px; line-height: 1.25; letter-spacing: -0.012em; color: var(--vp-soft); }
+.vp .h1 + .vp-run-row { margin-top: 12px; }
+.vp-cases { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; max-width: 664px; }
+.vp-case { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 9px; box-sizing: border-box; background: rgba(255, 255, 255, 0.055); border: 1px solid rgba(255, 255, 255, 0.1); color: var(--vp-mute); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; text-decoration: none; transition: transform var(--t-fast) var(--ease); }
+.vp-case::before { content: attr(data-no); }
+.vp-case-pass { background: var(--vp-green); border-color: var(--vp-green); color: var(--white); }
+.vp-case-fail { background: var(--vp-red); border-color: var(--vp-red); color: var(--white); }
+.vp-case-stopped, .vp-case-none { border-style: dashed; border-color: rgba(255, 255, 255, 0.3); }
+a.vp-case:hover { transform: translateY(-2px); color: var(--white); }
+.vp-cases-dense .vp-case { width: 22px; height: 22px; border-radius: 6px; }
+.vp-cases-dense .vp-case::before { content: none; }
+.vp-tally { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--vp-soft); }
+.vp-tally > span { display: inline-flex; align-items: center; gap: 8px; }
+.vp-tally > span::before { content: ''; flex: none; width: 10px; height: 10px; border-radius: 3px; box-sizing: border-box; border: 1px dashed rgba(255, 255, 255, 0.45); }
+.vp-tally > .vp-tally-fail::before { border: 0; background: var(--vp-red); }
+.vp-tally > .vp-tally-fail { color: var(--white); font-weight: 600; }
+
+/* The steps of a finished run: the side card, laid across the page under the cases */
+.col-side.runs-method { flex: none; max-width: none; }
+.runs-method .runs-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 28px; padding-left: 0; list-style: none; counter-reset: step; }
+.runs-method .runs-steps > li { counter-increment: step; display: flex; gap: 12px; align-items: flex-start; }
+.runs-method .runs-steps > li::before { content: counter(step); flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--well); box-shadow: inset 0 0 0 1px rgba(11, 30, 59, 0.08); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* The runs lists: a run that has ended leads with its result (failed first), and its state is the quiet line
+   under it; a run that is still playing leads with its state */
+.runs-status-cell { display: flex; }
+.runs-results { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: center; font-size: 14px; }
+.runs-result { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; white-space: nowrap; }
+.runs-result::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.runs-result-pass { color: var(--green); }
+.runs-result-fail { color: var(--red); }
+.runs-result-none { color: var(--muted); font-weight: 500; }
+.runs-status-ended .runs-results { order: -1; font-size: 15px; }
+.runs-status-ended .chip { padding: 2px 9px; font-size: 12px; }
+.runs-status-ended > span:not(.runs-results):not(.chip) { font-size: 13px; color: var(--muted); }
+
+@media (max-width: 899px) {
+  /* One column: the actions drop under the verdict, where the plain screens have them. */
+  .vp { grid-template-columns: minmax(0, 1fr); padding: 28px 24px 24px; }
+  .vp-main > .page-label, .vp-main > .h1 { grid-row: auto; }
+  .vp-actions { grid-column: 1; grid-row: auto; justify-self: start; justify-content: flex-start; margin-top: 22px; }
+  .vp .runs-copied { right: auto; left: 0; }
+  .vp-picture { margin-top: 26px; }
+  .vp-cases { justify-content: flex-start; }
+}
+@media (max-width: 600px) {
+  /* A row of the list becomes the name with its calls under it. */
+  .vp-stops, .vp-stop { grid-template-columns: minmax(0, 1fr); }
+  .vp-stop { gap: 6px; }
+  .vp-calls { grid-column: 1; flex-direction: column; }
+}
+@media (max-width: 560px) {
+  .vp { padding: 24px 18px 20px; border-radius: 16px; }
+  .vp .verdict-row .verdict { font-size: 46px; gap: 14px; }
+  .vp .verdict-row .verdict svg { width: 22px; height: 22px; padding: 12px; }
+  .vp-result { font-size: 30px; }
+  .vp-case { width: 34px; height: 34px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The case plays back once: the line runs to the system, the system lights, the call that never came is
+     marked, the calls are named. */
+  .vp-route:not(.vp-route-none):not(.vp-route-missing) { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 560ms 200ms var(--ease) forwards; }
+  .vp-call-dot { display: inline; animation: vp-travel 560ms 200ms var(--ease) both; }
+  .vp-stop-called, .vp-stop-expected { animation: fade-in 200ms 700ms var(--ease) backwards; }
+  .vp-mark { animation: fade-in 160ms 740ms var(--ease) backwards; }
+  .vp-route-missing, .vp-miss-ring { animation: fade-in 260ms 820ms var(--ease) backwards; }
+  .vp-stop { animation: fade-in 200ms 900ms var(--ease) backwards; }
+  .vp-path > .vp-caption { animation: fade-in 200ms 1000ms var(--ease) backwards; }
+  .vp-case { animation: fade-in 200ms var(--ease) backwards; }
+}
+@keyframes vp-travel { from { offset-distance: 0%; opacity: 1; } 96% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
+
+/* Design check, 24 Dec 2026 (pictures of the final code). */
+/* Cases: a result cell is the chip with "Proof" under it, at every width, and only "Proof" is underlined
+   (the line ran through the chip beside it). */
+.cell-link.tabs-proof { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: center; gap: 4px; text-decoration: none; }
+.cell-link.tabs-proof > span:not(.chip):not(.mark) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: rgba(11, 30, 59, 0.3); }
+.cell-link.tabs-proof:hover > span:not(.chip):not(.mark) { text-decoration-color: currentColor; }
+/* Cases: the table asked for 700 px in a card that gives it 692 px beside the side column, so its last column was
+   cut by 8 px and the table scrolled sideways. The width is set on the table itself, hence !important. */
+.tabs-cases-card .t { min-width: 640px !important; }
+/* Cases: "Not run yet" stays on one line (in the Template column it broke after "Not run"). */
+.tabs-cases-card .t td > .muted { white-space: nowrap; }
+/* Look inside: a reset error or note wraps under the button instead of widening it, so the button stays beside
+   "Where this comes from" and does not drop to a line of its own. */
+.tabs-source-action { max-width: 300px; margin-left: auto; }
+.tabs-source-action > .error-text, .tabs-source-action > .note { text-align: right; }
+
+/* Design check, 24 Dec 2026, second round (three readers of the pictures). */
+/* Two columns that no longer fit side by side: the side column takes the whole row under the main one. It used to
+   stay 360 px wide beside an empty space. Beside the main column it is 360 px as before. The switch is the point at
+   which the row wraps: 944 px of room (560 + 24 + 360) where the main column is a plain one. */
+.col-side { flex: 1 1 360px; max-width: max(360px, calc((944px - 100%) * 99999)); }
+/* On Cases the main column is the table card itself, so its 28 px of padding and its border count: the row wraps
+   under 1002 px (560 + 56 + 2 + 24 + 360). */
+.tabs-cases-card + .col-side { max-width: max(360px, calc((1002px - 100%) * 99999)); }
+/* A run still playing gives its main column 640 px, so that row wraps under 1024 px (640 + 24 + 360). The width is
+   set on the element itself, hence the match on its style. */
+.col-main[style*="640px"] + .col-side { max-width: max(360px, calc((1024px - 100%) * 99999)); }
+/* Cases: the three ways a case reaches the agent stand in one row when their card is wide, one under the other
+   in the side column. */
+.tabs-reach { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 10px; }
+/* A page part that could not load is a state of the page, not one red line in the corner of an empty card: a mark,
+   the sentence at reading size and a full-size button, centred. No words change. The mark has an empty spoken
+   form, so a screen reader reads the sentence only. */
+.empty[role="alert"] { align-items: center; text-align: center; gap: 18px; padding: 44px 24px 40px; }
+.empty[role="alert"]::before { content: '!'; content: '!' / ''; flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 20px; font-weight: 700; line-height: 1; color: var(--red); background: rgba(196, 30, 58, 0.06); border: 1px solid rgba(196, 30, 58, 0.22); }
+.empty[role="alert"] > .error-text { max-width: 56ch; font-size: 16px; line-height: 1.5; font-weight: 500; color: var(--navy); }
+.empty[role="alert"] > .btn-small { min-height: 44px; padding: 0 20px; font-size: 14px; border-radius: var(--r-md); }
+
+/* Design check, 25 Dec 2026, third round (five readers of the pictures, then a sweep of every page at seven widths). */
+/* A table is never wider than its frame in a window 1000 px wide or wider. Each table asks for a least width, so that
+   on a phone it scrolls inside its frame instead of being crushed; some asked for more than a desktop frame holds,
+   and the last column was cut: the Status column of the companies list under 1104 px, the Proof column of a run
+   under 1024 px, and 4 px of the "shaped like" list at every width. From 980 px of window (1000 less a scroll bar)
+   a full-row frame is at least 856 px wide and a frame beside the side column at least 500 px, or 558 px on Cases (the rule there asks for 556).
+   The widths are set on the tables themselves, hence the match on their style and !important. */
+@media (min-width: 980px) {
+  .t[style*="min-width: 900px"], .t[style*="min-width: 980px"], .t[style*="min-width: 1080px"] { min-width: 856px !important; }
+  .t[style*="min-width: 520px"], .t[style*="min-width: 560px"] { min-width: 500px !important; }
+  .tabs-cases-card .t { min-width: 556px !important; }
+}
+/* A select whose chosen text is longer than its box ends it with an ellipsis instead of cutting it mid-word. */
+select.input { text-overflow: ellipsis; }
+
+/* Design check, 25 Dec 2026, fourth round: windows between about 1000 and 1200 px wide. The console shows the app in a
+   frame 400 px narrower than its window, so on a 1440 px screen the app is about 1040 px wide. Measured at 21 widths.
+   Nothing changes in a window wider than 1220 px, except that a number can no longer break from its unit. */
+/* A number with its unit ("10.8 s") stays on one line: the time of a real run broke in two in a narrow column. */
+.t td.n { white-space: nowrap; }
+/* A case id ("BQ-7601") stays on one line: it broke after the hyphen between 1066 and 1189 px of page, and on a
+   phone. 1220 and not 1203: a scroll bar takes up to 17 px of the window. */
+@media (max-width: 1220px) {
+  .tabs-cases-card .t td > .mono { white-space: nowrap; }
+}
+/* Proof page: the table of calls needs 681 px. Where the main column cannot give that beside the side column
+   (a page narrower than 1125 px), the side column goes under it, as it already did on a narrower page. */
+.vp:not(.vp-of-run) + .cols > .col-main { flex-basis: 741px; }
+.vp:not(.vp-of-run) + .cols > .col-side { max-width: max(360px, calc((1125px - 100%) * 99999)); }
+/* List of templates beside the list of packs: under 1188 px of page its frame is narrower than the 760 px the table
+   asks for, and the Kind and Cases columns were cut. In that band the table fits its frame and leaves out the Area
+   column (the Area filter stays above the table). 1204 and not 1187: a scroll bar takes up to 17 px of the window. */
+@media (min-width: 1008px) and (max-width: 1204px) {
+  .catalog-packs + .col-main .t[style*="min-width: 760px"] { min-width: 0 !important; }
+  .catalog-packs + .col-main .t[style*="min-width: 760px"] tr > :nth-child(2) { display: none; }
+}
+/* Companies list filtered to a product (seven columns, 958 px at the least): in a frame narrower than the full page
+   the Named systems column was crushed, or the Status column cut. In that band it leaves out "What it is". */
+@media (min-width: 980px) and (max-width: 1203px) {
+  .t[style*="min-width: 1080px"] tr > :nth-child(2) { display: none; }
+}
+/* Templates page, list of packs above the table (a page narrower than 944 px, so a window under about 1008 px):
+   the list stayed a 280 px strip with the rest of the row empty, and the table began some 1,800 px down the page.
+   There the card takes the full row and its packs stand in columns. Nothing changes while the list stands beside
+   the table. 1024 and not 1007: a scroll bar takes up to 17 px of the window. */
+.catalog-packs { flex-grow: 1; max-width: max(280px, calc((944px - 100%) * 99999)); }
+@media (max-width: 1024px) {
+  .catalog-packs .nav-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2px 12px; }
+}
+
+/* Look inside in a narrow window (25 Dec). Under 1220 px of window the two nav cards (Systems, Record sets) took
+   280 px beside the record, and the record's tables (760 px at least) were cut. There the cards give way to two
+   selects above the record, with the same choices, and the record takes the full row. From 1220 px up nothing changes. */
+.tabs-inside-picks { display: none; }
+@media (max-width: 1219px) {
+  .tabs-inside-cols > .col-nav { display: none; }
+  .tabs-inside-picks { display: flex; flex-wrap: wrap; gap: 12px 24px; flex: 1 1 100%; min-width: 0; }
+  .tabs-inside-picks .field-group { flex: 1 1 240px; max-width: 360px; }
+}
+
+/* Top bar on a phone (25 Dec). Under 351 px the account button shows its disc and arrow only (its name stays for a
+   screen reader), so it keeps its place beside the logo. The two rows of the bar are the last rules of this file. */
+@media (max-width: 350px) {
+  .account-button { font-size: 0; gap: 6px; }
+}
+
+/* Failure states, 25 Dec 2026 (owner's picks).
+   The card of a company that did not answer: its first sentence as a heading, then what to do, then the button. */
+.empty[role="alert"] > .error-title { margin: 0; font-family: var(--serif); font-size: 24px; line-height: 1.25; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; }
+.empty[role="alert"] > .error-title + .error-text { margin-top: -8px; color: var(--body, #33435A); font-weight: 400; }
+/* Look inside: a failed reset is a strip the width of its card, with the mark of the card above. */
+.card.tabs-source > .error-text { flex: 1 1 100%; box-sizing: border-box; position: relative; padding: 12px 16px 12px 46px; border-radius: var(--r-md); background: #FBE9EC; color: #8E1529; box-shadow: inset 0 0 0 1px rgba(196, 30, 58, 0.16); font-weight: 500; }
+.card.tabs-source > .error-text::before { content: '!'; content: '!' / ''; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: #8E1529; color: #fff; font-size: 13px; font-weight: 700; line-height: 1; }
+/* Proof of a case with no result: the agent's or the model's own message, set apart from the app's sentence. */
+.vp .runs-why-message { flex-basis: 100%; margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.vp .runs-why-message .step-label { color: var(--vp-soft); }
+.vp .runs-why-message pre { margin: 0; padding: 12px 14px; border-radius: var(--r-md); background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); font-family: var(--mono); font-size: 13px; line-height: 1.55; color: #E6ECF5; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 240px; overflow: auto; }
+/* The card of a company that did not answer: Try again and the way to the company page, side by side. */
+.empty[role="alert"] > .error-ways { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: center; }
+.empty[role="alert"] > .error-ways > .btn-small { min-height: 44px; padding: 0 20px; font-size: 14px; border-radius: var(--r-md); }
+.empty[role="alert"] > .error-ways > a { font-size: 14px; font-weight: 600; }
+/* The build line (sign-in page and account menu), 26 Dec 2026: its rows are of even length, so the last row is
+   never one word alone ("examples.") on a phone. */
+.demo-line { text-wrap: balance; }
+
+/* Runs lists on a phone, 26 Dec 2026. The runs table asked for 900 px (700 on the company tab), so its last column,
+   the result, was out of view in every window under about 844 px. Under 980 px the table asks for 620 px, so all its
+   columns show in the frame. At 899 px and under each run is a block in the one card: the run and its state, the
+   result and the count, the company, then the agent and the case set. The least width is an inline style of the
+   table, hence !important. From 980 px up nothing changes. */
+@media (max-width: 979px) {
+  .runs-list .t { min-width: 620px !important; }
+  /* The link is as high as its label, on one line or more, so it never lies over the line under it and its focus ring
+     goes round the label only. Its target is made 44 px high by an empty layer over it. */
+  .runs-list .cell-link { position: relative; display: flex; width: fit-content; min-height: 0; margin: 0; }
+  .runs-list .cell-link::after { content: ''; position: absolute; inset: -11.5px 0; }
+}
+/* Blocks up to 899 px: from 761 to 899 px the table broke the run label over three lines. */
+@media (max-width: 899px) {
+  .card.runs-list { padding: 0; }
+  .runs-list .table-wrap { border: 0; border-radius: 15px; overflow: hidden; }
+  .runs-list .t { position: relative; display: block; min-width: 0 !important; }
+  .runs-list .t tbody { display: block; }
+  /* The column names leave the screen and stay for a screen reader (as .sr). */
+  .runs-list .t thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .runs-list .t tbody tr { position: relative; display: flex; flex-wrap: wrap; gap: 4px; padding: 16px; border-bottom: 1px solid rgba(11, 30, 59, 0.065); transition: background-color var(--t-fast) var(--ease); }
+  .runs-list .t tbody tr:last-child { border-bottom: 0; }
+  .runs-list .t tbody tr:hover { background: rgba(11, 30, 59, 0.022); }
+  .runs-list .t tbody tr:hover > td { background: none; }
+  .runs-list .t tbody td { display: block; box-sizing: border-box; min-width: 0; max-width: 100%; padding: 0; border-bottom: 0; overflow-wrap: anywhere; }
+
+  /* The lines of a block. The first keeps room at its right for the state, which is placed against the block. */
+  .runs-list .t .runs-cell-run { flex: 1 1 100%; padding-right: 75px; }
+  .runs-list .t .runs-cell-status { flex: 1 1 100%; order: 1; }
+  .runs-list .t .runs-cell-company { flex: 1 1 100%; order: 2; }
+  .runs-list .t .runs-cell-agent { order: 3; font-size: 13px; color: var(--muted); }
+  .runs-list .t .runs-cell-cases { order: 4; font-size: 13px; color: var(--muted); }
+  .runs-list .t .runs-cell-agent::after { content: ' \00B7'; content: ' \00B7' / ''; }
+  .runs-list .runs-mono { white-space: normal; }
+
+  .runs-list .runs-status-cell { justify-content: space-between; gap: 2px 12px; min-height: 22.5px; }
+  .runs-list .runs-status-cell > .chip { position: absolute; top: 16px; right: 16px; padding: 2px 9px; font-size: 12px; }
+  .runs-list .runs-status-cell > .runs-results { flex: 0 1 auto; order: -1; font-size: 15px; }
+  .runs-list .runs-status-cell > span:not(.runs-results):not(.chip) { font-size: 13px; color: var(--muted); }
+}
+
+/* Agent templates in the top bar, 26 Dec 2026. With the longer word the bar needs 703 px of page to stand on one row
+   (663 with "Templates"). At 719 px and under it is two rows on purpose: the logo with the account button at its
+   right, and the three links under them. 719 and not 702: a scroll bar takes up to 17 px of the window. Only the place
+   on screen changes; the order for the keyboard and a screen reader stays logo, links, account. These rules took the
+   place of the ones for 662 px and for the gold line at 700 px. */
+@media (max-width: 719px) {
+  .topbar-inner { gap: 0 16px; padding-bottom: 10px; }
+  .topbar-inner > .brand { order: 1; }
+  .topbar-inner > .account { order: 2; }
+  .topbar-inner > .topnav { order: 3; flex: 1 1 100%; margin: 0 -10px; }
+  /* The gold line sits on the bottom edge of a one-row bar. Here the pill alone marks the current link. */
+  .topnav a[aria-current='page']::after { content: none; }
+  /* The pill stays 37 px high. An empty layer makes the target of each link 44 px high, down into the bar's own edge. */
+  .topnav a::before { content: ''; position: absolute; inset: 0 0 -8px; }
+}
+/* The three links need 355 px of page to share one row, 372 px of window with a scroll bar. From there down they give
+   up half of their side padding, so they still share one row at 320 px. */
+@media (max-width: 372px) {
+  .topnav a { padding-left: 7px; padding-right: 7px; }
+}

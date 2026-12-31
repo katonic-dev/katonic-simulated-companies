@@ -1,0 +1,59 @@
+{
+  "_source": "Catalogue katonic-agent-catalog at origin/main 5146e4c0, demo-company-data-analytics/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
+  "systemList": [
+    {
+      "id": "catalogue",
+      "holds": "The data catalogue: the data domains with their owners, and beside them the tables and columns, their classifications and certification, the lineage, the glossary and the data policies the agents read",
+      "operations": 32,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "warehouse",
+      "holds": "The data warehouse: the compute pools with their size and owner, and beside them the query history, the billing, the grants on data sets, the access requests and the table profiles the agents read",
+      "operations": 24,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "pipelines",
+      "holds": "Pipelines and data quality: the pipelines with their schedule and owner, and beside them the run logs, the transformation code, its tests and pull requests, the schema changes, the quality checks, the monitor alerts and the incidents the agents read",
+      "operations": 42,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "reporting",
+      "holds": "Reporting and metrics: the dashboards and reports with their owners, and beside them the view logs, the semantic model, the metric definitions and time series, and the analytics requests the agents read",
+      "operations": 49,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "models",
+      "holds": "The model registry: the machine learning models with their owners, and beside them the registry entries, evaluation results, deployment records, monitoring metrics and training data profiles the agents read",
+      "operations": 21,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "masterdata",
+      "holds": "The master data hub: the master data entities with their stewards, and beside them the golden records, the candidate match pairs, the match rules and the reference code lists the agents read",
+      "operations": 12,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    }
+  ]
+}

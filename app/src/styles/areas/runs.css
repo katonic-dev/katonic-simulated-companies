@@ -1,0 +1,65 @@
+/* Styles of area runs. Owned by builder B1, then B2 (Runs, the company Runs tab, Run, Proof, Compare).
+   Loaded on every page after app.css (src/main.tsx picks up every file in src/styles/areas/).
+   Prefix every class with .runs- so areas never clash. Parts used by two or more areas go in app.css. */
+
+/* Screen 10: the status row under the heading, the progress card, the cases table */
+.runs-state { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.runs-done { font-size: 15px; font-weight: 500; }
+.runs-stop { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.runs-progress { display: flex; flex-direction: column; gap: 6px; }
+.runs-progress-label { font-size: 14px; font-weight: 500; }
+.runs-bar { height: 12px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.runs-bar-fill { height: 100%; background: var(--green); }
+.runs-counter-fail { background: var(--ground); color: var(--red); }
+.runs-text { margin: 0; font-size: 14px; }
+.runs-steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.runs-ref { font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+.runs-mono-value { font-family: var(--mono); font-size: 14px; font-weight: 400; }
+
+/* The runs lists (/runs, /companies/:id/runs) */
+.runs-status-cell { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.runs-mono { white-space: nowrap; }
+
+/* Screens 4 and 5: the proof of a case (builder B2) */
+.runs-share { position: relative; display: inline-flex; }
+.runs-copied { position: absolute; top: 100%; right: 0; padding-top: 4px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.runs-action-error { flex-basis: 100%; }
+.runs-score { font-size: 15px; font-weight: 500; }
+.runs-marked { font-size: 14px; color: var(--muted); }
+.runs-missing { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; padding: 12px 16px; border-radius: 6px; background: #FBE9EC; color: #8E1529; font-size: 14px; font-weight: 500; }
+/* The quote of the case: 14px 16px, as screens 4 and 5 draw it (the shared .panel stays 16px 18px). */
+.panel.runs-asked { padding: 14px 16px; }
+.runs-record-head { display: flex; flex-direction: column; gap: 2px; }
+.runs-record-title { font-weight: 600; }
+.panel.runs-nothing { gap: 4px; }
+.runs-nothing-title { font-weight: 600; }
+.runs-nothing-note { font-size: 14px; }
+.runs-said { margin: 0; white-space: pre-line; }
+.runs-checks { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+.runs-checks > li { display: flex; gap: 10px; align-items: flex-start; }
+.runs-check-text { flex: 1; min-width: 0; }
+.runs-check-noted { display: flex; flex-direction: column; gap: 2px; }
+.runs-check-note { font-size: 13px; color: var(--muted); }
+.runs-checks-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between; }
+.runs-passed-line { font-size: 14px; font-weight: 600; }
+.runs-group-label { padding-top: 6px; border-top: 1px solid var(--line); }
+.runs-source-links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; font-weight: 600; }
+.runs-source-links a { padding: 12px 0; }
+.runs-record { margin: 0; padding: 16px 18px; background: var(--ground); border-radius: 6px; font-family: var(--mono); font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 420px; overflow: auto; }
+
+/* Screen 6: compare two runs of a case (builder B2) */
+.runs-context { margin: 0; font-size: 14px; color: var(--muted); }
+.runs-sides { display: flex; flex-wrap: wrap; gap: 24px; }
+.card.runs-side { flex: 1 1 380px; min-width: 0; gap: 12px; }
+.runs-side-mono { margin: 0; font-family: var(--mono); font-size: 19px; font-weight: 700; }
+.runs-side-desc { margin: 0; font-size: 15px; }
+.runs-side-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; color: var(--muted); }
+.runs-side-verdict { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; min-height: 44px; }
+.runs-side-verdict .verdict { white-space: nowrap; }
+.runs-open-proof { margin-left: auto; font-size: 14px; font-weight: 600; padding: 12px 0; }
+.runs-differs { margin: 0; padding: 14px 18px; border-radius: 6px; background: var(--gold-pale); color: var(--gold-text); font-size: 15px; font-weight: 500; }
+.t td.runs-differs-cell { background: var(--gold-pale); color: var(--gold-text); }
+.t th.runs-check-row { font-weight: 400; }
+.runs-said-pair { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.runs-said-side { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.runs-sides > .card.runs-side:only-child { flex: 0 1 calc(50% - 12px); }

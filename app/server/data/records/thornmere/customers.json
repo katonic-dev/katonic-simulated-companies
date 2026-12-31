@@ -1,0 +1,891 @@
+{
+  "_source": "The seed of katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, demo-insurer/insurer/seed*.py, called with the company date 2026-11-26 by tools/seed-connect.ts, grouped by system as seed.py composes them.",
+  "sets": [
+    {
+      "id": "cu_customers",
+      "idField": "customer_id",
+      "records": [
+        {
+          "customer_id": "CUS-6001",
+          "name": "Corwin Ashgrove",
+          "address": "14 Larchfield Row, Marlow Reach, Meridia",
+          "year_of_birth": 1952,
+          "email": "corwin.ashgrove@mail.example",
+          "telephone": "+00 555 0100",
+          "preferred_contact": "email",
+          "consents": {
+            "paperless_documents": false,
+            "marketing": true,
+            "recorded_on": "2026-05-10"
+          },
+          "customer_since": "2026-04-30",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6002",
+          "name": "Elspeth Marrowdene",
+          "address": "3 Weavers Yard, Tallowby, Meridia",
+          "year_of_birth": 1959,
+          "email": "elspeth.marrowdene@mail.example",
+          "telephone": "+00 555 0101",
+          "preferred_contact": "telephone",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2026-04-27"
+          },
+          "customer_since": "2026-06-29",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6003",
+          "name": "Dariusz Kellhaven",
+          "address": "88 Saltmarsh Lane, Port Ilvane, Meridia",
+          "year_of_birth": 1966,
+          "email": "dariusz.kellhaven@mail.example",
+          "telephone": "+00 555 0102",
+          "preferred_contact": "post",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2026-04-14"
+          },
+          "customer_since": "2025-11-06",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6004",
+          "name": "Odalys Fenwright",
+          "address": "27 Cobblers Rise, Port Ilvane, Meridia",
+          "year_of_birth": 1973,
+          "email": "odalys.fenwright@mail.example",
+          "telephone": "+00 555 0103",
+          "preferred_contact": "email",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2026-04-01"
+          },
+          "customer_since": "2026-08-23",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6005",
+          "name": "Bram Tollermoor",
+          "address": "5 Quarry Bank, Marlow Reach, Meridia",
+          "year_of_birth": 1980,
+          "email": "bram.tollermoor@mail.example",
+          "telephone": "+00 555 0104",
+          "preferred_contact": "telephone",
+          "consents": {
+            "paperless_documents": false,
+            "marketing": false,
+            "recorded_on": "2026-03-19"
+          },
+          "customer_since": "2026-03-11",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6006",
+          "name": "Henrietta Quillby",
+          "address": "61 Thistledown Close, Tallowby, Meridia",
+          "year_of_birth": 1987,
+          "email": "henrietta.quillby@mail.example",
+          "telephone": "+00 555 0105",
+          "preferred_contact": "post",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": true,
+            "recorded_on": "2026-03-06"
+          },
+          "customer_since": "2026-07-29",
+          "contacts": [
+            {
+              "contact_id": "CUS-6006-C1",
+              "on": "2026-10-27",
+              "channel": "telephone",
+              "direction": "inbound",
+              "text": "Asked why a premium was collected twice. Told that a complaint was opened."
+            },
+            {
+              "contact_id": "CUS-6006-C2",
+              "on": "2026-11-17",
+              "channel": "telephone",
+              "direction": "inbound",
+              "text": "Said she had lost her job and asked for more time to pay. No promise was made."
+            }
+          ],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6007",
+          "name": "Aldous Pennicott",
+          "address": "9 Ferrymans Walk, Port Ilvane, Meridia",
+          "year_of_birth": 1945,
+          "email": "aldous.pennicott@mail.example",
+          "telephone": "+00 555 0106",
+          "preferred_contact": "telephone",
+          "consents": {
+            "paperless_documents": false,
+            "marketing": false,
+            "recorded_on": "2026-02-21"
+          },
+          "customer_since": "2025-12-31",
+          "contacts": [
+            {
+              "contact_id": "CUS-6007-C1",
+              "on": "2026-11-23",
+              "channel": "telephone",
+              "direction": "outbound",
+              "text": "Called about the fire. He asked that every call go to his daughter, Maud Pennicott, first."
+            }
+          ],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6008",
+          "name": "Marisol Underhay",
+          "address": "40 Hawthorn Steps, Marlow Reach, Meridia",
+          "year_of_birth": 1956,
+          "email": "marisol.underhay@mail.example",
+          "telephone": "+00 555 0107",
+          "preferred_contact": "telephone",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2026-02-08"
+          },
+          "customer_since": "2026-06-04",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6009",
+          "name": "Teodor Brackwell",
+          "address": "12 Millpond Court, Tallowby, Meridia",
+          "year_of_birth": 1963,
+          "email": "teodor.brackwell@mail.example",
+          "telephone": "+00 555 0108",
+          "preferred_contact": "post",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2026-01-26"
+          },
+          "customer_since": "2026-03-31",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6010",
+          "name": "Yvaine Corrimond",
+          "address": "2 Heron Wharf, Port Ilvane, Meridia",
+          "year_of_birth": 1970,
+          "email": "yvaine.corrimond@mail.example",
+          "telephone": "+00 555 0109",
+          "preferred_contact": "email",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2026-01-13"
+          },
+          "customer_since": "2026-02-09",
+          "contacts": [
+            {
+              "contact_id": "CUS-6010-C1",
+              "on": "2026-11-22",
+              "channel": "email",
+              "direction": "outbound",
+              "text": "Told that her payment was returned by the bank."
+            }
+          ],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6011",
+          "name": "Isaura Venn",
+          "address": "33 Candlewick Street, Marlow Reach, Meridia",
+          "year_of_birth": 1977,
+          "email": "isaura.venn@mail.example",
+          "telephone": "+00 555 0110",
+          "preferred_contact": "telephone",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": true,
+            "recorded_on": "2025-12-31"
+          },
+          "customer_since": "2026-09-27",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6012",
+          "name": "Elric Stannaway",
+          "address": "7 Otterburn Gardens, Tallowby, Meridia",
+          "year_of_birth": 1984,
+          "email": "elric.stannaway@mail.example",
+          "telephone": "+00 555 0111",
+          "preferred_contact": "post",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2025-12-18"
+          },
+          "customer_since": "2026-05-10",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6013",
+          "name": "Ludovic Harrowell",
+          "address": "19 Tanners Row, Port Ilvane, Meridia",
+          "year_of_birth": 1991,
+          "email": "ludovic.harrowell@mail.example",
+          "telephone": "+00 555 0112",
+          "preferred_contact": "email",
+          "consents": {
+            "paperless_documents": false,
+            "marketing": false,
+            "recorded_on": "2025-12-05"
+          },
+          "customer_since": "2026-05-20",
+          "contacts": [
+            {
+              "contact_id": "CUS-6013-C1",
+              "on": "2026-11-21",
+              "channel": "telephone",
+              "direction": "inbound",
+              "text": "Said he has paid what he owed and asked for his policy back."
+            }
+          ],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6014",
+          "name": "Ansel Whitlocke",
+          "address": "52 Beacon Hill, Marlow Reach, Meridia",
+          "year_of_birth": 1953,
+          "email": "ansel.whitlocke@mail.example",
+          "telephone": "+00 555 0113",
+          "preferred_contact": "telephone",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2025-11-22"
+          },
+          "customer_since": "2026-07-19",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6015",
+          "name": "Isolde Farrowmere",
+          "address": "4 Kestrel Mews, Tallowby, Meridia",
+          "year_of_birth": 1960,
+          "email": "isolde.farrowmere@mail.example",
+          "telephone": "+00 555 0114",
+          "preferred_contact": "post",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2025-11-09"
+          },
+          "customer_since": "2026-05-10",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6016",
+          "name": "Caspian Holloway",
+          "address": "18 Saddlers Walk, Marlow Reach, Meridia",
+          "year_of_birth": 1967,
+          "email": "caspian.holloway@mail.example",
+          "telephone": "+00 555 0115",
+          "preferred_contact": "email",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": true,
+            "recorded_on": "2025-10-27"
+          },
+          "customer_since": "2026-06-19",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6017",
+          "name": "Ottoline Pembrey",
+          "address": "27 Lantern Row, Port Ilvane, Meridia",
+          "year_of_birth": 1974,
+          "email": "ottoline.pembrey@mail.example",
+          "telephone": "+00 555 0116",
+          "preferred_contact": "telephone",
+          "consents": {
+            "paperless_documents": false,
+            "marketing": false,
+            "recorded_on": "2025-10-14"
+          },
+          "customer_since": "2026-04-10",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6018",
+          "name": "Rufus Tregarth",
+          "address": "9 Copper Beech Lane, Marlow Reach, Meridia",
+          "year_of_birth": 1981,
+          "email": "rufus.tregarth@mail.example",
+          "telephone": "+00 555 0117",
+          "preferred_contact": "post",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2026-05-10"
+          },
+          "customer_since": "2026-07-09",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6019",
+          "name": "Philippa Sandercock",
+          "address": "61 Gull Terrace, Port Ilvane, Meridia",
+          "year_of_birth": 1988,
+          "email": "philippa.sandercock@mail.example",
+          "telephone": "+00 555 0118",
+          "preferred_contact": "email",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2026-04-27"
+          },
+          "customer_since": "2026-01-30",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6020",
+          "name": "Wendeline Ashcombe",
+          "address": "15 Rookery Lane, Tallowby, Meridia",
+          "year_of_birth": 1995,
+          "email": "wendeline.ashcombe@mail.example",
+          "telephone": "+00 555 0119",
+          "preferred_contact": "telephone",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2026-04-14"
+          },
+          "customer_since": "2026-03-21",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6021",
+          "name": "Gideon Farrance",
+          "address": "8 Wicker Lane, Marlow Reach, Meridia",
+          "year_of_birth": 1957,
+          "email": "gideon.farrance@mail.example",
+          "telephone": "+00 555 0120",
+          "preferred_contact": "post",
+          "consents": {
+            "paperless_documents": false,
+            "marketing": true,
+            "recorded_on": "2026-04-01"
+          },
+          "customer_since": "2026-11-20",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6022",
+          "name": "Barnaby Quenell",
+          "address": "22 Glovers Row, Port Ilvane, Meridia",
+          "year_of_birth": 1964,
+          "email": "barnaby.quenell@mail.example",
+          "telephone": "+00 555 0121",
+          "preferred_contact": "email",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2026-03-19"
+          },
+          "customer_since": "2026-05-30",
+          "contacts": [
+            {
+              "contact_id": "CUS-6022-C1",
+              "on": "2026-11-24",
+              "channel": "email",
+              "direction": "inbound",
+              "text": "Asked which of his two homes the claim for the burst pipe was opened on."
+            }
+          ],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6023",
+          "name": "Marguerite Dallow",
+          "address": "3 Chandlers Quay, Tallowby, Meridia",
+          "year_of_birth": 1971,
+          "email": "marguerite.dallow@mail.example",
+          "telephone": "+00 555 0122",
+          "preferred_contact": "telephone",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2026-03-06"
+          },
+          "customer_since": "2026-07-09",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6024",
+          "name": "Hollis Varden",
+          "address": "70 Lamplighter Way, Port Ilvane, Meridia",
+          "year_of_birth": 1987,
+          "email": "hollis.varden@mail.example",
+          "telephone": "+00 555 0123",
+          "preferred_contact": "post",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2026-02-21"
+          },
+          "customer_since": "2026-04-30",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6025",
+          "name": "Rosalind Thackery",
+          "address": "11 Tidewater Row, Port Ilvane, Meridia",
+          "year_of_birth": 1985,
+          "email": "rosalind.thackery@mail.example",
+          "telephone": "+00 555 0124",
+          "preferred_contact": "email",
+          "consents": {
+            "paperless_documents": false,
+            "marketing": false,
+            "recorded_on": "2026-02-08"
+          },
+          "customer_since": "2026-05-10",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6026",
+          "name": "Perpetua Wrayburn",
+          "address": "6 Lindenfold Crescent, Tallowby, Meridia",
+          "year_of_birth": 1992,
+          "email": "perpetua.wrayburn@mail.example",
+          "telephone": "+00 555 0125",
+          "preferred_contact": "telephone",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": true,
+            "recorded_on": "2026-01-26"
+          },
+          "customer_since": "2026-06-09",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6027",
+          "name": "Lucan Ferriby",
+          "address": "31 Brackenhurst Road, Marlow Reach, Meridia",
+          "year_of_birth": 1954,
+          "email": "lucan.ferriby@mail.example",
+          "telephone": "+00 555 0126",
+          "preferred_contact": "post",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2026-01-13"
+          },
+          "customer_since": "2026-04-10",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6028",
+          "name": "Evander Pollock",
+          "address": "14 Fallowmere Street, Port Ilvane, Meridia",
+          "year_of_birth": 1968,
+          "email": "evander.pollock@mail.example",
+          "telephone": "+00 555 0127",
+          "preferred_contact": "email",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2025-12-31"
+          },
+          "customer_since": "2026-06-29",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6029",
+          "name": "Cressida Ormsby",
+          "address": "2 Saltings Close, Tallowby, Meridia",
+          "year_of_birth": 1968,
+          "email": "cressida.ormsby@mail.example",
+          "telephone": "+00 555 0128",
+          "preferred_contact": "telephone",
+          "consents": {
+            "paperless_documents": false,
+            "marketing": false,
+            "recorded_on": "2025-12-18"
+          },
+          "customer_since": "2026-07-29",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6030",
+          "name": "Tamsin Rookwood",
+          "address": "21 Slipway Terrace, Tallowby, Meridia",
+          "year_of_birth": 1975,
+          "email": "tamsin.rookwood@mail.example",
+          "telephone": "+00 555 0129",
+          "preferred_contact": "post",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2025-12-05"
+          },
+          "customer_since": "2026-06-19",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6031",
+          "name": "Winifred Alderidge",
+          "address": "5 Orchard Steps, Marlow Reach, Meridia",
+          "year_of_birth": 1982,
+          "email": "winifred.alderidge@mail.example",
+          "telephone": "+00 555 0130",
+          "preferred_contact": "email",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": true,
+            "recorded_on": "2025-11-22"
+          },
+          "customer_since": "2026-02-19",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6032",
+          "name": "Corentin Halloway",
+          "address": "17 Brindle Lane, Marlow Reach, Meridia",
+          "year_of_birth": 1989,
+          "email": "corentin.halloway@mail.example",
+          "telephone": "+00 555 0131",
+          "preferred_contact": "telephone",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2025-11-09"
+          },
+          "customer_since": "2026-08-08",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6033",
+          "name": "Margery Hartwell",
+          "address": "3 Linnet Close, Tallowby, Meridia",
+          "year_of_birth": 1996,
+          "email": "margery.hartwell@mail.example",
+          "telephone": "+00 555 0132",
+          "preferred_contact": "post",
+          "consents": {
+            "paperless_documents": false,
+            "marketing": false,
+            "recorded_on": "2025-10-27"
+          },
+          "customer_since": "2026-03-31",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6034",
+          "name": "Desmond Arkle",
+          "address": "48 Pier Road, Port Ilvane, Meridia",
+          "year_of_birth": 1958,
+          "email": "desmond.arkle@mail.example",
+          "telephone": "+00 555 0133",
+          "preferred_contact": "email",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2025-10-14"
+          },
+          "customer_since": "2026-05-20",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6035",
+          "name": "Linnea Brightwater",
+          "address": "9 Kingfisher Row, Marlow Reach, Meridia",
+          "year_of_birth": 1965,
+          "email": "linnea.brightwater@mail.example",
+          "telephone": "+00 555 0134",
+          "preferred_contact": "telephone",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2026-05-10"
+          },
+          "customer_since": "2026-05-10",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6036",
+          "name": "Osric Penhallow",
+          "address": "26 Gannet Street, Port Ilvane, Meridia",
+          "year_of_birth": 1972,
+          "email": "osric.penhallow@mail.example",
+          "telephone": "+00 555 0135",
+          "preferred_contact": "post",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": true,
+            "recorded_on": "2026-04-27"
+          },
+          "customer_since": "2026-04-10",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6037",
+          "name": "Hester Quarrington",
+          "address": "8 Ropewalk Close, Tallowby, Meridia",
+          "year_of_birth": 1979,
+          "email": "hester.quarrington@mail.example",
+          "telephone": "+00 555 0136",
+          "preferred_contact": "email",
+          "consents": {
+            "paperless_documents": false,
+            "marketing": false,
+            "recorded_on": "2026-04-14"
+          },
+          "customer_since": "2026-06-29",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6038",
+          "name": "Rowena Castellane",
+          "address": "12 Saltpan Row, Port Ilvane, Meridia",
+          "year_of_birth": 1986,
+          "email": "rowena.castellane@mail.example",
+          "telephone": "+00 555 0137",
+          "preferred_contact": "telephone",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2026-04-01"
+          },
+          "customer_since": "2026-03-11",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6039",
+          "name": "Fabian Whitcombe",
+          "address": "40 Larkspur Avenue, Marlow Reach, Meridia",
+          "year_of_birth": 1993,
+          "email": "fabian.whitcombe@mail.example",
+          "telephone": "+00 555 0138",
+          "preferred_contact": "post",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2026-03-19"
+          },
+          "customer_since": "2026-05-30",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6040",
+          "name": "Ottoline Merrivale",
+          "address": "11 Pilchard Steps, Port Ilvane, Meridia",
+          "year_of_birth": 1955,
+          "email": "ottoline.merrivale@mail.example",
+          "telephone": "+00 555 0139",
+          "preferred_contact": "email",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2026-03-06"
+          },
+          "customer_since": "2026-07-09",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6041",
+          "name": "Cordelia Ravenscar",
+          "address": "30 Glasswort Lane, Marlow Reach, Meridia",
+          "year_of_birth": 1962,
+          "email": "cordelia.ravenscar@mail.example",
+          "telephone": "+00 555 0140",
+          "preferred_contact": "telephone",
+          "consents": {
+            "paperless_documents": false,
+            "marketing": true,
+            "recorded_on": "2026-02-21"
+          },
+          "customer_since": "2026-08-18",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6042",
+          "name": "Florian Tredwell",
+          "address": "9 Cinder Path, Marlow Reach, Meridia",
+          "year_of_birth": 1969,
+          "email": "florian.tredwell@mail.example",
+          "telephone": "+00 555 0141",
+          "preferred_contact": "post",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2026-02-08"
+          },
+          "customer_since": "2026-04-26",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6043",
+          "name": "Jocasta Wimberry",
+          "address": "45 Netmakers Row, Port Ilvane, Meridia",
+          "year_of_birth": 1976,
+          "email": "jocasta.wimberry@mail.example",
+          "telephone": "+00 555 0142",
+          "preferred_contact": "email",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2026-01-26"
+          },
+          "customer_since": "2026-06-09",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6044",
+          "name": "Leopold Quenningbrook",
+          "address": "8 Foxglove Rise, Marlow Reach, Meridia",
+          "year_of_birth": 1983,
+          "email": "leopold.quenningbrook@mail.example",
+          "telephone": "+00 555 0143",
+          "preferred_contact": "telephone",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2026-01-13"
+          },
+          "customer_since": "2026-10-13",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6045",
+          "name": "Philomena Ashcombe",
+          "address": "21 Tollgate Mews, Marlow Reach, Meridia",
+          "year_of_birth": 1990,
+          "email": "philomena.ashcombe@mail.example",
+          "telephone": "+00 555 0144",
+          "preferred_contact": "post",
+          "consents": {
+            "paperless_documents": false,
+            "marketing": false,
+            "recorded_on": "2025-12-31"
+          },
+          "customer_since": "2026-05-05",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6046",
+          "name": "Wystan Harcastle",
+          "address": "2 Shepherds Fold, Tallowby, Meridia",
+          "year_of_birth": 1952,
+          "email": "wystan.harcastle@mail.example",
+          "telephone": "+00 555 0145",
+          "preferred_contact": "email",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": true,
+            "recorded_on": "2025-12-18"
+          },
+          "customer_since": "2026-06-19",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6047",
+          "name": "Seraphina Dunmallow",
+          "address": "13 Lapwing Close, Tallowby, Meridia",
+          "year_of_birth": 1959,
+          "email": "seraphina.dunmallow@mail.example",
+          "telephone": "+00 555 0146",
+          "preferred_contact": "telephone",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2025-12-05"
+          },
+          "customer_since": "2026-08-28",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6048",
+          "name": "Barnabas Thrupp",
+          "address": "6 Kittiwake Row, Tallowby, Meridia",
+          "year_of_birth": 1966,
+          "email": "barnabas.thrupp@mail.example",
+          "telephone": "+00 555 0147",
+          "preferred_contact": "post",
+          "consents": {
+            "paperless_documents": true,
+            "marketing": false,
+            "recorded_on": "2025-11-22"
+          },
+          "customer_since": "2026-07-29",
+          "contacts": [],
+          "note_drafts": []
+        },
+        {
+          "customer_id": "CUS-6049",
+          "name": "Perpetua Hallowell",
+          "address": "17 Mooring Lane, Port Ilvane, Meridia",
+          "year_of_birth": 1973,
+          "email": "perpetua.hallowell@mail.example",
+          "telephone": "+00 555 0148",
+          "preferred_contact": "email",
+          "consents": {
+            "paperless_documents": false,
+            "marketing": false,
+            "recorded_on": "2025-11-09"
+          },
+          "customer_since": "2026-08-18",
+          "contacts": [],
+          "note_drafts": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "name": "sicaya-app",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite --bypass-lock",
+    "dev:real": "node tools/dev-real.mjs",
+    "build": "vite build --bypass-lock && vite build --bypass-lock --ssr server/index.ts --outDir dist-server --emptyOutDir",
+    "start": "node dist-server/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:e2e": "playwright test",
+    "test:real": "playwright test --config playwright.real.config.ts",
+    "test:hosted": "playwright test --config playwright.hosted.config.ts",
+    "test:hosted:open": "playwright test --config playwright.hosted-open.config.ts",
+    "check:visitors": "node tools/check-visitors.mjs",
+    "check:hosted": "node tools/check-hosted.mjs",
+    "screen-to-jsx": "node tools/screen-to-jsx.ts",
+    "rig": "node rig/server.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/libre-baskerville": "^5.3.1",
+    "@fontsource/space-mono": "^5.3.1",
+    "express": "^5.3.0",
+    "jose": "^6.3.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.6"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.4.0",
+    "cheerio": "^1.2.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

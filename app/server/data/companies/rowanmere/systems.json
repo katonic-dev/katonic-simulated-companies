@@ -1,0 +1,131 @@
+{
+  "_source": "Catalogue katonic-agent-catalog at origin/main 5146e4c0, demo-retailer/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
+  "systemList": [
+    {
+      "id": "stores",
+      "holds": "The group's eight stores and twelve restaurants: town, street, area, area manager, franchisee",
+      "operations": 11,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "foodsafety",
+      "holds": "The food safety plan (version 5.0), each restaurant's monthly temperature, cleaning and delivery records, and the monthly review",
+      "operations": 8,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "care",
+      "holds": "Guest feedback: 260 comments for the last full month, and the analyses saved on them",
+      "operations": 20,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "purchasing",
+      "holds": "Suppliers, purchase orders, goods received, supplier invoices and the matches saved on them",
+      "operations": 20,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "property",
+      "holds": "Nine store and restaurant leases, each with its full text in numbered clauses, and the summaries saved on them",
+      "operations": 8,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "performance",
+      "holds": "Each restaurant's sales, labour cost, labour hours and food waste for three months, with plan and peer group, and the reviews saved on them",
+      "operations": 4,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "tills",
+      "holds": "180 refunds, voids and discounts for the last full month, the company's four till rules, and the audits saved on the month",
+      "operations": 4,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "orders",
+      "holds": "The online shop's 43 orders with their deliveries and carrier scans, ten return requests and the returns policy (version 3.0), and four orders flagged for a fraud review, with each customer's earlier orders",
+      "operations": 14,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "catalogue",
+      "holds": "The online shop's sixty product listings in eight categories, the supplier's specification for each, the style guide for descriptions (version 1.3), twelve new products with their image descriptions as text, and a month of the shop's search log",
+      "operations": 12,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "stock",
+      "holds": "Stock on hand and thirteen weeks of sales for sixty lines in the eight stores, each line's supplier, lead time and open orders, the replenishment rules (version 2.1), eight stock counts with loss and the stock loss tolerance (version 1.4), and four batches with the stores and online orders that received them",
+      "operations": 15,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "pricing",
+      "holds": "The price file with costs, two competitors' published prices for thirty lines, the pricing rules (version 2.0), six finished promotions with plan and result, range review data with the thresholds (version 3.0), sales history by line, and the buying office's market notes",
+      "operations": 16,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "loyalty",
+      "holds": "Thirty members of the loyalty programme with consent flags, purchases and browsing, the personalisation rules (version 1.1), six past campaigns with results, and the campaign brief template (version 1.0)",
+      "operations": 10,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "people",
+      "holds": "Next week's draft rosters of four restaurants and two stores, with colleagues by id and role, the working time and staffing rules (version 1.2), and the checks saved on each roster",
+      "operations": 5,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "franchise",
+      "holds": "The three franchisees with their restaurants, and seventeen questions franchisees have asked, for trying an agent that answers from the franchise operations manual",
+      "operations": 4,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    }
+  ]
+}

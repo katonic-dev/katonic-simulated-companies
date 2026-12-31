@@ -1,0 +1,59 @@
+{
+  "_source": "Catalogue katonic-agent-catalog at origin/main 5146e4c0, demo-company-security/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
+  "systemList": [
+    {
+      "id": "monitoring",
+      "holds": "Security monitoring: the log sources the security team collects, and beside them the alerts with their linked events, the cases with their notes, the playbooks, the shifts, the detection rules and the stored threat intelligence the agents read",
+      "operations": 55,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "incidents",
+      "holds": "The security incident register: the severity levels an incident is given, and beside them the incidents with their timelines, facts and actions the agents read",
+      "operations": 19,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "mail",
+      "holds": "Mail protection: the approved reply wording for each verdict, and beside it the reported emails with their headers and stored scan verdicts, and the phishing simulations the agents read",
+      "operations": 15,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "exposure",
+      "holds": "Exposure management: the asset inventory with each asset's criticality and owner, and beside it the scan findings, the known-exploited list, the advisories, the cloud posture findings, the file store scans, the exception register and the penetration test findings the agents read",
+      "operations": 32,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "access",
+      "holds": "Access security: the privileged roles, and beside them the accounts, sign-ins, role assignments, the group audit log, the leaver list and the non-human identities the agents read",
+      "operations": 26,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "assurance",
+      "holds": "Security assurance: the security policy library, and beside it the customer questionnaires, the past approved answers, the certificates, the supplier assurance files and the security risk register the agents read",
+      "operations": 19,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    }
+  ]
+}

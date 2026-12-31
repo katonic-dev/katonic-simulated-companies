@@ -1,0 +1,53 @@
+/* Styles of area named. Owned by builder C1 (Companies, a company of your own, Named systems).
+   Loaded on every page after app.css (src/main.tsx picks up every file in src/styles/areas/).
+   Prefix every class with .named- so areas never clash. Parts used by two or more areas go in app.css. */
+
+/* Companies (screens 7 and 15) */
+.named-filter-link { flex: 0 0 auto; display: flex; align-items: center; min-height: 44px; }
+.named-filter-end { flex: 1 1 auto; display: flex; justify-content: flex-end; }
+.named-company-col { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.named-company-row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+/* The company's name: a long name with no spaces (a company of your own takes 120 characters) breaks anywhere, never widening the column. */
+.named-company-name { font-weight: 600; overflow-wrap: anywhere; min-width: 0; max-width: 100%; }
+.named-lines { display: flex; flex-direction: column; gap: 6px; }
+.named-result { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; font-size: 14px; }
+
+/* Named systems (screen 16) */
+.named-facts { display: flex; flex-direction: column; gap: 8px; }
+.named-order { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; font-size: 15px; }
+.named-order > li { display: flex; gap: 6px 16px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.named-order > li:last-child { border-bottom: 0; }
+.named-order-n { flex: 0 0 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.named-order-text { flex: 1 1 auto; min-width: 0; }
+.named-order-count { flex: 0 0 auto; margin-left: auto; font-size: 14px; font-weight: 500; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* A company of your own (screen 12) */
+.named-line { margin: 0; font-size: 14px; font-weight: 500; }
+.named-body { margin: 0; font-size: 15px; }
+.named-muted { margin: 0; font-size: 14px; color: var(--muted); }
+.named-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+.named-label { display: flex; flex-direction: column; gap: 2px; }
+.named-key { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 400; }
+.named-legend { display: flex; flex-direction: column; gap: 2px; }
+.named-fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.named-fieldset-next { padding-top: 20px; border-top: 1px solid var(--line); }
+.named-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px 20px; }
+.named-key-panel { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border-radius: 6px; background: var(--ground); }
+.named-row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+.named-pair { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; }
+/* Step 5: every pair row on one grid, so the System and Answers as selects line up row under row at the drawn
+   width (the columns of Add another and All 66 products are kept on every row). */
+.named-pairs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) max-content max-content; gap: 12px 16px; align-items: end; }
+.named-pairs .named-pair-row { display: contents; }
+.named-pairs .named-pair-row > .field-group { min-width: 0; }
+.named-pair-remove { justify-self: start; margin-bottom: 6px; }
+@media (max-width: 720px) {
+  .named-pairs { display: flex; flex-direction: column; gap: 12px; }
+  .named-pairs .named-pair-row { display: flex; }
+}
+.named-all-products { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; }
+.named-no-shape { min-height: 44px; display: flex; align-items: center; }
+.named-editions { display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid var(--line); }
+.named-side { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+.named-side-item { display: flex; flex-direction: column; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.named-side-value { font-weight: 500; }

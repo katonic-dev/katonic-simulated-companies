@@ -15,14 +15,14 @@ It works with any framework and any model. Your agent stays where you built it. 
 - **A record of every run.** Each company lists the calls an agent made and the records it changed.
 - **The test kit**, in [`kit/`](kit/README.md). One command runs a set of cases against your agent, marks each one from the company's record, and writes the proof as a file.
 - **One example with no model**, which marks a run from start to end: [`companies/examples`](companies/examples/README.md).
+- **The Sicaya app**, in [`app/`](app/README.md). The screens for companies, cases, runs and the proof of each case. It is a demo build: it plays back example runs on sample data, and the screens say so.
 
 A company runs on a laptop with Python. It needs no platform, no account and no model key.
 
 ## What is coming to this repository
 
-These are built and not yet published here:
+This is built and not yet published here:
 
-- **The Sicaya app.** Screens for runs, for the proof of each case and for comparing two runs.
 - **Example agents** to run and to copy.
 
 ## Start a company in two minutes

@@ -1,0 +1,40 @@
+// Core types (lead). Builders: put your types in your own area file, not here.
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+}
+
+/** GET /api/session/ways: how this copy signs people in. */
+export interface SignInWays {
+  /** True on a hosted copy: invited people sign in with the ways below. False: the form and the demo account. */
+  hosted: boolean;
+  /** `open`: anyone with an account at that service can sign in, invited or not. Without it: invited people only. */
+  ways: { id: SignInWayId; label: string; open?: boolean }[];
+  /** Why the last sign-in of this browser did not end well. Given once. */
+  note?: SignInNote;
+}
+export type SignInWayId = 'microsoft' | 'google' | 'github';
+export interface SignInNote {
+  /**
+   * not-invited  the address is not on the invitation list (GitHub: none of the account's verified addresses is)
+   * cancelled    the person stopped, or their organisation did not let them go on
+   * expired      the sign-in took too long, or was started in another window
+   * service      the sign-in service could not be reached, or refused
+   * token        its answer could not be trusted
+   * no-address   it vouches for no email address of this account
+   * personal     a personal Microsoft account, where a work or school account is needed
+   * guest        a guest account in another organisation's Microsoft tenant, where the person's own is needed
+   * blocked      the account, or an address of it, is on the block list of this copy
+   * full         the person is not invited, and this copy holds as many such people as it has room for
+   */
+  kind: 'not-invited' | 'cancelled' | 'expired' | 'service' | 'token' | 'no-address' | 'personal' | 'guest' | 'blocked' | 'full';
+  via: SignInWayId;
+  /** The address that signed in, when the service vouched for one (GitHub: the first of them). */
+  address?: string;
+}
+
+export interface ApiErrorBody {
+  error: string;
+}

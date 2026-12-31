@@ -1,0 +1,166 @@
+# The Sicaya app on Kubernetes. The same chart runs on AKS, EKS, GKE or any other cluster: nothing here names a cloud.
+# What differs from one cloud to the next is set in three places below: where the image is, the ingress, the storage.
+
+image:
+  # Where the image was pushed, as <registry>/sicaya-app (ACR on Azure, ECR on AWS).
+  repository: sicaya-app
+  # Empty means the appVersion of Chart.yaml.
+  tag: ""
+  pullPolicy: IfNotPresent
+# Names of secrets that open a private registry, as [{ name: my-registry }].
+imagePullSecrets: []
+
+# One copy only. Each visitor's data is held in the memory of the process and saved as one file with one writer, so a
+# second copy would lose changes (and, on a copy that is not hosted, sign people out at random: there sign-ins live
+# in memory too). The chart refuses any other number.
+replicaCount: 1
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+  # "nginx" works on every cloud. On EKS "alb" with the AWS Load Balancer Controller; on AKS
+  # "webapprouting.kubernetes.azure.com" (the application routing add-on) or "azure-application-gateway".
+  className: ""
+  annotations: {}
+  # The address people open, such as app.example.com. Needed when the ingress is on.
+  host: ""
+  tls:
+    enabled: false
+    # A secret of type kubernetes.io/tls in the same namespace (cert-manager can make it).
+    secretName: ""
+  # An ingress puts the app at an address others can open. Without hosted.enabled below, anyone who finds that
+  # address signs in with the demo account, with no password. The chart refuses that unless this says it is meant.
+  openDemo: false
+
+# A hosted copy: the app at a public address, for invited people only, who sign in with a Microsoft or Google work
+# account or with a GitHub account (README, "Hosting"). With it on, the form and the demo account are not there. A hosted copy that is not set
+# up right does not start: the pod ends and its log says what is missing.
+hosted:
+  enabled: false
+  # The address people open: https, and nothing after the host, such as https://app.example.com.
+  # Empty means https://<ingress.host>, when the ingress and its TLS are on.
+  publicUrl: ""
+  # How long a sign-in lasts, in days, 1 to 30.
+  sessionDays: 7
+  # The name of a secret in the same namespace with what must stay secret. Make it by hand, so that no secret is
+  # ever written in a values file or kept in the record of the release:
+  #   kubectl -n <namespace> create secret generic sicaya-sign-in \
+  #     --from-literal=session-secret="$(openssl rand -base64 48)" \
+  #     --from-literal=microsoft-client-secret='<from the registration with Microsoft>' \
+  #     --from-literal=google-client-secret='<from the registration with Google>' \
+  #     --from-literal=github-client-secret='<from the registration with GitHub>'
+  # session-secret is always needed: 32 characters or more, made at random. Changing it signs everyone out.
+  # A client secret is needed for each service that has a clientId below.
+  secretName: ""
+  microsoft:
+    # The "Application (client) ID" of the registration with Microsoft. Empty: no "Sign in with Microsoft".
+    clientId: ""
+    # Another place to sign in than https://login.microsoftonline.com/organizations/v2.0 (work or school accounts of
+    # any organisation): a national cloud of Microsoft, or one tenant only. Empty means the usual one.
+    authority: ""
+  google:
+    # The client ID of the registration with Google. Empty: no "Sign in with Google".
+    clientId: ""
+  github:
+    # The "Client ID" of the OAuth app registered with GitHub. Empty: no "Sign in with GitHub".
+    # A GitHub account is a personal one: GitHub says an address was verified once, not that its holder still has
+    # the mailbox (README, "Hosting"). Leave this empty where only work accounts should get in.
+    clientId: ""
+    # Another GitHub than https://github.com: the address of a GitHub Enterprise Server. Empty means GitHub itself.
+    url: ""
+    # true: ANYONE with a GitHub account signs in with GitHub, invited or not (SICAYA_GITHUB_OPEN=1). A person who is
+    # not invited is their GitHub account, with data of their own on the volume; the invitation list no longer keeps
+    # anybody out of GitHub. How many such people the copy takes, and how much one person keeps, is under `limits`
+    # below; one account is stopped with `blocked` (README, "Hosting"). Microsoft and Google stay for invited
+    # people. false: GitHub is for invited people too.
+    open: false
+  invited:
+    # The addresses that may sign in. The chart keeps them in a secret of its own, and the app reads the list again
+    # when it changes: after `helm upgrade` an address added or taken off counts within about two minutes, with no
+    # restart. Taking an address off signs that person out. With hosted.github.open they can come back through
+    # GitHub at once, as a person who is not invited, with new data: the list then keeps nobody out of GitHub.
+    addresses: []
+    # A secret that already exists, with the list under the key invited.txt (one address on each line; a line that
+    # starts with # is a note), used instead of `addresses`.
+    existingSecret: ""
+  # Who is never signed in, invited or not (server/blocked.ts): a GitHub account by its lasting number, written
+  # "github:4242", or an email address. The log names the number at every sign-in of a person who is not invited:
+  # "Signed in, not invited: <address> (GitHub, 4242 <name>) as g-...". Block a GitHub account by its number: a
+  # person can change the addresses of an account, the number stays. Like the invitation list it is kept in a secret
+  # and read again when it changes: after `helm upgrade` an entry counts within about two minutes, with no restart.
+  # A person who is not invited is then signed out at their next request, by the number of their account; so is
+  # anybody whose address is on the list. To keep an INVITED person out, use their address here or take it off the
+  # invitation list: the number of a GitHub account stops that account at its next sign-in, but an invited person who
+  # is signed in already stays until their sign-in ends, and can still come in through Microsoft or Google.
+  # Their saved data stays on the volume, in the file named after the "g-..." or "u-..." of the log line, until you
+  # delete it; for a person who is not invited that file is also their place among hosted.limits.openPeople.
+  blocked: []
+  # How much ONE person can keep and do here, invited or not (server/limits.ts), so that one person cannot use up
+  # the memory or the volume everybody shares.
+  limits:
+    # Companies of their own one person keeps. The app has no way to delete one yet, so this is final for a person.
+    companies: 5
+    # Runs one person keeps, beside the ones that ship with the app. One more and the oldest is dropped.
+    runs: 100
+    # Cases in one run. The largest case set has 50; the pages start one set at a time.
+    casesARun: 50
+    # Cases one person starts within a minute, over all their runs. Not less than casesARun.
+    casesAMinute: 200
+    # Seconds of the app's time one person takes within a minute. The app answers everybody on one thread, so this is
+    # the share one person can hold the others up for; past it they are asked to wait. 60 is no limit.
+    busySeconds: 15
+    # The saved data of one person, in MB. A change that would pass it is not kept, and the person is told.
+    dataMb: 24
+    # With hosted.github.open: how many people who are NOT invited hold data here. One more is told the preview is
+    # full. 0 lets no new one in; those who hold data stay. A new one is also not let in while the volume has less
+    # than 200 MB left. A place is for good: a person who came once holds theirs until you delete their file.
+    # Size the volume for it (persistence.size): a person who only looks takes about 1 MB, one who works 3 to 5 MB,
+    # one who filled every limit 17 MB (16.3 measured). So 100 such people can hold 1.7 GB between them, and invited
+    # people come on top.
+    openPeople: 100
+
+persistence:
+  # Off: the data (runs, started companies, companies of your own) lives in the pod and goes back to the starting
+  # data whenever the pod restarts. On: it is kept on a volume of the cluster.
+  enabled: false
+  # Each visitor has a file of 1 to 5 MB, so 1Gi holds the data of about 300 visitors who use the app as it is meant.
+  # A person who filled every limit of a hosted copy holds 17 MB (hosted.limits.dataMb at the very most): where
+  # people who are not invited come in, size it for hosted.limits.openPeople times 17 MB, plus the invited people.
+  # A volume that is full loses nothing: a change that cannot be written is refused and the person is told.
+  size: 1Gi
+  # Empty means the cluster's default class (managed-csi on AKS; gp2 or gp3 on EKS, which needs the EBS CSI add-on).
+  storageClassName: ""
+  # A volume claim that already exists, used instead of making one.
+  existingClaim: ""
+
+# More settings of the app, by name, such as SICAYA_RUN_STEP_MS: "700". PORT is set by the chart.
+# SICAYA_STORES_IN_MEMORY: "40" is how many visitors' data stay in memory at once, about 5 MB each; the data of a
+# visitor who is away is on disk and is read back when they return. A hosted copy also counts that memory in MB and
+# keeps it under 45% of the heap Node gives the process, which follows the memory limit below (512Mi gives a heap of
+# 259 MB, so about 117 MB for people's data: some 21 people who looked around a company, or 4 who filled every limit).
+# The others are not turned away: their data leaves memory and is read back from disk when they return (about a
+# tenth of a second). For more people in memory at once, raise the memory limit below; the setting alone does not
+# make more fit. If you set NODE_OPTIONS with --max-old-space-size here, the app counts with that number.
+# Never set SICAYA_PERSIST on a hosted copy: "0" saves nothing at all, and the chart refuses it.
+# Never set SICAYA_TEST_VISITORS, SICAYA_TEST_HOLDS or SICAYA_REAL here: the first two are for the tests only (the
+# first signs anyone in as anyone), the third is for one person on their own computer. The chart refuses all three.
+# Real mode (SICAYA_REAL) does not work in this image.
+# The settings of a hosted copy (SICAYA_HOSTED, SICAYA_PUBLIC_URL, SICAYA_SESSION_*, SICAYA_INVITED_FILE,
+# SICAYA_MICROSOFT_*, SICAYA_GOOGLE_*, SICAYA_GITHUB_*, SICAYA_BLOCKED_FILE, SICAYA_LIMIT_*) are set through `hosted`
+# above, never here: the chart refuses them too.
+env: {}
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 192Mi
+  limits:
+    memory: 512Mi
+
+podAnnotations: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}

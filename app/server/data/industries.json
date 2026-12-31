@@ -1,0 +1,17 @@
+{
+  "_source": "design/screens/Companies.dc.html (the Industry select), written by tools/seed-named-pages.ts",
+  "industries": [
+    "Banking",
+    "Insurance",
+    "Telecom",
+    "Healthcare",
+    "Government and public sector",
+    "Retail and restaurants",
+    "Manufacturing",
+    "Oil, gas and energy",
+    "Utilities",
+    "Logistics and ports",
+    "Airlines and airports",
+    "Education"
+  ]
+}

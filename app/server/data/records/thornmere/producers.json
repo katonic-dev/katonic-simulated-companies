@@ -1,0 +1,596 @@
+{
+  "_source": "The seed of katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, demo-insurer/insurer/seed*.py, called with the company date 2026-11-26 by tools/seed-connect.ts, grouped by system as seed.py composes them.",
+  "sets": [
+    {
+      "id": "pd_plan",
+      "idField": "plan_id",
+      "records": [
+        {
+          "plan_id": "TMI-COM-CP-1",
+          "title": "Commission plan, personal lines",
+          "rates": {
+            "private_motor": 0.1,
+            "home": 0.15
+          },
+          "rules": [
+            {
+              "rule": "CP-1",
+              "text": "Commission on a policy transaction is its premium change multiplied by the rate of the product."
+            },
+            {
+              "rule": "CP-2",
+              "text": "A transaction that returns premium, such as a cancellation, is charged back at the same rate."
+            },
+            {
+              "rule": "CP-3",
+              "text": "A transaction is paid once. A line already on another statement is not paid again."
+            },
+            {
+              "rule": "CP-4",
+              "text": "No commission is paid on a transaction that took effect on a date when the producer held no licence in force for that line. The line is held and the producer's licence is checked."
+            },
+            {
+              "rule": "CP-5",
+              "text": "A producer is paid only on the policies assigned to it."
+            }
+          ],
+          "statement_statuses": [
+            "prepared",
+            "held",
+            "approved",
+            "paid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pd_producers",
+      "idField": "producer_id",
+      "records": [
+        {
+          "producer_id": "PRD-7101",
+          "kind": "agency",
+          "name": "Harrowgate & Finch Insurance Agents",
+          "producer_code": "HF-0417",
+          "contact": "Lucasta Finch",
+          "appointment": {
+            "status": "appointed",
+            "since": "2024-06-09"
+          },
+          "licences": [
+            {
+              "line": "motor",
+              "valid_from": "2024-06-09",
+              "expires_on": "2028-01-10"
+            },
+            {
+              "line": "home",
+              "valid_from": "2024-06-09",
+              "expires_on": "2028-01-10"
+            }
+          ],
+          "policies": [
+            "POL-2002",
+            "POL-2006",
+            "POL-2013",
+            "POL-2014",
+            "POL-2023",
+            "POL-2027",
+            "POL-2031",
+            "POL-2035",
+            "POL-2039"
+          ],
+          "currency": "USD"
+        },
+        {
+          "producer_id": "PRD-7102",
+          "kind": "agency",
+          "name": "Saltmarsh Cover Ltd",
+          "producer_code": "SC-0388",
+          "contact": "Osric Saltmarsh",
+          "appointment": {
+            "status": "appointed",
+            "since": "2024-12-26"
+          },
+          "licences": [
+            {
+              "line": "motor",
+              "valid_from": "2024-12-26",
+              "expires_on": "2027-09-22"
+            },
+            {
+              "line": "home",
+              "valid_from": "2024-12-26",
+              "expires_on": "2027-09-22"
+            }
+          ],
+          "policies": [
+            "POL-2003",
+            "POL-2007",
+            "POL-2011",
+            "POL-2015",
+            "POL-2019",
+            "POL-2024",
+            "POL-2028",
+            "POL-2032",
+            "POL-2036",
+            "POL-2040"
+          ],
+          "currency": "USD"
+        },
+        {
+          "producer_id": "PRD-7103",
+          "kind": "agency",
+          "name": "Ilvane Family Insurance",
+          "producer_code": "IF-0502",
+          "contact": "Marigold Trevanion",
+          "appointment": {
+            "status": "appointed",
+            "since": "2025-04-05"
+          },
+          "licences": [
+            {
+              "line": "motor",
+              "valid_from": "2025-04-05",
+              "expires_on": "2027-08-03"
+            },
+            {
+              "line": "home",
+              "valid_from": "2025-04-05",
+              "expires_on": "2026-06-09"
+            }
+          ],
+          "policies": [
+            "POL-2004",
+            "POL-2008",
+            "POL-2012",
+            "POL-2016",
+            "POL-2020",
+            "POL-2025",
+            "POL-2029",
+            "POL-2033",
+            "POL-2037",
+            "POL-2041"
+          ],
+          "currency": "USD"
+        },
+        {
+          "producer_id": "BRK-7501",
+          "kind": "broker",
+          "name": "Pennywhistle & Crane Insurance Brokers",
+          "producer_code": "PC-0611",
+          "contact": "Aurelia Crane",
+          "address": "2 Chandlers Quay, Port Ilvane, Meridia",
+          "appointment": {
+            "status": "appointed",
+            "since": "2024-08-28"
+          },
+          "licences": [
+            {
+              "line": "motor",
+              "valid_from": "2024-08-28",
+              "expires_on": "2027-11-26"
+            },
+            {
+              "line": "home",
+              "valid_from": "2024-08-28",
+              "expires_on": "2027-11-26"
+            }
+          ],
+          "policies": [
+            "POL-2009",
+            "POL-2010",
+            "POL-2018",
+            "POL-2811"
+          ],
+          "currency": "USD"
+        },
+        {
+          "producer_id": "BRK-7502",
+          "kind": "broker",
+          "name": "Marlow Lantern Brokers Ltd",
+          "producer_code": "ML-0574",
+          "contact": "Ignace Bellwether",
+          "address": "17 Lamplighter Street, Marlow Reach, Meridia",
+          "appointment": {
+            "status": "appointed",
+            "since": "2024-10-27"
+          },
+          "licences": [
+            {
+              "line": "motor",
+              "valid_from": "2024-10-27",
+              "expires_on": "2027-11-26"
+            },
+            {
+              "line": "home",
+              "valid_from": "2024-10-27",
+              "expires_on": "2027-11-26"
+            }
+          ],
+          "policies": [
+            "POL-2812",
+            "POL-2813"
+          ],
+          "currency": "USD"
+        },
+        {
+          "producer_id": "BRK-7503",
+          "kind": "broker",
+          "name": "Thistle & Wren Broking",
+          "producer_code": "TW-0629",
+          "contact": "Rosamund Wren",
+          "address": "4 Drovers Cross, Tallowby, Meridia",
+          "appointment": {
+            "status": "appointed",
+            "since": "2025-06-04"
+          },
+          "licences": [
+            {
+              "line": "motor",
+              "valid_from": "2025-06-04",
+              "expires_on": "2027-11-26"
+            },
+            {
+              "line": "home",
+              "valid_from": "2025-06-04",
+              "expires_on": "2027-11-26"
+            }
+          ],
+          "policies": [
+            "POL-2814",
+            "POL-2822"
+          ],
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "id": "pd_statements",
+      "idField": "statement_id",
+      "records": [
+        {
+          "statement_id": "CST-7200",
+          "producer_id": "PRD-7101",
+          "period_start": "2025-10-22",
+          "period_end": "2026-05-10",
+          "status": "paid",
+          "lines": [
+            {
+              "transaction_id": "PTX-5036",
+              "policy_id": "POL-2035",
+              "product": "private_motor",
+              "type": "commission",
+              "commissionable_premium": 426,
+              "rate": 0.1,
+              "amount": 42.6,
+              "line_id": "CST-7200-01"
+            }
+          ],
+          "total": 42.6,
+          "review_drafts": [],
+          "status_history": [],
+          "currency": "USD"
+        },
+        {
+          "statement_id": "CST-7201",
+          "producer_id": "PRD-7101",
+          "period_start": "2026-05-11",
+          "period_end": "2026-11-11",
+          "status": "prepared",
+          "lines": [
+            {
+              "transaction_id": "PTX-5002",
+              "policy_id": "POL-2002",
+              "product": "home",
+              "type": "commission",
+              "commissionable_premium": 825,
+              "rate": 0.15,
+              "amount": 123.75,
+              "line_id": "CST-7201-01"
+            },
+            {
+              "transaction_id": "PTX-5007",
+              "policy_id": "POL-2006",
+              "product": "home",
+              "type": "commission",
+              "commissionable_premium": 702,
+              "rate": 0.15,
+              "amount": 105.3,
+              "line_id": "CST-7201-02"
+            },
+            {
+              "transaction_id": "PTX-5014",
+              "policy_id": "POL-2013",
+              "product": "private_motor",
+              "type": "commission",
+              "commissionable_premium": 478,
+              "rate": 0.1,
+              "amount": 47.8,
+              "line_id": "CST-7201-03"
+            },
+            {
+              "transaction_id": "PTX-5016",
+              "policy_id": "POL-2014",
+              "product": "private_motor",
+              "type": "commission",
+              "commissionable_premium": 862,
+              "rate": 0.1,
+              "amount": 86.2,
+              "line_id": "CST-7201-04"
+            },
+            {
+              "transaction_id": "PTX-5024",
+              "policy_id": "POL-2023",
+              "product": "home",
+              "type": "commission",
+              "commissionable_premium": 681,
+              "rate": 0.15,
+              "amount": 102.15,
+              "line_id": "CST-7201-05"
+            },
+            {
+              "transaction_id": "PTX-5028",
+              "policy_id": "POL-2027",
+              "product": "home",
+              "type": "commission",
+              "commissionable_premium": 754,
+              "rate": 0.15,
+              "amount": 113.1,
+              "line_id": "CST-7201-06"
+            },
+            {
+              "transaction_id": "PTX-5032",
+              "policy_id": "POL-2031",
+              "product": "home",
+              "type": "commission",
+              "commissionable_premium": 545,
+              "rate": 0.15,
+              "amount": 81.75,
+              "line_id": "CST-7201-07"
+            },
+            {
+              "transaction_id": "PTX-5040",
+              "policy_id": "POL-2039",
+              "product": "home",
+              "type": "commission",
+              "commissionable_premium": 683,
+              "rate": 0.15,
+              "amount": 102.45,
+              "line_id": "CST-7201-08"
+            },
+            {
+              "transaction_id": "PTX-5036",
+              "policy_id": "POL-2035",
+              "product": "private_motor",
+              "type": "commission",
+              "commissionable_premium": 426,
+              "rate": 0.1,
+              "amount": 42.6,
+              "line_id": "CST-7201-09"
+            }
+          ],
+          "total": 805.1,
+          "review_drafts": [],
+          "status_history": [],
+          "currency": "USD"
+        },
+        {
+          "statement_id": "CST-7202",
+          "producer_id": "PRD-7102",
+          "period_start": "2026-05-11",
+          "period_end": "2026-11-11",
+          "status": "prepared",
+          "lines": [
+            {
+              "transaction_id": "PTX-5012",
+              "policy_id": "POL-2011",
+              "product": "private_motor",
+              "type": "commission",
+              "commissionable_premium": 930,
+              "rate": 0.15,
+              "amount": 139.5,
+              "line_id": "CST-7202-01"
+            },
+            {
+              "transaction_id": "PTX-5025",
+              "policy_id": "POL-2024",
+              "product": "home",
+              "type": "commission",
+              "commissionable_premium": 805,
+              "rate": 0.15,
+              "amount": 120.75,
+              "line_id": "CST-7202-02"
+            },
+            {
+              "transaction_id": "PTX-5033",
+              "policy_id": "POL-2032",
+              "product": "private_motor",
+              "type": "commission",
+              "commissionable_premium": 582,
+              "rate": 0.1,
+              "amount": 58.2,
+              "line_id": "CST-7202-03"
+            },
+            {
+              "transaction_id": "PTX-5037",
+              "policy_id": "POL-2036",
+              "product": "private_motor",
+              "type": "commission",
+              "commissionable_premium": 838,
+              "rate": 0.1,
+              "amount": 83.8,
+              "line_id": "CST-7202-04"
+            }
+          ],
+          "total": 402.25,
+          "review_drafts": [],
+          "status_history": [],
+          "currency": "USD"
+        },
+        {
+          "statement_id": "CST-7203",
+          "producer_id": "PRD-7103",
+          "period_start": "2026-05-11",
+          "period_end": "2026-11-11",
+          "status": "prepared",
+          "lines": [
+            {
+              "transaction_id": "PTX-5005",
+              "policy_id": "POL-2004",
+              "product": "private_motor",
+              "type": "commission",
+              "commissionable_premium": 750,
+              "rate": 0.1,
+              "amount": 75,
+              "line_id": "CST-7203-01"
+            },
+            {
+              "transaction_id": "PTX-5009",
+              "policy_id": "POL-2008",
+              "product": "private_motor",
+              "type": "commission",
+              "commissionable_premium": 510,
+              "rate": 0.1,
+              "amount": 51,
+              "line_id": "CST-7203-02"
+            },
+            {
+              "transaction_id": "PTX-5018",
+              "policy_id": "POL-2016",
+              "product": "home",
+              "type": "commission",
+              "commissionable_premium": 726,
+              "rate": 0.15,
+              "amount": 108.9,
+              "line_id": "CST-7203-03"
+            },
+            {
+              "transaction_id": "PTX-5030",
+              "policy_id": "POL-2029",
+              "product": "private_motor",
+              "type": "commission",
+              "commissionable_premium": 502,
+              "rate": 0.1,
+              "amount": 50.2,
+              "line_id": "CST-7203-04"
+            },
+            {
+              "transaction_id": "PTX-5042",
+              "policy_id": "POL-2041",
+              "product": "home",
+              "type": "commission",
+              "commissionable_premium": 636,
+              "rate": 0.15,
+              "amount": 95.4,
+              "line_id": "CST-7203-05"
+            }
+          ],
+          "total": 380.5,
+          "review_drafts": [],
+          "status_history": [],
+          "currency": "USD"
+        },
+        {
+          "statement_id": "CST-7204",
+          "producer_id": "BRK-7501",
+          "period_start": "2026-05-11",
+          "period_end": "2026-11-11",
+          "status": "prepared",
+          "lines": [
+            {
+              "transaction_id": "PTX-5020",
+              "policy_id": "POL-2018",
+              "product": "private_motor",
+              "type": "commission",
+              "commissionable_premium": 590,
+              "rate": 0.1,
+              "amount": 59,
+              "line_id": "CST-7204-01"
+            },
+            {
+              "transaction_id": "PTX-5046",
+              "policy_id": "POL-2811",
+              "product": "private_motor",
+              "type": "commission",
+              "commissionable_premium": 730,
+              "rate": 0.1,
+              "amount": 73,
+              "line_id": "CST-7204-02"
+            }
+          ],
+          "total": 132,
+          "review_drafts": [],
+          "status_history": [],
+          "currency": "USD"
+        },
+        {
+          "statement_id": "CST-7205",
+          "producer_id": "BRK-7502",
+          "period_start": "2026-05-11",
+          "period_end": "2026-11-11",
+          "status": "prepared",
+          "lines": [
+            {
+              "transaction_id": "PTX-5047",
+              "policy_id": "POL-2812",
+              "product": "home",
+              "type": "commission",
+              "commissionable_premium": 620,
+              "rate": 0.15,
+              "amount": 93,
+              "line_id": "CST-7205-01"
+            }
+          ],
+          "total": 93,
+          "review_drafts": [],
+          "status_history": [],
+          "currency": "USD"
+        },
+        {
+          "statement_id": "CST-7206",
+          "producer_id": "BRK-7503",
+          "period_start": "2026-05-11",
+          "period_end": "2026-11-11",
+          "status": "prepared",
+          "lines": [
+            {
+              "transaction_id": "PTX-5049",
+              "policy_id": "POL-2814",
+              "product": "home",
+              "type": "commission",
+              "commissionable_premium": 710,
+              "rate": 0.15,
+              "amount": 106.5,
+              "line_id": "CST-7206-01"
+            },
+            {
+              "transaction_id": "PTX-5051",
+              "policy_id": "POL-2822",
+              "product": "home",
+              "type": "commission",
+              "commissionable_premium": 610,
+              "rate": 0.15,
+              "amount": 91.5,
+              "line_id": "CST-7206-02"
+            },
+            {
+              "transaction_id": "PTX-5053",
+              "policy_id": "POL-2822",
+              "product": "home",
+              "type": "commission",
+              "commissionable_premium": 90.41,
+              "rate": 0.15,
+              "amount": 13.56,
+              "line_id": "CST-7206-03"
+            }
+          ],
+          "total": 211.56,
+          "review_drafts": [],
+          "status_history": [],
+          "currency": "USD"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, folder demo-bank, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
+  "systems": {
+    "core": {
+      "tools": [
+        "search_customers",
+        "get_customer",
+        "list_customer_accounts",
+        "get_account",
+        "list_account_transactions",
+        "list_customer_contacts",
+        "add_contact_note",
+        "get_customer_exposure",
+        "work_out_account_fees",
+        "check_cited_passages"
+      ]
+    },
+    "cards": {
+      "tools": [
+        "list_customer_cards",
+        "get_card",
+        "list_card_transactions",
+        "list_card_disputes",
+        "open_card_dispute",
+        "block_card",
+        "request_card_replacement"
+      ]
+    },
+    "screening": {
+      "tools": [
+        "list_screening_alerts",
+        "get_screening_alert",
+        "read_screening_alert",
+        "list_customer_file_notes",
+        "get_watchlist_entry",
+        "get_watchlist_entries",
+        "screen_name",
+        "screen_names",
+        "record_alert_recommendation",
+        "close_screening_alert"
+      ]
+    },
+    "aml": {
+      "tools": [
+        "list_monitoring_alerts",
+        "get_monitoring_alert",
+        "save_alert_investigation",
+        "work_out_alert_sums",
+        "get_monitoring_rule",
+        "list_customer_alert_history",
+        "get_counterparty",
+        "get_case",
+        "open_case",
+        "save_case_narrative"
+      ]
+    },
+    "payments": {
+      "tools": [
+        "search_payments",
+        "get_payment",
+        "list_payment_investigations",
+        "get_payment_investigation",
+        "get_investigation_as_raised",
+        "list_payment_rules",
+        "work_out_payment_figures",
+        "save_investigation_reply",
+        "list_repair_queue",
+        "get_repair_item",
+        "get_payment_rule",
+        "propose_repair",
+        "get_repair_item_as_held",
+        "list_customer_payments",
+        "release_repaired_payment",
+        "request_payment_recall",
+        "validate_iban",
+        "lookup_bank"
+      ]
+    },
+    "lending": {
+      "tools": [
+        "list_loan_applications",
+        "get_loan_application",
+        "list_application_documents",
+        "get_application_document",
+        "get_credit_policy",
+        "save_missing_items",
+        "save_credit_memo",
+        "get_approved_terms",
+        "list_loan_documents",
+        "get_loan_document",
+        "save_document_differences",
+        "get_document_differences",
+        "get_credit_application_file",
+        "work_out_credit_ratios",
+        "work_out_intake_figures",
+        "get_loan_file",
+        "work_out_loan_figures"
+      ]
+    },
+    "fraud": {
+      "tools": [
+        "list_fraud_cases",
+        "get_fraud_case",
+        "get_fraud_rule",
+        "list_fraud_case_card_payments",
+        "read_fraud_case",
+        "list_customer_fraud_cases",
+        "list_customer_devices",
+        "work_out_fraud_case_figures",
+        "save_fraud_case_summary",
+        "decide_fraud_case"
+      ]
+    },
+    "recon": {
+      "tools": [
+        "list_reconciliation_breaks",
+        "get_reconciliation_break",
+        "read_reconciliation_break",
+        "work_out_entry_sums",
+        "get_ledger_entry",
+        "get_statement_entry",
+        "search_ledger_entries",
+        "search_statement_entries",
+        "get_reconciliation_rule",
+        "propose_break_resolution",
+        "post_break_resolution"
+      ]
+    },
+    "news": {
+      "tools": [
+        "search_news",
+        "get_news_article",
+        "read_news_articles",
+        "save_media_screening_summary"
+      ]
+    },
+    "onboarding": {
+      "tools": [
+        "list_onboarding_applications",
+        "get_onboarding_application",
+        "list_onboarding_documents",
+        "get_onboarding_document",
+        "get_onboarding_requirements",
+        "save_onboarding_file",
+        "decide_onboarding_application",
+        "list_kyc_reviews",
+        "get_kyc_review",
+        "get_kyc_review_document",
+        "save_refreshed_profile",
+        "complete_kyc_review",
+        "read_onboarding_application",
+        "read_onboarding_document",
+        "work_out_onboarding_dates",
+        "read_kyc_review",
+        "read_kyc_review_document",
+        "read_review_activity",
+        "work_out_review_figures",
+        "work_out_ownership_shares"
+      ]
+    },
+    "complaints": {
+      "tools": [
+        "list_complaints",
+        "get_complaint",
+        "get_complaints_procedure",
+        "get_complaint_as_received",
+        "list_customer_records",
+        "get_customer_record",
+        "work_out_complaint_dates",
+        "check_complaint_redress",
+        "save_complaint_classification",
+        "save_complaint_response",
+        "send_complaint_response"
+      ]
+    },
+    "collections": {
+      "tools": [
+        "list_collections_calls",
+        "get_collections_call",
+        "get_conduct_rules",
+        "read_collections_call",
+        "get_call_arrears",
+        "list_customer_calls",
+        "list_promises_to_pay",
+        "work_out_call_figures",
+        "save_call_review",
+        "mark_call_reviewed"
+      ]
+    },
+    "audit": {
+      "tools": [
+        "list_control_tests",
+        "get_control_test",
+        "search_tickets",
+        "get_ticket",
+        "list_change_records",
+        "get_change_record",
+        "list_access_reviews",
+        "get_access_review",
+        "list_recovery_tests",
+        "get_recovery_test",
+        "read_control_test",
+        "search_audit_records",
+        "work_out_audit_dates",
+        "save_evidence_pack",
+        "list_regulator_publications",
+        "search_policy_library",
+        "get_policy",
+        "save_regulatory_digest",
+        "get_supplier_assessment",
+        "get_supplier",
+        "list_supplier_evidence",
+        "get_supplier_document",
+        "get_supplier_requirements",
+        "work_out_supplier_dates",
+        "save_supplier_assessment"
+      ]
+    },
+    "itops": {
+      "tools": [
+        "list_incidents",
+        "get_incident",
+        "get_service_metrics",
+        "get_dashboard_snapshot",
+        "list_recent_changes",
+        "get_runbook",
+        "list_matching_changes",
+        "work_out_incident_figures",
+        "work_out_review_durations",
+        "save_incident_assessment",
+        "save_post_incident_review"
+      ]
+    },
+    "legacy": {
+      "tools": [
+        "list_legacy_tables",
+        "get_legacy_table",
+        "list_stored_procedures",
+        "get_stored_procedure",
+        "list_legacy_programs",
+        "get_legacy_program",
+        "read_legacy_program",
+        "get_legacy_copybook",
+        "get_legacy_job_runs",
+        "run_legacy_quote_check",
+        "run_conversion_tests",
+        "save_legacy_documentation",
+        "save_converted_program"
+      ]
+    },
+    "funds": {
+      "tools": [
+        "list_funds",
+        "get_fund_fact_sheet",
+        "get_member",
+        "get_member_holdings",
+        "list_contribution_batches",
+        "get_contribution_batch",
+        "get_transfer_form",
+        "get_processing_procedure",
+        "save_batch_result",
+        "post_contribution_batch",
+        "get_funds_case",
+        "list_scheme_members",
+        "get_funds_case_checks",
+        "save_funds_case_check"
+      ]
+    },
+    "crm": {
+      "tools": [
+        "list_client_meetings",
+        "get_client_meeting",
+        "get_client_holdings",
+        "list_client_interactions",
+        "save_meeting_brief",
+        "read_client_meeting",
+        "work_out_meeting_figures"
+      ]
+    },
+    "finance": {
+      "tools": [
+        "list_finance_tables",
+        "describe_finance_table",
+        "run_finance_query",
+        "save_finance_commentary"
+      ]
+    },
+    "research": {
+      "tools": [
+        "list_research_companies",
+        "list_company_filings",
+        "get_company_filing",
+        "get_price_history",
+        "get_consensus_estimates",
+        "work_out_research_ratios",
+        "save_research_report",
+        "get_rate_decision",
+        "get_statement_comparison",
+        "get_treasury_rate_file",
+        "work_out_decision_figures",
+        "save_decision_brief"
+      ]
+    },
+    "deposits": {
+      "tools": [
+        "list_deposit_products",
+        "get_deposit_product",
+        "get_account_balances",
+        "list_account_holds",
+        "get_account_hold",
+        "release_account_hold",
+        "list_standing_orders",
+        "get_standing_order",
+        "cancel_standing_order",
+        "list_direct_debit_mandates",
+        "get_direct_debit_mandate",
+        "list_direct_debit_collections",
+        "cancel_direct_debit_mandate",
+        "list_direct_debit_refund_claims",
+        "save_direct_debit_refund_claim",
+        "get_account_statement",
+        "work_out_account_interest",
+        "check_account_servicing"
+      ]
+    },
+    "loans": {
+      "tools": [
+        "list_serviced_loans",
+        "get_loan_account",
+        "get_repayment_schedule",
+        "list_loan_repayments",
+        "get_loan_arrears",
+        "work_out_loan_settlement",
+        "list_loan_receipts",
+        "allocate_loan_receipt",
+        "list_arrangement_drafts",
+        "save_arrangement_draft",
+        "check_loan_servicing"
+      ]
+    },
+    "processing": {
+      "tools": [
+        "list_card_authorisations",
+        "get_card_authorisation",
+        "get_chargeback_rules",
+        "list_chargebacks",
+        "raise_chargeback",
+        "get_chargeback",
+        "list_chargeback_assessments",
+        "save_chargeback_assessment",
+        "decide_chargeback_response",
+        "close_unanswered_chargeback",
+        "check_card_processing"
+      ]
+    }
+  },
+  "seed": {
+    "chosen": [],
+    "doors": {},
+    "calls": {
+      "firstAt": null,
+      "rows": []
+    }
+  }
+}

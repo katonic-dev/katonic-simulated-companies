@@ -1,0 +1,116 @@
+/* Styles of area tabs. Owned by builder A2 (Connect, Cases, Look inside).
+   Loaded on every page after app.css (src/main.tsx picks up every file in src/styles/areas/).
+   Prefix every class with .tabs- so areas never clash. Parts used by two or more areas go in app.css. */
+
+/* Page head under the company tabs (screens 2, 3) */
+.tabs-head { display: flex; flex-direction: column; gap: 10px; }
+
+/* Connect: the grid of system tiles (screens 2, 14) */
+.tabs-sys-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+.tabs-line { margin: 0; font-size: 14px; font-weight: 500; }
+.tabs-note-14 { margin: 0; font-size: 14px; color: var(--muted); }
+.tabs-key-label { font-size: 14px; font-weight: 600; }
+.tabs-key-label > span { font-weight: 400; color: var(--muted); }
+.tabs-key-input { letter-spacing: 0.08em; }
+.tabs-snippet-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px; border-top: 1px solid var(--line); }
+.tabs-snippet { margin: 0; padding: 16px 18px; background: var(--ground); border: 1px solid var(--line); border-radius: 6px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.6; color: var(--navy); white-space: pre; }
+.tabs-block-label { font-family: var(--mono); font-size: 13px; font-weight: 700; }
+.tabs-check { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; }
+.tabs-check-main { flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.tabs-check-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.tabs-check-row > span:last-child { font-size: 15px; font-weight: 500; }
+
+/* Connect: door cards (screen 14) */
+.tabs-doors { display: flex; flex-wrap: wrap; gap: 12px; }
+.tabs-door { flex: 1 1 260px; min-width: 0; display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.tabs-door .check { margin: 3px 0 0; }
+.tabs-door.selected { background: var(--gold-pale); border-color: var(--navy); }
+.tabs-door-text { display: flex; flex-direction: column; gap: 4px; }
+.tabs-door-title { font-size: 15px; font-weight: 700; }
+.tabs-door-desc { font-size: 14px; }
+.tabs-door-line { font-size: 14px; color: var(--muted); }
+.tabs-door.selected .tabs-door-line { color: var(--gold-text); }
+.tabs-door-legend { font-size: 14px; font-weight: 600; padding: 0; margin-bottom: 8px; }
+
+/* Connect: the side list of tools */
+.tabs-tools { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere; }
+.tabs-tools-named { overflow-wrap: normal; word-break: normal; }
+.tabs-tools-named > li { padding-left: 12px; text-indent: -12px; }
+
+/* Cases (screen 3) */
+.tabs-controls { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 16px 20px; align-items: flex-end; }
+.tabs-controls .input { font-size: 15px; }
+.tabs-controls-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-left: auto; }
+.tabs-cases-card { flex: 999 1 560px; min-width: 0; }
+.tabs-reach { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.tabs-reach .option .check { margin: 2px 0 0; }
+.tabs-proof { font-size: 13px; }
+
+/* Look inside (screen 11) */
+.tabs-nav-sets { overflow-wrap: anywhere; }
+.tabs-view-bar { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+.tabs-toggle { display: inline-flex; border: 1px solid var(--navy); border-radius: 6px; overflow: hidden; }
+.tabs-toggle button { font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 16px; border: 0; background: var(--white); color: var(--navy); cursor: pointer; }
+.tabs-toggle button + button { border-left: 1px solid var(--navy); }
+.tabs-toggle button[aria-pressed='true'] { background: var(--navy); color: var(--white); }
+.tabs-only { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.tabs-only label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; font-weight: 500; cursor: pointer; }
+.card.tabs-record { gap: 18px; }
+.tabs-record-head { display: flex; flex-direction: column; gap: 4px; }
+.tabs-record-h2 { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+.tabs-record-id { font-family: var(--mono); font-size: 19px; font-weight: 700; }
+.tabs-record-name { font-family: var(--serif); font-size: 19px; font-weight: 700; }
+.tabs-ids { margin: 0; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.tabs-ids a { font-family: var(--mono); font-size: 13px; color: var(--navy); }
+.tabs-ids a[aria-current] { color: var(--gold-text); font-weight: 700; background: var(--gold-pale); padding: 0 4px; border-radius: 4px; }
+.tabs-sub { display: flex; flex-direction: column; gap: 10px; }
+.tabs-sub-head { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.tabs-sub-head a { font-size: 14px; font-weight: 600; padding: 10px 0; }
+.tabs-sub-note { margin: 0; font-size: 13px; color: var(--muted); }
+.tabs-sub-before { margin: 0; font-size: 14px; color: var(--muted); }
+.card.tabs-source { flex-direction: row; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; }
+.tabs-source-text { flex: 999 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.tabs-source-text p { margin: 0; font-size: 14px; }
+.tabs-source-action { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.tabs-th-nowrap { white-space: nowrap; }
+.input.tabs-addr { line-height: normal; }
+.tabs-cases-card .t td:first-child, .tabs-cases-card .t th:first-child { padding: 0 4px; }
+
+/* Review round 1 */
+/* The shared empty state inside a card: one size on every tab (14 px, as EmptyState and the card intro). */
+.tabs-empty { margin: 0; font-size: 14px; color: var(--muted); }
+/* Look inside: a nested value, one key a line, empty keys left out; a list of objects one item a line. */
+.tabs-kv { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.tabs-kv .tabs-kv { padding-left: 12px; }
+.tabs-kv-key { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.tabs-kv-items { gap: 6px; }
+.tabs-kv-items > li + li { padding-top: 6px; border-top: 1px solid var(--line); }
+/* Cases: the Proof link at 13 px, as screen 3 draws it, over the 14 px of .cell-link whatever the order of loading. */
+.cell-link.tabs-proof { font-size: 13px; }
+/* Connect, screen 14: every door card takes half the row, as the two drawn cards do, so a third door sits under
+   Plain on half the row (one card a row when the step is narrower than two cards of 260 px). */
+.tabs-doors { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(260px, calc(50% - 6px)), 1fr)); gap: 12px; }
+.tabs-doors > .tabs-door { flex: none; }
+
+/* Plain names on Look inside, 26 Dec 2026.
+   The plain name leads ("Brokers", "Broker id"); the raw one (sv_brokers, broker_id) follows it small and grey, on the
+   classes .mono-12 and .muted. It keeps its own small letters wherever it stands, since a developer copies it. */
+.tabs-raw { font-weight: 400; letter-spacing: 0; text-transform: none; }
+/* The small label over a record: the raw set name in the size of the label. */
+.step-label .tabs-raw { font-size: 11px; white-space: nowrap; }
+/* The Record sets card: the raw name on a second line under the plain one, in the item's own colour when it is current. */
+.nav-list.tabs-nav-sets { font-size: 14px; }
+.tabs-nav-sets .tabs-raw { display: block; line-height: 1.35; }
+.nav-item[aria-current] .tabs-raw { color: inherit; }
+/* Beside the heading of a list drawn as a table: down to the heading's own baseline. */
+.tabs-sub-head > .tabs-raw { position: relative; top: 1.5px; }
+/* The Field column: both names on one line, 8 px apart; without the room, the raw one moves whole to a second line. */
+.t th.tabs-field { font-weight: 500; }
+.tabs-field .tabs-name { margin-right: 4.25px; }
+.tabs-field .tabs-raw { display: inline-block; max-width: 100%; line-height: 1.35; }
+/* A key inside a nested value: 8 px before its value. A plain name reads as small grey text; an id or a year used as
+   a key keeps the letters of the data. */
+.tabs-kv-key { margin-right: 4px; }
+.tabs-kv-plain { font-family: var(--sans); font-size: 13px; }
+/* A unit in a column head keeps its small letters: "(days)", not "(DAYS)". */
+.tabs-unit { text-transform: none; }

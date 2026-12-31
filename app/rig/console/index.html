@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sicaya test rig</title>
+<link rel="stylesheet" href="/rig/console.css">
+</head>
+<body>
+<header class="top">
+  <strong>Sicaya test rig</strong>
+  <span class="small">Test rig. Not part of the product.</span>
+  <span class="grow"></span>
+  <span id="app-status" class="small"></span>
+  <button id="fold" type="button" title="Fold the panel away or back">Fold the panel</button>
+</header>
+<div id="fault-bar" class="fault-bar" role="status" hidden></div>
+<div class="layout" id="layout">
+  <section class="stage-wrap" aria-label="The app">
+    <div class="framebar">
+      <button id="back" type="button" title="Back">Back</button>
+      <button id="forward" type="button" title="Forward">Forward</button>
+      <button id="reload" type="button" title="Reload the frame">Reload</button>
+      <form id="addr-form" class="addr">
+        <label for="addr" class="sr">Address in the frame</label>
+        <input id="addr" type="text" spellcheck="false" autocomplete="off">
+        <button type="submit">Go</button>
+      </form>
+      <a id="newtab" href="/" target="_blank" rel="noopener">Open the app in a new tab</a>
+    </div>
+    <div class="framebar sizes">
+      <span class="small">Size</span>
+      <span id="sizes" class="seg" role="group" aria-label="Frame size"></span>
+      <span id="scale" class="small"></span>
+      <span class="grow"></span>
+      <span class="small">Frame: <span id="frame-size"></span></span>
+    </div>
+    <div class="stage" id="stage">
+      <div class="frame-box" id="frame-box">
+        <iframe id="frame" title="Sicaya app" src="/"></iframe>
+      </div>
+      <div class="ref-view" id="ref-view" hidden>
+        <div class="ref-bar">
+          <strong id="ref-title"></strong>
+          <span class="grow"></span>
+          <label class="small"><input type="checkbox" id="ref-actual"> True size</label>
+          <button id="ref-close" type="button">Close the reference</button>
+        </div>
+        <div class="ref-img"><img id="ref-img" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel" id="panel" aria-label="Rig panel">
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="journey" aria-selected="true">Journey</button>
+      <button role="tab" data-tab="state">State</button>
+      <button role="tab" data-tab="calls">Calls</button>
+      <button role="tab" data-tab="faults">Faults</button>
+      <button role="tab" data-tab="tests">Tests</button>
+      <button role="tab" data-tab="report">Report</button>
+    </nav>
+
+    <div class="tab" id="tab-journey">
+      <div class="row">
+        <strong id="count"></strong>
+        <span class="grow"></span>
+        <button id="new-session" type="button">Start a new test session</button>
+      </div>
+      <p class="small" id="session-line"></p>
+      <div id="journey"></div>
+    </div>
+
+    <div class="tab" id="tab-state" hidden>
+      <dl class="facts" id="state-facts"></dl>
+      <div class="buttons">
+        <button type="button" id="sign-in">Sign in as the demo account</button>
+        <button type="button" id="log-out">Log out</button>
+        <button type="button" id="reset">Reset the data</button>
+        <button type="button" id="restart">Restart the back end</button>
+      </div>
+      <p class="small" id="state-msg" role="status"></p>
+      <h3>Put the app in this state</h3>
+      <p class="small">Each starts from reset data, then moves the frame to the page that shows it.</p>
+      <div id="presets" class="presets"></div>
+    </div>
+
+    <div class="tab" id="tab-calls" hidden>
+      <div class="row">
+        <label><input type="checkbox" id="only-errors"> Errors only</label>
+        <label><input type="checkbox" id="hide-rig" checked> Hide the console's own calls</label>
+        <span class="grow"></span>
+        <button type="button" id="clear-calls">Clear</button>
+      </div>
+      <div id="call-detail" class="detail" hidden></div>
+      <table class="calls"><thead><tr><th>Time</th><th>Call</th><th>Status</th><th class="n">ms</th></tr></thead><tbody id="calls"></tbody></table>
+    </div>
+
+    <div class="tab" id="tab-faults" hidden>
+      <p class="small">Faults apply to the app's API calls (/api) only. The console's own calls are never faulted.</p>
+      <fieldset>
+        <legend>Delay every call</legend>
+        <label for="delay">Milliseconds</label>
+        <input id="delay" type="number" min="0" max="60000" step="100" value="0">
+        <button type="button" id="delay-set">Set</button>
+        <button type="button" id="delay-off">Off</button>
+      </fieldset>
+      <fieldset>
+        <legend>Fail the next call</legend>
+        <p class="small">The next API call is answered 500 with "Fault switched on in the test rig."</p>
+        <button type="button" id="fail-next">Fail the next call</button>
+        <button type="button" id="fail-next-off">Off</button>
+      </fieldset>
+      <fieldset>
+        <legend>Fail calls by path</legend>
+        <label for="match-text">Path contains</label>
+        <input id="match-text" type="text" placeholder="/runs" spellcheck="false">
+        <label for="match-status">Status</label>
+        <select id="match-status"><option>500</option><option>503</option><option>404</option><option>409</option><option>400</option><option>401</option><option>403</option></select>
+        <button type="button" id="match-set">Switch on</button>
+        <button type="button" id="match-off">Off</button>
+      </fieldset>
+      <fieldset>
+        <legend>End the session now</legend>
+        <p class="small">The next API call is answered 401 and the session cookie is cleared, as when a session runs out.</p>
+        <button type="button" id="end-session">End the session at the next call</button>
+        <button type="button" id="end-session-off">Off</button>
+      </fieldset>
+      <button type="button" id="faults-all-off">Switch every fault off</button>
+    </div>
+
+    <div class="tab" id="tab-tests" hidden>
+      <p class="small">Playwright runs its own copy of the app on port <span id="test-port"></span>, so the rig's data is untouched. One run at a time.</p>
+      <div class="buttons">
+        <button type="button" id="run-journey">Run the journey test (about a minute)</button>
+        <button type="button" id="run-all">Run all the tests (about twenty minutes)</button>
+      </div>
+      <p id="test-result" class="result"></p>
+      <pre id="test-output" class="output"></pre>
+    </div>
+
+    <div class="tab" id="tab-report" hidden>
+      <dl class="facts" id="report-totals"></dl>
+      <h3>Failed checkpoints</h3>
+      <ul id="report-failed" class="failed"></ul>
+      <label for="tester">Tester's name</label>
+      <input id="tester" type="text" autocomplete="name">
+      <div class="buttons"><button type="button" id="save-report">Save the report</button></div>
+      <p class="small" id="report-msg" role="status"></p>
+    </div>
+  </aside>
+</div>
+<script src="/rig/console.js"></script>
+</body>
+</html>

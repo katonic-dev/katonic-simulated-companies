@@ -1,0 +1,8 @@
+apiVersion: v2
+name: sicaya-app
+description: The Sicaya app (front end and its back end in one process) on any Kubernetes cluster.
+type: application
+# The version of this chart.
+version: 0.2.0
+# The version of the app; the image tag when values.yaml gives none.
+appVersion: "0.1.0"

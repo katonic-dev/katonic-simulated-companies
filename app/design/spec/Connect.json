@@ -1,0 +1,660 @@
+{
+  "screen": "Connect",
+  "number": 2,
+  "route": "/companies/thornmere/connect",
+  "shows": {
+    "summary": "The Connect tab of Thornmere Mutual Insurance with only the servicing system chosen, its addresses and masked key, and a connection check that has received one call.",
+    "company": "Thornmere Mutual Insurance (id thornmere), status Running, company date 26 Nov 2026",
+    "tab": "Connect",
+    "chosen": [
+      "System servicing ticked; the other 17 systems unticked",
+      "Key hidden (Show not pressed)",
+      "Connection check: Connected, first call at 21:00, one call get_claim_status_for_broker on servicing through MCP, Answered"
+    ],
+    "run": "",
+    "case": "",
+    "template": "",
+    "system": "servicing"
+  },
+  "regions": [
+    {
+      "id": "header",
+      "heading": "",
+      "kind": "header"
+    },
+    {
+      "id": "company-head",
+      "heading": "Thornmere Mutual Insurance",
+      "kind": "header"
+    },
+    {
+      "id": "tabs",
+      "heading": "",
+      "kind": "tabs"
+    },
+    {
+      "id": "intro",
+      "heading": "Connect your own agent",
+      "kind": "header"
+    },
+    {
+      "id": "step-systems",
+      "heading": "Choose the systems it may reach",
+      "kind": "card"
+    },
+    {
+      "id": "step-address-key",
+      "heading": "Give your agent the address and the key",
+      "kind": "card"
+    },
+    {
+      "id": "step-check",
+      "heading": "Check the connection",
+      "kind": "card"
+    },
+    {
+      "id": "tools",
+      "heading": "The 30 tools of servicing",
+      "kind": "side"
+    }
+  ],
+  "controls": [
+    {
+      "id": "brand",
+      "kind": "link",
+      "label": "Sicaya",
+      "region": "header",
+      "state": "",
+      "options": [],
+      "designTarget": "Company.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "Opens the Companies list, the home page after sign-in."
+      },
+      "why": "The brand mark goes home; the design points it at Company.dc.html, but Companies is where sign-in lands (journey A)."
+    },
+    {
+      "id": "nav-companies",
+      "kind": "link",
+      "label": "Companies",
+      "region": "header",
+      "state": "on (aria-current page)",
+      "options": [],
+      "designTarget": "Companies.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "Opens /companies."
+      },
+      "why": "The top bar Companies item opens the Companies list (screens 7 and 15)."
+    },
+    {
+      "id": "nav-templates",
+      "kind": "link",
+      "label": "Templates",
+      "region": "header",
+      "state": "off",
+      "options": [],
+      "designTarget": "Templates.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/templates",
+        "detail": "Opens /templates."
+      },
+      "why": "The top bar Templates item opens the template packs (screen 8)."
+    },
+    {
+      "id": "nav-runs",
+      "kind": "link",
+      "label": "Runs",
+      "region": "header",
+      "state": "off",
+      "options": [],
+      "designTarget": "Run.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/runs",
+        "detail": "Opens /runs."
+      },
+      "why": "Run.dc.html is one run; the top bar item opens the new runs list at /runs, from which each run opens at /runs/:id."
+    },
+    {
+      "id": "company-name",
+      "kind": "link",
+      "label": "Thornmere Mutual Insurance",
+      "region": "company-head",
+      "state": "",
+      "options": [],
+      "designTarget": "Company.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/thornmere",
+        "detail": "Opens the overview of Thornmere Mutual Insurance."
+      },
+      "why": "The company name links to its overview in the design."
+    },
+    {
+      "id": "tab-overview",
+      "kind": "tab",
+      "label": "Overview",
+      "region": "tabs",
+      "state": "off",
+      "options": [],
+      "designTarget": "Company.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/thornmere",
+        "detail": "Opens /companies/thornmere."
+      },
+      "why": "Overview is the company page (screen 1)."
+    },
+    {
+      "id": "tab-connect",
+      "kind": "tab",
+      "label": "Connect",
+      "region": "tabs",
+      "state": "on",
+      "options": [],
+      "designTarget": "Connect.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/thornmere/connect",
+        "detail": "Opens /companies/thornmere/connect."
+      },
+      "why": "This page itself; the tab is marked current."
+    },
+    {
+      "id": "tab-cases",
+      "kind": "tab",
+      "label": "Cases",
+      "region": "tabs",
+      "state": "off",
+      "options": [],
+      "designTarget": "Cases.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/thornmere/cases",
+        "detail": "Opens /companies/thornmere/cases."
+      },
+      "why": "The Cases tab of this company (screen 3)."
+    },
+    {
+      "id": "tab-runs",
+      "kind": "tab",
+      "label": "Runs",
+      "region": "tabs",
+      "state": "off",
+      "options": [],
+      "designTarget": "Main.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/thornmere/runs",
+        "detail": "Opens /companies/thornmere/runs."
+      },
+      "why": "The company Runs tab is the new runs list of this company; Main.dc.html in the design is one proof, so the brief route /companies/:id/runs is used."
+    },
+    {
+      "id": "tab-look-inside",
+      "kind": "tab",
+      "label": "Look inside",
+      "region": "tabs",
+      "state": "off",
+      "options": [],
+      "designTarget": "LookInside.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/thornmere/inside",
+        "detail": "Opens /companies/thornmere/inside."
+      },
+      "why": "The Look inside tab of this company (screen 11)."
+    },
+    {
+      "id": "system",
+      "kind": "checkbox",
+      "label": "<system name> (the 18 system boxes; group: Systems your agent may reach)",
+      "region": "step-systems",
+      "state": "policy off; claims off; health off; underwriting off; investigations off; servicing on; conduct off; reinsurance off; portfolio off; billing off; data off; customers off; documents off; ledger off; producers off; reserving off; returns off; quotes off",
+      "options": [
+        "policy",
+        "claims",
+        "health",
+        "underwriting",
+        "investigations",
+        "servicing",
+        "conduct",
+        "reinsurance",
+        "portfolio",
+        "billing",
+        "data",
+        "customers",
+        "documents",
+        "ledger",
+        "producers",
+        "reserving",
+        "returns",
+        "quotes"
+      ],
+      "designTarget": null,
+      "rows": "One checkbox per system, 18 in the grid, in the order given in options. Only servicing is ticked (on) and highlighted; every other box is off.",
+      "behaviour": {
+        "type": "api",
+        "route": "",
+        "detail": "Ticks or unticks the system. The page sends the new list of chosen systems for thornmere to the back end, which keeps it; the line under the grid then reads \"<n> of 18 chosen, <tools> tools\" (tools = the sum of the tool counts of the chosen systems), the chosen box gets the gold highlight, and the address, OpenAPI document, snippet and the side list of tools follow the chosen system."
+      },
+      "why": "Choosing systems is a change the brief says is real while the process runs (Data rules)."
+    },
+    {
+      "id": "mcp-address",
+      "kind": "input",
+      "label": "MCP address",
+      "region": "step-address-key",
+      "state": "readonly; value http://127.0.0.1:8216/servicing/mcp",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Read only. Shows the MCP address of the chosen system, served by the back end; it can be selected and copied by hand."
+      },
+      "why": "The design marks the field readonly: it only displays a value."
+    },
+    {
+      "id": "copy-mcp-address",
+      "kind": "button",
+      "label": "Copy",
+      "region": "step-address-key",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Copies the MCP address to the clipboard; the button reads \"Copied\" for about two seconds, then \"Copy\" again."
+      },
+      "why": "Copy has nothing to change on the back end; \"Copied\" is the confirmation the brief allows."
+    },
+    {
+      "id": "openapi-doc",
+      "kind": "input",
+      "label": "OpenAPI document",
+      "region": "step-address-key",
+      "state": "readonly; value http://127.0.0.1:8216/servicing/openapi.json",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Read only. Shows the OpenAPI document address of the chosen system, served by the back end."
+      },
+      "why": "The design marks the field readonly: it only displays a value."
+    },
+    {
+      "id": "copy-openapi-doc",
+      "kind": "button",
+      "label": "Copy",
+      "region": "step-address-key",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Copies the OpenAPI document address to the clipboard; the button reads \"Copied\" for about two seconds, then \"Copy\" again."
+      },
+      "why": "Copy has nothing to change on the back end; \"Copied\" is the confirmation the brief allows."
+    },
+    {
+      "id": "api-key",
+      "kind": "input",
+      "label": "Key sent in the header X-API-Key",
+      "region": "step-address-key",
+      "state": "readonly; value ••••••••••••••••••••••••",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Read only. Shows the key masked as 24 dots; after Show it shows the key itself in plain text."
+      },
+      "why": "The design marks the field readonly: it only displays a value."
+    },
+    {
+      "id": "key-show",
+      "kind": "button",
+      "label": "Show",
+      "region": "step-address-key",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Reveals the key in the Key field (the back end serves the made-up key of this company); the button then reads \"Hide\" and pressing it masks the key again."
+      },
+      "why": "Show is a local view toggle; the key value itself is data from the back end."
+    },
+    {
+      "id": "copy-key",
+      "kind": "button",
+      "label": "Copy",
+      "region": "step-address-key",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Copies the key itself (not the dots) to the clipboard, whether it is shown or hidden; the button reads \"Copied\" for about two seconds, then \"Copy\" again."
+      },
+      "why": "Copy has nothing to change on the back end; \"Copied\" is the confirmation the brief allows."
+    },
+    {
+      "id": "copy-snippet",
+      "kind": "button",
+      "label": "Copy",
+      "region": "step-address-key",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Copies the snippet text exactly as shown, with \"<your key>\" as written to the clipboard; the button reads \"Copied\" for about two seconds, then \"Copy\" again."
+      },
+      "why": "Copy has nothing to change on the back end; \"Copied\" is the confirmation the brief allows."
+    },
+    {
+      "id": "choose-cases",
+      "kind": "link",
+      "label": "Choose cases",
+      "region": "step-check",
+      "state": "",
+      "options": [],
+      "designTarget": "Cases.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/thornmere/cases",
+        "detail": "Opens the Cases tab of Thornmere Mutual Insurance to choose cases (journey C)."
+      },
+      "why": "The design links it to Cases.dc.html, the next step of the journey."
+    }
+  ],
+  "data": {
+    "tables": [
+      {
+        "id": "calls",
+        "region": "step-check",
+        "columns": [
+          "Operation",
+          "System",
+          "Door",
+          "Outcome"
+        ],
+        "rows": [
+          [
+            "get_claim_status_for_broker",
+            "servicing",
+            "MCP",
+            "Answered"
+          ]
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "label": "Kind and area",
+        "value": "Company · Insurance",
+        "region": "company-head"
+      },
+      {
+        "label": "Company",
+        "value": "Thornmere Mutual Insurance",
+        "region": "company-head"
+      },
+      {
+        "label": "Status",
+        "value": "Running",
+        "region": "company-head"
+      },
+      {
+        "label": "Company date",
+        "value": "Company date 26 Nov 2026",
+        "region": "company-head"
+      },
+      {
+        "label": "Chosen",
+        "value": "1 of 18 chosen, 30 tools",
+        "region": "step-systems"
+      },
+      {
+        "label": "Connection",
+        "value": "Connected",
+        "region": "step-check"
+      },
+      {
+        "label": "First call",
+        "value": "First call received at 21:00.",
+        "region": "step-check"
+      },
+      {
+        "label": "Side heading",
+        "value": "The 30 tools of servicing",
+        "region": "tools"
+      },
+      {
+        "label": "Note",
+        "value": "Addresses shown are for a company running on this laptop.",
+        "region": "step-address-key"
+      }
+    ],
+    "lists": [
+      {
+        "id": "tools",
+        "region": "tools",
+        "items": [
+          "get_servicing_rules",
+          "list_change_requests",
+          "get_change_request",
+          "list_change_drafts",
+          "save_change_draft",
+          "list_endorsement_drafts",
+          "save_endorsement_draft",
+          "get_policy_as_it_stands_on_date",
+          "calculate_premium_adjustment",
+          "check_gap_in_cover",
+          "list_claims_on_policy",
+          "measure_change_as_read",
+          "get_certificate_template",
+          "get_endorsement_templates",
+          "list_certificate_requests",
+          "get_certificate_request",
+          "list_certificate_drafts",
+          "save_certificate_draft",
+          "read_request_as_it_reads",
+          "read_policy_wording_on_date",
+          "get_request_to_prepare",
+          "save_prepared_draft",
+          "list_brokers",
+          "get_broker",
+          "check_broker_book",
+          "get_policy_for_broker",
+          "get_claim_status_for_broker",
+          "list_broker_queries",
+          "list_broker_call_back_requests",
+          "save_broker_call_back_request"
+        ]
+      }
+    ],
+    "codes": [
+      {
+        "label": "MCP address",
+        "value": "http://127.0.0.1:8216/servicing/mcp"
+      },
+      {
+        "label": "OpenAPI document",
+        "value": "http://127.0.0.1:8216/servicing/openapi.json"
+      },
+      {
+        "label": "Header the key is sent in",
+        "value": "X-API-Key"
+      },
+      {
+        "label": "Key as shown (masked)",
+        "value": "••••••••••••••••••••••••"
+      },
+      {
+        "label": "Snippet for an MCP client",
+        "value": "{\n  \"mcpServers\": {\n    \"thornmere-servicing\": {\n      \"url\": \"http://127.0.0.1:8216/servicing/mcp\",\n      \"headers\": {\n        \"X-API-Key\": \"<your key>\"\n      }\n    }\n  }\n}"
+      }
+    ],
+    "marks": [
+      {
+        "text": "Simulated",
+        "where": "the company name in the page head"
+      },
+      {
+        "text": "Running",
+        "where": "company status in the page head"
+      },
+      {
+        "text": "Connected",
+        "where": "step 3, the connection check"
+      }
+    ]
+  },
+  "text": [
+    "Sicaya",
+    "Companies",
+    "Agent templates",
+    "Runs",
+    "Company · Insurance",
+    "Thornmere Mutual Insurance",
+    "Simulated",
+    "Running",
+    "Company date 26 Nov 2026",
+    "Overview",
+    "Connect",
+    "Cases",
+    "Runs",
+    "Look inside",
+    "Connect your own agent",
+    "Any framework, any model. Your agent runs where you built it. Sicaya sees only the calls your agent makes and the replies it gives.",
+    "Step 1",
+    "Choose the systems it may reach",
+    "policy",
+    "claims",
+    "health",
+    "underwriting",
+    "investigations",
+    "servicing",
+    "conduct",
+    "reinsurance",
+    "portfolio",
+    "billing",
+    "data",
+    "customers",
+    "documents",
+    "ledger",
+    "producers",
+    "reserving",
+    "returns",
+    "quotes",
+    "1 of 18 chosen, 30 tools",
+    "Step 2",
+    "Give your agent the address and the key",
+    "MCP address",
+    "Copy",
+    "OpenAPI document",
+    "Copy",
+    "Key",
+    "sent in the header",
+    "X-API-Key",
+    "Show",
+    "Copy",
+    "Addresses shown are for a company running on this laptop.",
+    "Snippet for an MCP client",
+    "Copy",
+    "{\n  \"mcpServers\": {\n    \"thornmere-servicing\": {\n      \"url\": \"http://127.0.0.1:8216/servicing/mcp\",\n      \"headers\": {\n        \"X-API-Key\": \"<your key>\"\n      }\n    }\n  }\n}",
+    "Step 3",
+    "Check the connection",
+    "Connected",
+    "First call received at 21:00.",
+    "Operation",
+    "System",
+    "Door",
+    "Outcome",
+    "get_claim_status_for_broker",
+    "servicing",
+    "MCP",
+    "Answered",
+    "Choose cases",
+    "The 30 tools of servicing",
+    "What your agent sees on the servicing system's MCP address.",
+    "get_servicing_rules",
+    "list_change_requests",
+    "get_change_request",
+    "list_change_drafts",
+    "save_change_draft",
+    "list_endorsement_drafts",
+    "save_endorsement_draft",
+    "get_policy_as_it_stands_on_date",
+    "calculate_premium_adjustment",
+    "check_gap_in_cover",
+    "list_claims_on_policy",
+    "measure_change_as_read",
+    "get_certificate_template",
+    "get_endorsement_templates",
+    "list_certificate_requests",
+    "get_certificate_request",
+    "list_certificate_drafts",
+    "save_certificate_draft",
+    "read_request_as_it_reads",
+    "read_policy_wording_on_date",
+    "get_request_to_prepare",
+    "save_prepared_draft",
+    "list_brokers",
+    "get_broker",
+    "check_broker_book",
+    "get_policy_for_broker",
+    "get_claim_status_for_broker",
+    "list_broker_queries",
+    "list_broker_call_back_requests",
+    "save_broker_call_back_request"
+  ],
+  "apiNeeds": [
+    "GET the company head for thornmere: name, kind and area \"Company · Insurance\", Simulated, status Running, company date 26 Nov 2026.",
+    "GET the connection of thornmere: the 18 systems in screen order, each with its tool count; which are chosen (seed: servicing); the MCP address and OpenAPI document of each system; the made-up key.",
+    "GET the tool names of each system in order (servicing: the 30 on the screen); other systems from the catalogue, or an empty state.",
+    "GET the calls received on the connection: seed one call, get_claim_status_for_broker, servicing, MCP, Answered, first call at 21:00, status Connected.",
+    "ACCEPT a change of chosen systems for thornmere and keep it while the process runs; later reads of Connect and Cases see it."
+  ],
+  "openQuestions": [
+    "The design shows one system chosen. With two or more ticked, should step 2 list an address, OpenAPI document and snippet entry per system, and the side list the tools of each? Proposed: one block per chosen system.",
+    "With no system ticked: proposed empty fields, \"0 of 18 chosen, 0 tools\", and Choose cases still enabled. Confirm.",
+    "The connection check is seeded for servicing. For a newly chosen system with no call yet, proposed state: a plain line \"No call received yet.\" and no table. Confirm the words.",
+    "The brand mark points at Company.dc.html in the design; the spec sends it to /companies. Confirm."
+  ],
+  "leadNotes": [
+    "Ids, routes and contracts: README.md wins over this spec where they differ."
+  ]
+}

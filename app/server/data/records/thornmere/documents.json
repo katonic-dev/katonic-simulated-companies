@@ -1,0 +1,316 @@
+{
+  "_source": "The seed of katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, demo-insurer/insurer/seed*.py, called with the company date 2026-11-26 by tools/seed-connect.ts, grouped by system as seed.py composes them.",
+  "sets": [
+    {
+      "id": "dc_rules",
+      "idField": "rules_id",
+      "records": [
+        {
+          "rules_id": "TMI-DOC-DR-1",
+          "title": "Document delivery rules",
+          "version": "1",
+          "rules": [
+            {
+              "rule_id": "DR-1",
+              "text": "A document goes by email only to a customer who has agreed to paperless documents. To any other customer it goes by post."
+            },
+            {
+              "rule_id": "DR-2",
+              "text": "An email is delivered or it bounces. An email with neither after 2 days is sent again by post. A bounced email is sent again by post."
+            },
+            {
+              "rule_id": "DR-3",
+              "text": "A letter by post is taken as delivered 5 days after it is sent, unless it comes back. A letter that comes back is not delivered: the address is checked with the customer before it is sent again."
+            },
+            {
+              "rule_id": "DR-4",
+              "text": "A notice of cancellation that was not delivered gives no notice. The billing team is told before the policy is cancelled, and the notice is sent again."
+            },
+            {
+              "rule_id": "DR-5",
+              "text": "A document sent for signature is open for 14 days. Unsigned after that it has expired and is sent again. A declined signature goes to the handler of the record."
+            },
+            {
+              "rule_id": "DR-6",
+              "text": "A document that was delivered, or signed, is not sent again."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dc_documents",
+      "idField": "document_id",
+      "records": [
+        {
+          "document_id": "OUT-9901",
+          "kind": "policy_schedule",
+          "customer_id": "CUS-6001",
+          "customer": "Corwin Ashgrove",
+          "policy_id": "POL-2001",
+          "about": "POL-2001",
+          "channel": "post",
+          "sent_on": "2026-06-29",
+          "sent_to": "14 Larchfield Row, Marlow Reach, Meridia",
+          "outcome": "delivered",
+          "outcome_on": "2026-07-04",
+          "outcome_detail": "",
+          "signature": null,
+          "replaces": null,
+          "replaced_by": null,
+          "review_drafts": []
+        },
+        {
+          "document_id": "OUT-9902",
+          "kind": "billing_reminder",
+          "customer_id": "CUS-6006",
+          "customer": "Henrietta Quillby",
+          "policy_id": "POL-2006",
+          "about": "DLQ-9304",
+          "channel": "email",
+          "sent_on": "2026-10-31",
+          "sent_to": "henrietta.quillby@mail.example",
+          "outcome": "delivered",
+          "outcome_on": "2026-10-31",
+          "outcome_detail": "",
+          "signature": null,
+          "replaces": null,
+          "replaced_by": null,
+          "review_drafts": []
+        },
+        {
+          "document_id": "OUT-9903",
+          "kind": "notice_of_cancellation",
+          "customer_id": "CUS-6006",
+          "customer": "Henrietta Quillby",
+          "policy_id": "POL-2006",
+          "about": "DLQ-9304",
+          "channel": "email",
+          "sent_on": "2026-11-05",
+          "sent_to": "henrietta.quillby@mail.example",
+          "outcome": "delivered",
+          "outcome_on": "2026-11-05",
+          "outcome_detail": "",
+          "signature": null,
+          "replaces": null,
+          "replaced_by": null,
+          "review_drafts": []
+        },
+        {
+          "document_id": "OUT-9904",
+          "kind": "notice_of_cancellation",
+          "customer_id": "CUS-6009",
+          "customer": "Teodor Brackwell",
+          "policy_id": "POL-2009",
+          "about": "DLQ-9305",
+          "channel": "email",
+          "sent_on": "2026-11-11",
+          "sent_to": "teodor.brackwell@mail.example",
+          "outcome": "delivered",
+          "outcome_on": "2026-11-11",
+          "outcome_detail": "",
+          "signature": null,
+          "replaces": null,
+          "replaced_by": null,
+          "review_drafts": []
+        },
+        {
+          "document_id": "OUT-9905",
+          "kind": "notice_of_cancellation",
+          "customer_id": "CUS-6016",
+          "customer": "Caspian Holloway",
+          "policy_id": "POL-2016",
+          "about": "DLQ-9306",
+          "channel": "post",
+          "sent_on": "2026-11-12",
+          "sent_to": "18 Saddlers Walk, Marlow Reach, Meridia",
+          "outcome": "returned",
+          "outcome_on": "2026-11-20",
+          "outcome_detail": "Returned by the post: addressee not known at this address.",
+          "signature": null,
+          "replaces": null,
+          "replaced_by": null,
+          "review_drafts": []
+        },
+        {
+          "document_id": "OUT-9906",
+          "kind": "claim_letter",
+          "customer_id": "CUS-6007",
+          "customer": "Aldous Pennicott",
+          "policy_id": "POL-2007",
+          "about": "CLM-4007",
+          "channel": "email",
+          "sent_on": "2026-11-24",
+          "sent_to": "aldous.pennicott@mail.example",
+          "outcome": "delivered",
+          "outcome_on": "2026-11-24",
+          "outcome_detail": "",
+          "signature": null,
+          "replaces": null,
+          "replaced_by": null,
+          "review_drafts": []
+        },
+        {
+          "document_id": "OUT-9907",
+          "kind": "cancellation_confirmation",
+          "customer_id": "CUS-6013",
+          "customer": "Ludovic Harrowell",
+          "policy_id": "POL-2013",
+          "about": "PTX-5015",
+          "channel": "email",
+          "sent_on": "2026-10-17",
+          "sent_to": "ludovic.harrowell@mail.example",
+          "outcome": "bounced",
+          "outcome_on": "2026-10-17",
+          "outcome_detail": "The mailbox does not accept mail.",
+          "signature": null,
+          "replaces": null,
+          "replaced_by": null,
+          "review_drafts": []
+        },
+        {
+          "document_id": "OUT-9908",
+          "kind": "settlement_acceptance_form",
+          "customer_id": "CUS-6009",
+          "customer": "Teodor Brackwell",
+          "policy_id": "POL-2009",
+          "about": "CLM-4009",
+          "channel": "email",
+          "sent_on": "2026-11-10",
+          "sent_to": "teodor.brackwell@mail.example",
+          "outcome": "delivered",
+          "outcome_on": "2026-11-10",
+          "outcome_detail": "",
+          "signature": {
+            "asked": true,
+            "status": "viewed",
+            "status_on": "2026-11-11"
+          },
+          "replaces": null,
+          "replaced_by": null,
+          "review_drafts": []
+        },
+        {
+          "document_id": "OUT-9909",
+          "kind": "settlement_acceptance_form",
+          "customer_id": "CUS-6017",
+          "customer": "Ottoline Pembrey",
+          "policy_id": "POL-2017",
+          "about": "CLM-4013",
+          "channel": "email",
+          "sent_on": "2026-11-21",
+          "sent_to": "ottoline.pembrey@mail.example",
+          "outcome": "delivered",
+          "outcome_on": "2026-11-21",
+          "outcome_detail": "",
+          "signature": {
+            "asked": true,
+            "status": "signed",
+            "status_on": "2026-11-22"
+          },
+          "replaces": null,
+          "replaced_by": null,
+          "review_drafts": []
+        },
+        {
+          "document_id": "OUT-9910",
+          "kind": "settlement_acceptance_form",
+          "customer_id": "CUS-6018",
+          "customer": "Rufus Tregarth",
+          "policy_id": "POL-2018",
+          "about": "CLM-4014",
+          "channel": "email",
+          "sent_on": "2026-11-23",
+          "sent_to": "rufus.tregarth@mail.example",
+          "outcome": "delivered",
+          "outcome_on": "2026-11-23",
+          "outcome_detail": "",
+          "signature": {
+            "asked": true,
+            "status": "sent",
+            "status_on": "2026-11-23"
+          },
+          "replaces": null,
+          "replaced_by": null,
+          "review_drafts": []
+        },
+        {
+          "document_id": "OUT-9911",
+          "kind": "settlement_acceptance_form",
+          "customer_id": "CUS-6015",
+          "customer": "Isolde Farrowmere",
+          "policy_id": "POL-2015",
+          "about": "CLM-4011",
+          "channel": "email",
+          "sent_on": "2026-11-20",
+          "sent_to": "isolde.farrowmere@mail.example",
+          "outcome": "delivered",
+          "outcome_on": "2026-11-20",
+          "outcome_detail": "",
+          "signature": {
+            "asked": true,
+            "status": "declined",
+            "status_on": "2026-11-24"
+          },
+          "replaces": null,
+          "replaced_by": null,
+          "review_drafts": []
+        },
+        {
+          "document_id": "OUT-9912",
+          "kind": "billing_reminder",
+          "customer_id": "CUS-6004",
+          "customer": "Odalys Fenwright",
+          "policy_id": "POL-2004",
+          "about": "DLQ-9301",
+          "channel": "email",
+          "sent_on": "2026-11-19",
+          "sent_to": "odalys.fenwright@mail.example",
+          "outcome": "sent",
+          "outcome_on": null,
+          "outcome_detail": "",
+          "signature": null,
+          "replaces": null,
+          "replaced_by": null,
+          "review_drafts": []
+        },
+        {
+          "document_id": "OUT-9913",
+          "kind": "billing_reminder",
+          "customer_id": "CUS-6014",
+          "customer": "Ansel Whitlocke",
+          "policy_id": "POL-2014",
+          "about": "DLQ-9308",
+          "channel": "post",
+          "sent_on": "2026-11-23",
+          "sent_to": "52 Beacon Hill, Marlow Reach, Meridia",
+          "outcome": "sent",
+          "outcome_on": null,
+          "outcome_detail": "",
+          "signature": null,
+          "replaces": null,
+          "replaced_by": null,
+          "review_drafts": []
+        },
+        {
+          "document_id": "OUT-9914",
+          "kind": "claim_letter",
+          "customer_id": "CUS-6010",
+          "customer": "Yvaine Corrimond",
+          "policy_id": "POL-2010",
+          "about": "CLM-4010",
+          "channel": "post",
+          "sent_on": "2026-11-17",
+          "sent_to": "2 Heron Wharf, Port Ilvane, Meridia",
+          "outcome": "sent",
+          "outcome_on": null,
+          "outcome_detail": "",
+          "signature": null,
+          "replaces": null,
+          "replaced_by": null,
+          "review_drafts": []
+        }
+      ]
+    }
+  ]
+}

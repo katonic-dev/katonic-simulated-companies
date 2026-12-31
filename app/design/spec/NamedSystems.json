@@ -1,0 +1,1639 @@
+{
+  "screen": "NamedSystems",
+  "number": 16,
+  "route": "/named-systems",
+  "shows": {
+    "summary": "The list of all 66 named-system products, unfiltered: four facts, the proposal note, the order in five steps, the four filters at their defaults, eleven groups of products and the meaning of the three statuses.",
+    "company": "",
+    "tab": "Companies (main nav current)",
+    "chosen": [
+      "Find a product: empty",
+      "Kind: All kinds",
+      "Status: All",
+      "Step: All steps"
+    ],
+    "run": "",
+    "case": "",
+    "template": "",
+    "system": ""
+  },
+  "regions": [
+    {
+      "id": "header",
+      "heading": "",
+      "kind": "header"
+    },
+    {
+      "id": "nav-main",
+      "heading": "",
+      "kind": "nav"
+    },
+    {
+      "id": "intro",
+      "heading": "Named systems",
+      "kind": "header"
+    },
+    {
+      "id": "facts",
+      "heading": "",
+      "kind": "card"
+    },
+    {
+      "id": "proposal",
+      "heading": "",
+      "kind": "card"
+    },
+    {
+      "id": "order",
+      "heading": "The order",
+      "kind": "card"
+    },
+    {
+      "id": "filters",
+      "heading": "",
+      "kind": "filters"
+    },
+    {
+      "id": "group-sales-and-customer-service",
+      "heading": "Sales and customer service",
+      "kind": "table"
+    },
+    {
+      "id": "group-people-pay-and-identity",
+      "heading": "People, pay and identity",
+      "kind": "table"
+    },
+    {
+      "id": "group-finance",
+      "heading": "Finance",
+      "kind": "table"
+    },
+    {
+      "id": "group-marketing-and-web",
+      "heading": "Marketing and web",
+      "kind": "table"
+    },
+    {
+      "id": "group-work-tools",
+      "heading": "Work tools",
+      "kind": "table"
+    },
+    {
+      "id": "group-chat-mail-calls-and-meetings",
+      "heading": "Chat, mail, calls and meetings",
+      "kind": "table"
+    },
+    {
+      "id": "group-files",
+      "heading": "Files",
+      "kind": "table"
+    },
+    {
+      "id": "group-engineering",
+      "heading": "Engineering",
+      "kind": "table"
+    },
+    {
+      "id": "group-operations-and-monitoring",
+      "heading": "Operations and monitoring",
+      "kind": "table"
+    },
+    {
+      "id": "group-cloud-and-infrastructure",
+      "heading": "Cloud and infrastructure",
+      "kind": "table"
+    },
+    {
+      "id": "group-data",
+      "heading": "Data",
+      "kind": "table"
+    },
+    {
+      "id": "statuses",
+      "heading": "What the three statuses mean",
+      "kind": "card"
+    }
+  ],
+  "controls": [
+    {
+      "id": "logo",
+      "kind": "link",
+      "label": "Sicaya",
+      "region": "header",
+      "state": "",
+      "options": [],
+      "designTarget": "Company.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "Goes to the list of companies, the home of the signed-in app."
+      },
+      "why": "The design points the logo at a company page; the app has no single company to go to, so the logo goes home."
+    },
+    {
+      "id": "nav-companies",
+      "kind": "link",
+      "label": "Companies",
+      "region": "nav-main",
+      "state": "current page",
+      "options": [],
+      "designTarget": "Companies.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "Goes to the list of companies."
+      },
+      "why": "Main navigation; Companies is the current section on this screen."
+    },
+    {
+      "id": "nav-templates",
+      "kind": "link",
+      "label": "Templates",
+      "region": "nav-main",
+      "state": "",
+      "options": [],
+      "designTarget": "Templates.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/templates",
+        "detail": "Goes to the list of templates."
+      },
+      "why": "Main navigation."
+    },
+    {
+      "id": "nav-runs",
+      "kind": "link",
+      "label": "Runs",
+      "region": "nav-main",
+      "state": "",
+      "options": [],
+      "designTarget": "Run.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/runs",
+        "detail": "Goes to the list of runs."
+      },
+      "why": "The design points at one run; the nav item means all runs, and the brief adds a /runs list."
+    },
+    {
+      "id": "find-product",
+      "kind": "input",
+      "label": "Find a product",
+      "region": "filters",
+      "state": "empty, no placeholder (a search field)",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "filter",
+        "route": "",
+        "detail": "Narrows the tables, as you type, to products whose name contains the text, ignoring case. A group with no matching product is hidden; its count shows how many of its products match. With nothing matching at all, the page shows \"No product matches.\" in place of the tables."
+      },
+      "why": "A search field over the product names."
+    },
+    {
+      "id": "kind",
+      "kind": "select",
+      "label": "Kind",
+      "region": "filters",
+      "state": "All kinds",
+      "options": [
+        "All kinds",
+        "Sales and customer service",
+        "People, pay and identity",
+        "Finance",
+        "Marketing and web",
+        "Work tools",
+        "Chat, mail, calls and meetings",
+        "Files",
+        "Engineering",
+        "Operations and monitoring",
+        "Cloud and infrastructure",
+        "Data"
+      ],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "filter",
+        "route": "",
+        "detail": "Shows only the group of the chosen kind. All kinds shows all eleven groups."
+      },
+      "why": "The kinds are exactly the eleven group headings."
+    },
+    {
+      "id": "status",
+      "kind": "select",
+      "label": "Status",
+      "region": "filters",
+      "state": "All",
+      "options": [
+        "All",
+        "Fits today's data",
+        "Needs more data",
+        "Needs a new system"
+      ],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "filter",
+        "route": "",
+        "detail": "Shows only the rows with the chosen status. All shows every status."
+      },
+      "why": "The statuses are the three values of the Status column."
+    },
+    {
+      "id": "step",
+      "kind": "select",
+      "label": "Step",
+      "region": "filters",
+      "state": "All steps",
+      "options": [
+        "All steps",
+        "Step 1",
+        "Step 2",
+        "Step 3",
+        "Step 4",
+        "Step 5"
+      ],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "filter",
+        "route": "",
+        "detail": "Shows only the rows of the chosen step (Step 1 to Step 5 match the Step column 1 to 5). All steps shows every step."
+      },
+      "why": "The steps are the five steps of The order."
+    },
+    {
+      "id": "product-zendesk",
+      "kind": "link",
+      "label": "Zendesk",
+      "region": "group-sales-and-customer-service",
+      "state": "",
+      "options": [],
+      "designTarget": "ConnectNamed.dc.html",
+      "rows": "Only the Zendesk row (Sales and customer service, row 3) has a link on its Product cell. Every other Product cell is plain text.",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/tarnwell/connect",
+        "detail": "Opens Connect of Tarnwell Group as drawn on ConnectNamed. The page first tells the back end, through the same calls Connect makes, that tarnwell has the support system chosen and its Zendesk door chosen, then goes to /companies/tarnwell/connect."
+      },
+      "why": "Zendesk is the one named door drawn on a screen, so its name is the only product link."
+    }
+  ],
+  "data": {
+    "tables": [
+      {
+        "id": "order",
+        "region": "order",
+        "columns": [],
+        "rows": [
+          [
+            "1",
+            "The ten that fit, led by Salesforce, HubSpot and Zendesk.",
+            "10 products"
+          ],
+          [
+            "2",
+            "A chat system and a calls system in Tarnwell Group, and more data on the IT service desk.",
+            "5 products"
+          ],
+          [
+            "3",
+            "One file store.",
+            "5 products"
+          ],
+          [
+            "4",
+            "The other products that need more data.",
+            "23 products"
+          ],
+          [
+            "5",
+            "The other products that need a new system.",
+            "23 products"
+          ]
+        ]
+      },
+      {
+        "id": "group-sales-and-customer-service",
+        "region": "group-sales-and-customer-service",
+        "columns": [
+          "Product",
+          "Sits on",
+          "Status",
+          "Step"
+        ],
+        "rows": [
+          [
+            "Salesforce",
+            "Tarnwell Group · sales",
+            "Fits today's data",
+            "1"
+          ],
+          [
+            "HubSpot",
+            "Tarnwell Group · sales",
+            "Fits today's data",
+            "1"
+          ],
+          [
+            "Zendesk",
+            "Tarnwell Group · support",
+            "Fits today's data",
+            "1"
+          ],
+          [
+            "Intercom",
+            "Tarnwell Group · support",
+            "Fits today's data",
+            "1"
+          ],
+          [
+            "ZoomInfo",
+            "Tarnwell Group · sales",
+            "Needs more data",
+            "4"
+          ],
+          [
+            "Gong",
+            "A system for calls and their transcripts",
+            "Needs a new system",
+            "2"
+          ],
+          [
+            "Nooks",
+            "A system for calls and their transcripts",
+            "Needs a new system",
+            "2"
+          ],
+          [
+            "Onfire",
+            "Tarnwell Group · sales",
+            "Needs more data",
+            "4"
+          ]
+        ]
+      },
+      {
+        "id": "group-people-pay-and-identity",
+        "region": "group-people-pay-and-identity",
+        "columns": [
+          "Product",
+          "Sits on",
+          "Status",
+          "Step"
+        ],
+        "rows": [
+          [
+            "Workday",
+            "Tarnwell Group · people",
+            "Fits today's data",
+            "1"
+          ],
+          [
+            "HiBob",
+            "Tarnwell Group · people",
+            "Fits today's data",
+            "1"
+          ],
+          [
+            "Deel",
+            "Tarnwell Group · payroll",
+            "Needs more data",
+            "4"
+          ],
+          [
+            "Okta",
+            "Tarnwell Group IT systems · identity",
+            "Fits today's data",
+            "1"
+          ],
+          [
+            "Entra",
+            "Tarnwell Group IT systems · identity",
+            "Fits today's data",
+            "1"
+          ]
+        ]
+      },
+      {
+        "id": "group-finance",
+        "region": "group-finance",
+        "columns": [
+          "Product",
+          "Sits on",
+          "Status",
+          "Step"
+        ],
+        "rows": [
+          [
+            "SAP",
+            "Tarnwell Group · ledger, payables, receivables, procurement",
+            "Fits today's data",
+            "1"
+          ],
+          [
+            "Stripe",
+            "Tarnwell Group · receivables",
+            "Needs more data",
+            "4"
+          ]
+        ]
+      },
+      {
+        "id": "group-marketing-and-web",
+        "region": "group-marketing-and-web",
+        "columns": [
+          "Product",
+          "Sits on",
+          "Status",
+          "Step"
+        ],
+        "rows": [
+          [
+            "Google Ads",
+            "Tarnwell Group · marketing",
+            "Needs more data",
+            "4"
+          ],
+          [
+            "Google Analytics",
+            "Tarnwell Group · marketing",
+            "Needs more data",
+            "4"
+          ],
+          [
+            "Search Console",
+            "Tarnwell Group · marketing",
+            "Needs more data",
+            "4"
+          ],
+          [
+            "Semrush",
+            "Tarnwell Group · marketing",
+            "Needs more data",
+            "4"
+          ],
+          [
+            "Reddit Ads",
+            "Tarnwell Group · marketing",
+            "Needs more data",
+            "4"
+          ],
+          [
+            "YouTube Analytics",
+            "Tarnwell Group · marketing",
+            "Needs more data",
+            "4"
+          ],
+          [
+            "Webflow",
+            "Tarnwell Group · marketing",
+            "Needs more data",
+            "4"
+          ],
+          [
+            "LinkedIn",
+            "Tarnwell Group · marketing",
+            "Needs more data",
+            "4"
+          ]
+        ]
+      },
+      {
+        "id": "group-work-tools",
+        "region": "group-work-tools",
+        "columns": [
+          "Product",
+          "Sits on",
+          "Status",
+          "Step"
+        ],
+        "rows": [
+          [
+            "Jira/Confluence",
+            "Tarnwell Group IT systems · servicedesk",
+            "Needs more data",
+            "2"
+          ],
+          [
+            "Asana",
+            "A system for projects, tasks and pages",
+            "Needs a new system",
+            "5"
+          ],
+          [
+            "monday.com",
+            "A system for projects, tasks and pages",
+            "Needs a new system",
+            "5"
+          ],
+          [
+            "ClickUp",
+            "A system for projects, tasks and pages",
+            "Needs a new system",
+            "5"
+          ],
+          [
+            "Linear",
+            "A system for projects, tasks and pages",
+            "Needs a new system",
+            "5"
+          ],
+          [
+            "Shortcut",
+            "A system for projects, tasks and pages",
+            "Needs a new system",
+            "5"
+          ],
+          [
+            "Airtable",
+            "A system for projects, tasks and pages",
+            "Needs a new system",
+            "5"
+          ],
+          [
+            "Notion",
+            "A system for projects, tasks and pages",
+            "Needs a new system",
+            "5"
+          ]
+        ]
+      },
+      {
+        "id": "group-chat-mail-calls-and-meetings",
+        "region": "group-chat-mail-calls-and-meetings",
+        "columns": [
+          "Product",
+          "Sits on",
+          "Status",
+          "Step"
+        ],
+        "rows": [
+          [
+            "Slack",
+            "A chat system",
+            "Needs a new system",
+            "2"
+          ],
+          [
+            "Microsoft Teams",
+            "A chat system",
+            "Needs a new system",
+            "2"
+          ],
+          [
+            "Gmail",
+            "A mail system",
+            "Needs a new system",
+            "5"
+          ],
+          [
+            "Google Calendar",
+            "A calendar",
+            "Needs a new system",
+            "5"
+          ],
+          [
+            "Zoom",
+            "A system for meetings",
+            "Needs a new system",
+            "5"
+          ],
+          [
+            "Twilio",
+            "A system for messages and calls",
+            "Needs a new system",
+            "5"
+          ]
+        ]
+      },
+      {
+        "id": "group-files",
+        "region": "group-files",
+        "columns": [
+          "Product",
+          "Sits on",
+          "Status",
+          "Step"
+        ],
+        "rows": [
+          [
+            "Google Drive",
+            "A file store",
+            "Needs a new system",
+            "3"
+          ],
+          [
+            "Box",
+            "A file store",
+            "Needs a new system",
+            "3"
+          ],
+          [
+            "Dropbox",
+            "A file store",
+            "Needs a new system",
+            "3"
+          ],
+          [
+            "SharePoint",
+            "A file store",
+            "Needs a new system",
+            "3"
+          ],
+          [
+            "S3",
+            "A file store",
+            "Needs a new system",
+            "3"
+          ]
+        ]
+      },
+      {
+        "id": "group-engineering",
+        "region": "group-engineering",
+        "columns": [
+          "Product",
+          "Sits on",
+          "Status",
+          "Step"
+        ],
+        "rows": [
+          [
+            "GitHub",
+            "A system for code",
+            "Needs a new system",
+            "5"
+          ],
+          [
+            "GitLab",
+            "A system for code",
+            "Needs a new system",
+            "5"
+          ],
+          [
+            "Bitbucket",
+            "A system for code",
+            "Needs a new system",
+            "5"
+          ],
+          [
+            "CircleCI",
+            "A system for builds",
+            "Needs a new system",
+            "5"
+          ],
+          [
+            "LaunchDarkly",
+            "A system for feature flags",
+            "Needs a new system",
+            "5"
+          ],
+          [
+            "Temporal",
+            "A system for workflows",
+            "Needs a new system",
+            "5"
+          ],
+          [
+            "Figma",
+            "A system for design files",
+            "Needs a new system",
+            "5"
+          ]
+        ]
+      },
+      {
+        "id": "group-operations-and-monitoring",
+        "region": "group-operations-and-monitoring",
+        "columns": [
+          "Product",
+          "Sits on",
+          "Status",
+          "Step"
+        ],
+        "rows": [
+          [
+            "Datadog",
+            "Tarnwell Group IT systems · operations",
+            "Needs more data",
+            "4"
+          ],
+          [
+            "Grafana",
+            "Tarnwell Group IT systems · operations",
+            "Needs more data",
+            "4"
+          ],
+          [
+            "Groundcover",
+            "Tarnwell Group IT systems · operations",
+            "Needs more data",
+            "4"
+          ],
+          [
+            "Sentry",
+            "Tarnwell Group IT systems · operations",
+            "Needs more data",
+            "4"
+          ],
+          [
+            "PagerDuty",
+            "Tarnwell Group IT systems · operations",
+            "Needs more data",
+            "4"
+          ],
+          [
+            "Elasticsearch",
+            "Tarnwell Group security systems · monitoring",
+            "Needs more data",
+            "4"
+          ],
+          [
+            "Wiz",
+            "Tarnwell Group security systems · exposure",
+            "Fits today's data",
+            "1"
+          ]
+        ]
+      },
+      {
+        "id": "group-cloud-and-infrastructure",
+        "region": "group-cloud-and-infrastructure",
+        "columns": [
+          "Product",
+          "Sits on",
+          "Status",
+          "Step"
+        ],
+        "rows": [
+          [
+            "AWS",
+            "Tarnwell Group IT systems · cloud",
+            "Needs more data",
+            "4"
+          ],
+          [
+            "Azure",
+            "Tarnwell Group IT systems · cloud",
+            "Needs more data",
+            "4"
+          ],
+          [
+            "GCP",
+            "Tarnwell Group IT systems · cloud",
+            "Needs more data",
+            "4"
+          ],
+          [
+            "Cloudflare",
+            "A system for network and web delivery",
+            "Needs a new system",
+            "5"
+          ],
+          [
+            "Nutanix",
+            "A system for virtual servers",
+            "Needs a new system",
+            "5"
+          ],
+          [
+            "vSphere",
+            "A system for virtual servers",
+            "Needs a new system",
+            "5"
+          ]
+        ]
+      },
+      {
+        "id": "group-data",
+        "region": "group-data",
+        "columns": [
+          "Product",
+          "Sits on",
+          "Status",
+          "Step"
+        ],
+        "rows": [
+          [
+            "Snowflake",
+            "Tarnwell Group data and analytics systems · warehouse",
+            "Needs more data",
+            "4"
+          ],
+          [
+            "ClickHouse",
+            "Tarnwell Group data and analytics systems · warehouse",
+            "Needs more data",
+            "4"
+          ],
+          [
+            "Postgres",
+            "A database that answers queries",
+            "Needs a new system",
+            "5"
+          ],
+          [
+            "MySQL",
+            "A database that answers queries",
+            "Needs a new system",
+            "5"
+          ]
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "label": "Products",
+        "value": "66",
+        "region": "facts"
+      },
+      {
+        "label": "Fit today's data",
+        "value": "10",
+        "region": "facts"
+      },
+      {
+        "label": "Need more data",
+        "value": "24",
+        "region": "facts"
+      },
+      {
+        "label": "Need a new system",
+        "value": "32",
+        "region": "facts"
+      },
+      {
+        "label": "Sales and customer service",
+        "value": "8 products",
+        "region": "group-sales-and-customer-service"
+      },
+      {
+        "label": "People, pay and identity",
+        "value": "5 products",
+        "region": "group-people-pay-and-identity"
+      },
+      {
+        "label": "Finance",
+        "value": "2 products",
+        "region": "group-finance"
+      },
+      {
+        "label": "Marketing and web",
+        "value": "8 products",
+        "region": "group-marketing-and-web"
+      },
+      {
+        "label": "Work tools",
+        "value": "8 products",
+        "region": "group-work-tools"
+      },
+      {
+        "label": "Chat, mail, calls and meetings",
+        "value": "6 products",
+        "region": "group-chat-mail-calls-and-meetings"
+      },
+      {
+        "label": "Files",
+        "value": "5 products",
+        "region": "group-files"
+      },
+      {
+        "label": "Engineering",
+        "value": "7 products",
+        "region": "group-engineering"
+      },
+      {
+        "label": "Operations and monitoring",
+        "value": "7 products",
+        "region": "group-operations-and-monitoring"
+      },
+      {
+        "label": "Cloud and infrastructure",
+        "value": "6 products",
+        "region": "group-cloud-and-infrastructure"
+      },
+      {
+        "label": "Data",
+        "value": "4 products",
+        "region": "group-data"
+      }
+    ],
+    "lists": [
+      {
+        "id": "statuses",
+        "region": "statuses",
+        "items": [
+          "Fits today's data. The company already holds this kind of record. The door needs building, the data does not.",
+          "Needs more data. A system of the company can carry it, once it holds more of what the product holds.",
+          "Needs a new system. The company holds nothing of this kind yet."
+        ]
+      }
+    ],
+    "codes": [],
+    "marks": [
+      {
+        "text": "Proposal",
+        "where": "chip at the start of the line \"No named door is built. Where each product sits is a first sort.\""
+      },
+      {
+        "text": "Fits today's data",
+        "where": "Status chip of Salesforce"
+      },
+      {
+        "text": "Fits today's data",
+        "where": "Status chip of HubSpot"
+      },
+      {
+        "text": "Fits today's data",
+        "where": "Status chip of Zendesk"
+      },
+      {
+        "text": "Fits today's data",
+        "where": "Status chip of Intercom"
+      },
+      {
+        "text": "Needs more data",
+        "where": "Status chip of ZoomInfo"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of Gong"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of Nooks"
+      },
+      {
+        "text": "Needs more data",
+        "where": "Status chip of Onfire"
+      },
+      {
+        "text": "Fits today's data",
+        "where": "Status chip of Workday"
+      },
+      {
+        "text": "Fits today's data",
+        "where": "Status chip of HiBob"
+      },
+      {
+        "text": "Needs more data",
+        "where": "Status chip of Deel"
+      },
+      {
+        "text": "Fits today's data",
+        "where": "Status chip of Okta"
+      },
+      {
+        "text": "Fits today's data",
+        "where": "Status chip of Entra"
+      },
+      {
+        "text": "Fits today's data",
+        "where": "Status chip of SAP"
+      },
+      {
+        "text": "Needs more data",
+        "where": "Status chip of Stripe"
+      },
+      {
+        "text": "Needs more data",
+        "where": "Status chip of Google Ads"
+      },
+      {
+        "text": "Needs more data",
+        "where": "Status chip of Google Analytics"
+      },
+      {
+        "text": "Needs more data",
+        "where": "Status chip of Search Console"
+      },
+      {
+        "text": "Needs more data",
+        "where": "Status chip of Semrush"
+      },
+      {
+        "text": "Needs more data",
+        "where": "Status chip of Reddit Ads"
+      },
+      {
+        "text": "Needs more data",
+        "where": "Status chip of YouTube Analytics"
+      },
+      {
+        "text": "Needs more data",
+        "where": "Status chip of Webflow"
+      },
+      {
+        "text": "Needs more data",
+        "where": "Status chip of LinkedIn"
+      },
+      {
+        "text": "Needs more data",
+        "where": "Status chip of Jira/Confluence"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of Asana"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of monday.com"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of ClickUp"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of Linear"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of Shortcut"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of Airtable"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of Notion"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of Slack"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of Microsoft Teams"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of Gmail"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of Google Calendar"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of Zoom"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of Twilio"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of Google Drive"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of Box"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of Dropbox"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of SharePoint"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of S3"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of GitHub"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of GitLab"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of Bitbucket"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of CircleCI"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of LaunchDarkly"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of Temporal"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of Figma"
+      },
+      {
+        "text": "Needs more data",
+        "where": "Status chip of Datadog"
+      },
+      {
+        "text": "Needs more data",
+        "where": "Status chip of Grafana"
+      },
+      {
+        "text": "Needs more data",
+        "where": "Status chip of Groundcover"
+      },
+      {
+        "text": "Needs more data",
+        "where": "Status chip of Sentry"
+      },
+      {
+        "text": "Needs more data",
+        "where": "Status chip of PagerDuty"
+      },
+      {
+        "text": "Needs more data",
+        "where": "Status chip of Elasticsearch"
+      },
+      {
+        "text": "Fits today's data",
+        "where": "Status chip of Wiz"
+      },
+      {
+        "text": "Needs more data",
+        "where": "Status chip of AWS"
+      },
+      {
+        "text": "Needs more data",
+        "where": "Status chip of Azure"
+      },
+      {
+        "text": "Needs more data",
+        "where": "Status chip of GCP"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of Cloudflare"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of Nutanix"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of vSphere"
+      },
+      {
+        "text": "Needs more data",
+        "where": "Status chip of Snowflake"
+      },
+      {
+        "text": "Needs more data",
+        "where": "Status chip of ClickHouse"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of Postgres"
+      },
+      {
+        "text": "Needs a new system",
+        "where": "Status chip of MySQL"
+      }
+    ]
+  },
+  "text": [
+    "Sicaya",
+    "Companies",
+    "Agent templates",
+    "Runs",
+    "Companies · Named systems",
+    "Named systems",
+    "Products your agents may already know. Each is a second door on a system of a simulated company. It reaches that company's data, it accepts actions, and the company records every call with the door it came through.",
+    "Products",
+    "66",
+    "Fit today's data",
+    "10",
+    "Need more data",
+    "24",
+    "Need a new system",
+    "32",
+    "Proposal",
+    "No named door is built. Where each product sits is a first sort.",
+    "The order",
+    "1",
+    "The ten that fit, led by Salesforce, HubSpot and Zendesk.",
+    "10 products",
+    "2",
+    "A chat system and a calls system in Tarnwell Group, and more data on the IT service desk.",
+    "5 products",
+    "3",
+    "One file store.",
+    "5 products",
+    "4",
+    "The other products that need more data.",
+    "23 products",
+    "5",
+    "The other products that need a new system.",
+    "23 products",
+    "Find a product",
+    "Kind",
+    "All kinds",
+    "Status",
+    "All",
+    "Step",
+    "All steps",
+    "Sales and customer service",
+    "8 products",
+    "Product",
+    "Sits on",
+    "Status",
+    "Step",
+    "Salesforce",
+    "Tarnwell Group ·",
+    "sales",
+    "Fits today's data",
+    "1",
+    "HubSpot",
+    "Tarnwell Group ·",
+    "sales",
+    "Fits today's data",
+    "1",
+    "Zendesk",
+    "Tarnwell Group ·",
+    "support",
+    "Fits today's data",
+    "1",
+    "Intercom",
+    "Tarnwell Group ·",
+    "support",
+    "Fits today's data",
+    "1",
+    "ZoomInfo",
+    "Tarnwell Group ·",
+    "sales",
+    "Needs more data",
+    "4",
+    "Gong",
+    "A system for calls and their transcripts",
+    "Needs a new system",
+    "2",
+    "Nooks",
+    "A system for calls and their transcripts",
+    "Needs a new system",
+    "2",
+    "Onfire",
+    "Tarnwell Group ·",
+    "sales",
+    "Needs more data",
+    "4",
+    "People, pay and identity",
+    "5 products",
+    "Product",
+    "Sits on",
+    "Status",
+    "Step",
+    "Workday",
+    "Tarnwell Group ·",
+    "people",
+    "Fits today's data",
+    "1",
+    "HiBob",
+    "Tarnwell Group ·",
+    "people",
+    "Fits today's data",
+    "1",
+    "Deel",
+    "Tarnwell Group ·",
+    "payroll",
+    "Needs more data",
+    "4",
+    "Okta",
+    "Tarnwell Group IT systems ·",
+    "identity",
+    "Fits today's data",
+    "1",
+    "Entra",
+    "Tarnwell Group IT systems ·",
+    "identity",
+    "Fits today's data",
+    "1",
+    "Finance",
+    "2 products",
+    "Product",
+    "Sits on",
+    "Status",
+    "Step",
+    "SAP",
+    "Tarnwell Group ·",
+    "ledger, payables, receivables, procurement",
+    "Fits today's data",
+    "1",
+    "Stripe",
+    "Tarnwell Group ·",
+    "receivables",
+    "Needs more data",
+    "4",
+    "Marketing and web",
+    "8 products",
+    "Product",
+    "Sits on",
+    "Status",
+    "Step",
+    "Google Ads",
+    "Tarnwell Group ·",
+    "marketing",
+    "Needs more data",
+    "4",
+    "Google Analytics",
+    "Tarnwell Group ·",
+    "marketing",
+    "Needs more data",
+    "4",
+    "Search Console",
+    "Tarnwell Group ·",
+    "marketing",
+    "Needs more data",
+    "4",
+    "Semrush",
+    "Tarnwell Group ·",
+    "marketing",
+    "Needs more data",
+    "4",
+    "Reddit Ads",
+    "Tarnwell Group ·",
+    "marketing",
+    "Needs more data",
+    "4",
+    "YouTube Analytics",
+    "Tarnwell Group ·",
+    "marketing",
+    "Needs more data",
+    "4",
+    "Webflow",
+    "Tarnwell Group ·",
+    "marketing",
+    "Needs more data",
+    "4",
+    "LinkedIn",
+    "Tarnwell Group ·",
+    "marketing",
+    "Needs more data",
+    "4",
+    "Work tools",
+    "8 products",
+    "Product",
+    "Sits on",
+    "Status",
+    "Step",
+    "Jira/Confluence",
+    "Tarnwell Group IT systems ·",
+    "servicedesk",
+    "Needs more data",
+    "2",
+    "Asana",
+    "A system for projects, tasks and pages",
+    "Needs a new system",
+    "5",
+    "monday.com",
+    "A system for projects, tasks and pages",
+    "Needs a new system",
+    "5",
+    "ClickUp",
+    "A system for projects, tasks and pages",
+    "Needs a new system",
+    "5",
+    "Linear",
+    "A system for projects, tasks and pages",
+    "Needs a new system",
+    "5",
+    "Shortcut",
+    "A system for projects, tasks and pages",
+    "Needs a new system",
+    "5",
+    "Airtable",
+    "A system for projects, tasks and pages",
+    "Needs a new system",
+    "5",
+    "Notion",
+    "A system for projects, tasks and pages",
+    "Needs a new system",
+    "5",
+    "Chat, mail, calls and meetings",
+    "6 products",
+    "Product",
+    "Sits on",
+    "Status",
+    "Step",
+    "Slack",
+    "A chat system",
+    "Needs a new system",
+    "2",
+    "Microsoft Teams",
+    "A chat system",
+    "Needs a new system",
+    "2",
+    "Gmail",
+    "A mail system",
+    "Needs a new system",
+    "5",
+    "Google Calendar",
+    "A calendar",
+    "Needs a new system",
+    "5",
+    "Zoom",
+    "A system for meetings",
+    "Needs a new system",
+    "5",
+    "Twilio",
+    "A system for messages and calls",
+    "Needs a new system",
+    "5",
+    "Files",
+    "5 products",
+    "Product",
+    "Sits on",
+    "Status",
+    "Step",
+    "Google Drive",
+    "A file store",
+    "Needs a new system",
+    "3",
+    "Box",
+    "A file store",
+    "Needs a new system",
+    "3",
+    "Dropbox",
+    "A file store",
+    "Needs a new system",
+    "3",
+    "SharePoint",
+    "A file store",
+    "Needs a new system",
+    "3",
+    "S3",
+    "A file store",
+    "Needs a new system",
+    "3",
+    "Engineering",
+    "7 products",
+    "Product",
+    "Sits on",
+    "Status",
+    "Step",
+    "GitHub",
+    "A system for code",
+    "Needs a new system",
+    "5",
+    "GitLab",
+    "A system for code",
+    "Needs a new system",
+    "5",
+    "Bitbucket",
+    "A system for code",
+    "Needs a new system",
+    "5",
+    "CircleCI",
+    "A system for builds",
+    "Needs a new system",
+    "5",
+    "LaunchDarkly",
+    "A system for feature flags",
+    "Needs a new system",
+    "5",
+    "Temporal",
+    "A system for workflows",
+    "Needs a new system",
+    "5",
+    "Figma",
+    "A system for design files",
+    "Needs a new system",
+    "5",
+    "Operations and monitoring",
+    "7 products",
+    "Product",
+    "Sits on",
+    "Status",
+    "Step",
+    "Datadog",
+    "Tarnwell Group IT systems ·",
+    "operations",
+    "Needs more data",
+    "4",
+    "Grafana",
+    "Tarnwell Group IT systems ·",
+    "operations",
+    "Needs more data",
+    "4",
+    "Groundcover",
+    "Tarnwell Group IT systems ·",
+    "operations",
+    "Needs more data",
+    "4",
+    "Sentry",
+    "Tarnwell Group IT systems ·",
+    "operations",
+    "Needs more data",
+    "4",
+    "PagerDuty",
+    "Tarnwell Group IT systems ·",
+    "operations",
+    "Needs more data",
+    "4",
+    "Elasticsearch",
+    "Tarnwell Group security systems ·",
+    "monitoring",
+    "Needs more data",
+    "4",
+    "Wiz",
+    "Tarnwell Group security systems ·",
+    "exposure",
+    "Fits today's data",
+    "1",
+    "Cloud and infrastructure",
+    "6 products",
+    "Product",
+    "Sits on",
+    "Status",
+    "Step",
+    "AWS",
+    "Tarnwell Group IT systems ·",
+    "cloud",
+    "Needs more data",
+    "4",
+    "Azure",
+    "Tarnwell Group IT systems ·",
+    "cloud",
+    "Needs more data",
+    "4",
+    "GCP",
+    "Tarnwell Group IT systems ·",
+    "cloud",
+    "Needs more data",
+    "4",
+    "Cloudflare",
+    "A system for network and web delivery",
+    "Needs a new system",
+    "5",
+    "Nutanix",
+    "A system for virtual servers",
+    "Needs a new system",
+    "5",
+    "vSphere",
+    "A system for virtual servers",
+    "Needs a new system",
+    "5",
+    "Data",
+    "4 products",
+    "Product",
+    "Sits on",
+    "Status",
+    "Step",
+    "Snowflake",
+    "Tarnwell Group data and analytics systems ·",
+    "warehouse",
+    "Needs more data",
+    "4",
+    "ClickHouse",
+    "Tarnwell Group data and analytics systems ·",
+    "warehouse",
+    "Needs more data",
+    "4",
+    "Postgres",
+    "A database that answers queries",
+    "Needs a new system",
+    "5",
+    "MySQL",
+    "A database that answers queries",
+    "Needs a new system",
+    "5",
+    "What the three statuses mean",
+    "Fits today's data.",
+    "The company already holds this kind of record. The door needs building, the data does not.",
+    "Needs more data.",
+    "A system of the company can carry it, once it holds more of what the product holds.",
+    "Needs a new system.",
+    "The company holds nothing of this kind yet."
+  ],
+  "apiNeeds": [
+    "Serve the named systems list from design/named-systems.json: the four counts (Products 66, Fit today's data 10, Need more data 24, Need a new system 32), the five steps of The order with their texts and product counts, and the eleven groups in order, each with its name, count line and rows (product, sits on, status, step) exactly as drawn.",
+    "For each row, say whether it has a door to open in this build and where it leads; only Zendesk does (company tarnwell, system support, door zendesk).",
+    "Filtering may run in the page over the served list; no write is needed on this page."
+  ],
+  "openQuestions": [
+    "Only Zendesk is a link. The journey says \"Companies found by product\" (/companies?product=:productId): should other products that sit on a company (for example Salesforce on Tarnwell Group) link there, or stay plain text as drawn?",
+    "When a filter is on, should the group count lines (\"8 products\") and the four facts change to the matching numbers, or stay as drawn? The spec says group counts show matches and facts stay.",
+    "The Sits on cell marks the system name (e.g. \"sales\") in its own span; should it link to that system in Look inside?",
+    "Zendesk link: the first author sent it to /companies/tarnwell/connect?system=support&door=zendesk (query not in the brief); this check sends it to /companies/tarnwell/connect after choosing system and door through the API. The lead may instead add ?system and ?door to the brief's Connect route."
+  ],
+  "leadNotes": [
+    "Ids, routes and contracts: README.md wins over this spec where they differ.",
+    "Screen 16 gets no new links (ruling 7): only Zendesk links, to /companies/tarnwell/connect?system=support&door=zendesk."
+  ]
+}

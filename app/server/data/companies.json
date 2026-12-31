@@ -1,0 +1,349 @@
+[
+  {
+    "id": "thornmere",
+    "name": "Thornmere Mutual Insurance",
+    "whatItIs": "The back-office systems of an insurer",
+    "systems": 18,
+    "operations": 330,
+    "packs": [
+      {
+        "pack": "Insurance",
+        "count": 31
+      }
+    ],
+    "status": "running",
+    "industry": "Insurance",
+    "simulated": true,
+    "catalogFolder": "demo-insurer"
+  },
+  {
+    "id": "meridian",
+    "name": "Meridian Trust Bank",
+    "whatItIs": "The back-office systems of a bank",
+    "systems": 22,
+    "operations": 264,
+    "packs": [
+      {
+        "pack": "Banking",
+        "count": 31
+      }
+    ],
+    "status": "not-started",
+    "industry": "Banking",
+    "simulated": true,
+    "catalogFolder": "demo-bank"
+  },
+  {
+    "id": "larkstone",
+    "name": "Larkstone Telecom",
+    "whatItIs": "The systems of a telecom operator",
+    "systems": 14,
+    "operations": 281,
+    "packs": [
+      {
+        "pack": "Telecom",
+        "count": 32
+      }
+    ],
+    "status": "not-started",
+    "industry": "Telecom",
+    "simulated": true,
+    "catalogFolder": "demo-operator"
+  },
+  {
+    "id": "halverne",
+    "name": "Halverne Health",
+    "whatItIs": "The systems of a hospital and clinic network",
+    "systems": 5,
+    "operations": 126,
+    "packs": [
+      {
+        "pack": "Healthcare",
+        "count": 19
+      }
+    ],
+    "status": "not-started",
+    "industry": "Healthcare",
+    "simulated": true,
+    "catalogFolder": "demo-health"
+  },
+  {
+    "id": "port-ilvane",
+    "name": "Port Ilvane Municipality",
+    "whatItIs": "The systems of a city authority",
+    "systems": 11,
+    "operations": 418,
+    "packs": [
+      {
+        "pack": "Government and public sector",
+        "count": 41
+      }
+    ],
+    "status": "not-started",
+    "industry": "Government and public sector",
+    "simulated": true,
+    "catalogFolder": "demo-municipality"
+  },
+  {
+    "id": "rowanmere",
+    "name": "Rowanmere Group",
+    "whatItIs": "The back-office systems of a retailer",
+    "systems": 14,
+    "operations": 151,
+    "packs": [
+      {
+        "pack": "Retail and restaurants",
+        "count": 37
+      }
+    ],
+    "status": "not-started",
+    "industry": "Retail and restaurants",
+    "simulated": true,
+    "catalogFolder": "demo-retailer"
+  },
+  {
+    "id": "tessmoor",
+    "name": "Tessmoor Components",
+    "whatItIs": "The systems of a discrete manufacturer",
+    "systems": 5,
+    "operations": 195,
+    "packs": [
+      {
+        "pack": "Manufacturing",
+        "count": 30
+      }
+    ],
+    "status": "not-started",
+    "industry": "Manufacturing",
+    "simulated": true,
+    "catalogFolder": "demo-manufacturer"
+  },
+  {
+    "id": "varrowby",
+    "name": "Varrowby Energy",
+    "whatItIs": "The systems of an oil, gas and energy company",
+    "systems": 5,
+    "operations": 133,
+    "packs": [
+      {
+        "pack": "Oil, gas and energy",
+        "count": 30
+      }
+    ],
+    "status": "not-started",
+    "industry": "Oil, gas and energy",
+    "simulated": true,
+    "catalogFolder": "demo-energy"
+  },
+  {
+    "id": "quillmoor",
+    "name": "Quillmoor Utilities",
+    "whatItIs": "The systems of an electricity, water and gas utility",
+    "systems": 5,
+    "operations": 93,
+    "packs": [
+      {
+        "pack": "Utilities",
+        "count": 18
+      }
+    ],
+    "status": "not-started",
+    "industry": "Utilities",
+    "simulated": true,
+    "catalogFolder": "demo-utility"
+  },
+  {
+    "id": "ilvane-ports",
+    "name": "Ilvane Ports and Logistics",
+    "whatItIs": "The systems of a port and logistics operator",
+    "systems": 4,
+    "operations": 122,
+    "packs": [
+      {
+        "pack": "Logistics and ports",
+        "count": 18
+      }
+    ],
+    "status": "not-started",
+    "industry": "Logistics and ports",
+    "simulated": true,
+    "catalogFolder": "demo-port"
+  },
+  {
+    "id": "wrenmoor",
+    "name": "Wrenmoor Airways",
+    "whatItIs": "The systems of an airline and the airport that is its home base",
+    "systems": 5,
+    "operations": 128,
+    "packs": [
+      {
+        "pack": "Airlines and airports",
+        "count": 30
+      }
+    ],
+    "status": "not-started",
+    "industry": "Airlines and airports",
+    "simulated": true,
+    "catalogFolder": "demo-airline"
+  },
+  {
+    "id": "corrowdale",
+    "name": "Corrowdale University",
+    "whatItIs": "The systems of a university",
+    "systems": 5,
+    "operations": 130,
+    "packs": [
+      {
+        "pack": "Education",
+        "count": 31
+      }
+    ],
+    "status": "not-started",
+    "industry": "Education",
+    "simulated": true,
+    "catalogFolder": "demo-university"
+  },
+  {
+    "id": "tarnwell",
+    "name": "Tarnwell Group",
+    "whatItIs": "The systems of a company's finance and HR departments",
+    "systems": 11,
+    "operations": 529,
+    "packs": [
+      {
+        "pack": "Finance",
+        "count": 18
+      },
+      {
+        "pack": "HR",
+        "count": 18
+      },
+      {
+        "pack": "Procurement",
+        "count": 18
+      },
+      {
+        "pack": "Sales",
+        "count": 19
+      },
+      {
+        "pack": "Customer service",
+        "count": 18
+      },
+      {
+        "pack": "Legal",
+        "count": 18
+      },
+      {
+        "pack": "Marketing",
+        "count": 29
+      }
+    ],
+    "status": "not-started",
+    "industry": null,
+    "simulated": true,
+    "catalogFolder": "demo-company"
+  },
+  {
+    "id": "tarnwell-it",
+    "name": "Tarnwell Group IT systems",
+    "whatItIs": "The IT systems of Tarnwell Group",
+    "systems": 5,
+    "operations": 190,
+    "packs": [
+      {
+        "pack": "IT",
+        "count": 37
+      }
+    ],
+    "status": "not-started",
+    "industry": null,
+    "simulated": true,
+    "catalogFolder": "demo-company-it"
+  },
+  {
+    "id": "tarnwell-security",
+    "name": "Tarnwell Group security systems",
+    "whatItIs": "The security systems of Tarnwell Group",
+    "systems": 6,
+    "operations": 166,
+    "packs": [
+      {
+        "pack": "Security",
+        "count": 36
+      }
+    ],
+    "status": "not-started",
+    "industry": null,
+    "simulated": true,
+    "catalogFolder": "demo-company-security"
+  },
+  {
+    "id": "tarnwell-data",
+    "name": "Tarnwell Group data and analytics systems",
+    "whatItIs": "The data and analytics systems of Tarnwell Group",
+    "systems": 6,
+    "operations": 180,
+    "packs": [
+      {
+        "pack": "Data and analytics",
+        "count": 34
+      }
+    ],
+    "status": "not-started",
+    "industry": null,
+    "simulated": true,
+    "catalogFolder": "demo-company-data-analytics"
+  },
+  {
+    "id": "tarnwell-risk",
+    "name": "Tarnwell Group risk and compliance systems",
+    "whatItIs": "The risk and compliance systems of Tarnwell Group",
+    "systems": 6,
+    "operations": 205,
+    "packs": [
+      {
+        "pack": "Risk and compliance",
+        "count": 36
+      }
+    ],
+    "status": "not-started",
+    "industry": null,
+    "simulated": true,
+    "catalogFolder": "demo-company-risk-compliance"
+  },
+  {
+    "id": "lanchuan",
+    "name": "Lanchuan Group (澜川集团)",
+    "whatItIs": "A manufacturing and trading group in eastern China",
+    "systems": 7,
+    "operations": 53,
+    "packs": [
+      {
+        "pack": "China (Simplified Chinese)",
+        "count": 6
+      }
+    ],
+    "status": "not-started",
+    "industry": null,
+    "simulated": true,
+    "catalogFolder": "demo-china-company"
+  },
+  {
+    "id": "rongxi",
+    "name": "Rongxi Group (榕汐集團)",
+    "whatItIs": "A manufacturing and trading group in Taiwan",
+    "systems": 4,
+    "operations": 30,
+    "packs": [
+      {
+        "pack": "Taiwan (Traditional Chinese)",
+        "count": 4
+      }
+    ],
+    "status": "not-started",
+    "industry": null,
+    "simulated": true,
+    "catalogFolder": "demo-taiwan-company"
+  }
+]

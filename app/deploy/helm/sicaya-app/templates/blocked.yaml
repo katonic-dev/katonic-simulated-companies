@@ -1,0 +1,17 @@
+{{- if .Values.hosted.enabled }}
+# The block list of a hosted copy (server/blocked.ts): who is never signed in, invited or not. Always there, empty
+# or not, so an entry added later reaches the app without a restart. A secret, because it can hold people's addresses.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: {{ include "sicaya-app.fullname" . }}-blocked
+  labels:
+    {{- include "sicaya-app.labels" . | nindent 4 }}
+type: Opaque
+stringData:
+  blocked.txt: |
+    # The block list of the Sicaya app. Kept by the chart: change hosted.blocked, then helm upgrade.
+    {{- range .Values.hosted.blocked }}
+    {{ . }}
+    {{- end }}
+{{- end }}

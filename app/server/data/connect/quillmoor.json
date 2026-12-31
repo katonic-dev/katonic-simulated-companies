@@ -1,0 +1,126 @@
+{
+  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, folder demo-utility, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
+  "systems": {
+    "network": {
+      "tools": [
+        "list_feeders",
+        "get_network_device",
+        "get_usage_point",
+        "list_water_zones",
+        "list_gas_areas",
+        "get_connection_checklist",
+        "list_connection_applications",
+        "get_connection_application",
+        "list_connection_checks",
+        "save_connection_check",
+        "list_water_balances",
+        "get_water_balance",
+        "list_loss_reviews",
+        "save_loss_review"
+      ]
+    },
+    "outage": {
+      "tools": [
+        "list_outages",
+        "get_outage",
+        "get_outage_triage",
+        "list_outage_triages",
+        "save_outage_triage",
+        "get_outage_notice_case",
+        "list_notice_rules",
+        "list_notice_templates",
+        "list_outage_notices",
+        "save_outage_notices",
+        "send_outage_notices",
+        "get_outage_timeline",
+        "get_post_outage_review_format",
+        "list_post_outage_reviews",
+        "save_post_outage_review",
+        "get_switching_rules",
+        "list_switching_plans",
+        "get_switching_plan",
+        "list_switching_reviews",
+        "save_switching_review",
+        "get_reliability_return",
+        "list_reliability_returns",
+        "list_reliability_return_drafts",
+        "save_reliability_return"
+      ]
+    },
+    "assets": {
+      "tools": [
+        "list_work_orders",
+        "get_work_order",
+        "list_work_order_summaries",
+        "save_work_order_summary",
+        "list_crews",
+        "get_crew",
+        "get_asset",
+        "list_materials",
+        "get_condition_rules",
+        "list_inspection_rounds",
+        "get_inspection_round",
+        "list_condition_reviews",
+        "save_condition_review",
+        "list_vegetation_patrols",
+        "get_vegetation_patrol",
+        "list_cutting_lists",
+        "save_cutting_list",
+        "list_permit_requests",
+        "get_permit_request",
+        "list_permit_checks",
+        "save_permit_check",
+        "list_capital_projects",
+        "get_capital_project",
+        "list_project_status_reports",
+        "save_project_status_report"
+      ]
+    },
+    "meter": {
+      "tools": [
+        "list_meters",
+        "get_meter",
+        "list_meter_events",
+        "list_meter_reads",
+        "list_read_exception_batches",
+        "get_read_exception_batch",
+        "list_read_exception_reviews",
+        "save_read_exception_review",
+        "list_rollout_batches",
+        "get_rollout_batch",
+        "list_rollout_exception_reviews",
+        "save_rollout_exception_review"
+      ]
+    },
+    "customer": {
+      "tools": [
+        "get_customer",
+        "get_account",
+        "list_bills",
+        "get_bill",
+        "get_bill_comparison",
+        "list_bill_explanations",
+        "save_bill_explanation",
+        "list_arrangement_requests",
+        "get_arrangement_request",
+        "list_arrangement_assessments",
+        "save_arrangement_assessment",
+        "get_arrangement_policy",
+        "search_tariff_sections",
+        "get_tariff_section",
+        "list_disconnection_proposals",
+        "get_disconnection_proposal",
+        "list_disconnection_reviews",
+        "save_disconnection_review"
+      ]
+    }
+  },
+  "seed": {
+    "chosen": [],
+    "doors": {},
+    "calls": {
+      "firstAt": null,
+      "rows": []
+    }
+  }
+}

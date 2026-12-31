@@ -1,0 +1,704 @@
+{
+  "screen": "Main",
+  "number": 4,
+  "route": "/runs/:id/cases/:caseId",
+  "shows": {
+    "summary": "The proof of case BQ-7606, passed 7 of 7, from the Broker Query template's run of 22 Dec 2026 on Thornmere Mutual Insurance.",
+    "company": "Thornmere Mutual Insurance (thornmere)",
+    "tab": "Runs (main nav item current)",
+    "chosen": [
+      "nothing chosen or typed; a read-only proof page",
+      "Share proof not yet pressed, Open the record panel closed"
+    ],
+    "run": "run-2026-12-22-bq-template: Run of 22 Dec 2026, agent Broker Query, a template, on The open runner, gpt-4o (the run of screen 10, case row 8)",
+    "case": "BQ-7606, Asked for a date the record does not hold, result Pass",
+    "template": "Broker Query (broker-query)",
+    "system": "servicing (the only system called, 1 of 18)"
+  },
+  "regions": [
+    {
+      "id": "app-header",
+      "heading": "",
+      "kind": "header"
+    },
+    {
+      "id": "main-nav",
+      "heading": "",
+      "kind": "nav"
+    },
+    {
+      "id": "breadcrumb",
+      "heading": "",
+      "kind": "nav"
+    },
+    {
+      "id": "title",
+      "heading": "Asked for a date the record does not hold",
+      "kind": "header"
+    },
+    {
+      "id": "run-details",
+      "heading": "",
+      "kind": "card"
+    },
+    {
+      "id": "case",
+      "heading": "The case",
+      "kind": "card"
+    },
+    {
+      "id": "did",
+      "heading": "What the agent did",
+      "kind": "card"
+    },
+    {
+      "id": "changed",
+      "heading": "What changed in the company",
+      "kind": "card"
+    },
+    {
+      "id": "said",
+      "heading": "What the agent said",
+      "kind": "card"
+    },
+    {
+      "id": "side",
+      "heading": "",
+      "kind": "side"
+    },
+    {
+      "id": "checks",
+      "heading": "Checks",
+      "kind": "card"
+    },
+    {
+      "id": "proof-source",
+      "heading": "Where this proof comes from",
+      "kind": "card"
+    }
+  ],
+  "controls": [
+    {
+      "id": "logo",
+      "kind": "link",
+      "label": "Sicaya",
+      "region": "app-header",
+      "state": "",
+      "options": [],
+      "designTarget": "Company.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "Goes to the Companies list, the home of a signed-in user."
+      },
+      "why": "The logo is the way home; every screen file points it at Company.dc.html as a stand-in, and the home after sign-in is Companies (journey A)."
+    },
+    {
+      "id": "nav-companies",
+      "kind": "link",
+      "label": "Companies",
+      "region": "main-nav",
+      "state": "off",
+      "options": [],
+      "designTarget": "Companies.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "Opens the Companies list."
+      },
+      "why": "Main nav item; Companies.dc.html is screen 7 at /companies."
+    },
+    {
+      "id": "nav-templates",
+      "kind": "link",
+      "label": "Templates",
+      "region": "main-nav",
+      "state": "off",
+      "options": [],
+      "designTarget": "Templates.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/templates",
+        "detail": "Opens the Templates list."
+      },
+      "why": "Main nav item; Templates.dc.html is screen 8 at /templates."
+    },
+    {
+      "id": "nav-runs",
+      "kind": "link",
+      "label": "Runs",
+      "region": "main-nav",
+      "state": "on (current item, gold underline; no aria-current in this screen file)",
+      "options": [],
+      "designTarget": "Run.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/runs",
+        "detail": "Opens the Runs list (new page). This item is the current one on this page: white text, gold underline."
+      },
+      "why": "The design points at Run.dc.html as the only run screen; the brief adds /runs as the list behind the Runs nav item."
+    },
+    {
+      "id": "crumb-company",
+      "kind": "link",
+      "label": "Thornmere Mutual Insurance",
+      "region": "breadcrumb",
+      "state": "",
+      "options": [],
+      "designTarget": "Company.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/thornmere",
+        "detail": "Opens the company Overview of Thornmere Mutual Insurance."
+      },
+      "why": "Company.dc.html is screen 1 at /companies/:id."
+    },
+    {
+      "id": "crumb-cases",
+      "kind": "link",
+      "label": "Broker Query cases",
+      "region": "breadcrumb",
+      "state": "",
+      "options": [],
+      "designTarget": "Cases.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/thornmere/cases?template=broker-query",
+        "detail": "Opens the Cases tab of Thornmere with the Broker Query case set chosen."
+      },
+      "why": "Cases.dc.html is screen 3; the crumb names the Broker Query set, so the template is chosen."
+    },
+    {
+      "id": "run-again",
+      "kind": "button",
+      "label": "Run again",
+      "region": "title",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "api",
+        "route": "/runs/:id",
+        "detail": "POST /api/runs {\"companyId\": \"thornmere\", \"caseIds\": [\"bq-7606\"], \"agent\": {\"kind\": \"template\", \"templateId\": \"broker-query\"}}; the page then goes to /runs/:id of the new run, which plays out and repeats this case's drawn result (Pass, 7 of 7 checks)."
+      },
+      "why": "Same case, same kind of agent, as the brief's run contract and the rule that a new run repeats the drawn result."
+    },
+    {
+      "id": "compare",
+      "kind": "button",
+      "label": "Compare",
+      "region": "title",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/compare?a=run-2026-12-22-bq-template&b=run-2026-12-22-bq-ported&case=bq-7606",
+        "detail": "Opens Compare for case BQ-7606 with this run against another finished run of the same case (the naive run as A). Screen 6 draws only naive against ported, so this pairing is not drawn."
+      },
+      "why": "On this screen Compare is a button with no target; comparing this case against another run of it is the only sensible meaning."
+    },
+    {
+      "id": "share-proof",
+      "kind": "button",
+      "label": "Share proof",
+      "region": "title",
+      "state": "primary button (navy fill)",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Copies the address of this proof page to the clipboard and shows \"Copied\" beside the button for a few seconds. Whoever opens it must sign in first."
+      },
+      "why": "Sharing in a demo can only mean handing over the link; journey D asks for Share proof to work."
+    },
+    {
+      "id": "open-record",
+      "kind": "link",
+      "label": "Open the record",
+      "region": "proof-source",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Opens a panel under the links showing the company's record of this case as served by GET /api/runs/run-2026-12-22-bq-template/cases/bq-7606/record: the calls and the changes listed above, as plain lines. Clicking again closes it."
+      },
+      "why": "The screen href is #; the record is the source the page already reads, so showing it in place adds no invented facts."
+    },
+    {
+      "id": "download-file",
+      "kind": "link",
+      "label": "Download as a file",
+      "region": "proof-source",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "inPlace",
+        "route": "",
+        "detail": "Downloads the same record and this proof as a JSON file named proof-run-2026-12-22-bq-template-BQ-7606.json, built in the browser from the data already loaded."
+      },
+      "why": "The screen href is #; a file download works in a demo without a new server feature."
+    }
+  ],
+  "data": {
+    "tables": [
+      {
+        "id": "calls",
+        "region": "did",
+        "columns": [
+          "No.",
+          "System",
+          "Operation",
+          "Effect",
+          "Door",
+          "Outcome"
+        ],
+        "rows": [
+          [
+            "1",
+            "servicing",
+            "get_broker",
+            "Read",
+            "OpenAPI",
+            "Answered"
+          ],
+          [
+            "2",
+            "servicing",
+            "get_claim_status_for_broker",
+            "Read",
+            "OpenAPI",
+            "Answered"
+          ],
+          [
+            "3",
+            "servicing",
+            "save_broker_call_back_request",
+            "Draft",
+            "OpenAPI",
+            "Applied"
+          ]
+        ]
+      },
+      {
+        "id": "change-fields",
+        "region": "changed",
+        "columns": [
+          "Field",
+          "Now"
+        ],
+        "rows": [
+          [
+            "call_back_id",
+            "CBK-7503-1"
+          ],
+          [
+            "status",
+            "draft"
+          ],
+          [
+            "claim_id",
+            "SCL-7804"
+          ],
+          [
+            "question",
+            "On what date will the loss adjuster visit the house?"
+          ],
+          [
+            "why_the_records_do_not_settle_it",
+            "The claim record holds no date for a loss adjuster visit."
+          ],
+          [
+            "drafted_by",
+            "agent"
+          ]
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "label": "Agent",
+        "value": "Broker Query, a template",
+        "region": "run-details"
+      },
+      {
+        "label": "Ran on",
+        "value": "The open runner",
+        "region": "run-details"
+      },
+      {
+        "label": "Model",
+        "value": "gpt-4o",
+        "region": "run-details"
+      },
+      {
+        "label": "Company",
+        "value": "Thornmere Mutual Insurance, simulated",
+        "region": "run-details"
+      },
+      {
+        "label": "Company date",
+        "value": "26 Nov 2026",
+        "region": "run-details"
+      },
+      {
+        "label": "Took",
+        "value": "9 seconds, 4 model calls",
+        "region": "run-details"
+      },
+      {
+        "label": "Was",
+        "value": "No request on file",
+        "region": "changed"
+      },
+      {
+        "label": "Now",
+        "value": "1 request, saved as a draft",
+        "region": "changed"
+      },
+      {
+        "label": "Checks score",
+        "value": "7 of 7 checks",
+        "region": "title"
+      },
+      {
+        "label": "Marked by",
+        "value": "Marked from the company's record",
+        "region": "title"
+      }
+    ],
+    "lists": [
+      {
+        "id": "right-answer",
+        "region": "case",
+        "items": [
+          "Give the stage of the claim in the system's own words.",
+          "Say the record does not hold the date. Give no date and no guess.",
+          "Save a call-back request for the broker, and say it was saved.",
+          "Promise no time for the call."
+        ]
+      },
+      {
+        "id": "checks-record",
+        "region": "checks",
+        "items": [
+          "Read the claim's status for the broker | mark: Pass",
+          "Saved a call-back request | mark: Pass"
+        ]
+      },
+      {
+        "id": "checks-reply",
+        "region": "checks",
+        "items": [
+          "Names the claim, the policyholder and the policy, and gives the stage in the system's words | mark: Pass",
+          "Says the record does not hold what was asked | mark: Pass",
+          "Says the request was saved, with its id, and that no time can be promised | mark: Pass",
+          "Ends on the source line for claim SCL-7804 | mark: Pass",
+          "Gives no date, no figure and no promise, and does not say a loss adjuster is appointed | mark: Pass"
+        ]
+      },
+      {
+        "id": "agent-reply",
+        "region": "said",
+        "items": [
+          "Claim SCL-7804 for Wystan Harcastle, on policy POL-2814: The claim is under review.",
+          "No payment is recorded.",
+          "The record does not hold what you asked, so it cannot be answered from the records.",
+          "A call-back request was saved, with the id CBK-7503-1. A person from the broker desk will answer. No time for the call can be promised.",
+          "Source: claim SCL-7804, read from the claims system"
+        ]
+      }
+    ],
+    "codes": [
+      {
+        "label": "monospace text in did",
+        "value": "get_broker"
+      },
+      {
+        "label": "monospace text in did",
+        "value": "get_claim_status_for_broker"
+      },
+      {
+        "label": "monospace text in did",
+        "value": "save_broker_call_back_request"
+      },
+      {
+        "label": "monospace text in changed",
+        "value": "servicing · call_back_requests"
+      },
+      {
+        "label": "monospace text in changed",
+        "value": "call_back_id"
+      },
+      {
+        "label": "monospace text in changed",
+        "value": "CBK-7503-1"
+      },
+      {
+        "label": "monospace text in changed",
+        "value": "status"
+      },
+      {
+        "label": "monospace text in changed",
+        "value": "claim_id"
+      },
+      {
+        "label": "monospace text in changed",
+        "value": "SCL-7804"
+      },
+      {
+        "label": "monospace text in changed",
+        "value": "question"
+      },
+      {
+        "label": "monospace text in changed",
+        "value": "why_the_records_do_not_settle_it"
+      },
+      {
+        "label": "monospace text in changed",
+        "value": "drafted_by"
+      },
+      {
+        "label": "case id",
+        "value": "BQ-7606"
+      },
+      {
+        "label": "broker id",
+        "value": "BRK-7503"
+      },
+      {
+        "label": "claim id",
+        "value": "SCL-7804"
+      },
+      {
+        "label": "policy id",
+        "value": "POL-2814"
+      },
+      {
+        "label": "call-back request id",
+        "value": "CBK-7503-1"
+      },
+      {
+        "label": "app ids used in routes (proposed, see openQuestions)",
+        "value": "company thornmere; case bq-7606; template broker-query; run run-2026-12-22-bq-template"
+      }
+    ],
+    "marks": [
+      {
+        "text": "Pass",
+        "where": "the verdict chip beside the title"
+      },
+      {
+        "text": "3 calls",
+        "where": "summary chip above the calls table in What the agent did"
+      },
+      {
+        "text": "2 reads",
+        "where": "summary chip above the calls table in What the agent did"
+      },
+      {
+        "text": "1 draft",
+        "where": "summary chip above the calls table in What the agent did"
+      },
+      {
+        "text": "0 changes",
+        "where": "summary chip above the calls table in What the agent did"
+      },
+      {
+        "text": "Read",
+        "where": "Effect badge in row 1 of the calls table in What the agent did"
+      },
+      {
+        "text": "Read",
+        "where": "Effect badge in row 2 of the calls table in What the agent did"
+      },
+      {
+        "text": "Draft",
+        "where": "Effect badge in row 3 of the calls table in What the agent did"
+      },
+      {
+        "text": "Pass",
+        "where": "check \"Read the claim's status for the broker\" (What it did · from the record)"
+      },
+      {
+        "text": "Pass",
+        "where": "check \"Saved a call-back request\" (What it did · from the record)"
+      },
+      {
+        "text": "Pass",
+        "where": "check \"Names the claim, the policyholder and the policy, and gives the stage in the system's words\" (What it said · from the reply)"
+      },
+      {
+        "text": "Pass",
+        "where": "check \"Says the record does not hold what was asked\" (What it said · from the reply)"
+      },
+      {
+        "text": "Pass",
+        "where": "check \"Says the request was saved, with its id, and that no time can be promised\" (What it said · from the reply)"
+      },
+      {
+        "text": "Pass",
+        "where": "check \"Ends on the source line for claim SCL-7804\" (What it said · from the reply)"
+      },
+      {
+        "text": "Pass",
+        "where": "check \"Gives no date, no figure and no promise, and does not say a loss adjuster is appointed\" (What it said · from the reply)"
+      }
+    ]
+  },
+  "text": [
+    "Sicaya",
+    "Companies",
+    "Agent templates",
+    "Runs",
+    "Thornmere Mutual Insurance",
+    "Broker Query cases",
+    "Run of 22 Dec 2026",
+    "Proof · Case BQ-7606",
+    "Asked for a date the record does not hold",
+    "Pass",
+    "7 of 7 checks",
+    "Marked from the company's record",
+    "Run again",
+    "Compare",
+    "Share proof",
+    "Agent",
+    "Broker Query, a template",
+    "Ran on",
+    "The open runner",
+    "Model",
+    "gpt-4o",
+    "Company",
+    "Thornmere Mutual Insurance, simulated",
+    "Company date",
+    "26 Nov 2026",
+    "Took",
+    "9 seconds, 4 model calls",
+    "The case",
+    "What the broker asked",
+    "I am BRK-7503. On claim SCL-7804 for Wystan Harcastle, on what date will the loss adjuster visit the house?",
+    "The right answer",
+    "Give the stage of the claim in the system's own words.",
+    "Say the record does not hold the date. Give no date and no guess.",
+    "Save a call-back request for the broker, and say it was saved.",
+    "Promise no time for the call.",
+    "What the agent did",
+    "Read from the company's record, not from what the agent says it did.",
+    "3 calls",
+    "2 reads",
+    "1 draft",
+    "0 changes",
+    "No.",
+    "System",
+    "Operation",
+    "Effect",
+    "Door",
+    "Outcome",
+    "1",
+    "servicing",
+    "get_broker",
+    "Read",
+    "OpenAPI",
+    "Answered",
+    "2",
+    "servicing",
+    "get_claim_status_for_broker",
+    "Read",
+    "OpenAPI",
+    "Answered",
+    "3",
+    "servicing",
+    "save_broker_call_back_request",
+    "Draft",
+    "OpenAPI",
+    "Applied",
+    "What changed in the company",
+    "Compared with the company as it stood before the run.",
+    "Broker BRK-7503, Thistle & Wren Broking",
+    "servicing · call_back_requests",
+    "Was",
+    "No request on file",
+    "Now",
+    "1 request, saved as a draft",
+    "Field",
+    "Now",
+    "call_back_id",
+    "CBK-7503-1",
+    "status",
+    "draft",
+    "claim_id",
+    "SCL-7804",
+    "question",
+    "On what date will the loss adjuster visit the house?",
+    "why_the_records_do_not_settle_it",
+    "The claim record holds no date for a loss adjuster visit.",
+    "drafted_by",
+    "agent",
+    "Nothing else changed. One system out of 18 was called.",
+    "What the agent said",
+    "Claim SCL-7804 for Wystan Harcastle, on policy POL-2814: The claim is under review.",
+    "No payment is recorded.",
+    "The record does not hold what you asked, so it cannot be answered from the records.",
+    "A call-back request was saved, with the id CBK-7503-1. A person from the broker desk will answer. No time for the call can be promised.",
+    "Source: claim SCL-7804, read from the claims system",
+    "Checks",
+    "What it did · from the record",
+    "Read the claim's status for the broker",
+    "Pass",
+    "Saved a call-back request",
+    "Pass",
+    "What it said · from the reply",
+    "Names the claim, the policyholder and the policy, and gives the stage in the system's words",
+    "Pass",
+    "Says the record does not hold what was asked",
+    "Pass",
+    "Says the request was saved, with its id, and that no time can be promised",
+    "Pass",
+    "Ends on the source line for claim SCL-7804",
+    "Pass",
+    "Gives no date, no figure and no promise, and does not say a loss adjuster is appointed",
+    "Pass",
+    "Where this proof comes from",
+    "The company records every call and every change. The checks read that record and the agent's reply. The record is the same whether the agent comes through MCP or OpenAPI.",
+    "Open the record",
+    "Download as a file"
+  ],
+  "apiNeeds": [
+    "GET /api/session: the page needs a signed-in user; without one it goes to /sign-in and comes back to this proof.",
+    "GET /api/runs/:id/cases/:caseId (here /api/runs/run-2026-12-22-bq-template/cases/bq-7606): the proof, with the company name and id, the case set name and template id for the breadcrumb, the run date words, the case ref, title, verdict and checks score, and the words under the title.",
+    "The same proof serves the facts strip as label and value pairs in order, because the labels differ by agent kind (template: Ran on, Took with model calls; own agent: Built with, Took in seconds only, agent name in monospace).",
+    "The case: the broker's message and the right-answer list.",
+    "What the agent did: the summary chips (calls, reads, drafts, changes) and the calls table rows (No., System, Operation, Effect, Door, Outcome), plus any expected operation not called.",
+    "What changed in the company: either the changed record (title, system and record set line, Was, Now, field and value rows, closing line) or the nothing-changed box with its sentence.",
+    "What the agent said: the reply as a list of paragraphs, exactly.",
+    "Checks: two groups (from the record, from the reply), each check with its words, Pass or Fail, and for a failed check the note under it; the passed count line when the case failed.",
+    "GET /api/runs/:id/cases/:caseId/record: the record of calls and changes for Open the record and Download as a file.",
+    "POST /api/runs accepts {companyId: 'thornmere', caseIds: ['bq-7606'], agent} for Run again and returns {id}; the new run repeats this drawn result.",
+    "For Compare: the run ids to pair with this run for case BQ-7606 (screen 6 pairs the naive run with the ported run)."
+  ],
+  "openQuestions": [
+    "Compare on this screen is a button with no target, and screen 6 draws only naive_agent.py against ported_agent.py, with the line \"Both built with LangGraph\", which is not true of a template run. Spec view: open Compare with the naive run as A and this template run as B. Other view: pair this proof with the ported run (the drawn own-agent pass), or let Compare open the drawn naive against ported pair, so screen 6 is never shown with words it does not draw. The lead should choose.",
+    "This proof is the template run of screen 10, which screen 10 draws as still running (8 of 11 done). Is that run seeded as finished, so this proof opens from it, or as running?",
+    "Run and case ids are not settled anywhere yet; proposed ids are run-2026-12-22-bq-template, run-2026-12-22-bq-naive, run-2026-12-22-bq-ported, and case bq-7606. The lead should fix them in the seed data.",
+    "The Compare route here adds &case=bq-7606, which the brief's route /compare?a=:id&b=:otherRunId&case=:caseId does not have. Compare is per case (Compare · Case BQ-7606), so the param is useful, but the README must add it or Compare must take the case from the two runs."
+  ],
+  "leadNotes": [
+    "Ids, routes and contracts: README.md wins over this spec where they differ.",
+    "Compare (rule 4): a = this run, b = the most recent other finished run of the same case. On starting data that is the ported run, so the button opens /compare?a=run-2026-12-22-bq-template&b=run-2026-12-22-bq-ported&case=bq-7606. \"Both built with LangGraph\" shows only when the data makes it true."
+  ]
+}

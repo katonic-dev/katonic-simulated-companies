@@ -1,0 +1,24 @@
+{
+  "_source": "design/named-systems.json (the 66 products, groups, steps, counts); the product links of design/screens/NamedSystems.dc.html (door); written by tools/seed-products.ts",
+  "products": [
+    "wiz"
+  ],
+  "namedDoors": [
+    {
+      "system": "exposure",
+      "products": [
+        "wiz"
+      ]
+    }
+  ],
+  "namedSystems": [
+    {
+      "systems": [
+        "exposure"
+      ],
+      "products": [
+        "wiz"
+      ]
+    }
+  ]
+}

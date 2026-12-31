@@ -1,0 +1,33 @@
+/* Styles of area company. Owned by builder A1 (Overview, screens 1 and 13).
+   Loaded on every page after app.css (src/main.tsx picks up every file in src/styles/areas/).
+   Prefix every class with .company- so areas never clash. Parts used by two or more areas go in app.css. */
+
+/* Two ways to test (screen 1): a heading over two cards. */
+.company-two-ways { display: flex; flex-direction: column; gap: 14px; }
+.company-way-row { display: flex; flex-wrap: wrap; gap: 24px; }
+.company-way { flex: 1 1 320px; min-width: 0; background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.company-way > p { margin: 0; font-size: 15px; }
+
+/* Where it runs (screen 1): a card with gap 10. */
+.card.company-where { gap: 10px; }
+.company-text { margin: 0; font-size: 15px; }
+.company-strong { font-weight: 500; }
+.company-self-start { align-self: flex-start; }
+
+/* Systems tables */
+.company-systems .card-intro { text-wrap: pretty; }
+.company-system-link { font-family: var(--mono); font-size: 13px; font-weight: 700; }
+.company-tags { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.company-systems .t thead th { white-space: nowrap; }
+
+/* Two doors on one system (screen 13): two grey panels. */
+.company-door-row { display: flex; flex-wrap: wrap; gap: 16px; }
+.company-door { flex: 1 1 320px; min-width: 0; background: var(--ground); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.company-door > p { margin: 0; font-size: 15px; }
+
+/* Change date: the date field in place in the status row. */
+.company-date-form { display: inline-flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+.company-date-input { min-height: 32px; padding: 0 8px; }
+
+/* Screen 1 draws the intro of the systems card across the card (screen 13's named intro keeps the 680 px cap). */
+.company-systems-plain .card-intro.card-intro-capped { max-width: none; }

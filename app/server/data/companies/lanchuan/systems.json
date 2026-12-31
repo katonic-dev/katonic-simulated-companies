@@ -1,0 +1,68 @@
+{
+  "_source": "Catalogue katonic-agent-catalog at origin/main 5146e4c0, demo-china-company/README.md, the systems table: name (or path for systems named in Chinese), the first sentence or clause of \"What it holds\", Operations. Written by tools/seed-company-systems.ts.",
+  "systemList": [
+    {
+      "id": "registry",
+      "holds": "三家法人主体（LCG-）、十个部门（LCD-）、记录中提到的员工（LCE-）、往来单位（LCP-）",
+      "operations": 7,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "legal",
+      "holds": "合同条款手册（HTC-1 至 HTC-8）、待审查的合同（LCC-）、争议案件（LCZ-）、合同审查意见草稿",
+      "operations": 8,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "finance",
+      "holds": "公司报销制度（BXZ-1 至 BXZ-7）、报销单及所附发票和附言（BXD-）、报销审核意见草稿",
+      "operations": 7,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "office",
+      "holds": "公文管理办法（GWR-1 至 GWR-8）和规范用语（GWY-1 至 GWY-10）、发文登记（GWF-）、待校核的公文草稿（GWD-）、公文校核意见草稿",
+      "operations": 8,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "procurement",
+      "holds": "招标管理办法（ZBR-1 至 ZBR-8）、公司作为采购方发起的招标项目（LCT-）、供应商递交的投标文件（LCB-）、投标文件审查意见草稿",
+      "operations": 8,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "marketing",
+      "holds": "营销文案管理规定（YXR-1 至 YXR-8，含公司禁用词清单）、澜悦小家电的产品登记（LCS-）、待校核的小红书和抖音文案草稿（LCM-）、文案校核意见草稿",
+      "operations": 8,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "service",
+      "holds": "售后服务规定（SHR-1 至 SHR-8）、客户服务档案（KHD-）、销售订单（XSD-）、售后工单及客户原话和备注（LCK-）、工单处理意见草稿",
+      "operations": 7,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    }
+  ]
+}

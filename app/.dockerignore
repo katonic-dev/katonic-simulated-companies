@@ -1,0 +1,12 @@
+# Nothing goes to the image build but what the Dockerfile copies.
+*
+!package.json
+!package-lock.json
+!index.html
+!tsconfig.json
+!vite.config.ts
+!public
+!shared
+!src
+!server
+!deploy/start.mjs

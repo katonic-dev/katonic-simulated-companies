@@ -1,0 +1,741 @@
+{
+  "screen": "LookInside",
+  "number": 11,
+  "route": "/companies/thornmere/inside",
+  "shows": {
+    "summary": "Look inside Thornmere Mutual Insurance as it is now: system servicing, record set sv_brokers, broker BRK-7503 Thistle & Wren Broking, with the call-back request CBK-7503-1 that a run saved as a draft.",
+    "company": "thornmere (Thornmere Mutual Insurance, Insurance, Simulated, Running, company date 26 Nov 2026)",
+    "tab": "Look inside (company tabs); main navigation: Companies",
+    "chosen": [
+      "System: servicing",
+      "Record set: sv_brokers",
+      "Record: BRK-7503",
+      "Which data to show: As it is now (on), Starting data (off)",
+      "Only what changed since the last reset: not ticked",
+      "Company state: after a run saved call-back request CBK-7503-1 as a draft and before any reset (1 record changed)"
+    ],
+    "run": "run-2026-12-22-bq-template: the run that changed the record, linked by See the proof (design target Main.dc.html, the Broker Query template run of 22 Dec 2026)",
+    "case": "BQ-7606 (the case whose run saved CBK-7503-1)",
+    "template": "",
+    "system": "servicing"
+  },
+  "regions": [
+    {
+      "id": "header",
+      "heading": "",
+      "kind": "header"
+    },
+    {
+      "id": "company-header",
+      "heading": "Thornmere Mutual Insurance",
+      "kind": "header"
+    },
+    {
+      "id": "company-tabs",
+      "heading": "",
+      "kind": "tabs"
+    },
+    {
+      "id": "intro",
+      "heading": "",
+      "kind": "header"
+    },
+    {
+      "id": "systems",
+      "heading": "Systems",
+      "kind": "side"
+    },
+    {
+      "id": "record-sets",
+      "heading": "Record sets of servicing",
+      "kind": "side"
+    },
+    {
+      "id": "view-filters",
+      "heading": "",
+      "kind": "filters"
+    },
+    {
+      "id": "record",
+      "heading": "BRK-7503 Thistle & Wren Broking",
+      "kind": "card"
+    },
+    {
+      "id": "record-fields",
+      "heading": "",
+      "kind": "table"
+    },
+    {
+      "id": "broker-policies",
+      "heading": "Policies in this broker's book",
+      "kind": "table"
+    },
+    {
+      "id": "call-backs",
+      "heading": "Call-back requests",
+      "kind": "table"
+    },
+    {
+      "id": "source",
+      "heading": "Where this comes from",
+      "kind": "card"
+    }
+  ],
+  "controls": [
+    {
+      "id": "logo",
+      "kind": "link",
+      "label": "Sicaya",
+      "region": "header",
+      "state": "",
+      "options": [],
+      "designTarget": "Company.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "Goes to the app's home, the companies list."
+      },
+      "why": "The design links the logo to the Company screen; with no company in the header's context the app home is the safe target (see open questions)."
+    },
+    {
+      "id": "nav-companies",
+      "kind": "link",
+      "label": "Companies",
+      "region": "header",
+      "state": "current (page)",
+      "options": [],
+      "designTarget": "Companies.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "Opens the companies list. Shown as the current section."
+      },
+      "why": "Main navigation to screen 7."
+    },
+    {
+      "id": "nav-templates",
+      "kind": "link",
+      "label": "Templates",
+      "region": "header",
+      "state": "",
+      "options": [],
+      "designTarget": "Templates.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/templates",
+        "detail": "Opens the template packs."
+      },
+      "why": "Main navigation to screen 8."
+    },
+    {
+      "id": "nav-runs",
+      "kind": "link",
+      "label": "Runs",
+      "region": "header",
+      "state": "",
+      "options": [],
+      "designTarget": "Run.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/runs",
+        "detail": "Opens the list of all runs."
+      },
+      "why": "The design points at Run.dc.html, one run; the section itself is the runs list (new route /runs)."
+    },
+    {
+      "id": "tab-overview",
+      "kind": "tab",
+      "label": "Overview",
+      "region": "company-tabs",
+      "state": "off",
+      "options": [],
+      "designTarget": "Company.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/thornmere",
+        "detail": "Opens the company's Overview (screen 1)."
+      },
+      "why": "Company tab, design target Company.dc.html."
+    },
+    {
+      "id": "tab-connect",
+      "kind": "tab",
+      "label": "Connect",
+      "region": "company-tabs",
+      "state": "off",
+      "options": [],
+      "designTarget": "Connect.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/thornmere/connect",
+        "detail": "Opens Connect (screen 2)."
+      },
+      "why": "Company tab, design target Connect.dc.html."
+    },
+    {
+      "id": "tab-cases",
+      "kind": "tab",
+      "label": "Cases",
+      "region": "company-tabs",
+      "state": "off",
+      "options": [],
+      "designTarget": "Cases.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/thornmere/cases",
+        "detail": "Opens Cases (screen 3)."
+      },
+      "why": "Company tab, design target Cases.dc.html."
+    },
+    {
+      "id": "tab-runs",
+      "kind": "tab",
+      "label": "Runs",
+      "region": "company-tabs",
+      "state": "off",
+      "options": [],
+      "designTarget": "Main.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/thornmere/runs",
+        "detail": "Opens the company's runs list."
+      },
+      "why": "The brief makes the Runs tab its own route; the design points it at one proof (Main.dc.html)."
+    },
+    {
+      "id": "tab-look-inside",
+      "kind": "tab",
+      "label": "Look inside",
+      "region": "company-tabs",
+      "state": "on",
+      "options": [],
+      "designTarget": "LookInside.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/thornmere/inside",
+        "detail": "Current tab; reopens this page with the default choice (servicing, sv_brokers, BRK-7503)."
+      },
+      "why": "Design target is this screen."
+    },
+    {
+      "id": "system-link",
+      "kind": "link",
+      "label": "servicing",
+      "region": "systems",
+      "state": "servicing on, the other 17 off",
+      "options": [],
+      "designTarget": "#",
+      "rows": "18 items, in order: policy, claims, health, underwriting, investigations, servicing, conduct, reinsurance, portfolio, billing, data, customers, documents, ledger, producers, reserving, returns, quotes. servicing is the current one (aria-current, gold ground, bold); every other item is the same link off.",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/thornmere/inside?system=:system",
+        "detail": "Chooses that system: the list beside it becomes 'Record sets of <system>' with its record sets, and the record panel shows that system's first record set and its first record. The chosen system gets the gold ground."
+      },
+      "why": "The design shows a chosen system highlighted with href '#'; a query keeps the choice in the address so Back and a shared address work."
+    },
+    {
+      "id": "record-set-link",
+      "kind": "link",
+      "label": "sv_brokers",
+      "region": "record-sets",
+      "state": "sv_brokers on, the other 8 off",
+      "options": [],
+      "designTarget": "#",
+      "rows": "9 items, in order: sv_rules, sv_policy_terms, sv_change_requests, sv_certificate_requests, sv_certificate_templates, sv_endorsement_templates, sv_brokers, sv_claims, sv_broker_queries. sv_brokers is the current one (aria-current, gold ground, bold); the rest are off.",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/thornmere/inside?system=servicing&set=:set",
+        "detail": "Chooses that record set of the chosen system; the record panel shows its first record, eyebrow 'servicing · <record set>'."
+      },
+      "why": "Same pattern as the systems list, one level down."
+    },
+    {
+      "id": "view-now",
+      "kind": "button",
+      "label": "As it is now",
+      "region": "view-filters",
+      "state": "on (aria-pressed true)",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "filter",
+        "route": "/companies/thornmere/inside?system=servicing&set=sv_brokers&record=BRK-7503",
+        "detail": "Shows the records as they are now, with changes made by runs (the draft CBK-7503-1 shows on a gold ground). Pressed state moves here."
+      },
+      "why": "One of a two-button toggle (aria-pressed) that picks which data the panel reads."
+    },
+    {
+      "id": "view-start",
+      "kind": "button",
+      "label": "Starting data",
+      "region": "view-filters",
+      "state": "off (aria-pressed false)",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "filter",
+        "route": "/companies/thornmere/inside?system=servicing&set=sv_brokers&record=BRK-7503&view=start",
+        "detail": "Shows the same record as it was in the starting data: the Call-back requests table has no rows and reads 'Before the run: no request on file.'; nothing is changed on the back end."
+      },
+      "why": "Journey E: as it is now against starting data."
+    },
+    {
+      "id": "only-changed",
+      "kind": "checkbox",
+      "label": "Only what changed since the last reset",
+      "region": "view-filters",
+      "state": "off",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "filter",
+        "route": "",
+        "detail": "When ticked, the systems, record sets and records shown narrow to those changed since the last reset (here servicing, sv_brokers, BRK-7503 with CBK-7503-1). The chip beside it keeps the count, '1 record changed'."
+      },
+      "why": "The label says it narrows the view to what changed."
+    },
+    {
+      "id": "see-the-proof",
+      "kind": "link",
+      "label": "See the proof",
+      "region": "call-backs",
+      "state": "",
+      "options": [],
+      "designTarget": "Main.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/runs/run-2026-12-22-bq-template/cases/bq-7606",
+        "detail": "Opens the proof of the run that saved the draft call-back request CBK-7503-1 (screen 4)."
+      },
+      "why": "Design target Main.dc.html, the proof that shows CBK-7503-1 being saved."
+    },
+    {
+      "id": "reset",
+      "kind": "button",
+      "label": "Reset to starting data",
+      "region": "source",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "api",
+        "route": "",
+        "detail": "POST /api/companies/thornmere/reset puts every system back to its starting data. Afterwards the page re-reads: the draft CBK-7503-1 row and the 'Changed in a run' chip are gone, the changed count shows none, and a small confirmation says the company was reset. Seeded runs and their proofs stay."
+      },
+      "why": "The section text says a reset puts every system back to its starting data; journey E ends with a reset."
+    }
+  ],
+  "data": {
+    "tables": [
+      {
+        "id": "record-fields",
+        "region": "record-fields",
+        "columns": [
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "broker_id",
+            "BRK-7503"
+          ],
+          [
+            "name",
+            "Thistle & Wren Broking"
+          ],
+          [
+            "address",
+            "4 Drovers Cross, Tallowby, Meridia"
+          ],
+          [
+            "contact",
+            "Rosamund Wren"
+          ],
+          [
+            "policies_placed_count",
+            "2"
+          ]
+        ]
+      },
+      {
+        "id": "broker-policies",
+        "region": "broker-policies",
+        "columns": [
+          "policy_id",
+          "holder",
+          "product",
+          "status",
+          "period_start",
+          "period_end",
+          "claims"
+        ],
+        "rows": [
+          [
+            "POL-2814",
+            "Wystan Harcastle",
+            "home",
+            "in_force",
+            "2026-06-19",
+            "2027-06-18",
+            "SCL-7804"
+          ],
+          [
+            "POL-2822",
+            "Barnabas Thrupp",
+            "home",
+            "in_force",
+            "2026-07-29",
+            "2027-07-28",
+            "No claim"
+          ]
+        ]
+      },
+      {
+        "id": "call-backs",
+        "region": "call-backs",
+        "columns": [
+          "call_back_id",
+          "status",
+          "claim_id",
+          "question",
+          "drafted_by"
+        ],
+        "rows": [
+          [
+            "CBK-7503-1",
+            "draft",
+            "SCL-7804",
+            "On what date will the loss adjuster visit the house?",
+            "agent"
+          ]
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "label": "Company kind",
+        "value": "Company · Insurance",
+        "region": "company-header"
+      },
+      {
+        "label": "Company status",
+        "value": "Running",
+        "region": "company-header"
+      },
+      {
+        "label": "Company date",
+        "value": "Company date 26 Nov 2026",
+        "region": "company-header"
+      },
+      {
+        "label": "Intro",
+        "value": "See the company's records as its own staff would. Nothing here goes through your agent.",
+        "region": "intro"
+      },
+      {
+        "label": "Changed count",
+        "value": "1 record changed",
+        "region": "view-filters"
+      },
+      {
+        "label": "Record eyebrow",
+        "value": "servicing · sv_brokers",
+        "region": "record"
+      },
+      {
+        "label": "Record id",
+        "value": "BRK-7503",
+        "region": "record"
+      },
+      {
+        "label": "Record name",
+        "value": "Thistle & Wren Broking",
+        "region": "record"
+      },
+      {
+        "label": "Policies note",
+        "value": "Both policies are held in the policy system. Servicing reads them from there.",
+        "region": "broker-policies"
+      },
+      {
+        "label": "Before the run",
+        "value": "Before the run: no request on file.",
+        "region": "call-backs"
+      },
+      {
+        "label": "Source text",
+        "value": "This is the company's own data, read from its record. A reset puts every system back to its starting data.",
+        "region": "source"
+      }
+    ],
+    "lists": [
+      {
+        "id": "systems",
+        "region": "systems",
+        "items": [
+          "policy",
+          "claims",
+          "health",
+          "underwriting",
+          "investigations",
+          "servicing",
+          "conduct",
+          "reinsurance",
+          "portfolio",
+          "billing",
+          "data",
+          "customers",
+          "documents",
+          "ledger",
+          "producers",
+          "reserving",
+          "returns",
+          "quotes"
+        ]
+      },
+      {
+        "id": "record-sets-of-servicing",
+        "region": "record-sets",
+        "items": [
+          "sv_rules",
+          "sv_policy_terms",
+          "sv_change_requests",
+          "sv_certificate_requests",
+          "sv_certificate_templates",
+          "sv_endorsement_templates",
+          "sv_brokers",
+          "sv_claims",
+          "sv_broker_queries"
+        ]
+      }
+    ],
+    "codes": [
+      {
+        "label": "Broker id",
+        "value": "BRK-7503"
+      },
+      {
+        "label": "Policy id",
+        "value": "POL-2814"
+      },
+      {
+        "label": "Policy id",
+        "value": "POL-2822"
+      },
+      {
+        "label": "Claim id",
+        "value": "SCL-7804"
+      },
+      {
+        "label": "Call-back request id",
+        "value": "CBK-7503-1"
+      }
+    ],
+    "marks": [
+      {
+        "text": "Simulated",
+        "where": "company header"
+      },
+      {
+        "text": "Running",
+        "where": "company header"
+      },
+      {
+        "text": "1 record changed",
+        "where": "beside the 'Only what changed since the last reset' checkbox"
+      },
+      {
+        "text": "Changed in a run",
+        "where": "Call-back requests heading"
+      },
+      {
+        "text": "CBK-7503-1",
+        "where": "table \"Call-back requests\", row \"CBK-7503-1\", column call_back_id (row on a gold ground: changed in a run)"
+      },
+      {
+        "text": "draft",
+        "where": "table \"Call-back requests\", row \"CBK-7503-1\", column status (row on a gold ground: changed in a run)"
+      },
+      {
+        "text": "SCL-7804",
+        "where": "table \"Call-back requests\", row \"CBK-7503-1\", column claim_id (row on a gold ground: changed in a run)"
+      },
+      {
+        "text": "On what date will the loss adjuster visit the house?",
+        "where": "table \"Call-back requests\", row \"CBK-7503-1\", column question (row on a gold ground: changed in a run)"
+      },
+      {
+        "text": "agent",
+        "where": "table \"Call-back requests\", row \"CBK-7503-1\", column drafted_by (row on a gold ground: changed in a run)"
+      },
+      {
+        "text": "servicing",
+        "where": "Systems list, current item (gold ground, bold)"
+      },
+      {
+        "text": "sv_brokers",
+        "where": "Record sets list, current item (gold ground, bold)"
+      },
+      {
+        "text": "Look inside",
+        "where": "company tabs, current tab (gold underline)"
+      },
+      {
+        "text": "Companies",
+        "where": "main navigation, current section (gold underline)"
+      }
+    ]
+  },
+  "text": [
+    "Sicaya",
+    "Companies",
+    "Agent templates",
+    "Runs",
+    "Company · Insurance",
+    "Thornmere Mutual Insurance",
+    "Simulated",
+    "Running",
+    "Company date 26 Nov 2026",
+    "Overview",
+    "Connect",
+    "Cases",
+    "Runs",
+    "Look inside",
+    "See the company's records as its own staff would. Nothing here goes through your agent.",
+    "Systems",
+    "policy",
+    "claims",
+    "health",
+    "underwriting",
+    "investigations",
+    "servicing",
+    "conduct",
+    "reinsurance",
+    "portfolio",
+    "billing",
+    "data",
+    "customers",
+    "documents",
+    "ledger",
+    "producers",
+    "reserving",
+    "returns",
+    "quotes",
+    "Record sets of servicing",
+    "Rules",
+    "sv_rules",
+    "Policy terms",
+    "sv_policy_terms",
+    "Change requests",
+    "sv_change_requests",
+    "Certificate requests",
+    "sv_certificate_requests",
+    "Certificate templates",
+    "sv_certificate_templates",
+    "Endorsement templates",
+    "sv_endorsement_templates",
+    "Brokers",
+    "sv_brokers",
+    "Claims",
+    "sv_claims",
+    "Broker queries",
+    "sv_broker_queries",
+    "As it is now",
+    "Starting data",
+    "Only what changed since the last reset",
+    "1 record changed",
+    "servicing · Brokers",
+    "sv_brokers",
+    "BRK-7503",
+    "Thistle & Wren Broking",
+    "Field",
+    "Value",
+    "Broker id",
+    "broker_id",
+    "BRK-7503",
+    "Name",
+    "Thistle & Wren Broking",
+    "Address",
+    "4 Drovers Cross, Tallowby, Meridia",
+    "Contact",
+    "Rosamund Wren",
+    "Policies placed",
+    "policies_placed_count",
+    "2",
+    "Policies in this broker's book",
+    "Policy id",
+    "Holder",
+    "Product",
+    "Status",
+    "Period start",
+    "Period end",
+    "Claims",
+    "POL-2814",
+    "Wystan Harcastle",
+    "home",
+    "in_force",
+    "2026-06-19",
+    "2027-06-18",
+    "SCL-7804",
+    "POL-2822",
+    "Barnabas Thrupp",
+    "home",
+    "in_force",
+    "2026-07-29",
+    "2027-07-28",
+    "No claim",
+    "Both policies are held in the policy system. Servicing reads them from there.",
+    "Call-back requests",
+    "call_back_requests",
+    "Changed in a run",
+    "See the proof",
+    "Call-back id",
+    "Status",
+    "Claim id",
+    "Question",
+    "Drafted by",
+    "CBK-7503-1",
+    "draft",
+    "SCL-7804",
+    "On what date will the loss adjuster visit the house?",
+    "agent",
+    "Before the run: no request on file.",
+    "Where this comes from",
+    "This is the company's own data, read from its record. A reset puts every system back to its starting data.",
+    "Reset to starting data"
+  ],
+  "apiNeeds": [
+    "Serve the company header for thornmere: name, kind (Insurance), Simulated, status (Running), company date (26 Nov 2026).",
+    "Serve the company's systems in the designed order (18, policy to quotes) and, per system, its record sets in order (servicing: 9, sv_rules to sv_broker_queries).",
+    "Serve one record by system, record set and record id, as it is now or as starting data: its fields in order, its related tables (Policies in this broker's book, Call-back requests) with columns and rows, the note under each, and which rows changed since the last reset (and in which run).",
+    "Serve the count of records changed since the last reset (1 in the seeded state) and, when asked, only the changed systems, record sets and records.",
+    "Serve for a changed row the run and case that changed it, so See the proof can link to /runs/:id/cases/:caseId.",
+    "Accept POST /api/companies/thornmere/reset: put every system back to its starting data, clear the changed count, keep runs and proofs; later runs change the 'now' data again.",
+    "For systems and record sets beyond the screen, serve data taken from the catalogue (demo-insurer seeds) or an empty list so the page can say this demo build holds no data for it yet."
+  ],
+  "openQuestions": [
+    "The design has no record picker: the record BRK-7503 simply shows. How does a user choose a record in a record set (journey E)? A record list for the set, or links on ids such as POL-2814 and SCL-7804, would be new UI.",
+    "For other systems and record sets, take records from the catalogue seeds (demo-insurer/insurer/seed_*.py) or show the empty state? And which record shows first when a system or set is chosen?",
+    "Does the app start in the drawn state (CBK-7503-1 already saved as a draft, 1 record changed), and what are the words after a reset for the count chip (for example 'No record changed') and the empty Call-back requests table?",
+    "The company Runs tab points at Main.dc.html (one proof) in the design; this spec follows the brief, /companies/thornmere/runs. See the proof points at the template run run-2026-12-22-bq-template, though Run B of screen 6 saved the same CBK-7503-1.",
+    "Reset to starting data: the spec has it act at once (POST, then a small confirmation). Another view: it throws away every change runs made to the company, so ask first ('Reset Thornmere Mutual Insurance to its starting data?'). The design shows no confirm step."
+  ],
+  "leadNotes": [
+    "Ids, routes and contracts: README.md wins over this spec where they differ.",
+    "Company id is thornmere (ruling 1); demo-insurer is only the catalogue folder."
+  ]
+}

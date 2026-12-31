@@ -1,0 +1,425 @@
+{
+  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, folder demo-insurer, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
+  "systems": {
+    "policy": {
+      "tools": [
+        "search_policies",
+        "get_policy",
+        "check_policy_cover_on_date",
+        "get_policy_wording",
+        "list_policy_transactions",
+        "get_policy_transaction",
+        "calculate_cancellation_figures",
+        "cancel_policy",
+        "reinstate_policy"
+      ]
+    },
+    "claims": {
+      "tools": [
+        "list_loss_reports",
+        "get_loss_report",
+        "calculate_loss_report_dates",
+        "list_claim_file_drafts",
+        "save_claim_file_draft",
+        "register_claim",
+        "list_claims",
+        "get_claim",
+        "list_claim_drafts",
+        "get_claim_as_filed",
+        "get_claim_document",
+        "calculate_claim_dates",
+        "calculate_claim_amounts",
+        "get_claim_checklist",
+        "get_claims_handling_guide",
+        "list_letter_templates",
+        "save_claim_triage",
+        "save_pack_check",
+        "save_claim_summary",
+        "save_coverage_check",
+        "calculate_settlement",
+        "save_settlement_calculation",
+        "save_claim_letter",
+        "record_claim_decision",
+        "send_claim_letter",
+        "record_claim_payment",
+        "get_claim_money",
+        "list_reserve_proposals",
+        "save_reserve_proposal",
+        "set_claim_reserve",
+        "issue_claim_payment",
+        "update_claim_payment_status",
+        "open_claim_recovery",
+        "record_recovery_received",
+        "close_claim",
+        "reopen_claim"
+      ]
+    },
+    "health": {
+      "tools": [
+        "list_schemes",
+        "get_scheme",
+        "search_members",
+        "get_member",
+        "check_member_cover_on_date",
+        "calculate_member_benefit",
+        "list_call_back_requests",
+        "save_call_back_request",
+        "list_medical_policies",
+        "get_medical_policy",
+        "list_pre_authorisation_requests",
+        "get_pre_authorisation_request",
+        "read_pre_authorisation_request",
+        "read_pre_authorisation_document",
+        "list_pre_authorisation_drafts",
+        "save_pre_authorisation_assessment",
+        "decide_pre_authorisation",
+        "list_medical_claims",
+        "get_medical_claim",
+        "read_medical_claim",
+        "read_medical_claim_document",
+        "list_earlier_medical_claims",
+        "work_out_medical_claim",
+        "list_medical_claim_drafts",
+        "save_medical_claim_determination",
+        "decide_medical_claim",
+        "list_providers",
+        "get_provider",
+        "list_provider_invoices",
+        "get_provider_invoice",
+        "read_provider_invoice",
+        "list_earlier_provider_invoices",
+        "list_provider_invoice_drafts",
+        "save_invoice_differences",
+        "record_invoice_query"
+      ]
+    },
+    "underwriting": {
+      "tools": [
+        "get_underwriting_guidelines",
+        "get_appetite_statement",
+        "search_appetite_rules",
+        "check_appetite_answer",
+        "list_submissions",
+        "get_submission",
+        "read_submission",
+        "read_submission_document",
+        "measure_submission_against_guidelines",
+        "list_underwriting_file_drafts",
+        "save_underwriting_file",
+        "get_authority_levels",
+        "list_underwriting_referrals",
+        "get_underwriting_referral",
+        "check_referral_authority",
+        "search_referral_precedents",
+        "read_referral",
+        "read_precedent_notes",
+        "list_precedents_with_notes",
+        "list_referral_memo_drafts",
+        "save_referral_memo",
+        "get_renewal_rules",
+        "list_renewals_due",
+        "get_renewal",
+        "read_renewal",
+        "read_renewal_document",
+        "get_renewal_documents",
+        "work_out_renewal_figures",
+        "list_renewal_review_drafts",
+        "save_renewal_review"
+      ]
+    },
+    "investigations": {
+      "tools": [
+        "get_claims_handling_standards",
+        "list_closed_claims_for_review",
+        "get_closed_claim_payment_file",
+        "calculate_what_should_have_been_paid",
+        "read_closed_claim",
+        "read_closed_claim_document",
+        "get_closed_claim_documents",
+        "work_out_leakage",
+        "list_leakage_finding_drafts",
+        "save_leakage_finding",
+        "get_fraud_indicators",
+        "list_claims_for_fraud_check",
+        "list_flagged_claims",
+        "get_claim_for_checking",
+        "read_new_claim",
+        "read_new_claim_document",
+        "get_parties_earlier_claims",
+        "run_fraud_indicators",
+        "list_fraud_referral_drafts",
+        "save_fraud_referral",
+        "search_parties",
+        "get_party_links",
+        "get_claim_links",
+        "search_public_notices",
+        "get_public_notices_for_party",
+        "read_public_notices_naming_party",
+        "list_case_file_drafts",
+        "save_case_file"
+      ]
+    },
+    "servicing": {
+      "tools": [
+        "get_servicing_rules",
+        "list_change_requests",
+        "get_change_request",
+        "list_change_drafts",
+        "save_change_draft",
+        "list_endorsement_drafts",
+        "save_endorsement_draft",
+        "get_policy_as_it_stands_on_date",
+        "calculate_premium_adjustment",
+        "check_gap_in_cover",
+        "list_claims_on_policy",
+        "measure_change_as_read",
+        "get_certificate_template",
+        "get_endorsement_templates",
+        "list_certificate_requests",
+        "get_certificate_request",
+        "list_certificate_drafts",
+        "save_certificate_draft",
+        "read_request_as_it_reads",
+        "read_policy_wording_on_date",
+        "get_request_to_prepare",
+        "save_prepared_draft",
+        "list_brokers",
+        "get_broker",
+        "check_broker_book",
+        "get_policy_for_broker",
+        "get_claim_status_for_broker",
+        "list_broker_queries",
+        "list_broker_call_back_requests",
+        "save_broker_call_back_request"
+      ]
+    },
+    "conduct": {
+      "tools": [
+        "get_complaints_procedure",
+        "list_complaints",
+        "get_complaint",
+        "get_complaint_as_received",
+        "list_claims_on_the_complaint_policy",
+        "list_letters_sent_to_the_customer",
+        "list_earlier_complaints_by_the_customer",
+        "calculate_complaint_deadlines",
+        "list_complaint_response_drafts",
+        "save_complaint_response",
+        "get_conduct_rules",
+        "list_audit_samples",
+        "get_audit_sample",
+        "measure_audit_file_against_conduct_rules",
+        "read_audit_file",
+        "read_audit_file_document",
+        "list_audit_record_drafts",
+        "save_audit_record",
+        "list_regulatory_publications",
+        "get_regulatory_publication",
+        "get_obligations_register",
+        "search_obligations_register",
+        "read_obligation",
+        "read_regulatory_publication",
+        "list_regulatory_impact_note_drafts",
+        "save_regulatory_impact_note",
+        "get_litigation_document_guide",
+        "list_disputed_claims",
+        "get_disputed_claim",
+        "list_document_schedule_drafts",
+        "save_document_schedule"
+      ]
+    },
+    "reinsurance": {
+      "tools": [
+        "list_binders_and_treaties",
+        "get_binder_or_treaty",
+        "list_bordereaux",
+        "get_bordereau",
+        "measure_bordereau_against_terms",
+        "read_bordereau_as_sent",
+        "read_bordereau_row",
+        "read_binder_or_treaty_terms",
+        "list_bordereau_difference_drafts",
+        "save_bordereau_differences",
+        "list_paid_claims_for_recovery",
+        "get_paid_claim",
+        "calculate_treaty_recovery",
+        "read_paid_claims_as_filed",
+        "read_paid_claim_as_filed",
+        "work_out_recovery_with_events",
+        "list_recoveries_raised",
+        "list_recovery_list_drafts",
+        "save_recovery_list",
+        "list_partners",
+        "get_partner",
+        "measure_partner_against_service_levels",
+        "read_partner_as_reported",
+        "list_partner_review_drafts",
+        "save_partner_review",
+        "get_personal_lines_treaty",
+        "calculate_cession_for_claim",
+        "get_personal_lines_treaty_account"
+      ]
+    },
+    "portfolio": {
+      "tools": [
+        "list_catalogue_products",
+        "get_product",
+        "get_what_refers_to",
+        "search_product_catalogue",
+        "list_proposed_product_changes",
+        "get_proposed_product_change",
+        "read_proposed_change_as_it_reads",
+        "read_catalogue_clause",
+        "get_pricing_method",
+        "list_pricing_segments",
+        "get_segment_experience",
+        "check_segment_credibility",
+        "calculate_premium_change_for_target_loss_ratio",
+        "get_exposure_warehouse_guide",
+        "run_exposure_query",
+        "get_concentration_limits",
+        "measure_portfolio_against_concentration_limits",
+        "check_portfolio_answer",
+        "list_portfolio_questions_for_a_person",
+        "save_portfolio_question_for_a_person"
+      ]
+    },
+    "billing": {
+      "tools": [
+        "get_billing_rules",
+        "search_billing_accounts",
+        "get_billing_account",
+        "list_invoices",
+        "get_invoice",
+        "list_payments",
+        "record_payment",
+        "get_payment",
+        "list_delinquencies",
+        "get_delinquency",
+        "check_reinstatement_after_non_payment",
+        "list_refunds",
+        "list_billing_drafts",
+        "save_billing_review",
+        "save_refund_request",
+        "record_returned_payment",
+        "apply_unapplied_payment",
+        "send_billing_notice",
+        "cancel_policy_for_non_payment",
+        "approve_refund",
+        "write_off_invoice_amount"
+      ]
+    },
+    "data": {
+      "tools": [
+        "get_vehicle_record",
+        "get_weather_on_date",
+        "list_weather_warnings",
+        "screen_name",
+        "get_watchlist_entry",
+        "find_address",
+        "get_property_record"
+      ]
+    },
+    "customers": {
+      "tools": [
+        "search_customers",
+        "get_customer",
+        "list_customer_contacts",
+        "save_customer_contact_note"
+      ]
+    },
+    "documents": {
+      "tools": [
+        "get_delivery_rules",
+        "list_outbound_documents",
+        "get_outbound_document",
+        "list_delivery_review_drafts",
+        "save_delivery_review",
+        "record_delivery_outcome",
+        "resend_document"
+      ]
+    },
+    "ledger": {
+      "tools": [
+        "list_ledger_accounts",
+        "get_trial_balance",
+        "list_journal_entries",
+        "post_journal_entry",
+        "get_journal_entry",
+        "reconcile_ledger_with_sources",
+        "list_reconciliation_notes",
+        "save_reconciliation_note"
+      ]
+    },
+    "producers": {
+      "tools": [
+        "get_commission_plan",
+        "list_producers",
+        "get_producer",
+        "list_commission_statements",
+        "get_commission_statement",
+        "check_commission_statement",
+        "list_commission_review_drafts",
+        "save_commission_review",
+        "set_commission_statement_status"
+      ]
+    },
+    "reserving": {
+      "tools": [
+        "list_triangles",
+        "get_triangle",
+        "check_triangle",
+        "get_chain_ladder",
+        "get_reserve_position",
+        "get_case_reserves_of_open_claims",
+        "list_reserve_selection_drafts",
+        "save_reserve_selection"
+      ]
+    },
+    "returns": {
+      "tools": [
+        "list_returns",
+        "get_return",
+        "check_return_against_records",
+        "list_return_review_drafts",
+        "save_return_review",
+        "correct_return_line",
+        "record_return_filed"
+      ]
+    },
+    "quotes": {
+      "tools": [
+        "get_product_model",
+        "get_rating_tables",
+        "list_quotes",
+        "create_quote",
+        "get_quote",
+        "calculate_quote_premium",
+        "rate_quote",
+        "decide_quote_referral",
+        "bind_quote",
+        "issue_policy_from_quote",
+        "list_quote_recommendation_drafts",
+        "save_quote_recommendation"
+      ]
+    }
+  },
+  "seed": {
+    "_source": "Screen 2 (design/spec/Connect.json): servicing chosen, one call received at 21:00.",
+    "chosen": [
+      "servicing"
+    ],
+    "doors": {},
+    "calls": {
+      "firstAt": "21:00",
+      "rows": [
+        {
+          "operation": "get_claim_status_for_broker",
+          "system": "servicing",
+          "door": "MCP",
+          "outcome": "Answered"
+        }
+      ]
+    }
+  }
+}

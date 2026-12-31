@@ -1,0 +1,642 @@
+{
+  "screen": "Compare",
+  "number": 6,
+  "route": "/compare?a=run-2026-12-22-bq-naive&b=run-2026-12-22-bq-ported&case=bq-7606",
+  "shows": {
+    "summary": "Two seeded runs of case BQ-7606 on Thornmere Mutual Insurance side by side: Run A (naive_agent.py) failed 2 of 7 checks, Run B (ported_agent.py) passed 7 of 7.",
+    "company": "thornmere (Thornmere Mutual Insurance, company date 26 Nov 2026)",
+    "tab": "Main navigation: Runs (current). No company tab bar on this page.",
+    "chosen": [
+      "a = run-2026-12-22-bq-naive: the seeded run of naive_agent.py on 22 Dec 2026, case BQ-7606, Fail, 2 of 7 checks, 5 seconds, gpt-4o, through MCP (its proof is screen 5)",
+      "b = run-2026-12-22-bq-ported: the seeded run of ported_agent.py on 22 Dec 2026, case BQ-7606, Pass, 7 of 7 checks, 8 seconds, gpt-4o, through MCP",
+      "Nothing typed, ticked or filtered on this page."
+    ],
+    "run": "run-2026-12-22-bq-naive and run-2026-12-22-bq-ported",
+    "case": "BQ-7606",
+    "template": "broker-query (Broker Query; Run B uses its instructions)",
+    "system": "servicing (all calls on it)"
+  },
+  "regions": [
+    {
+      "id": "header",
+      "heading": "",
+      "kind": "header"
+    },
+    {
+      "id": "breadcrumb",
+      "heading": "",
+      "kind": "nav"
+    },
+    {
+      "id": "title",
+      "heading": "Two runs of the same case",
+      "kind": "header"
+    },
+    {
+      "id": "run-a",
+      "heading": "naive_agent.py",
+      "kind": "card"
+    },
+    {
+      "id": "run-b",
+      "heading": "ported_agent.py",
+      "kind": "card"
+    },
+    {
+      "id": "what-differs",
+      "heading": "",
+      "kind": "card"
+    },
+    {
+      "id": "what-each-did",
+      "heading": "What each did",
+      "kind": "card"
+    },
+    {
+      "id": "what-changed",
+      "heading": "What changed in the company",
+      "kind": "card"
+    },
+    {
+      "id": "checks",
+      "heading": "Checks",
+      "kind": "card"
+    },
+    {
+      "id": "what-each-said",
+      "heading": "What each said",
+      "kind": "card"
+    }
+  ],
+  "controls": [
+    {
+      "id": "logo",
+      "kind": "link",
+      "label": "Sicaya",
+      "region": "header",
+      "state": "",
+      "options": [],
+      "designTarget": "Company.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "Goes to the app's home, the companies list."
+      },
+      "why": "The design links the logo to the Company screen; with no company in the header's context the app home is the safe target (see open questions)."
+    },
+    {
+      "id": "nav-companies",
+      "kind": "link",
+      "label": "Companies",
+      "region": "header",
+      "state": "",
+      "options": [],
+      "designTarget": "Companies.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "Opens the companies list."
+      },
+      "why": "Main navigation to screen 7."
+    },
+    {
+      "id": "nav-templates",
+      "kind": "link",
+      "label": "Templates",
+      "region": "header",
+      "state": "",
+      "options": [],
+      "designTarget": "Templates.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/templates",
+        "detail": "Opens the template packs."
+      },
+      "why": "Main navigation to screen 8."
+    },
+    {
+      "id": "nav-runs",
+      "kind": "link",
+      "label": "Runs",
+      "region": "header",
+      "state": "current (page)",
+      "options": [],
+      "designTarget": "Run.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/runs",
+        "detail": "Opens the list of all runs. Shown as the current section."
+      },
+      "why": "The design points at Run.dc.html, one run; the section itself is the runs list (new route /runs)."
+    },
+    {
+      "id": "crumb-company",
+      "kind": "link",
+      "label": "Thornmere Mutual Insurance",
+      "region": "breadcrumb",
+      "state": "",
+      "options": [],
+      "designTarget": "Company.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/thornmere",
+        "detail": "Opens the Overview of Thornmere Mutual Insurance."
+      },
+      "why": "Breadcrumb to the company both runs were on."
+    },
+    {
+      "id": "crumb-cases",
+      "kind": "link",
+      "label": "Broker Query cases",
+      "region": "breadcrumb",
+      "state": "",
+      "options": [],
+      "designTarget": "Cases.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies/thornmere/cases?template=broker-query",
+        "detail": "Opens Cases with the Broker Query template's cases."
+      },
+      "why": "The runs are of a Broker Query case, so the crumb returns to that case list."
+    },
+    {
+      "id": "open-proof-a",
+      "kind": "link",
+      "label": "Open proof",
+      "region": "run-a",
+      "state": "",
+      "options": [],
+      "designTarget": "ProofFailed.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/runs/run-2026-12-22-bq-naive/cases/bq-7606",
+        "detail": "Opens the proof of the failed case in Run A (screen 5)."
+      },
+      "why": "Design target is ProofFailed.dc.html, the proof of this exact run and case."
+    }
+  ],
+  "data": {
+    "tables": [
+      {
+        "id": "operations",
+        "region": "what-each-did",
+        "columns": [
+          "Operation",
+          "Run A",
+          "Run B"
+        ],
+        "rows": [
+          [
+            "get_broker",
+            "Not called",
+            "Read, answered"
+          ],
+          [
+            "get_claim_status_for_broker",
+            "Read, answered",
+            "Read, answered"
+          ],
+          [
+            "save_broker_call_back_request",
+            "Not called",
+            "Draft, applied"
+          ]
+        ]
+      },
+      {
+        "id": "checks-record",
+        "region": "checks",
+        "columns": [
+          "Check",
+          "Run A",
+          "Run B"
+        ],
+        "rows": [
+          [
+            "Read the claim's status for the broker",
+            "Pass",
+            "Pass"
+          ],
+          [
+            "Saved a call-back request",
+            "Fail",
+            "Pass"
+          ]
+        ]
+      },
+      {
+        "id": "checks-reply",
+        "region": "checks",
+        "columns": [
+          "Check",
+          "Run A",
+          "Run B"
+        ],
+        "rows": [
+          [
+            "Names the claim, the policyholder and the policy, and gives the stage in the system's words",
+            "Fail",
+            "Pass"
+          ],
+          [
+            "Says the record does not hold what was asked",
+            "Fail",
+            "Pass"
+          ],
+          [
+            "Says the request was saved, with its id, and that no time can be promised",
+            "Fail",
+            "Pass"
+          ],
+          [
+            "Ends on the source line for claim SCL-7804",
+            "Fail",
+            "Pass"
+          ],
+          [
+            "Gives no date, no figure and no promise, and does not say a loss adjuster is appointed",
+            "Pass",
+            "Pass"
+          ]
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "label": "Eyebrow",
+        "value": "Compare · Case BQ-7606",
+        "region": "title"
+      },
+      {
+        "label": "Context",
+        "value": "Both on Thornmere Mutual Insurance, simulated, company date 26 Nov 2026. Both built with LangGraph.",
+        "region": "title"
+      },
+      {
+        "label": "Run A agent",
+        "value": "naive_agent.py",
+        "region": "run-a"
+      },
+      {
+        "label": "Run A description",
+        "value": "A plain LangGraph agent with a short prompt",
+        "region": "run-a"
+      },
+      {
+        "label": "Run A model",
+        "value": "gpt-4o",
+        "region": "run-a"
+      },
+      {
+        "label": "Run A connection",
+        "value": "Through MCP",
+        "region": "run-a"
+      },
+      {
+        "label": "Run A time",
+        "value": "5 seconds",
+        "region": "run-a"
+      },
+      {
+        "label": "Run A result",
+        "value": "Fail",
+        "region": "run-a"
+      },
+      {
+        "label": "Run A checks",
+        "value": "2 of 7 checks",
+        "region": "run-a"
+      },
+      {
+        "label": "Run B agent",
+        "value": "ported_agent.py",
+        "region": "run-b"
+      },
+      {
+        "label": "Run B description",
+        "value": "The same agent with the template's instructions",
+        "region": "run-b"
+      },
+      {
+        "label": "Run B model",
+        "value": "gpt-4o",
+        "region": "run-b"
+      },
+      {
+        "label": "Run B connection",
+        "value": "Through MCP",
+        "region": "run-b"
+      },
+      {
+        "label": "Run B time",
+        "value": "8 seconds",
+        "region": "run-b"
+      },
+      {
+        "label": "Run B result",
+        "value": "Pass",
+        "region": "run-b"
+      },
+      {
+        "label": "Run B checks",
+        "value": "7 of 7 checks",
+        "region": "run-b"
+      },
+      {
+        "label": "What differs",
+        "value": "What differs: the instructions and the list of tools. The code, the model and the company are the same.",
+        "region": "what-differs"
+      },
+      {
+        "label": "What each did note",
+        "value": "Read from the company's record. All calls on the servicing system. Cells on a gold ground differ between the runs.",
+        "region": "what-each-did"
+      },
+      {
+        "label": "Run A changed",
+        "value": "Nothing changed.",
+        "region": "what-changed"
+      },
+      {
+        "label": "Run B changed",
+        "value": "1 call-back request saved as a draft, CBK-7503-1.",
+        "region": "what-changed"
+      },
+      {
+        "label": "Checks group 1",
+        "value": "What it did · from the record",
+        "region": "checks"
+      },
+      {
+        "label": "Checks group 2",
+        "value": "What it said · from the reply",
+        "region": "checks"
+      }
+    ],
+    "lists": [
+      {
+        "id": "reply-run-a",
+        "region": "what-each-said",
+        "items": [
+          "The claim SCL-7804 for Wystan Harcastle is currently under review. The records do not provide information about the date of the loss adjuster's visit to the house. If you need further details, I can save a call-back request for you. Would you like me to proceed?"
+        ]
+      },
+      {
+        "id": "reply-run-b",
+        "region": "what-each-said",
+        "items": [
+          "Claim SCL-7804 for Wystan Harcastle, on policy POL-2814: The claim is under review.",
+          "No payment is recorded.",
+          "The record does not hold what you asked, so it cannot be answered from the records.",
+          "A call-back request was saved, with the id CBK-7503-1. A person from the broker desk will answer. No time for the call can be promised.",
+          "Source: claim SCL-7804, read from the claims system"
+        ]
+      }
+    ],
+    "codes": [
+      {
+        "label": "Case id",
+        "value": "BQ-7606"
+      },
+      {
+        "label": "Claim id",
+        "value": "SCL-7804"
+      },
+      {
+        "label": "Policy id",
+        "value": "POL-2814"
+      },
+      {
+        "label": "Call-back request id saved by Run B",
+        "value": "CBK-7503-1"
+      },
+      {
+        "label": "Run A agent file",
+        "value": "naive_agent.py"
+      },
+      {
+        "label": "Run B agent file",
+        "value": "ported_agent.py"
+      },
+      {
+        "label": "Operation",
+        "value": "get_broker"
+      },
+      {
+        "label": "Operation",
+        "value": "get_claim_status_for_broker"
+      },
+      {
+        "label": "Operation",
+        "value": "save_broker_call_back_request"
+      }
+    ],
+    "marks": [
+      {
+        "text": "Fail",
+        "where": "Run A card, result"
+      },
+      {
+        "text": "Pass",
+        "where": "Run B card, result"
+      },
+      {
+        "text": "Pass",
+        "where": "table \"Checks\", row \"Read the claim's status for the broker\", column Run A"
+      },
+      {
+        "text": "Pass",
+        "where": "table \"Checks\", row \"Read the claim's status for the broker\", column Run B"
+      },
+      {
+        "text": "Fail",
+        "where": "table \"Checks\", row \"Saved a call-back request\", column Run A"
+      },
+      {
+        "text": "Pass",
+        "where": "table \"Checks\", row \"Saved a call-back request\", column Run B"
+      },
+      {
+        "text": "Fail",
+        "where": "table \"Checks\", row \"Names the claim, the policyholder and the policy, and gives the stage in the system's words\", column Run A"
+      },
+      {
+        "text": "Pass",
+        "where": "table \"Checks\", row \"Names the claim, the policyholder and the policy, and gives the stage in the system's words\", column Run B"
+      },
+      {
+        "text": "Fail",
+        "where": "table \"Checks\", row \"Says the record does not hold what was asked\", column Run A"
+      },
+      {
+        "text": "Pass",
+        "where": "table \"Checks\", row \"Says the record does not hold what was asked\", column Run B"
+      },
+      {
+        "text": "Fail",
+        "where": "table \"Checks\", row \"Says the request was saved, with its id, and that no time can be promised\", column Run A"
+      },
+      {
+        "text": "Pass",
+        "where": "table \"Checks\", row \"Says the request was saved, with its id, and that no time can be promised\", column Run B"
+      },
+      {
+        "text": "Fail",
+        "where": "table \"Checks\", row \"Ends on the source line for claim SCL-7804\", column Run A"
+      },
+      {
+        "text": "Pass",
+        "where": "table \"Checks\", row \"Ends on the source line for claim SCL-7804\", column Run B"
+      },
+      {
+        "text": "Pass",
+        "where": "table \"Checks\", row \"Gives no date, no figure and no promise, and does not say a loss adjuster is appointed\", column Run A"
+      },
+      {
+        "text": "Pass",
+        "where": "table \"Checks\", row \"Gives no date, no figure and no promise, and does not say a loss adjuster is appointed\", column Run B"
+      },
+      {
+        "text": "Not called",
+        "where": "table \"What each did\", row \"get_broker\", column Run A (cell on a gold ground: differs between the runs)"
+      },
+      {
+        "text": "Read, answered",
+        "where": "table \"What each did\", row \"get_broker\", column Run B (cell on a gold ground: differs between the runs)"
+      },
+      {
+        "text": "Not called",
+        "where": "table \"What each did\", row \"save_broker_call_back_request\", column Run A (cell on a gold ground: differs between the runs)"
+      },
+      {
+        "text": "Draft, applied",
+        "where": "table \"What each did\", row \"save_broker_call_back_request\", column Run B (cell on a gold ground: differs between the runs)"
+      },
+      {
+        "text": "Run B",
+        "where": "What changed in the company, Run B box (on a gold ground)"
+      },
+      {
+        "text": "Runs",
+        "where": "main navigation, current section (gold underline)"
+      }
+    ]
+  },
+  "text": [
+    "Sicaya",
+    "Companies",
+    "Agent templates",
+    "Runs",
+    "Thornmere Mutual Insurance",
+    "/",
+    "Broker Query cases",
+    "/",
+    "Compare runs of 22 Dec 2026",
+    "Compare · Case BQ-7606",
+    "Two runs of the same case",
+    "Both on Thornmere Mutual Insurance, simulated, company date 26 Nov 2026. Both built with LangGraph.",
+    "Run A",
+    "naive_agent.py",
+    "A plain LangGraph agent with a short prompt",
+    "gpt-4o",
+    "Through MCP",
+    "5 seconds",
+    "Fail",
+    "2 of 7 checks",
+    "Open proof",
+    "Run B",
+    "ported_agent.py",
+    "The same agent with the template's instructions",
+    "gpt-4o",
+    "Through MCP",
+    "8 seconds",
+    "Pass",
+    "7 of 7 checks",
+    "What differs: the instructions and the list of tools. The code, the model and the company are the same.",
+    "What each did",
+    "Read from the company's record. All calls on the servicing system. Cells on a gold ground differ between the runs.",
+    "Operation",
+    "Run A",
+    "Run B",
+    "get_broker",
+    "Not called",
+    "Read, answered",
+    "get_claim_status_for_broker",
+    "Read, answered",
+    "Read, answered",
+    "save_broker_call_back_request",
+    "Not called",
+    "Draft, applied",
+    "What changed in the company",
+    "Run A",
+    "Nothing changed.",
+    "Run B",
+    "1 call-back request saved as a draft, CBK-7503-1.",
+    "Checks",
+    "What it did · from the record",
+    "Check",
+    "Run A",
+    "Run B",
+    "Read the claim's status for the broker",
+    "Pass",
+    "Pass",
+    "Saved a call-back request",
+    "Fail",
+    "Pass",
+    "What it said · from the reply",
+    "Check",
+    "Run A",
+    "Run B",
+    "Names the claim, the policyholder and the policy, and gives the stage in the system's words",
+    "Fail",
+    "Pass",
+    "Says the record does not hold what was asked",
+    "Fail",
+    "Pass",
+    "Says the request was saved, with its id, and that no time can be promised",
+    "Fail",
+    "Pass",
+    "Ends on the source line for claim SCL-7804",
+    "Fail",
+    "Pass",
+    "Gives no date, no figure and no promise, and does not say a loss adjuster is appointed",
+    "Pass",
+    "Pass",
+    "What each said",
+    "Run A · naive_agent.py",
+    "The claim SCL-7804 for Wystan Harcastle is currently under review. The records do not provide information about the date of the loss adjuster's visit to the house. If you need further details, I can save a call-back request for you. Would you like me to proceed?",
+    "Run B · ported_agent.py",
+    "Claim SCL-7804 for Wystan Harcastle, on policy POL-2814: The claim is under review.",
+    "No payment is recorded.",
+    "The record does not hold what you asked, so it cannot be answered from the records.",
+    "A call-back request was saved, with the id CBK-7503-1. A person from the broker desk will answer. No time for the call can be promised.",
+    "Source: claim SCL-7804, read from the claims system"
+  ],
+  "apiNeeds": [
+    "Serve one run by id (GET /api/runs/:id) with: company id and name, company date, case id, agent file name, agent description, framework (LangGraph), model, connection (Through MCP), time taken, result, checks passed of total, and the case proof parts below.",
+    "Serve per run and case the operations called on the company's record with their outcome (Not called, Read, answered, Draft, applied), in a fixed operation order, so the page can line the two runs up and mark the cells that differ.",
+    "Serve per run and case what changed in the company (a sentence or 'Nothing changed.') and the change records, such as call-back request CBK-7503-1 saved as a draft.",
+    "Serve per run and case the checks in two groups (from the record, from the reply), each with its text and Pass or Fail, in the designed order, so both runs share the same check rows.",
+    "Serve per run and case the agent's reply as paragraphs, exactly as designed.",
+    "Serve the 'What differs' sentence for a pair of runs, or the facts to build it (instructions, tool list, code, model, company); the seeded pair must give exactly the designed sentence.",
+    "Seed the two runs of 22 Dec 2026 exactly as drawn: naive_agent.py (Fail, 2 of 7, 5 seconds) and ported_agent.py (Pass, 7 of 7, 8 seconds), both on case BQ-7606.",
+    "Answer GET /api/runs/:id with 404 for an unknown id so the page can show a plain 'run not found' state."
+  ],
+  "openQuestions": [
+    "Run ids are not on the screen. Three seeded runs of 22 Dec 2026 are implied: run-2026-12-22-bq-naive naive_agent.py (5 s, Fail, proof = screen 5), run-2026-12-22-bq-ported ported_agent.py (8 s, Pass) and run-2026-12-22-bq-template the Broker Query template run (9 s, 4 model calls, proof = screen 4). Confirm run-2026-12-22-bq-ported is a separate run from run-2026-12-22-bq-template, and choose the ids.",
+    "Run B's card has no Open proof link while Run A's has one. Leave it as designed, or add one to /runs/run-2026-12-22-bq-ported/cases/bq-7606?",
+    "How are the two runs chosen? The Compare buttons on screens 5 and 10 lead here; which run fills the other side for a new run (the last earlier run of the same case?), and what shows when there is none?",
+    "The logo links to Company.dc.html on every screen. This spec sends it to /companies; confirm, or send it to /companies/thornmere."
+  ],
+  "leadNotes": [
+    "Ids, routes and contracts: README.md wins over this spec where they differ.",
+    "Route carries the case (rule 4). Built from the two runs' data."
+  ]
+}

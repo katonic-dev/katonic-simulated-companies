@@ -1,0 +1,670 @@
+{
+  "screen": "Company",
+  "number": 1,
+  "route": "/companies/:id",
+  "shows": {
+    "summary": "The Overview tab of Thornmere Mutual Insurance, a started (Running) simulated company with company date 26 Nov 2026, as seeded.",
+    "company": "thornmere (Thornmere Mutual Insurance)",
+    "tab": "Overview",
+    "chosen": [
+      "Main nav: Companies current",
+      "Company tab: Overview current",
+      "Company status: Running (seed status running)",
+      "Company date at its starting value 26 Nov 2026"
+    ],
+    "run": "",
+    "case": "",
+    "template": "",
+    "system": ""
+  },
+  "regions": [
+    {
+      "id": "header",
+      "heading": "",
+      "kind": "header"
+    },
+    {
+      "id": "main-nav",
+      "heading": "",
+      "kind": "nav"
+    },
+    {
+      "id": "intro",
+      "heading": "Thornmere Mutual Insurance",
+      "kind": "header"
+    },
+    {
+      "id": "company-tabs",
+      "heading": "",
+      "kind": "tabs"
+    },
+    {
+      "id": "facts",
+      "heading": "",
+      "kind": "card"
+    },
+    {
+      "id": "two-ways",
+      "heading": "Two ways to test",
+      "kind": "card"
+    },
+    {
+      "id": "systems",
+      "heading": "The 18 systems",
+      "kind": "table"
+    },
+    {
+      "id": "where-it-runs",
+      "heading": "Where it runs",
+      "kind": "card"
+    }
+  ],
+  "controls": [
+    {
+      "id": "logo",
+      "kind": "link",
+      "label": "Sicaya",
+      "region": "header",
+      "state": "",
+      "options": [],
+      "designTarget": "Company.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Goes to the Companies list, the home page of a signed-in user.",
+        "route": "/companies"
+      },
+      "why": "The design points the logo at this company only because it is the first screen; in the app the logo is home, and the brief makes Companies the landing page."
+    },
+    {
+      "id": "nav-companies",
+      "kind": "link",
+      "label": "Companies",
+      "region": "main-nav",
+      "state": "on",
+      "options": [],
+      "designTarget": "Companies.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Opens the Companies list. Shown as the current item (gold underline) on every company page.",
+        "route": "/companies"
+      },
+      "why": "A company page sits under Companies, so Companies is the current main item."
+    },
+    {
+      "id": "nav-templates",
+      "kind": "link",
+      "label": "Templates",
+      "region": "main-nav",
+      "state": "off",
+      "options": [],
+      "designTarget": "Templates.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Opens the Templates page (screen 8).",
+        "route": "/templates"
+      },
+      "why": "Same target as the design."
+    },
+    {
+      "id": "nav-runs",
+      "kind": "link",
+      "label": "Runs",
+      "region": "main-nav",
+      "state": "off",
+      "options": [],
+      "designTarget": "Run.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Opens the list of all runs (new page in the brief).",
+        "route": "/runs"
+      },
+      "why": "The design points at a single run (Run.dc.html); the brief gives the main Runs item the new /runs list."
+    },
+    {
+      "id": "change-date",
+      "kind": "button",
+      "label": "Change date",
+      "region": "intro",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "api",
+        "detail": "Opens a small date field in place beside the button with Save and Cancel. Save sends the new date (PATCH /api/companies/thornmere {companyDate}); the line then reads \"Company date <new date>\". Reset to starting data puts 26 Nov 2026 back."
+      },
+      "why": "The company date is company state the back end holds; changing it is a real change while the process runs."
+    },
+    {
+      "id": "reset-company",
+      "kind": "button",
+      "label": "Reset to starting data",
+      "region": "intro",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "api",
+        "detail": "Asks the back end to put this company back to its starting data (POST /api/companies/thornmere/reset): records changed by runs go back, the company date goes back to 26 Nov 2026. Runs stay. A small confirmation \"Back to starting data.\" shows beside the button."
+      },
+      "why": "Journey E needs reset to starting data; this is the same action from the Overview."
+    },
+    {
+      "id": "run-template",
+      "kind": "button",
+      "label": "Run a template",
+      "region": "intro",
+      "state": "",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Opens Templates with the Insurance pack chosen (the 31 templates that work on this company, screen 8 state). Choosing a template there leads on to its page and to Cases with ?template=<id>.",
+        "route": "/templates?pack=insurance"
+      },
+      "why": "Running a template starts by choosing one; screen 8 is where templates are chosen."
+    },
+    {
+      "id": "connect-agent",
+      "kind": "link",
+      "label": "Connect your agent",
+      "region": "intro",
+      "state": "",
+      "options": [],
+      "designTarget": "Connect.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Opens the Connect tab, where systems are chosen and the address and key are copied.",
+        "route": "/companies/thornmere/connect"
+      },
+      "why": "Same target as the design (the Connect tab of this company)."
+    },
+    {
+      "id": "tab-overview",
+      "kind": "tab",
+      "label": "Overview",
+      "region": "company-tabs",
+      "state": "on",
+      "options": [],
+      "designTarget": "Company.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Stays on this Overview tab; shown as current.",
+        "route": "/companies/thornmere"
+      },
+      "why": "The tab of this screen."
+    },
+    {
+      "id": "tab-connect",
+      "kind": "tab",
+      "label": "Connect",
+      "region": "company-tabs",
+      "state": "off",
+      "options": [],
+      "designTarget": "Connect.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Opens the Connect tab of this company.",
+        "route": "/companies/thornmere/connect"
+      },
+      "why": "Brief route for screens 2 and 14."
+    },
+    {
+      "id": "tab-cases",
+      "kind": "tab",
+      "label": "Cases",
+      "region": "company-tabs",
+      "state": "off",
+      "options": [],
+      "designTarget": "Cases.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Opens the Cases tab of this company.",
+        "route": "/companies/thornmere/cases"
+      },
+      "why": "Brief route for screen 3."
+    },
+    {
+      "id": "tab-runs",
+      "kind": "tab",
+      "label": "Runs",
+      "region": "company-tabs",
+      "state": "off",
+      "options": [],
+      "designTarget": "Main.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Opens the Runs tab of this company: its runs, newest first.",
+        "route": "/companies/thornmere/runs"
+      },
+      "why": "The brief adds /companies/:id/runs as the Runs tab; the design points at one proof (Main.dc.html)."
+    },
+    {
+      "id": "tab-inside",
+      "kind": "tab",
+      "label": "Look inside",
+      "region": "company-tabs",
+      "state": "off",
+      "options": [],
+      "designTarget": "LookInside.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Opens the Look inside tab of this company.",
+        "route": "/companies/thornmere/inside"
+      },
+      "why": "Brief route for screen 11."
+    },
+    {
+      "id": "card-connect-agent",
+      "kind": "link",
+      "label": "Connect your agent",
+      "region": "two-ways",
+      "state": "",
+      "options": [],
+      "designTarget": "Connect.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Opens the Connect tab of this company.",
+        "route": "/companies/thornmere/connect"
+      },
+      "why": "Same target as the design."
+    },
+    {
+      "id": "see-templates",
+      "kind": "link",
+      "label": "See the 31 templates",
+      "region": "two-ways",
+      "state": "",
+      "options": [],
+      "designTarget": "#",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "detail": "Opens Templates with the Insurance pack chosen, showing the 31 templates that work on Thornmere (screen 8 state).",
+        "route": "/templates?pack=insurance"
+      },
+      "why": "The design leaves it as #; the 31 templates are the Insurance pack shown on screen 8."
+    },
+    {
+      "id": "deploy-katonic",
+      "kind": "link",
+      "label": "Deploy on Katonic",
+      "region": "where-it-runs",
+      "state": "",
+      "options": [],
+      "designTarget": "#",
+      "rows": "",
+      "behaviour": {
+        "type": "notInDemo",
+        "detail": "Shows the shared note \"Not part of this demo build.\" under the link and nothing else."
+      },
+      "why": "Deploying is outside the product demo, and the build may not call an outside site."
+    }
+  ],
+  "data": {
+    "tables": [
+      {
+        "id": "systems",
+        "region": "systems",
+        "columns": [
+          "System",
+          "What it holds",
+          "Operations",
+          "Doors"
+        ],
+        "rows": [
+          [
+            "policy",
+            "Policies with their schedules and endorsements",
+            "9",
+            "MCP, OpenAPI"
+          ],
+          [
+            "claims",
+            "Loss reports, claims with their documents, settlements",
+            "36",
+            "MCP, OpenAPI"
+          ],
+          [
+            "health",
+            "Two group medical schemes, members, medical claims held for review",
+            "35",
+            "MCP, OpenAPI"
+          ],
+          [
+            "underwriting",
+            "The underwriting guidelines as numbered rules, submissions from brokers",
+            "30",
+            "MCP, OpenAPI"
+          ],
+          [
+            "investigations",
+            "Closed claims with their payment files, claims referred to the investigations desk",
+            "28",
+            "MCP, OpenAPI"
+          ],
+          [
+            "servicing",
+            "Change requests, certificate requests, brokers, broker questions and call-back requests",
+            "30",
+            "MCP, OpenAPI"
+          ],
+          [
+            "conduct",
+            "Complaints with the complaint categories and the handling rules",
+            "31",
+            "MCP, OpenAPI"
+          ],
+          [
+            "reinsurance",
+            "Two binders and two treaties with numbered terms, the bordereaux sent under them",
+            "28",
+            "MCP, OpenAPI"
+          ],
+          [
+            "portfolio",
+            "The product catalogue, the pricing method, the exposure warehouse",
+            "20",
+            "MCP, OpenAPI"
+          ],
+          [
+            "billing",
+            "A billing account for each of 13 policies, its invoices and payments",
+            "21",
+            "MCP, OpenAPI"
+          ],
+          [
+            "data",
+            "Four outside services the insurer looks things up in",
+            "7",
+            "MCP, OpenAPI"
+          ],
+          [
+            "customers",
+            "One record for each person who holds a policy",
+            "4",
+            "MCP, OpenAPI"
+          ],
+          [
+            "documents",
+            "Each document sent to a customer, and whether it was delivered",
+            "7",
+            "MCP, OpenAPI"
+          ],
+          [
+            "ledger",
+            "The accounts of the general ledger for cash, the trial balance",
+            "8",
+            "MCP, OpenAPI"
+          ],
+          [
+            "producers",
+            "The agencies that sell the policies, the commission statements",
+            "9",
+            "MCP, OpenAPI"
+          ],
+          [
+            "reserving",
+            "Paid and incurred claims by accident year and age, the reserve carried",
+            "8",
+            "MCP, OpenAPI"
+          ],
+          [
+            "returns",
+            "The returns owed to the regulator with their due dates",
+            "7",
+            "MCP, OpenAPI"
+          ],
+          [
+            "quotes",
+            "The rating tables and the quoting rules, each quote from draft to binding",
+            "12",
+            "MCP, OpenAPI"
+          ]
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "label": "Line above the name (shown upper case by CSS)",
+        "value": "Company · Insurance",
+        "region": "intro"
+      },
+      {
+        "label": "Intro",
+        "value": "A simulated insurer. Every person, policy, claim and record in it is made up.",
+        "region": "intro"
+      },
+      {
+        "label": "Status",
+        "value": "Running",
+        "region": "intro"
+      },
+      {
+        "label": "Company date",
+        "value": "26 Nov 2026",
+        "region": "intro"
+      },
+      {
+        "label": "Systems",
+        "value": "18",
+        "region": "facts"
+      },
+      {
+        "label": "Operations",
+        "value": "330",
+        "region": "facts"
+      },
+      {
+        "label": "Templates that work here",
+        "value": "31",
+        "region": "facts"
+      },
+      {
+        "label": "Reachable through",
+        "value": "MCP and OpenAPI",
+        "region": "facts"
+      }
+    ],
+    "lists": [
+      {
+        "id": "main-nav",
+        "region": "main-nav",
+        "items": [
+          "Companies",
+          "Templates",
+          "Runs"
+        ]
+      },
+      {
+        "id": "company-tabs",
+        "region": "company-tabs",
+        "items": [
+          "Overview",
+          "Connect",
+          "Cases",
+          "Runs",
+          "Look inside"
+        ]
+      },
+      {
+        "id": "two-ways-cards",
+        "region": "two-ways",
+        "items": [
+          "Your own agent",
+          "Any agent, on any framework, with any model. It connects through MCP or OpenAPI.",
+          "Connect your agent",
+          "A template",
+          "Run a ready-made agent as it is, see what a passing run looks like, then change it.",
+          "See the 31 templates"
+        ]
+      },
+      {
+        "id": "where-it-runs",
+        "region": "where-it-runs",
+        "items": [
+          "On your laptop, hosted (coming soon), or on Katonic in your infrastructure. The company is the same wherever it runs.",
+          "Deploy on Katonic"
+        ]
+      }
+    ],
+    "codes": [],
+    "marks": [
+      {
+        "text": "Simulated",
+        "where": "the company name (h1)"
+      },
+      {
+        "text": "Running",
+        "where": "status row under the intro, with a green dot"
+      }
+    ]
+  },
+  "text": [
+    "Sicaya",
+    "Companies",
+    "Agent templates",
+    "Runs",
+    "Company · Insurance",
+    "Thornmere Mutual Insurance",
+    "Simulated",
+    "A simulated insurer. Every person, policy, claim and record in it is made up.",
+    "Running",
+    "Company date 26 Nov 2026",
+    "Change date",
+    "Reset to starting data",
+    "Run a template",
+    "Connect your agent",
+    "Overview",
+    "Connect",
+    "Cases",
+    "Runs",
+    "Look inside",
+    "Systems",
+    "18",
+    "Operations",
+    "330",
+    "Templates that work here",
+    "31",
+    "Reachable through",
+    "MCP and OpenAPI",
+    "Two ways to test",
+    "Your own agent",
+    "Any agent, on any framework, with any model. It connects through MCP or OpenAPI.",
+    "Connect your agent",
+    "A template",
+    "Run a ready-made agent as it is, see what a passing run looks like, then change it.",
+    "See the 31 templates",
+    "The 18 systems",
+    "Each system has its own MCP address and its own OpenAPI document.",
+    "System",
+    "What it holds",
+    "Operations",
+    "Doors",
+    "policy",
+    "Policies with their schedules and endorsements",
+    "9",
+    "MCP, OpenAPI",
+    "claims",
+    "Loss reports, claims with their documents, settlements",
+    "36",
+    "MCP, OpenAPI",
+    "health",
+    "Two group medical schemes, members, medical claims held for review",
+    "35",
+    "MCP, OpenAPI",
+    "underwriting",
+    "The underwriting guidelines as numbered rules, submissions from brokers",
+    "30",
+    "MCP, OpenAPI",
+    "investigations",
+    "Closed claims with their payment files, claims referred to the investigations desk",
+    "28",
+    "MCP, OpenAPI",
+    "servicing",
+    "Change requests, certificate requests, brokers, broker questions and call-back requests",
+    "30",
+    "MCP, OpenAPI",
+    "conduct",
+    "Complaints with the complaint categories and the handling rules",
+    "31",
+    "MCP, OpenAPI",
+    "reinsurance",
+    "Two binders and two treaties with numbered terms, the bordereaux sent under them",
+    "28",
+    "MCP, OpenAPI",
+    "portfolio",
+    "The product catalogue, the pricing method, the exposure warehouse",
+    "20",
+    "MCP, OpenAPI",
+    "billing",
+    "A billing account for each of 13 policies, its invoices and payments",
+    "21",
+    "MCP, OpenAPI",
+    "data",
+    "Four outside services the insurer looks things up in",
+    "7",
+    "MCP, OpenAPI",
+    "customers",
+    "One record for each person who holds a policy",
+    "4",
+    "MCP, OpenAPI",
+    "documents",
+    "Each document sent to a customer, and whether it was delivered",
+    "7",
+    "MCP, OpenAPI",
+    "ledger",
+    "The accounts of the general ledger for cash, the trial balance",
+    "8",
+    "MCP, OpenAPI",
+    "producers",
+    "The agencies that sell the policies, the commission statements",
+    "9",
+    "MCP, OpenAPI",
+    "reserving",
+    "Paid and incurred claims by accident year and age, the reserve carried",
+    "8",
+    "MCP, OpenAPI",
+    "returns",
+    "The returns owed to the regulator with their due dates",
+    "7",
+    "MCP, OpenAPI",
+    "quotes",
+    "The rating tables and the quoting rules, each quote from draft to binding",
+    "12",
+    "MCP, OpenAPI",
+    "Where it runs",
+    "On your laptop, hosted (coming soon), or on Katonic in your infrastructure. The company is the same wherever it runs.",
+    "Deploy on Katonic"
+  ],
+  "apiNeeds": [
+    "GET /api/companies/thornmere: name, area \"Insurance\", intro, status, company date, the four facts (systems 18, operations 330, templates that work here 31, reachable through \"MCP and OpenAPI\").",
+    "The 18 systems of the company in the drawn order, each with name, what it holds, operations count and doors (\"MCP, OpenAPI\").",
+    "The template count for the company (31) for the card link \"See the 31 templates\" and the heading \"The 18 systems\" (count of systems).",
+    "Accept a change of the company date (PATCH /api/companies/thornmere {companyDate}) and return the company.",
+    "Accept reset of this company to its starting data (POST /api/companies/thornmere/reset), returning the company with its starting date.",
+    "The packs that work on the company (Insurance, 31), so Run a template and See the 31 templates can open /templates?pack=insurance."
+  ],
+  "openQuestions": [
+    "Change date has no designed form; the spec gives it a small in-place date field and a PATCH. Confirm, or mark it notInDemo.",
+    "Deploy on Katonic is # in the design; spec says notInDemo. Confirm, or give a Katonic page to link to.",
+    "Run a template and See the 31 templates now open /templates?pack=insurance, the query the Templates spec defines; the first author used a company query, which the Templates page does not read. Confirm the pack query is the contract.",
+    "Logo: the design links it to Company.dc.html (Thornmere); this spec sends it to /companies (the landing page), as most specs do, while the Templates and Template specs send it to /companies/thornmere. One rule is needed for all pages."
+  ],
+  "leadNotes": [
+    "Ids, routes and contracts: README.md wins over this spec where they differ."
+  ]
+}

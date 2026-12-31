@@ -1,0 +1,220 @@
+{
+  "_source": "Tools: the operation ids of each system's OpenAPI document in the catalogue katonic-agent-catalog at origin/main 5146e4c0a6dc822351c5ba2f9e2cefb2566ef5f6, folder demo-retailer, built in memory by tools/seed-connect.ts (the catalogue makes its MCP tools from that document). Doors, seed and calls: the screens named in each part.",
+  "systems": {
+    "stores": {
+      "tools": [
+        "list_sites",
+        "get_site",
+        "list_site_visits",
+        "get_site_visit",
+        "save_visit_report",
+        "get_shift_log",
+        "save_handover_note",
+        "list_incident_accounts",
+        "get_incident_account",
+        "save_incident_report",
+        "submit_incident_report"
+      ]
+    },
+    "foodsafety": {
+      "tools": [
+        "get_food_safety_plan",
+        "list_record_periods",
+        "get_food_safety_records",
+        "get_record_review",
+        "save_record_check",
+        "request_corrective_actions",
+        "record_corrective_action",
+        "sign_monthly_review"
+      ]
+    },
+    "care": {
+      "tools": [
+        "list_guest_feedback",
+        "get_guest_feedback",
+        "get_feedback_analysis",
+        "save_feedback_analysis",
+        "list_customer_tickets",
+        "get_customer_ticket",
+        "search_help_articles",
+        "search_past_cases",
+        "save_ticket_reply",
+        "send_ticket_reply",
+        "list_complaints",
+        "get_complaint",
+        "get_complaints_procedure",
+        "save_complaint_classification",
+        "save_complaint_response",
+        "send_complaint_response",
+        "list_public_reviews",
+        "get_public_review",
+        "save_review_reply",
+        "publish_review_reply"
+      ]
+    },
+    "purchasing": {
+      "tools": [
+        "list_suppliers",
+        "get_supplier",
+        "list_purchase_orders",
+        "get_purchase_order",
+        "list_goods_receipts",
+        "list_supplier_invoices",
+        "get_supplier_invoice",
+        "save_invoice_match",
+        "approve_invoice_for_payment",
+        "raise_invoice_query",
+        "list_delivery_notes",
+        "get_delivery_note",
+        "save_discrepancy_claim",
+        "send_discrepancy_claim",
+        "list_supplier_payments",
+        "get_supplier_payment",
+        "list_supplier_questions",
+        "get_supplier_question",
+        "save_supplier_reply",
+        "send_supplier_reply"
+      ]
+    },
+    "property": {
+      "tools": [
+        "list_leases",
+        "get_lease",
+        "save_lease_summary",
+        "get_site_proposal",
+        "get_candidate_site",
+        "get_site_rules",
+        "get_site_measures",
+        "save_site_assessment"
+      ]
+    },
+    "performance": {
+      "tools": [
+        "list_performance_periods",
+        "get_restaurant_performance",
+        "get_peer_group_performance",
+        "save_performance_review"
+      ]
+    },
+    "tills": {
+      "tools": [
+        "get_till_rules",
+        "list_till_entries",
+        "get_till_audit",
+        "save_till_audit"
+      ]
+    },
+    "orders": {
+      "tools": [
+        "search_orders",
+        "get_order",
+        "get_delivery_scans",
+        "get_returns_policy",
+        "list_return_requests",
+        "get_return_request",
+        "save_return_assessment",
+        "approve_return",
+        "refuse_return",
+        "list_flagged_orders",
+        "get_customer_order_history",
+        "save_fraud_review",
+        "release_flagged_order",
+        "hold_flagged_order"
+      ]
+    },
+    "catalogue": {
+      "tools": [
+        "list_product_listings",
+        "get_product_listing",
+        "get_supplier_specification",
+        "get_product_style_guide",
+        "list_new_products",
+        "save_product_description",
+        "publish_product_description",
+        "get_product_data_checks",
+        "save_product_data_check",
+        "get_search_log",
+        "get_search_terms_analysis",
+        "save_search_terms_analysis"
+      ]
+    },
+    "stock": {
+      "tools": [
+        "list_stock_levels",
+        "get_line_stock_history",
+        "get_replenishment_rules",
+        "list_supply_terms",
+        "get_replenishment_plan",
+        "save_replenishment_plan",
+        "approve_replenishment_plan",
+        "list_stock_counts",
+        "get_shrink_tolerance",
+        "get_shrink_analysis",
+        "save_shrink_analysis",
+        "list_batches",
+        "get_batch_trace",
+        "save_recall_pack",
+        "issue_recall_notice"
+      ]
+    },
+    "pricing": {
+      "tools": [
+        "list_prices",
+        "list_competitor_prices",
+        "get_pricing_rules",
+        "get_price_recommendations",
+        "save_price_recommendations",
+        "approve_price_changes",
+        "list_promotions",
+        "get_promotion",
+        "save_promotion_review",
+        "get_range_review_thresholds",
+        "get_range_review_data",
+        "save_range_review_pack",
+        "list_line_sales_history",
+        "get_market_notes",
+        "get_demand_plan_notes",
+        "save_demand_plan_note"
+      ]
+    },
+    "loyalty": {
+      "tools": [
+        "list_members",
+        "get_member",
+        "get_personalisation_rules",
+        "save_product_suggestions",
+        "get_loyalty_programme_summary",
+        "list_past_campaigns",
+        "get_past_campaign",
+        "get_campaign_brief_template",
+        "list_campaign_briefs",
+        "save_campaign_brief"
+      ]
+    },
+    "people": {
+      "tools": [
+        "list_draft_rosters",
+        "get_draft_roster",
+        "get_working_time_rules",
+        "save_roster_check",
+        "publish_roster"
+      ]
+    },
+    "franchise": {
+      "tools": [
+        "list_franchisees",
+        "get_franchisee",
+        "list_franchisee_questions",
+        "get_franchisee_question"
+      ]
+    }
+  },
+  "seed": {
+    "chosen": [],
+    "doors": {},
+    "calls": {
+      "firstAt": null,
+      "rows": []
+    }
+  }
+}

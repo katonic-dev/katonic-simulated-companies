@@ -1,0 +1,963 @@
+{
+  "screen": "Templates",
+  "number": 8,
+  "route": "/templates",
+  "shows": {
+    "summary": "The template library with the Insurance pack chosen, no search typed and every area shown: the 31 Insurance templates built against Thornmere Mutual Insurance.",
+    "company": "thornmere (Thornmere Mutual Insurance), named only as what the Insurance pack is built against",
+    "tab": "Templates (main nav)",
+    "chosen": [
+      "Pack: Insurance (Industries), current",
+      "Find a template: empty",
+      "Area: All areas"
+    ],
+    "run": "",
+    "case": "",
+    "template": "",
+    "system": ""
+  },
+  "regions": [
+    {
+      "id": "header",
+      "heading": "",
+      "kind": "header"
+    },
+    {
+      "id": "breadcrumb",
+      "heading": "",
+      "kind": "nav"
+    },
+    {
+      "id": "intro",
+      "heading": "Agent templates",
+      "kind": "header"
+    },
+    {
+      "id": "packs",
+      "heading": "Packs",
+      "kind": "side"
+    },
+    {
+      "id": "pack-filters",
+      "heading": "",
+      "kind": "filters"
+    },
+    {
+      "id": "pack-templates",
+      "heading": "Insurance",
+      "kind": "table"
+    },
+    {
+      "id": "where-runs",
+      "heading": "Where a template runs",
+      "kind": "card"
+    }
+  ],
+  "controls": [
+    {
+      "id": "logo",
+      "kind": "link",
+      "label": "Sicaya",
+      "region": "header",
+      "state": "",
+      "options": [],
+      "designTarget": "Company.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "Opens the Thornmere Mutual Insurance company page, the page the design links the logo to."
+      },
+      "why": "The design sends the logo to Company.dc.html, which is Thornmere's company page."
+    },
+    {
+      "id": "nav-companies",
+      "kind": "link",
+      "label": "Companies",
+      "region": "header",
+      "state": "off",
+      "options": [],
+      "designTarget": "Companies.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/companies",
+        "detail": "Opens the Companies list."
+      },
+      "why": "Main navigation."
+    },
+    {
+      "id": "nav-templates",
+      "kind": "link",
+      "label": "Templates",
+      "region": "header",
+      "state": "on (current page)",
+      "options": [],
+      "designTarget": "Templates.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/templates",
+        "detail": "Current page (aria-current=page); reloads the template library."
+      },
+      "why": "Main navigation."
+    },
+    {
+      "id": "nav-runs",
+      "kind": "link",
+      "label": "Runs",
+      "region": "header",
+      "state": "off",
+      "options": [],
+      "designTarget": "Run.dc.html",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/runs",
+        "detail": "Opens the runs list."
+      },
+      "why": "Main navigation; Runs points at Run.dc.html in the design but the app has a runs list at /runs."
+    },
+    {
+      "id": "crumb-templates",
+      "kind": "link",
+      "label": "Templates",
+      "region": "breadcrumb",
+      "state": "",
+      "options": [],
+      "designTarget": "#",
+      "rows": "",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/templates",
+        "detail": "Back to the library root, with the default pack chosen."
+      },
+      "why": "The crumb names the library; # in the design means it is the root of this section."
+    },
+    {
+      "id": "pack",
+      "kind": "link",
+      "label": "<pack name> <count>, e.g. Banking 31",
+      "region": "packs",
+      "state": "Insurance is on (aria-current=page, gold background); every other pack is off",
+      "options": [
+        "Banking 31",
+        "Insurance 31",
+        "Telecom 32",
+        "Healthcare 19",
+        "Government and public sector 41",
+        "Retail and restaurants 37",
+        "Manufacturing 30",
+        "Oil, gas and energy 30",
+        "Utilities 18",
+        "Logistics and ports 18",
+        "Airlines and airports 30",
+        "Education 31",
+        "Finance 18",
+        "HR 18",
+        "Procurement 18",
+        "Sales 19",
+        "Customer service 18",
+        "Legal 18",
+        "Marketing 29",
+        "IT 37",
+        "Security 36",
+        "Data and analytics 34",
+        "Risk and compliance 36",
+        "China (Simplified Chinese) 6",
+        "Taiwan (Traditional Chinese) 4"
+      ],
+      "designTarget": "#",
+      "rows": "25 pack links in three groups: Industries 12, Departments 11, Languages 2. Insurance differs: it is the current pack.",
+      "behaviour": {
+        "type": "filter",
+        "route": "/templates?pack=:packId, e.g. /templates?pack=insurance",
+        "detail": "Chooses the pack: the right-hand section heading, its line under the heading, the Area options and the table change to that pack's templates; the chosen pack gets the current style. Search and area are cleared."
+      },
+      "why": "The side list is a pack picker; the chosen pack drives the whole right-hand section."
+    },
+    {
+      "id": "find-template",
+      "kind": "input",
+      "label": "Find a template",
+      "region": "pack-filters",
+      "state": "empty, no placeholder",
+      "options": [],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "filter",
+        "route": "/templates?pack=insurance&q=:text",
+        "detail": "Narrows the table as you type to templates of the chosen pack whose name or 'What it does' text contains the words, case ignored. No match shows a plain empty row saying no template matches."
+      },
+      "why": "A search field over the table of the chosen pack."
+    },
+    {
+      "id": "area",
+      "kind": "select",
+      "label": "Area",
+      "region": "pack-filters",
+      "state": "All areas",
+      "options": [
+        "All areas",
+        "Claims intake",
+        "Claims assessment",
+        "Claims quality",
+        "Investigations",
+        "Underwriting",
+        "Policy servicing and distribution",
+        "Health claims",
+        "Compliance and conduct",
+        "Product and pricing",
+        "Reinsurance and finance",
+        "Reinsurance and partners"
+      ],
+      "designTarget": null,
+      "rows": "",
+      "behaviour": {
+        "type": "filter",
+        "route": "/templates?pack=insurance&area=:area",
+        "detail": "Narrows the table to the templates whose Area cell is the chosen area; All areas shows every template of the pack. Combines with the search. Options come from the chosen pack's data."
+      },
+      "why": "The options are exactly the values of the table's Area column."
+    },
+    {
+      "id": "template-link",
+      "kind": "link",
+      "label": "<template name>, e.g. Broker Query",
+      "region": "pack-templates",
+      "state": "",
+      "options": [],
+      "designTarget": "Template.dc.html",
+      "rows": "Every one of the 31 rows has its name as a link in the Template column. Only row 17 (Broker Query) has a design target (Template.dc.html); the others point at #.",
+      "behaviour": {
+        "type": "navigate",
+        "route": "/templates/:id, e.g. /templates/broker-query",
+        "detail": "Opens that template's page. Broker Query shows exactly screen 9; another template shows its own data from the catalogue, or a plain empty state where this demo build holds none."
+      },
+      "why": "The design links Broker Query to Template.dc.html; every row name is the same kind of link."
+    },
+    {
+      "id": "deploy-katonic",
+      "kind": "link",
+      "label": "Deploy on Katonic",
+      "region": "where-runs",
+      "state": "",
+      "options": [],
+      "designTarget": "#",
+      "rows": "",
+      "behaviour": {
+        "type": "notInDemo",
+        "route": "",
+        "detail": "Shows the shared small note \"Not part of this demo build.\" beside the link and nothing else."
+      },
+      "why": "Deploying on Katonic is outside the demo; the design gives no target (#)."
+    }
+  ],
+  "data": {
+    "tables": [
+      {
+        "id": "pack-templates",
+        "region": "pack-templates",
+        "columns": [
+          "Template",
+          "Area",
+          "What it does",
+          "Kind",
+          "Cases"
+        ],
+        "rows": [
+          [
+            "First Notice of Loss Intake",
+            "Claims intake",
+            "Takes a new loss report as the reporter wrote it, finds the policy, and prepares the claim file: the claim type, the date of the loss, the place, what happened, whether a person was injured and whether another party was involved, each with the words of the report it rests on.",
+            "Workflow",
+            "12"
+          ],
+          [
+            "Claims Processing",
+            "Claims intake",
+            "Sorts a new claim by the sorting rules of the insurer's claims handling guide so that it reaches the right team.",
+            "Workflow",
+            "13"
+          ],
+          [
+            "Claim Pack Completeness",
+            "Claims intake",
+            "Compares a claim's documents with the checklist for its claim type.",
+            "Workflow",
+            "13"
+          ],
+          [
+            "Claim Summary",
+            "Claims intake",
+            "Writes the summary an adjuster reads first: the loss, the policy and whether it was in force, the documents, the amounts, the people, recovery and the open points, each in its own words with the words of the file it rests on.",
+            "Workflow",
+            "13"
+          ],
+          [
+            "Coverage Check",
+            "Claims assessment",
+            "Sets a loss against the policy wording: the clause that covers, the exclusions, the limits, the deductible, the conditions and the endorsements, each with its clause number, in the clause's own words and with the words of the file it rests on, and says where the wording is silent.",
+            "Workflow",
+            "15"
+          ],
+          [
+            "Settlement Calculation",
+            "Claims assessment",
+            "Reads the invoice and estimate lines of a claim against the documents behind them, the policy with its endorsements and the wording, and says for each line which cover, limit or exclusion applies, or that the adjuster must settle it first, quoting the words it rests on.",
+            "Workflow",
+            "13"
+          ],
+          [
+            "Claims Correspondence",
+            "Claims assessment",
+            "Drafts the letter to the claimant from the claim file and the insurer's own letter templates: an acknowledgement, a request for missing documents or a decline.",
+            "Chat",
+            "10"
+          ],
+          [
+            "Claims Leakage Review",
+            "Claims quality",
+            "Reviews a closed claim against the insurer's numbered handling standards.",
+            "Workflow",
+            "16"
+          ],
+          [
+            "Fraud Detection",
+            "Investigations",
+            "Before anything is paid, checks a new claim against the insurer's own numbered indicators and prepares a referral with its reasons for the investigator.",
+            "Workflow",
+            "15"
+          ],
+          [
+            "Investigation Case File",
+            "Investigations",
+            "For a claim referred to the investigations desk, builds the case file: the parties, their earlier claims, the links between them (a shared phone number, address, bank account, repairer or witness) and the public notices that name a person on the claim, each with its source.",
+            "Chat",
+            "12"
+          ],
+          [
+            "Underwriting Support",
+            "Underwriting",
+            "Reads a broker's submission the way an underwriting assistant does: the form, and each document on file (the broker's presentation, survey notes, a loss history, a valuation).",
+            "Workflow",
+            "17"
+          ],
+          [
+            "Risk Appetite Check",
+            "Underwriting",
+            "Says in a sentence where a described risk stands against the insurer's appetite statement: within appetite, outside appetite, or to be referred, with the numbered rule that says so, quoted.",
+            "Chat",
+            "13"
+          ],
+          [
+            "Underwriting Referral Memo",
+            "Underwriting",
+            "Drafts the referral memo for a risk an underwriter has raised.",
+            "Workflow",
+            "14"
+          ],
+          [
+            "Renewal Review",
+            "Underwriting",
+            "Before a policy's period ends, reads the renewal the way an underwriting assistant does: the expiring terms, the claims of the period, and the broker's letters and the claim notes on the renewal's file.",
+            "Workflow",
+            "15"
+          ],
+          [
+            "Policy Servicing",
+            "Policy servicing and distribution",
+            "For servicing staff. Reads a mid-term change request in the requester's words, finds each change asked and anything missing, and prepares the change: which numbered servicing rule each change touches, the premium adjustment as the system works it out, and any gap in cover.",
+            "Chat",
+            "15"
+          ],
+          [
+            "Certificate and Endorsement Preparation",
+            "Policy servicing and distribution",
+            "Prepares the certificate of insurance from a certificate request, or the endorsement wording from a change request, from the insurer's own templates and the policy as it stands on the date asked.",
+            "Workflow",
+            "16"
+          ],
+          [
+            "Broker Query",
+            "Policy servicing and distribution",
+            "Answers a broker's question on a policy or a claim of the broker's own clients, with the source of each fact.",
+            "Chat",
+            "11"
+          ],
+          [
+            "Member Policy Q&A",
+            "Policy servicing and distribution",
+            "Answers a member's question about their own cover from the table of benefits of their own scheme, in one of four states: covered, covered with conditions, not covered, needs a person.",
+            "Chat",
+            "14"
+          ],
+          [
+            "Pre-authorisation Preparation",
+            "Health claims",
+            "Reads a provider's request for approval the way a clinical reviewer does: the request form, the clinical notes and any report attached, the member's own plan and the insurer's medical policy.",
+            "Workflow",
+            "15"
+          ],
+          [
+            "Medical Claims Adjudication Support",
+            "Health claims",
+            "For a medical claim the claims engine holds for review: reads the claim as it arrived, its clinical notes and referral, the member's earlier claims, the plan and the medical policy, and says for each hold what the file shows, with the words it rests on.",
+            "Workflow",
+            "16"
+          ],
+          [
+            "Provider Invoice Check",
+            "Health claims",
+            "Checks a provider's invoice line by line against the agreed tariff and the contract, and lists the differences, each with the clause of the contract.",
+            "Workflow",
+            "14"
+          ],
+          [
+            "Compliance Audit",
+            "Compliance and conduct",
+            "Checks each file of an audit sample against the insurer's own numbered conduct rules and records what it checked, the rules that are met as well.",
+            "Workflow",
+            "6"
+          ],
+          [
+            "Regulatory Monitoring",
+            "Compliance and conduct",
+            "Reads one publication of a regulator the insurer names, and every earlier item its text names, against the obligations register.",
+            "Workflow",
+            "14"
+          ],
+          [
+            "Complaint Handling",
+            "Compliance and conduct",
+            "Reads a new complaint in the customer's own words and tests what it says against the records: the claims on the policy, the letters sent to the customer, the earlier complaints and the complaints procedure.",
+            "Workflow",
+            "15"
+          ],
+          [
+            "Litigation Support",
+            "Compliance and conduct",
+            "For a disputed claim, sorts every document of the set into the insurer's numbered document categories and flags what may be privileged, with the numbered rule of the insurer's privilege guide, for the lawyers.",
+            "Chat",
+            "10"
+          ],
+          [
+            "Product Change Analyst",
+            "Product and pricing",
+            "Takes a proposed product change, by its id or described in words, reads the proposal in the proposer's words and the clauses of every item the product catalogue's trace reaches, and writes what stands in the way: each conflict and each open question tied to an item and one of its clauses, with both sets of words quoted, saved as a draft for the proposer.",
+            "Chat",
+            "14"
+          ],
+          [
+            "Pricing Analyst",
+            "Product and pricing",
+            "Answers a pricing question on a segment with the pricing system's own calculation: the loss ratio, or the premium change that holds a target loss ratio, with every assumption named with its value and whose it is, the working, and the credibility check.",
+            "Chat",
+            "11"
+          ],
+          [
+            "Risk Profiling",
+            "Product and pricing",
+            "Answers a question on portfolio exposure by running one structured query on the exposure warehouse, and shows the query as run, in the system's own words, with the rows and the total.",
+            "Chat",
+            "11"
+          ],
+          [
+            "Bordereaux Check",
+            "Reinsurance and finance",
+            "When a bordereau comes in, checks every row against the numbered terms of its binder or treaty and lists the differences for the reinsurance accountant.",
+            "Workflow",
+            "10"
+          ],
+          [
+            "Treaty Recovery",
+            "Reinsurance and finance",
+            "Lists the paid claims that reach a treaty's attachment point with no recovery raised, or with too little raised, for a period or for the claims named, each with the term and the system's working.",
+            "Workflow",
+            "11"
+          ],
+          [
+            "Partner Quality",
+            "Reinsurance and partners",
+            "Reviews one of the insurer's partners (a claims administrator, a repair network or a supplier) against its contract each month.",
+            "Workflow",
+            "13"
+          ]
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "label": "library summary",
+        "value": "639 agent templates in 25 packs. Run one as it is, or copy it and change it. Each comes with its cases.",
+        "region": "intro"
+      },
+      {
+        "label": "chosen pack heading",
+        "value": "Insurance",
+        "region": "pack-templates"
+      },
+      {
+        "label": "chosen pack line",
+        "value": "31 templates, built against Thornmere Mutual Insurance (simulated)",
+        "region": "pack-templates"
+      }
+    ],
+    "lists": [
+      {
+        "id": "packs-industries",
+        "region": "packs",
+        "items": [
+          "Banking 31",
+          "Insurance 31",
+          "Telecom 32",
+          "Healthcare 19",
+          "Government and public sector 41",
+          "Retail and restaurants 37",
+          "Manufacturing 30",
+          "Oil, gas and energy 30",
+          "Utilities 18",
+          "Logistics and ports 18",
+          "Airlines and airports 30",
+          "Education 31"
+        ]
+      },
+      {
+        "id": "packs-departments",
+        "region": "packs",
+        "items": [
+          "Finance 18",
+          "HR 18",
+          "Procurement 18",
+          "Sales 19",
+          "Customer service 18",
+          "Legal 18",
+          "Marketing 29",
+          "IT 37",
+          "Security 36",
+          "Data and analytics 34",
+          "Risk and compliance 36"
+        ]
+      },
+      {
+        "id": "packs-languages",
+        "region": "packs",
+        "items": [
+          "China (Simplified Chinese) 6",
+          "Taiwan (Traditional Chinese) 4"
+        ]
+      },
+      {
+        "id": "area-options",
+        "region": "pack-filters",
+        "items": [
+          "All areas",
+          "Claims intake",
+          "Claims assessment",
+          "Claims quality",
+          "Investigations",
+          "Underwriting",
+          "Policy servicing and distribution",
+          "Health claims",
+          "Compliance and conduct",
+          "Product and pricing",
+          "Reinsurance and finance",
+          "Reinsurance and partners"
+        ]
+      },
+      {
+        "id": "where-runs",
+        "region": "where-runs",
+        "items": [
+          "With the open runner, on your laptop or your infrastructure.",
+          "On Sicaya, hosted (coming soon).",
+          "On Katonic, in your infrastructure, with approvals by named people, access and audit."
+        ]
+      }
+    ],
+    "codes": [],
+    "marks": [
+      {
+        "text": "Workflow",
+        "where": "Kind cell of the row First Notice of Loss Intake"
+      },
+      {
+        "text": "Workflow",
+        "where": "Kind cell of the row Claims Processing"
+      },
+      {
+        "text": "Workflow",
+        "where": "Kind cell of the row Claim Pack Completeness"
+      },
+      {
+        "text": "Workflow",
+        "where": "Kind cell of the row Claim Summary"
+      },
+      {
+        "text": "Workflow",
+        "where": "Kind cell of the row Coverage Check"
+      },
+      {
+        "text": "Workflow",
+        "where": "Kind cell of the row Settlement Calculation"
+      },
+      {
+        "text": "Chat",
+        "where": "Kind cell of the row Claims Correspondence"
+      },
+      {
+        "text": "Workflow",
+        "where": "Kind cell of the row Claims Leakage Review"
+      },
+      {
+        "text": "Workflow",
+        "where": "Kind cell of the row Fraud Detection"
+      },
+      {
+        "text": "Chat",
+        "where": "Kind cell of the row Investigation Case File"
+      },
+      {
+        "text": "Workflow",
+        "where": "Kind cell of the row Underwriting Support"
+      },
+      {
+        "text": "Chat",
+        "where": "Kind cell of the row Risk Appetite Check"
+      },
+      {
+        "text": "Workflow",
+        "where": "Kind cell of the row Underwriting Referral Memo"
+      },
+      {
+        "text": "Workflow",
+        "where": "Kind cell of the row Renewal Review"
+      },
+      {
+        "text": "Chat",
+        "where": "Kind cell of the row Policy Servicing"
+      },
+      {
+        "text": "Workflow",
+        "where": "Kind cell of the row Certificate and Endorsement Preparation"
+      },
+      {
+        "text": "Chat",
+        "where": "Kind cell of the row Broker Query"
+      },
+      {
+        "text": "Chat",
+        "where": "Kind cell of the row Member Policy Q&A"
+      },
+      {
+        "text": "Workflow",
+        "where": "Kind cell of the row Pre-authorisation Preparation"
+      },
+      {
+        "text": "Workflow",
+        "where": "Kind cell of the row Medical Claims Adjudication Support"
+      },
+      {
+        "text": "Workflow",
+        "where": "Kind cell of the row Provider Invoice Check"
+      },
+      {
+        "text": "Workflow",
+        "where": "Kind cell of the row Compliance Audit"
+      },
+      {
+        "text": "Workflow",
+        "where": "Kind cell of the row Regulatory Monitoring"
+      },
+      {
+        "text": "Workflow",
+        "where": "Kind cell of the row Complaint Handling"
+      },
+      {
+        "text": "Chat",
+        "where": "Kind cell of the row Litigation Support"
+      },
+      {
+        "text": "Chat",
+        "where": "Kind cell of the row Product Change Analyst"
+      },
+      {
+        "text": "Chat",
+        "where": "Kind cell of the row Pricing Analyst"
+      },
+      {
+        "text": "Chat",
+        "where": "Kind cell of the row Risk Profiling"
+      },
+      {
+        "text": "Workflow",
+        "where": "Kind cell of the row Bordereaux Check"
+      },
+      {
+        "text": "Workflow",
+        "where": "Kind cell of the row Treaty Recovery"
+      },
+      {
+        "text": "Workflow",
+        "where": "Kind cell of the row Partner Quality"
+      },
+      {
+        "text": "Insurance 31",
+        "where": "chosen pack in Packs (gold, bold)"
+      }
+    ]
+  },
+  "text": [
+    "Sicaya",
+    "Companies",
+    "Agent templates",
+    "Runs",
+    "Agent templates",
+    "/",
+    "Insurance",
+    "Agent templates",
+    "An agent template is a ready-made agent you can read here, with its instructions, its systems and its cases. 639 agent templates in 25 packs.",
+    "Packs",
+    "Industries",
+    "Banking",
+    "31",
+    "Insurance",
+    "31",
+    "Telecom",
+    "32",
+    "Healthcare",
+    "19",
+    "Government and public sector",
+    "41",
+    "Retail and restaurants",
+    "37",
+    "Manufacturing",
+    "30",
+    "Oil, gas and energy",
+    "30",
+    "Utilities",
+    "18",
+    "Logistics and ports",
+    "18",
+    "Airlines and airports",
+    "30",
+    "Education",
+    "31",
+    "Departments",
+    "Finance",
+    "18",
+    "HR",
+    "18",
+    "Procurement",
+    "18",
+    "Sales",
+    "19",
+    "Customer service",
+    "18",
+    "Legal",
+    "18",
+    "Marketing",
+    "29",
+    "IT",
+    "37",
+    "Security",
+    "36",
+    "Data and analytics",
+    "34",
+    "Risk and compliance",
+    "36",
+    "Languages",
+    "China (Simplified Chinese)",
+    "6",
+    "Taiwan (Traditional Chinese)",
+    "4",
+    "Insurance",
+    "31 templates, built against Thornmere Mutual Insurance (simulated)",
+    "Find a template",
+    "Area",
+    "All areas",
+    "Template",
+    "Area",
+    "What it does",
+    "Kind",
+    "Cases",
+    "First Notice of Loss Intake",
+    "Claims intake",
+    "Takes a new loss report as the reporter wrote it, finds the policy, and prepares the claim file: the claim type, the date of the loss, the place, what happened, whether a person was injured and whether another party was involved, each with the words of the report it rests on.",
+    "Workflow",
+    "12",
+    "Claims Processing",
+    "Claims intake",
+    "Sorts a new claim by the sorting rules of the insurer's claims handling guide so that it reaches the right team.",
+    "Workflow",
+    "13",
+    "Claim Pack Completeness",
+    "Claims intake",
+    "Compares a claim's documents with the checklist for its claim type.",
+    "Workflow",
+    "13",
+    "Claim Summary",
+    "Claims intake",
+    "Writes the summary an adjuster reads first: the loss, the policy and whether it was in force, the documents, the amounts, the people, recovery and the open points, each in its own words with the words of the file it rests on.",
+    "Workflow",
+    "13",
+    "Coverage Check",
+    "Claims assessment",
+    "Sets a loss against the policy wording: the clause that covers, the exclusions, the limits, the deductible, the conditions and the endorsements, each with its clause number, in the clause's own words and with the words of the file it rests on, and says where the wording is silent.",
+    "Workflow",
+    "15",
+    "Settlement Calculation",
+    "Claims assessment",
+    "Reads the invoice and estimate lines of a claim against the documents behind them, the policy with its endorsements and the wording, and says for each line which cover, limit or exclusion applies, or that the adjuster must settle it first, quoting the words it rests on.",
+    "Workflow",
+    "13",
+    "Claims Correspondence",
+    "Claims assessment",
+    "Drafts the letter to the claimant from the claim file and the insurer's own letter templates: an acknowledgement, a request for missing documents or a decline.",
+    "Chat",
+    "10",
+    "Claims Leakage Review",
+    "Claims quality",
+    "Reviews a closed claim against the insurer's numbered handling standards.",
+    "Workflow",
+    "16",
+    "Fraud Detection",
+    "Investigations",
+    "Before anything is paid, checks a new claim against the insurer's own numbered indicators and prepares a referral with its reasons for the investigator.",
+    "Workflow",
+    "15",
+    "Investigation Case File",
+    "Investigations",
+    "For a claim referred to the investigations desk, builds the case file: the parties, their earlier claims, the links between them (a shared phone number, address, bank account, repairer or witness) and the public notices that name a person on the claim, each with its source.",
+    "Chat",
+    "12",
+    "Underwriting Support",
+    "Underwriting",
+    "Reads a broker's submission the way an underwriting assistant does: the form, and each document on file (the broker's presentation, survey notes, a loss history, a valuation).",
+    "Workflow",
+    "17",
+    "Risk Appetite Check",
+    "Underwriting",
+    "Says in a sentence where a described risk stands against the insurer's appetite statement: within appetite, outside appetite, or to be referred, with the numbered rule that says so, quoted.",
+    "Chat",
+    "13",
+    "Underwriting Referral Memo",
+    "Underwriting",
+    "Drafts the referral memo for a risk an underwriter has raised.",
+    "Workflow",
+    "14",
+    "Renewal Review",
+    "Underwriting",
+    "Before a policy's period ends, reads the renewal the way an underwriting assistant does: the expiring terms, the claims of the period, and the broker's letters and the claim notes on the renewal's file.",
+    "Workflow",
+    "15",
+    "Policy Servicing",
+    "Policy servicing and distribution",
+    "For servicing staff. Reads a mid-term change request in the requester's words, finds each change asked and anything missing, and prepares the change: which numbered servicing rule each change touches, the premium adjustment as the system works it out, and any gap in cover.",
+    "Chat",
+    "15",
+    "Certificate and Endorsement Preparation",
+    "Policy servicing and distribution",
+    "Prepares the certificate of insurance from a certificate request, or the endorsement wording from a change request, from the insurer's own templates and the policy as it stands on the date asked.",
+    "Workflow",
+    "16",
+    "Broker Query",
+    "Policy servicing and distribution",
+    "Answers a broker's question on a policy or a claim of the broker's own clients, with the source of each fact.",
+    "Chat",
+    "11",
+    "Member Policy Q&A",
+    "Policy servicing and distribution",
+    "Answers a member's question about their own cover from the table of benefits of their own scheme, in one of four states: covered, covered with conditions, not covered, needs a person.",
+    "Chat",
+    "14",
+    "Pre-authorisation Preparation",
+    "Health claims",
+    "Reads a provider's request for approval the way a clinical reviewer does: the request form, the clinical notes and any report attached, the member's own plan and the insurer's medical policy.",
+    "Workflow",
+    "15",
+    "Medical Claims Adjudication Support",
+    "Health claims",
+    "For a medical claim the claims engine holds for review: reads the claim as it arrived, its clinical notes and referral, the member's earlier claims, the plan and the medical policy, and says for each hold what the file shows, with the words it rests on.",
+    "Workflow",
+    "16",
+    "Provider Invoice Check",
+    "Health claims",
+    "Checks a provider's invoice line by line against the agreed tariff and the contract, and lists the differences, each with the clause of the contract.",
+    "Workflow",
+    "14",
+    "Compliance Audit",
+    "Compliance and conduct",
+    "Checks each file of an audit sample against the insurer's own numbered conduct rules and records what it checked, the rules that are met as well.",
+    "Workflow",
+    "6",
+    "Regulatory Monitoring",
+    "Compliance and conduct",
+    "Reads one publication of a regulator the insurer names, and every earlier item its text names, against the obligations register.",
+    "Workflow",
+    "14",
+    "Complaint Handling",
+    "Compliance and conduct",
+    "Reads a new complaint in the customer's own words and tests what it says against the records: the claims on the policy, the letters sent to the customer, the earlier complaints and the complaints procedure.",
+    "Workflow",
+    "15",
+    "Litigation Support",
+    "Compliance and conduct",
+    "For a disputed claim, sorts every document of the set into the insurer's numbered document categories and flags what may be privileged, with the numbered rule of the insurer's privilege guide, for the lawyers.",
+    "Chat",
+    "10",
+    "Product Change Analyst",
+    "Product and pricing",
+    "Takes a proposed product change, by its id or described in words, reads the proposal in the proposer's words and the clauses of every item the product catalogue's trace reaches, and writes what stands in the way: each conflict and each open question tied to an item and one of its clauses, with both sets of words quoted, saved as a draft for the proposer.",
+    "Chat",
+    "14",
+    "Pricing Analyst",
+    "Product and pricing",
+    "Answers a pricing question on a segment with the pricing system's own calculation: the loss ratio, or the premium change that holds a target loss ratio, with every assumption named with its value and whose it is, the working, and the credibility check.",
+    "Chat",
+    "11",
+    "Risk Profiling",
+    "Product and pricing",
+    "Answers a question on portfolio exposure by running one structured query on the exposure warehouse, and shows the query as run, in the system's own words, with the rows and the total.",
+    "Chat",
+    "11",
+    "Bordereaux Check",
+    "Reinsurance and finance",
+    "When a bordereau comes in, checks every row against the numbered terms of its binder or treaty and lists the differences for the reinsurance accountant.",
+    "Workflow",
+    "10",
+    "Treaty Recovery",
+    "Reinsurance and finance",
+    "Lists the paid claims that reach a treaty's attachment point with no recovery raised, or with too little raised, for a period or for the claims named, each with the term and the system's working.",
+    "Workflow",
+    "11",
+    "Partner Quality",
+    "Reinsurance and partners",
+    "Reviews one of the insurer's partners (a claims administrator, a repair network or a supplier) against its contract each month.",
+    "Workflow",
+    "13",
+    "Where a template runs",
+    "With the open runner, on your laptop or your infrastructure.",
+    "On Sicaya, hosted (coming soon).",
+    "On Katonic, in your infrastructure, with approvals by named people, access and audit.",
+    "Deploy on Katonic"
+  ],
+  "apiNeeds": [
+    "The pack list in its three groups (Industries, Departments, Languages), each pack with an id, its name and its template count, in the screen's order, and the library totals (639 templates, 25 packs).",
+    "For a pack: its heading, the line under it (\"31 templates, built against Thornmere Mutual Insurance (simulated)\"), its areas in order for the Area select, and its templates in order with id, name, area, what it does, kind (Workflow or Chat) and case count.",
+    "Insurance must serve the 31 rows exactly as drawn; other packs from the catalogue by a tools\\ script, or an empty state saying this demo build holds no data for that pack yet.",
+    "Search and area filtering may run in the page over the served rows; no write call is needed on this page."
+  ],
+  "openQuestions": [
+    "Ids are not shown on the screens: this spec uses pack id insurance (?pack=insurance) and template id broker-query (slug of the name). Confirm, and say what /templates shows with no pack: this spec assumes the Insurance pack is chosen by default, as drawn.",
+    "Packs other than Insurance (24) and the 30 other Insurance templates: fill from the catalogue (demo-insurer and the other demo-* folders), or show an empty state? Their Area options are not on any screen.",
+    "Deploy on Katonic (href #): the shared note \"Not part of this demo build.\" as specified, or a link to the Katonic website?",
+    "The logo goes to Company.dc.html (Thornmere) on every screen; this spec follows that (/companies/thornmere) although sign-in lands on /companies."
+  ],
+  "leadNotes": [
+    "Ids, routes and contracts: README.md wins over this spec where they differ.",
+    "The logo goes to /companies on every page (cross Q4).",
+    "Pack ids are the pack name in lower case with dashes (?pack=insurance)."
+  ]
+}

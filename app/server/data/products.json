@@ -1,0 +1,1075 @@
+{
+  "_source": "design/named-systems.json (the 66 products, groups, steps, counts); the product links of design/screens/NamedSystems.dc.html (door); written by tools/seed-products.ts",
+  "total": 66,
+  "counts": {
+    "fits": 10,
+    "moreData": 24,
+    "newSystem": 32
+  },
+  "steps": [
+    {
+      "step": 1,
+      "count": 10,
+      "text": "The ten that fit, led by Salesforce, HubSpot and Zendesk."
+    },
+    {
+      "step": 2,
+      "count": 5,
+      "text": "A chat system and a calls system in Tarnwell Group, and more data on the IT service desk."
+    },
+    {
+      "step": 3,
+      "count": 5,
+      "text": "One file store."
+    },
+    {
+      "step": 4,
+      "count": 23,
+      "text": "The other products that need more data."
+    },
+    {
+      "step": 5,
+      "count": 23,
+      "text": "The other products that need a new system."
+    }
+  ],
+  "groups": [
+    {
+      "name": "Sales and customer service",
+      "count": 8,
+      "products": [
+        {
+          "id": "salesforce",
+          "name": "Salesforce",
+          "group": "Sales and customer service",
+          "status": "fits",
+          "statusLabel": "Fits today's data",
+          "step": 1,
+          "sitsOn": "Tarnwell Group · sales",
+          "placements": [
+            {
+              "companyId": "tarnwell",
+              "systems": [
+                "sales"
+              ]
+            }
+          ],
+          "answers": true
+        },
+        {
+          "id": "hubspot",
+          "name": "HubSpot",
+          "group": "Sales and customer service",
+          "status": "fits",
+          "statusLabel": "Fits today's data",
+          "step": 1,
+          "sitsOn": "Tarnwell Group · sales",
+          "placements": [
+            {
+              "companyId": "tarnwell",
+              "systems": [
+                "sales"
+              ]
+            }
+          ],
+          "answers": true
+        },
+        {
+          "id": "zendesk",
+          "name": "Zendesk",
+          "group": "Sales and customer service",
+          "status": "fits",
+          "statusLabel": "Fits today's data",
+          "step": 1,
+          "sitsOn": "Tarnwell Group · support",
+          "placements": [
+            {
+              "companyId": "tarnwell",
+              "systems": [
+                "support"
+              ]
+            }
+          ],
+          "answers": true,
+          "door": {
+            "companyId": "tarnwell",
+            "system": "support"
+          }
+        },
+        {
+          "id": "intercom",
+          "name": "Intercom",
+          "group": "Sales and customer service",
+          "status": "fits",
+          "statusLabel": "Fits today's data",
+          "step": 1,
+          "sitsOn": "Tarnwell Group · support",
+          "placements": [
+            {
+              "companyId": "tarnwell",
+              "systems": [
+                "support"
+              ]
+            }
+          ],
+          "answers": true
+        },
+        {
+          "id": "zoominfo",
+          "name": "ZoomInfo",
+          "group": "Sales and customer service",
+          "status": "more-data",
+          "statusLabel": "Needs more data",
+          "step": 4,
+          "sitsOn": "Tarnwell Group · sales",
+          "placements": [
+            {
+              "companyId": "tarnwell",
+              "systems": [
+                "sales"
+              ]
+            }
+          ],
+          "answers": false
+        },
+        {
+          "id": "gong",
+          "name": "Gong",
+          "group": "Sales and customer service",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 2,
+          "sitsOn": "A system for calls and their transcripts",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "nooks",
+          "name": "Nooks",
+          "group": "Sales and customer service",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 2,
+          "sitsOn": "A system for calls and their transcripts",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "onfire",
+          "name": "Onfire",
+          "group": "Sales and customer service",
+          "status": "more-data",
+          "statusLabel": "Needs more data",
+          "step": 4,
+          "sitsOn": "Tarnwell Group · sales",
+          "placements": [
+            {
+              "companyId": "tarnwell",
+              "systems": [
+                "sales"
+              ]
+            }
+          ],
+          "answers": false
+        }
+      ]
+    },
+    {
+      "name": "People, pay and identity",
+      "count": 5,
+      "products": [
+        {
+          "id": "workday",
+          "name": "Workday",
+          "group": "People, pay and identity",
+          "status": "fits",
+          "statusLabel": "Fits today's data",
+          "step": 1,
+          "sitsOn": "Tarnwell Group · people",
+          "placements": [
+            {
+              "companyId": "tarnwell",
+              "systems": [
+                "people"
+              ]
+            }
+          ],
+          "answers": true
+        },
+        {
+          "id": "hibob",
+          "name": "HiBob",
+          "group": "People, pay and identity",
+          "status": "fits",
+          "statusLabel": "Fits today's data",
+          "step": 1,
+          "sitsOn": "Tarnwell Group · people",
+          "placements": [
+            {
+              "companyId": "tarnwell",
+              "systems": [
+                "people"
+              ]
+            }
+          ],
+          "answers": true
+        },
+        {
+          "id": "deel",
+          "name": "Deel",
+          "group": "People, pay and identity",
+          "status": "more-data",
+          "statusLabel": "Needs more data",
+          "step": 4,
+          "sitsOn": "Tarnwell Group · payroll",
+          "placements": [
+            {
+              "companyId": "tarnwell",
+              "systems": [
+                "payroll"
+              ]
+            }
+          ],
+          "answers": false
+        },
+        {
+          "id": "okta",
+          "name": "Okta",
+          "group": "People, pay and identity",
+          "status": "fits",
+          "statusLabel": "Fits today's data",
+          "step": 1,
+          "sitsOn": "Tarnwell Group IT systems · identity",
+          "placements": [
+            {
+              "companyId": "tarnwell-it",
+              "systems": [
+                "identity"
+              ]
+            }
+          ],
+          "answers": true
+        },
+        {
+          "id": "entra",
+          "name": "Entra",
+          "group": "People, pay and identity",
+          "status": "fits",
+          "statusLabel": "Fits today's data",
+          "step": 1,
+          "sitsOn": "Tarnwell Group IT systems · identity",
+          "placements": [
+            {
+              "companyId": "tarnwell-it",
+              "systems": [
+                "identity"
+              ]
+            }
+          ],
+          "answers": true
+        }
+      ]
+    },
+    {
+      "name": "Finance",
+      "count": 2,
+      "products": [
+        {
+          "id": "sap",
+          "name": "SAP",
+          "group": "Finance",
+          "status": "fits",
+          "statusLabel": "Fits today's data",
+          "step": 1,
+          "sitsOn": "Tarnwell Group · ledger, payables, receivables, procurement",
+          "placements": [
+            {
+              "companyId": "tarnwell",
+              "systems": [
+                "ledger",
+                "payables",
+                "receivables",
+                "procurement"
+              ]
+            }
+          ],
+          "answers": true
+        },
+        {
+          "id": "stripe",
+          "name": "Stripe",
+          "group": "Finance",
+          "status": "more-data",
+          "statusLabel": "Needs more data",
+          "step": 4,
+          "sitsOn": "Tarnwell Group · receivables",
+          "placements": [
+            {
+              "companyId": "tarnwell",
+              "systems": [
+                "receivables"
+              ]
+            }
+          ],
+          "answers": false
+        }
+      ]
+    },
+    {
+      "name": "Marketing and web",
+      "count": 8,
+      "products": [
+        {
+          "id": "google-ads",
+          "name": "Google Ads",
+          "group": "Marketing and web",
+          "status": "more-data",
+          "statusLabel": "Needs more data",
+          "step": 4,
+          "sitsOn": "Tarnwell Group · marketing",
+          "placements": [
+            {
+              "companyId": "tarnwell",
+              "systems": [
+                "marketing"
+              ]
+            }
+          ],
+          "answers": false
+        },
+        {
+          "id": "google-analytics",
+          "name": "Google Analytics",
+          "group": "Marketing and web",
+          "status": "more-data",
+          "statusLabel": "Needs more data",
+          "step": 4,
+          "sitsOn": "Tarnwell Group · marketing",
+          "placements": [
+            {
+              "companyId": "tarnwell",
+              "systems": [
+                "marketing"
+              ]
+            }
+          ],
+          "answers": false
+        },
+        {
+          "id": "search-console",
+          "name": "Search Console",
+          "group": "Marketing and web",
+          "status": "more-data",
+          "statusLabel": "Needs more data",
+          "step": 4,
+          "sitsOn": "Tarnwell Group · marketing",
+          "placements": [
+            {
+              "companyId": "tarnwell",
+              "systems": [
+                "marketing"
+              ]
+            }
+          ],
+          "answers": false
+        },
+        {
+          "id": "semrush",
+          "name": "Semrush",
+          "group": "Marketing and web",
+          "status": "more-data",
+          "statusLabel": "Needs more data",
+          "step": 4,
+          "sitsOn": "Tarnwell Group · marketing",
+          "placements": [
+            {
+              "companyId": "tarnwell",
+              "systems": [
+                "marketing"
+              ]
+            }
+          ],
+          "answers": false
+        },
+        {
+          "id": "reddit-ads",
+          "name": "Reddit Ads",
+          "group": "Marketing and web",
+          "status": "more-data",
+          "statusLabel": "Needs more data",
+          "step": 4,
+          "sitsOn": "Tarnwell Group · marketing",
+          "placements": [
+            {
+              "companyId": "tarnwell",
+              "systems": [
+                "marketing"
+              ]
+            }
+          ],
+          "answers": false
+        },
+        {
+          "id": "youtube-analytics",
+          "name": "YouTube Analytics",
+          "group": "Marketing and web",
+          "status": "more-data",
+          "statusLabel": "Needs more data",
+          "step": 4,
+          "sitsOn": "Tarnwell Group · marketing",
+          "placements": [
+            {
+              "companyId": "tarnwell",
+              "systems": [
+                "marketing"
+              ]
+            }
+          ],
+          "answers": false
+        },
+        {
+          "id": "webflow",
+          "name": "Webflow",
+          "group": "Marketing and web",
+          "status": "more-data",
+          "statusLabel": "Needs more data",
+          "step": 4,
+          "sitsOn": "Tarnwell Group · marketing",
+          "placements": [
+            {
+              "companyId": "tarnwell",
+              "systems": [
+                "marketing"
+              ]
+            }
+          ],
+          "answers": false
+        },
+        {
+          "id": "linkedin",
+          "name": "LinkedIn",
+          "group": "Marketing and web",
+          "status": "more-data",
+          "statusLabel": "Needs more data",
+          "step": 4,
+          "sitsOn": "Tarnwell Group · marketing",
+          "placements": [
+            {
+              "companyId": "tarnwell",
+              "systems": [
+                "marketing"
+              ]
+            }
+          ],
+          "answers": false
+        }
+      ]
+    },
+    {
+      "name": "Work tools",
+      "count": 8,
+      "products": [
+        {
+          "id": "jira-confluence",
+          "name": "Jira/Confluence",
+          "group": "Work tools",
+          "status": "more-data",
+          "statusLabel": "Needs more data",
+          "step": 2,
+          "sitsOn": "Tarnwell Group IT systems · servicedesk",
+          "placements": [
+            {
+              "companyId": "tarnwell-it",
+              "systems": [
+                "servicedesk"
+              ]
+            }
+          ],
+          "answers": false
+        },
+        {
+          "id": "asana",
+          "name": "Asana",
+          "group": "Work tools",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 5,
+          "sitsOn": "A system for projects, tasks and pages",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "monday-com",
+          "name": "monday.com",
+          "group": "Work tools",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 5,
+          "sitsOn": "A system for projects, tasks and pages",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "clickup",
+          "name": "ClickUp",
+          "group": "Work tools",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 5,
+          "sitsOn": "A system for projects, tasks and pages",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "linear",
+          "name": "Linear",
+          "group": "Work tools",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 5,
+          "sitsOn": "A system for projects, tasks and pages",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "shortcut",
+          "name": "Shortcut",
+          "group": "Work tools",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 5,
+          "sitsOn": "A system for projects, tasks and pages",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "airtable",
+          "name": "Airtable",
+          "group": "Work tools",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 5,
+          "sitsOn": "A system for projects, tasks and pages",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "notion",
+          "name": "Notion",
+          "group": "Work tools",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 5,
+          "sitsOn": "A system for projects, tasks and pages",
+          "placements": [],
+          "answers": false
+        }
+      ]
+    },
+    {
+      "name": "Chat, mail, calls and meetings",
+      "count": 6,
+      "products": [
+        {
+          "id": "slack",
+          "name": "Slack",
+          "group": "Chat, mail, calls and meetings",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 2,
+          "sitsOn": "A chat system",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "microsoft-teams",
+          "name": "Microsoft Teams",
+          "group": "Chat, mail, calls and meetings",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 2,
+          "sitsOn": "A chat system",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "gmail",
+          "name": "Gmail",
+          "group": "Chat, mail, calls and meetings",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 5,
+          "sitsOn": "A mail system",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "google-calendar",
+          "name": "Google Calendar",
+          "group": "Chat, mail, calls and meetings",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 5,
+          "sitsOn": "A calendar",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "zoom",
+          "name": "Zoom",
+          "group": "Chat, mail, calls and meetings",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 5,
+          "sitsOn": "A system for meetings",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "twilio",
+          "name": "Twilio",
+          "group": "Chat, mail, calls and meetings",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 5,
+          "sitsOn": "A system for messages and calls",
+          "placements": [],
+          "answers": false
+        }
+      ]
+    },
+    {
+      "name": "Files",
+      "count": 5,
+      "products": [
+        {
+          "id": "google-drive",
+          "name": "Google Drive",
+          "group": "Files",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 3,
+          "sitsOn": "A file store",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "box",
+          "name": "Box",
+          "group": "Files",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 3,
+          "sitsOn": "A file store",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "dropbox",
+          "name": "Dropbox",
+          "group": "Files",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 3,
+          "sitsOn": "A file store",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "sharepoint",
+          "name": "SharePoint",
+          "group": "Files",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 3,
+          "sitsOn": "A file store",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "s3",
+          "name": "S3",
+          "group": "Files",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 3,
+          "sitsOn": "A file store",
+          "placements": [],
+          "answers": false
+        }
+      ]
+    },
+    {
+      "name": "Engineering",
+      "count": 7,
+      "products": [
+        {
+          "id": "github",
+          "name": "GitHub",
+          "group": "Engineering",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 5,
+          "sitsOn": "A system for code",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "gitlab",
+          "name": "GitLab",
+          "group": "Engineering",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 5,
+          "sitsOn": "A system for code",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "bitbucket",
+          "name": "Bitbucket",
+          "group": "Engineering",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 5,
+          "sitsOn": "A system for code",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "circleci",
+          "name": "CircleCI",
+          "group": "Engineering",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 5,
+          "sitsOn": "A system for builds",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "launchdarkly",
+          "name": "LaunchDarkly",
+          "group": "Engineering",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 5,
+          "sitsOn": "A system for feature flags",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "temporal",
+          "name": "Temporal",
+          "group": "Engineering",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 5,
+          "sitsOn": "A system for workflows",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "figma",
+          "name": "Figma",
+          "group": "Engineering",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 5,
+          "sitsOn": "A system for design files",
+          "placements": [],
+          "answers": false
+        }
+      ]
+    },
+    {
+      "name": "Operations and monitoring",
+      "count": 7,
+      "products": [
+        {
+          "id": "datadog",
+          "name": "Datadog",
+          "group": "Operations and monitoring",
+          "status": "more-data",
+          "statusLabel": "Needs more data",
+          "step": 4,
+          "sitsOn": "Tarnwell Group IT systems · operations",
+          "placements": [
+            {
+              "companyId": "tarnwell-it",
+              "systems": [
+                "operations"
+              ]
+            }
+          ],
+          "answers": false
+        },
+        {
+          "id": "grafana",
+          "name": "Grafana",
+          "group": "Operations and monitoring",
+          "status": "more-data",
+          "statusLabel": "Needs more data",
+          "step": 4,
+          "sitsOn": "Tarnwell Group IT systems · operations",
+          "placements": [
+            {
+              "companyId": "tarnwell-it",
+              "systems": [
+                "operations"
+              ]
+            }
+          ],
+          "answers": false
+        },
+        {
+          "id": "groundcover",
+          "name": "Groundcover",
+          "group": "Operations and monitoring",
+          "status": "more-data",
+          "statusLabel": "Needs more data",
+          "step": 4,
+          "sitsOn": "Tarnwell Group IT systems · operations",
+          "placements": [
+            {
+              "companyId": "tarnwell-it",
+              "systems": [
+                "operations"
+              ]
+            }
+          ],
+          "answers": false
+        },
+        {
+          "id": "sentry",
+          "name": "Sentry",
+          "group": "Operations and monitoring",
+          "status": "more-data",
+          "statusLabel": "Needs more data",
+          "step": 4,
+          "sitsOn": "Tarnwell Group IT systems · operations",
+          "placements": [
+            {
+              "companyId": "tarnwell-it",
+              "systems": [
+                "operations"
+              ]
+            }
+          ],
+          "answers": false
+        },
+        {
+          "id": "pagerduty",
+          "name": "PagerDuty",
+          "group": "Operations and monitoring",
+          "status": "more-data",
+          "statusLabel": "Needs more data",
+          "step": 4,
+          "sitsOn": "Tarnwell Group IT systems · operations",
+          "placements": [
+            {
+              "companyId": "tarnwell-it",
+              "systems": [
+                "operations"
+              ]
+            }
+          ],
+          "answers": false
+        },
+        {
+          "id": "elasticsearch",
+          "name": "Elasticsearch",
+          "group": "Operations and monitoring",
+          "status": "more-data",
+          "statusLabel": "Needs more data",
+          "step": 4,
+          "sitsOn": "Tarnwell Group security systems · monitoring",
+          "placements": [
+            {
+              "companyId": "tarnwell-security",
+              "systems": [
+                "monitoring"
+              ]
+            }
+          ],
+          "answers": false
+        },
+        {
+          "id": "wiz",
+          "name": "Wiz",
+          "group": "Operations and monitoring",
+          "status": "fits",
+          "statusLabel": "Fits today's data",
+          "step": 1,
+          "sitsOn": "Tarnwell Group security systems · exposure",
+          "placements": [
+            {
+              "companyId": "tarnwell-security",
+              "systems": [
+                "exposure"
+              ]
+            }
+          ],
+          "answers": true
+        }
+      ]
+    },
+    {
+      "name": "Cloud and infrastructure",
+      "count": 6,
+      "products": [
+        {
+          "id": "aws",
+          "name": "AWS",
+          "group": "Cloud and infrastructure",
+          "status": "more-data",
+          "statusLabel": "Needs more data",
+          "step": 4,
+          "sitsOn": "Tarnwell Group IT systems · cloud",
+          "placements": [
+            {
+              "companyId": "tarnwell-it",
+              "systems": [
+                "cloud"
+              ]
+            }
+          ],
+          "answers": false
+        },
+        {
+          "id": "azure",
+          "name": "Azure",
+          "group": "Cloud and infrastructure",
+          "status": "more-data",
+          "statusLabel": "Needs more data",
+          "step": 4,
+          "sitsOn": "Tarnwell Group IT systems · cloud",
+          "placements": [
+            {
+              "companyId": "tarnwell-it",
+              "systems": [
+                "cloud"
+              ]
+            }
+          ],
+          "answers": false
+        },
+        {
+          "id": "gcp",
+          "name": "GCP",
+          "group": "Cloud and infrastructure",
+          "status": "more-data",
+          "statusLabel": "Needs more data",
+          "step": 4,
+          "sitsOn": "Tarnwell Group IT systems · cloud",
+          "placements": [
+            {
+              "companyId": "tarnwell-it",
+              "systems": [
+                "cloud"
+              ]
+            }
+          ],
+          "answers": false
+        },
+        {
+          "id": "cloudflare",
+          "name": "Cloudflare",
+          "group": "Cloud and infrastructure",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 5,
+          "sitsOn": "A system for network and web delivery",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "nutanix",
+          "name": "Nutanix",
+          "group": "Cloud and infrastructure",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 5,
+          "sitsOn": "A system for virtual servers",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "vsphere",
+          "name": "vSphere",
+          "group": "Cloud and infrastructure",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 5,
+          "sitsOn": "A system for virtual servers",
+          "placements": [],
+          "answers": false
+        }
+      ]
+    },
+    {
+      "name": "Data",
+      "count": 4,
+      "products": [
+        {
+          "id": "snowflake",
+          "name": "Snowflake",
+          "group": "Data",
+          "status": "more-data",
+          "statusLabel": "Needs more data",
+          "step": 4,
+          "sitsOn": "Tarnwell Group data and analytics systems · warehouse",
+          "placements": [
+            {
+              "companyId": "tarnwell-data",
+              "systems": [
+                "warehouse"
+              ]
+            }
+          ],
+          "answers": false
+        },
+        {
+          "id": "clickhouse",
+          "name": "ClickHouse",
+          "group": "Data",
+          "status": "more-data",
+          "statusLabel": "Needs more data",
+          "step": 4,
+          "sitsOn": "Tarnwell Group data and analytics systems · warehouse",
+          "placements": [
+            {
+              "companyId": "tarnwell-data",
+              "systems": [
+                "warehouse"
+              ]
+            }
+          ],
+          "answers": false
+        },
+        {
+          "id": "postgres",
+          "name": "Postgres",
+          "group": "Data",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 5,
+          "sitsOn": "A database that answers queries",
+          "placements": [],
+          "answers": false
+        },
+        {
+          "id": "mysql",
+          "name": "MySQL",
+          "group": "Data",
+          "status": "new-system",
+          "statusLabel": "Needs a new system",
+          "step": 5,
+          "sitsOn": "A database that answers queries",
+          "placements": [],
+          "answers": false
+        }
+      ]
+    }
+  ]
+}

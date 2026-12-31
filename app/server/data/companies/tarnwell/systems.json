@@ -1,0 +1,104 @@
+{
+  "_source": "design/spec/CompanyNamed.json, data.tables systems, in the drawn order (counts checked against the catalogue by tools/seed-company-systems.ts). Written by tools/seed-company-overview.ts.",
+  "systemList": [
+    {
+      "id": "registry",
+      "holds": "The fixed register both packs read: the three entities, 15 departments with 30 cost centres, the grades G1 to G7",
+      "operations": 8,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "payables",
+      "holds": "Purchase orders, goods receipts, vendor invoices and credit notes with delivery notes",
+      "operations": 30,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "ledger",
+      "holds": "The chart of accounts, the three lock dates and the OSM rates",
+      "operations": 32,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "receivables",
+      "holds": "Customer invoices and credit notes with disputes and promises, receipts, sales orders, payment history",
+      "operations": 19,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "people",
+      "holds": "HR's records: requisitions with their criteria and the headcount budgets, leave requests with the leave types",
+      "operations": 60,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "payroll",
+      "holds": "The pay elements, the payroll calendar (cut-off and pay day of each month)",
+      "operations": 10,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "procurement",
+      "holds": "The procurement pack's own system",
+      "operations": 67,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "sales",
+      "holds": "The sales pack's own system, the customer relationship records of the sales team",
+      "operations": 71,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "support",
+      "holds": "The customer service pack's own system, the customer service team's records",
+      "operations": 62,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "marketing",
+      "holds": "The marketing team's own system",
+      "operations": 94,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "legal",
+      "holds": "The legal pack's own system",
+      "operations": 76,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    }
+  ]
+}

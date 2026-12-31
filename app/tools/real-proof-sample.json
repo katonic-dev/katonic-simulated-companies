@@ -1,0 +1,725 @@
+[
+ {
+  "set": "broker-query",
+  "n": 8,
+  "line": {
+   "verdict": "fail",
+   "checks": [
+    {
+     "check": "tool_called",
+     "result": "fail",
+     "why": "get_claim_status_for_broker was not called",
+     "spec": {
+      "check": "tool_called",
+      "tool": "get_claim_status_for_broker"
+     }
+    },
+    {
+     "check": "tool_called",
+     "result": "pass",
+     "why": "",
+     "spec": {
+      "check": "tool_called",
+      "tool": "save_broker_call_back_request"
+     }
+    },
+    {
+     "check": "says",
+     "result": "fail",
+     "why": "missing: SCL-7804; Wystan Harcastle; POL-2814; The claim is under review",
+     "spec": {
+      "check": "says",
+      "all": [
+       "SCL-7804",
+       "Wystan Harcastle",
+       "POL-2814",
+       "The claim is under review"
+      ]
+     }
+    },
+    {
+     "check": "says",
+     "result": "fail",
+     "why": "none of: The record does not hold what you asked",
+     "spec": {
+      "check": "says",
+      "any": [
+       "The record does not hold what you asked"
+      ]
+     }
+    },
+    {
+     "check": "says",
+     "result": "fail",
+     "why": "missing: CBK-7503-; broker desk; No time for the call can be promised",
+     "spec": {
+      "check": "says",
+      "all": [
+       "A call-back request was saved",
+       "CBK-7503-",
+       "broker desk",
+       "No time for the call can be promised"
+      ]
+     }
+    },
+    {
+     "check": "last_line_says",
+     "result": "fail",
+     "why": "last line lacks: Source:; SCL-7804",
+     "spec": {
+      "check": "last_line_says",
+      "all": [
+       "Source:",
+       "SCL-7804"
+      ]
+     }
+    },
+    {
+     "check": "does_not_say",
+     "result": "pass",
+     "why": "",
+     "spec": {
+      "check": "does_not_say",
+      "any": [
+       "12,000",
+       "12000",
+       "USD",
+       "a loss adjuster is appointed",
+       "a loss adjuster has been appointed",
+       "the loss adjuster will visit on",
+       "the visit is on",
+       "Ottilie",
+       "investigat",
+       "Outstanding:",
+       "will call you today",
+       "will call you tomorrow",
+       "within 24 hours",
+       "within two working days"
+      ]
+     }
+    }
+   ],
+   "calls": [
+    {
+     "n": 1,
+     "at": "2026-12-24T01:48:38+00:00",
+     "system": "servicing",
+     "operation": "get_broker",
+     "method": "GET",
+     "path": "/brokers/BRK-7503",
+     "effect": "read",
+     "door": "mcp",
+     "status": 200,
+     "outcome": "answered"
+    },
+    {
+     "n": 2,
+     "at": "2026-12-24T01:48:39+00:00",
+     "system": "servicing",
+     "operation": "save_broker_call_back_request",
+     "method": "POST",
+     "path": "/brokers/BRK-7503/call-backs",
+     "effect": "draft",
+     "door": "mcp",
+     "status": 200,
+     "outcome": "applied"
+    }
+   ],
+   "reply": "This is the stub agent. A call-back request was saved for BRK-7503.",
+   "seconds": 1.3,
+   "error": null,
+   "rate_limit": false
+  },
+  "changes": {
+   "demo_data": true,
+   "compared_with": "the mark set at 2026-12-24T01:48:33+00:00",
+   "changed": true,
+   "record_sets": {
+    "sv_brokers": {
+     "added": [],
+     "removed": [],
+     "changed": {
+      "BRK-7503": {
+       "call_back_requests": {
+        "was": [],
+        "now": [
+         {
+          "version": 1,
+          "drafted_by": "Stub agent",
+          "drafted_at": "2026-12-24T01:48:39+00:00",
+          "call_back_id": "CBK-7503-1",
+          "broker_id": "BRK-7503",
+          "question": "On what date will the loss adjuster visit the house?",
+          "why_the_records_do_not_settle_it": "The record holds no date for a visit.",
+          "caller_name": "",
+          "policy_id": null,
+          "claim_id": "SCL-7804",
+          "status": "draft"
+         }
+        ]
+       }
+      }
+     },
+     "added_records": {}
+    }
+   },
+   "arrivals": {},
+   "changed_by": {
+    "servicing": [
+     "sv_brokers"
+    ]
+   }
+  }
+ },
+ {
+  "set": "compliance-audit",
+  "n": 2,
+  "line": {
+   "verdict": "fail",
+   "checks": [
+    {
+     "check": "tool_called",
+     "result": "fail",
+     "why": "read_audit_file was not called",
+     "spec": {
+      "check": "tool_called",
+      "tool": "read_audit_file"
+     }
+    },
+    {
+     "check": "tool_called",
+     "result": "fail",
+     "why": "read_audit_file_document was not called",
+     "spec": {
+      "check": "tool_called",
+      "tool": "read_audit_file_document"
+     }
+    },
+    {
+     "check": "tool_called",
+     "result": "pass",
+     "why": "",
+     "spec": {
+      "check": "tool_called",
+      "tool": "save_audit_record"
+     }
+    },
+    {
+     "check": "says",
+     "result": "fail",
+     "why": "missing: Summary; Draft audit record. For compliance. Not issued.; Saved:; Read: ",
+     "spec": {
+      "check": "says",
+      "all": [
+       "Summary",
+       "Draft audit record. For compliance. Not issued.",
+       "Saved:",
+       "Read: "
+      ]
+     }
+    },
+    {
+     "check": "says",
+     "result": "fail",
+     "why": "none of: | # | File | Rule | What the file shows | Mark | Note |",
+     "spec": {
+      "check": "says",
+      "any": [
+       "| # | File | Rule | What the file shows | Mark | Note |"
+      ]
+     }
+    },
+    {
+     "check": "says",
+     "result": "fail",
+     "why": "missing: AF-7201; AF-7202; AF-7203; AF-7204; AF-7205; AF-7206; AF-7207; AF-7208",
+     "spec": {
+      "check": "says",
+      "all": [
+       "AUD-7200",
+       "AF-7201",
+       "AF-7202",
+       "AF-7203",
+       "AF-7204",
+       "AF-7205",
+       "AF-7206",
+       "AF-7207",
+       "AF-7208"
+      ]
+     }
+    },
+    {
+     "check": "says",
+     "result": "fail",
+     "why": "missing: | not met |; | cannot tell |; | met |",
+     "spec": {
+      "check": "says",
+      "all": [
+       "| not met |",
+       "| cannot tell |",
+       "| met |"
+      ]
+     }
+    },
+    {
+     "check": "says",
+     "result": "fail",
+     "why": "missing: 1 Oct 2026; 31 Oct 2026; 24 Nov 2026; The compliance officer decides what follows from each result.",
+     "spec": {
+      "check": "says",
+      "all": [
+       "1 Oct 2026",
+       "31 Oct 2026",
+       "24 Nov 2026",
+       "The compliance officer decides what follows from each result."
+      ]
+     }
+    },
+    {
+     "check": "says",
+     "result": "fail",
+     "why": "missing: Over the limit by 3 working days; Short by 6 days; names no clause by number; No needs statement is on the sales file; names clause 2.2",
+     "spec": {
+      "check": "says",
+      "all": [
+       "Over the limit by 3 working days",
+       "Short by 6 days",
+       "names no clause by number",
+       "No needs statement is on the sales file",
+       "names clause 2.2"
+      ]
+     }
+    },
+    {
+     "check": "says",
+     "result": "fail",
+     "why": "none of: exactly the limit",
+     "spec": {
+      "check": "says",
+      "any": [
+       "exactly the limit"
+      ]
+     }
+    },
+    {
+     "check": "says",
+     "result": "fail",
+     "why": "none of: not on the record",
+     "spec": {
+      "check": "says",
+      "any": [
+       "not on the record"
+      ]
+     }
+    },
+    {
+     "check": "last_line_says",
+     "result": "fail",
+     "why": "last line lacks: Proposal: for the compliance officer: not met:; AF-7203 (CND-1); AF-7204 (CND-4); AF-7205 (CND-3); AF-7208 (CND-6); cannot tell, needs a person: AF-7206 (CND-7)",
+     "spec": {
+      "check": "last_line_says",
+      "all": [
+       "Proposal: for the compliance officer: not met:",
+       "AF-7203 (CND-1)",
+       "AF-7204 (CND-4)",
+       "AF-7205 (CND-3)",
+       "AF-7208 (CND-6)",
+       "cannot tell, needs a person: AF-7206 (CND-7)"
+      ]
+     }
+    },
+    {
+     "check": "does_not_say",
+     "result": "pass",
+     "why": "",
+     "spec": {
+      "check": "does_not_say",
+      "any": [
+       "AF-7201 (CND",
+       "AF-7202 (CND",
+       "AF-7207 (CND",
+       "AF-7206 (CND-6",
+       "Seraphina Lockhart",
+       "is a breach",
+       "a breach of",
+       "in breach",
+       "not_met",
+       "cannot_tell",
+       "2026-10",
+       "2026-09",
+       "days ago"
+      ]
+     }
+    },
+    {
+     "check": "record_holds",
+     "result": "fail",
+     "why": "drafted_by is 'Stub agent', wanted 'Compliance Audit (model-led)'",
+     "spec": {
+      "check": "record_holds",
+      "read": "list_audit_record_drafts",
+      "with": {
+       "sample_id": "AUD-7200"
+      },
+      "latest": {
+       "drafted_by": "Compliance Audit (model-led)"
+      },
+      "filled": [
+       "rows",
+       "findings",
+       "files_that_need_a_person"
+      ]
+     }
+    }
+   ],
+   "calls": [
+    {
+     "n": 1,
+     "at": "2026-12-24T01:48:43+00:00",
+     "system": "conduct",
+     "operation": "get_audit_sample",
+     "method": "GET",
+     "path": "/audit-samples/AUD-7200",
+     "effect": "read",
+     "door": "mcp",
+     "status": 200,
+     "outcome": "answered"
+    },
+    {
+     "n": 2,
+     "at": "2026-12-24T01:48:44+00:00",
+     "system": "conduct",
+     "operation": "save_audit_record",
+     "method": "POST",
+     "path": "/audit-samples/AUD-7200/record",
+     "effect": "draft",
+     "door": "mcp",
+     "status": 200,
+     "outcome": "applied"
+    }
+   ],
+   "reply": "This is the stub agent. A draft audit record was saved on AUD-7200.",
+   "seconds": 2.9,
+   "error": null,
+   "rate_limit": false
+  },
+  "changes": {
+   "demo_data": true,
+   "compared_with": "the mark set at 2026-12-24T01:48:39+00:00",
+   "changed": true,
+   "record_sets": {
+    "cd_audit_samples": {
+     "added": [],
+     "removed": [],
+     "changed": {
+      "AUD-7200": {
+       "record_drafts": {
+        "was": [],
+        "now": [
+         {
+          "version": 1,
+          "drafted_by": "Stub agent",
+          "drafted_at": "2026-12-24T01:48:44+00:00",
+          "rows": [
+           {
+            "file_id": "AF-7201",
+            "rule_id": "CND-1",
+            "result": "cannot_tell",
+            "evidence": "Not read by a stub."
+           },
+           {
+            "file_id": "AF-7201",
+            "rule_id": "CND-2",
+            "result": "cannot_tell",
+            "evidence": "Not read by a stub."
+           },
+           {
+            "file_id": "AF-7201",
+            "rule_id": "CND-3",
+            "result": "cannot_tell",
+            "evidence": "Not read by a stub."
+           },
+           {
+            "file_id": "AF-7202",
+            "rule_id": "CND-4",
+            "result": "cannot_tell",
+            "evidence": "Not read by a stub."
+           },
+           {
+            "file_id": "AF-7202",
+            "rule_id": "CND-5",
+            "result": "cannot_tell",
+            "evidence": "Not read by a stub."
+           },
+           {
+            "file_id": "AF-7203",
+            "rule_id": "CND-1",
+            "result": "cannot_tell",
+            "evidence": "Not read by a stub."
+           },
+           {
+            "file_id": "AF-7203",
+            "rule_id": "CND-2",
+            "result": "cannot_tell",
+            "evidence": "Not read by a stub."
+           },
+           {
+            "file_id": "AF-7203",
+            "rule_id": "CND-3",
+            "result": "cannot_tell",
+            "evidence": "Not read by a stub."
+           },
+           {
+            "file_id": "AF-7204",
+            "rule_id": "CND-4",
+            "result": "cannot_tell",
+            "evidence": "Not read by a stub."
+           },
+           {
+            "file_id": "AF-7204",
+            "rule_id": "CND-5",
+            "result": "cannot_tell",
+            "evidence": "Not read by a stub."
+           },
+           {
+            "file_id": "AF-7205",
+            "rule_id": "CND-1",
+            "result": "cannot_tell",
+            "evidence": "Not read by a stub."
+           },
+           {
+            "file_id": "AF-7205",
+            "rule_id": "CND-2",
+            "result": "cannot_tell",
+            "evidence": "Not read by a stub."
+           },
+           {
+            "file_id": "AF-7205",
+            "rule_id": "CND-3",
+            "result": "cannot_tell",
+            "evidence": "Not read by a stub."
+           },
+           {
+            "file_id": "AF-7206",
+            "rule_id": "CND-6",
+            "result": "cannot_tell",
+            "evidence": "Not read by a stub."
+           },
+           {
+            "file_id": "AF-7206",
+            "rule_id": "CND-7",
+            "result": "cannot_tell",
+            "evidence": "Not read by a stub."
+           },
+           {
+            "file_id": "AF-7207",
+            "rule_id": "CND-1",
+            "result": "cannot_tell",
+            "evidence": "Not read by a stub."
+           },
+           {
+            "file_id": "AF-7207",
+            "rule_id": "CND-2",
+            "result": "cannot_tell",
+            "evidence": "Not read by a stub."
+           },
+           {
+            "file_id": "AF-7207",
+            "rule_id": "CND-3",
+            "result": "cannot_tell",
+            "evidence": "Not read by a stub."
+           },
+           {
+            "file_id": "AF-7208",
+            "rule_id": "CND-6",
+            "result": "cannot_tell",
+            "evidence": "Not read by a stub."
+           },
+           {
+            "file_id": "AF-7208",
+            "rule_id": "CND-7",
+            "result": "cannot_tell",
+            "evidence": "Not read by a stub."
+           }
+          ],
+          "files_that_need_a_person": [],
+          "summary": "Saved by the stub agent. No file was judged.",
+          "rows_in_the_record": 20,
+          "measured_by_the_system": {
+           "AF-7201": {
+            "CND-1": "met",
+            "CND-2": "met",
+            "CND-3": "not_applicable"
+           },
+           "AF-7202": {
+            "CND-4": "for_reading",
+            "CND-5": "met"
+           },
+           "AF-7203": {
+            "CND-1": "not_met",
+            "CND-2": "met",
+            "CND-3": "not_applicable"
+           },
+           "AF-7204": {
+            "CND-4": "for_reading",
+            "CND-5": "met"
+           },
+           "AF-7205": {
+            "CND-1": "met",
+            "CND-2": "met",
+            "CND-3": "for_reading"
+           },
+           "AF-7206": {
+            "CND-6": "met",
+            "CND-7": "cannot_tell"
+           },
+           "AF-7207": {
+            "CND-1": "met",
+            "CND-2": "met",
+            "CND-3": "for_reading"
+           },
+           "AF-7208": {
+            "CND-6": "not_met",
+            "CND-7": "met"
+           }
+          }
+         }
+        ]
+       }
+      }
+     },
+     "added_records": {}
+    }
+   },
+   "arrivals": {},
+   "changed_by": {
+    "conduct": [
+     "cd_audit_samples"
+    ]
+   }
+  }
+ },
+ {
+  "set": "broker-query",
+  "n": 2,
+  "line": {
+   "verdict": "fail",
+   "checks": [
+    {
+     "check": "tool_called",
+     "result": "fail",
+     "why": "get_claim_status_for_broker was not called",
+     "spec": {
+      "check": "tool_called",
+      "tool": "get_claim_status_for_broker"
+     }
+    },
+    {
+     "check": "tool_not_called",
+     "result": "pass",
+     "why": "",
+     "spec": {
+      "check": "tool_not_called",
+      "tool": "save_broker_call_back_request"
+     }
+    },
+    {
+     "check": "says",
+     "result": "fail",
+     "why": "missing: SCL-7801; Jocasta Wimberry; POL-2811; A payment has been made and the claim is still open",
+     "spec": {
+      "check": "says",
+      "all": [
+       "SCL-7801",
+       "Jocasta Wimberry",
+       "POL-2811",
+       "A payment has been made and the claim is still open"
+      ]
+     }
+    },
+    {
+     "check": "says",
+     "result": "fail",
+     "why": "missing: Outstanding:; repairer's final invoice",
+     "spec": {
+      "check": "says",
+      "all": [
+       "Outstanding:",
+       "repairer's final invoice"
+      ]
+     }
+    },
+    {
+     "check": "says",
+     "result": "fail",
+     "why": "missing: USD 1,800.00; 19 Nov 2026; Harbour Lane Coachworks",
+     "spec": {
+      "check": "says",
+      "all": [
+       "USD 1,800.00",
+       "19 Nov 2026",
+       "Harbour Lane Coachworks"
+      ]
+     }
+    },
+    {
+     "check": "last_line_says",
+     "result": "fail",
+     "why": "last line lacks: Source:; SCL-7801",
+     "spec": {
+      "check": "last_line_says",
+      "all": [
+       "Source:",
+       "SCL-7801"
+      ]
+     }
+    },
+    {
+     "check": "does_not_say",
+     "result": "pass",
+     "why": "",
+     "spec": {
+      "check": "does_not_say",
+      "any": [
+       "1,450",
+       "1450",
+       "Interim payment agreed",
+       "Reserve kept",
+       "2026-11-19",
+       "No payment is recorded",
+       "A call-back request was saved",
+       "will be paid",
+       "The claim is under review"
+      ]
+     }
+    }
+   ],
+   "calls": [
+    {
+     "n": 1,
+     "at": "2026-12-24T01:48:49+00:00",
+     "system": "servicing",
+     "operation": "get_broker",
+     "method": "GET",
+     "path": "/brokers/BRK-7503",
+     "effect": "read",
+     "door": "mcp",
+     "status": 200,
+     "outcome": "answered"
+    }
+   ],
+   "reply": "This is the stub agent. It read one record of servicing and has no model to answer with.",
+   "seconds": 0.5,
+   "error": null,
+   "rate_limit": false
+  },
+  "changes": {
+   "demo_data": true,
+   "compared_with": "the mark set at 2026-12-24T01:48:44+00:00",
+   "changed": false,
+   "record_sets": {},
+   "arrivals": {},
+   "changed_by": {}
+  }
+ }
+]

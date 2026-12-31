@@ -1,0 +1,870 @@
+{
+  "contradictions": [
+    {
+      "fact": "Company id of Thornmere Mutual Insurance",
+      "screens": [
+        "Cases",
+        "Company",
+        "Connect",
+        "Run",
+        "Main",
+        "ProofFailed",
+        "Template",
+        "YourCompany",
+        "Templates (logo)"
+      ],
+      "value": "thornmere",
+      "otherScreens": [
+        "LookInside",
+        "Compare"
+      ],
+      "otherValue": "demo-insurer",
+      "checked": "spec routes; demo-insurer is the catalogue folder name",
+      "fix": "one id, thornmere, in every route and in the seed; demo-insurer only as the catalogue source"
+    },
+    {
+      "fact": "State of the seeded Broker Query template run of 22 Dec 2026",
+      "screens": [
+        "Run"
+      ],
+      "value": "running, 8 of 11 done, BQ-7607 running, 2 waiting",
+      "otherScreens": [
+        "Cases",
+        "Template",
+        "Main"
+      ],
+      "otherValue": "finished, 11 of 11 passed (Cases case-set line, Template cases result); Main opens its BQ-7606 proof as final",
+      "checked": "Run.dc.html '8 of 11 done'; Cases.dc.html and Template.dc.html '11 of 11 passed'"
+    },
+    {
+      "fact": "Run B of the Compare button on the passed proof",
+      "screens": [
+        "Main"
+      ],
+      "value": "b=run-2026-12-22-bq-template (template Broker Query, open runner, 9 s, OpenAPI)",
+      "otherScreens": [
+        "Compare",
+        "ProofFailed"
+      ],
+      "otherValue": "Run B = ported_agent.py, own agent built with LangGraph, 8 s, through MCP (b=run-2026-12-22-bq-ported)",
+      "checked": "Compare text 'Both built with LangGraph' is false for a template run"
+    },
+    {
+      "fact": "Which other run Compare picks",
+      "screens": [
+        "Run"
+      ],
+      "value": "a = latest other run of the same cases on the same company",
+      "otherScreens": [
+        "Main",
+        "ProofFailed"
+      ],
+      "otherValue": "a = the naive run, fixed"
+    },
+    {
+      "fact": "Case id in proof routes",
+      "screens": [
+        "Main",
+        "ProofFailed"
+      ],
+      "value": "bq-7606 (lower case, also in API paths and &case=)",
+      "otherScreens": [
+        "Compare",
+        "LookInside",
+        "Template"
+      ],
+      "otherValue": "BQ-7606"
+    },
+    {
+      "fact": "Run that saved draft CBK-7503-1",
+      "screens": [
+        "Main",
+        "LookInside"
+      ],
+      "value": "the template run (Main 'Now: 1 request, saved as a draft'; LookInside See the proof -> run-2026-12-22-bq-template, screen 4)",
+      "otherScreens": [
+        "Compare"
+      ],
+      "otherValue": "Run B ported_agent.py: '1 call-back request saved as a draft, CBK-7503-1'",
+      "note": "two runs save the same id; LookInside shows only 1 record changed"
+    },
+    {
+      "fact": "Where the logo goes",
+      "screens": [
+        "Templates",
+        "Template"
+      ],
+      "value": "/companies/thornmere",
+      "otherScreens": [
+        "the other 14 specs"
+      ],
+      "otherValue": "/companies",
+      "checked": "every design file links the logo to Company.dc.html"
+    },
+    {
+      "fact": "Run run ids",
+      "screens": [
+        "Main",
+        "ProofFailed"
+      ],
+      "value": "run-2026-12-22-bq-template, run-2026-12-22-bq-naive, run-2026-12-22-bq-ported",
+      "otherScreens": [
+        "Compare",
+        "LookInside",
+        "Template",
+        "Run",
+        "Cases"
+      ],
+      "otherValue": "placeholders run-2026-12-22-bq-naive run-2026-12-22-bq-ported run-2026-12-22-bq-template :runId"
+    },
+    {
+      "fact": "Named door built or not",
+      "screens": [
+        "CompanyNamed"
+      ],
+      "value": "'Which system answers as which product is a proposal. No named door is built.'",
+      "otherScreens": [
+        "ConnectNamed",
+        "NamedSystems"
+      ],
+      "otherValue": "ConnectNamed shows a working Zendesk door: MCP address, key, 34 tools; NamedSystems marks Zendesk 'Fits today's data'"
+    },
+    {
+      "fact": "Doors of a Thornmere system",
+      "screens": [
+        "Company",
+        "YourCompany side"
+      ],
+      "value": "Every system has two doors: MCP and OpenAPI",
+      "otherScreens": [
+        "YourCompany side"
+      ],
+      "otherValue": "'1 system with a second door' (customers as Salesforce) although every system already has two"
+    },
+    {
+      "fact": "Products a Thornmere system can answer as",
+      "screens": [
+        "YourCompany"
+      ],
+      "value": "customers answers as Salesforce (options Salesforce, HubSpot)",
+      "otherScreens": [
+        "NamedSystems"
+      ],
+      "otherValue": "Salesforce and HubSpot sit only on 'Tarnwell Group · sales'; no Thornmere row"
+    },
+    {
+      "fact": "Label of the templates count of a company (same page, merged pair)",
+      "screens": [
+        "Company"
+      ],
+      "value": "Templates that work here = 31",
+      "otherScreens": [
+        "CompanyNamed"
+      ],
+      "otherValue": "Templates built against it = 138, in 7 packs"
+    },
+    {
+      "fact": "Route to Connect of Tarnwell with the Zendesk door",
+      "screens": [
+        "CompanyNamed"
+      ],
+      "value": "/companies/tarnwell/connect?system=support&door=zendesk",
+      "otherScreens": [
+        "NamedSystems"
+      ],
+      "otherValue": "/companies/tarnwell/connect after setting system and door by API"
+    },
+    {
+      "fact": "Compare route",
+      "screens": [
+        "Main",
+        "ProofFailed"
+      ],
+      "value": "/compare?a=:id&b=:otherRunId&case=bq-7606",
+      "otherScreens": [
+        "Run",
+        "brief"
+      ],
+      "otherValue": "/compare?a=:id&b=:otherRunId (no case)"
+    },
+    {
+      "fact": "Breadcrumb 'Run of 22 Dec 2026'",
+      "screens": [
+        "Main",
+        "ProofFailed",
+        "Run"
+      ],
+      "value": "same words for three different runs (template, naive, ported) on the same day",
+      "otherScreens": [],
+      "otherValue": "cannot tell runs apart in a runs list"
+    },
+    {
+      "fact": "Templates -> Template link route",
+      "screens": [
+        "Templates"
+      ],
+      "value": "'/templates/:id, e.g. /templates/broker-query'",
+      "otherScreens": [
+        "brief"
+      ],
+      "otherValue": "/templates/:id"
+    },
+    {
+      "fact": "Number of systems you may choose on Connect",
+      "screens": [
+        "ConnectNamed"
+      ],
+      "value": "heading 'Choose the system' (one) with checkboxes",
+      "otherScreens": [
+        "Connect"
+      ],
+      "otherValue": "several, '1 of 18 chosen'"
+    }
+  ],
+  "agreements": [
+    "Companies facts 19 / 158 / 3,724 equal the sums of the 19 rows",
+    "Thornmere 18 systems, 330 operations, 31 templates agree on Companies, Company (rows sum 330), YourCompany, Templates",
+    "Tarnwell 11 systems, 529 operations (rows sum 529), 138 templates in 7 packs agree on Companies, CompaniesNamed, CompanyNamed",
+    "639 templates in 25 packs equals the Companies rows and the pack list",
+    "servicing 30 tools (Company 30 operations, Connect 30 tool names); support 62 operations = Plain door 62 tools; Zendesk door 34 = 34 tool names",
+    "NamedSystems 66 = 10 + 24 + 32 by status and 10+5+5+23+23 by step; the 10 that fit match CompanyNamed Also answers as plus Okta, Entra, Wiz",
+    "BQ-7606 pass: Main 9 s, 3 calls, 4 model calls = Run row 8",
+    "BQ-7606 fail: ProofFailed 5 s, 2 of 7, MCP = Compare Run A; Compare checks 2 + 5 = 7, Run A passes 2",
+    "CBK-7503-1 fields (draft, SCL-7804, question, agent) equal on Main and LookInside",
+    "Dates: company date 26 Nov 2026 and runs of 22 Dec 2026 everywhere; Tarnwell cases written for 30 Nov 2026",
+    "Broker Query: 11 cases, Chat, Policy servicing and distribution, 4 tools on servicing, gpt-4o, the open runner agree on Templates, Template, Cases, Run, Main",
+    "Case list and order of the 11 cases equal on Cases and Run"
+  ],
+  "links": {
+    "navigateRoutesOutsideBrief": [
+      "Templates template-link route written as prose '/templates/:id, e.g. /templates/broker-query'",
+      "/compare with &case= (Main, ProofFailed)",
+      "/companies/:id/connect?system=:system&door=:door (CompanyNamed)",
+      "/companies/:id/inside?system=:system&set=:set&record=:record&view=:view (LookInside)",
+      "/templates?pack=:packId&q=:text&area=:area (Company, CompanyNamed, Templates)"
+    ],
+    "designVsBriefTargets": [
+      "Runs nav item links to Run.dc.html in every design; brief /runs",
+      "company Runs tab links to Main.dc.html in the design; brief /companies/:id/runs",
+      "logo links to Company.dc.html in every design; specs split /companies vs /companies/thornmere"
+    ],
+    "map": {
+      "Cases": [
+        "(new) Runs list",
+        "(new) company Runs tab",
+        "Cases",
+        "Companies",
+        "Company",
+        "CompanyNamed",
+        "Connect",
+        "ConnectNamed",
+        "LookInside",
+        "Main",
+        "ProofFailed",
+        "Run",
+        "Templates"
+      ],
+      "Companies": [
+        "(new) Runs list",
+        "Companies",
+        "Company",
+        "CompanyNamed",
+        "Templates",
+        "YourCompany"
+      ],
+      "CompaniesNamed": [
+        "(new) Runs list",
+        "Companies",
+        "CompaniesNamed",
+        "Company",
+        "CompanyNamed",
+        "NamedSystems",
+        "Templates",
+        "YourCompany"
+      ],
+      "Company": [
+        "(new) Runs list",
+        "(new) company Runs tab",
+        "Cases",
+        "Companies",
+        "Company",
+        "CompanyNamed",
+        "Connect",
+        "ConnectNamed",
+        "LookInside",
+        "Templates"
+      ],
+      "CompanyNamed": [
+        "(new) Runs list",
+        "(new) company Runs tab",
+        "Cases",
+        "Companies",
+        "Company",
+        "CompanyNamed",
+        "Connect",
+        "ConnectNamed",
+        "LookInside",
+        "NamedSystems",
+        "Templates"
+      ],
+      "Compare": [
+        "(new) Runs list",
+        "Cases",
+        "Companies",
+        "Company",
+        "CompanyNamed",
+        "Main",
+        "ProofFailed",
+        "Templates"
+      ],
+      "Connect": [
+        "(new) Runs list",
+        "(new) company Runs tab",
+        "Cases",
+        "Companies",
+        "Company",
+        "CompanyNamed",
+        "Connect",
+        "ConnectNamed",
+        "LookInside",
+        "Templates"
+      ],
+      "ConnectNamed": [
+        "(new) Runs list",
+        "(new) company Runs tab",
+        "Cases",
+        "Companies",
+        "Company",
+        "CompanyNamed",
+        "Connect",
+        "ConnectNamed",
+        "LookInside",
+        "Templates"
+      ],
+      "LookInside": [
+        "(new) Runs list",
+        "(new) company Runs tab",
+        "Cases",
+        "Companies",
+        "Company",
+        "CompanyNamed",
+        "Connect",
+        "ConnectNamed",
+        "LookInside",
+        "Main",
+        "ProofFailed",
+        "Templates"
+      ],
+      "Main": [
+        "(new) Runs list",
+        "Cases",
+        "Companies",
+        "Company",
+        "CompanyNamed",
+        "Compare",
+        "Run",
+        "Templates"
+      ],
+      "NamedSystems": [
+        "(new) Runs list",
+        "Companies",
+        "Connect",
+        "ConnectNamed",
+        "Templates"
+      ],
+      "ProofFailed": [
+        "(new) Runs list",
+        "Cases",
+        "Companies",
+        "Company",
+        "CompanyNamed",
+        "Compare",
+        "Run",
+        "Templates"
+      ],
+      "Run": [
+        "(new) Runs list",
+        "Cases",
+        "Companies",
+        "Company",
+        "CompanyNamed",
+        "Compare",
+        "Main",
+        "ProofFailed",
+        "Templates"
+      ],
+      "Template": [
+        "(new) Runs list",
+        "Cases",
+        "Companies",
+        "Company",
+        "CompanyNamed",
+        "Main",
+        "ProofFailed",
+        "Run",
+        "Templates"
+      ],
+      "Templates": [
+        "(new) Runs list",
+        "Companies",
+        "Company",
+        "CompanyNamed",
+        "Templates"
+      ],
+      "YourCompany": [
+        "(new) Runs list",
+        "Companies",
+        "Company",
+        "CompanyNamed",
+        "NamedSystems",
+        "Templates"
+      ]
+    },
+    "routesNothingLeadsTo": [
+      "/sign-in (no control; only the redirect; no Log out exists)",
+      "/companies?product=:productId (screen 15): only its own select and nothing else leads there",
+      "/runs/:id for an existing run: reached only by starting a new run (Cases, Main, ProofFailed, Template); no link to a seeded run except through the new /runs list; breadcrumb 'Run of 22 Dec 2026' on Main and ProofFailed is not a link",
+      "/runs and /companies/:id/runs are linked but have no spec: their own links are undefined"
+    ],
+    "screensUnreachableFromCompanies": [
+      "CompaniesNamed (screen 15)",
+      "Run of the seeded template run (screen 10 data) without the new runs list",
+      "Compare as drawn (naive vs ported) from the passed proof: Main sends b=template run; only ProofFailed and Run reach the drawn pair"
+    ],
+    "note": "Template is reachable (Templates template-link) once its route is read as /templates/:id; the automatic map counts it unreached only because of the prose route."
+  },
+  "journey": [
+    {
+      "step": "A sign in",
+      "controls": [],
+      "gaps": [
+        {
+          "gap": "No sign-in page on any screen",
+          "proposal": "New /sign-in page in the screens' look (dark top bar with the Sicaya mark only, one centred card). Heading 'Sign in'. Fields 'Email', 'Password'. Button 'Sign in'. Secondary button 'Use the demo account'. Error under the button: 'The email or password is not right.' Small line: 'This is a demo. The runs and results shown are examples.'"
+        },
+        {
+          "gap": "Signed out, / and any route must go to /sign-in and come back after",
+          "proposal": "Route guard; / redirects to /companies when signed in."
+        }
+      ]
+    },
+    {
+      "step": "B companies",
+      "controls": [
+        "Companies.find-company",
+        "Companies.industry",
+        "Companies.company-link",
+        "Companies.start-company"
+      ],
+      "gaps": [
+        {
+          "gap": "No result line or empty state when the search or Industry narrows the list (screen 7)",
+          "proposal": "Under the table, the line of screen 15: '<n> of 19 companies' and the link 'Clear the filter'; with no match the table body reads 'No company matches.'"
+        }
+      ]
+    },
+    {
+      "step": "C company, connect, cases, run",
+      "controls": [
+        "Company.connect-agent",
+        "Company.tab-connect",
+        "Connect.system",
+        "Connect.copy-mcp-address",
+        "Connect.copy-openapi-doc",
+        "Connect.key-show",
+        "Connect.copy-key",
+        "Connect.copy-snippet",
+        "Connect.choose-cases",
+        "Cases.case-set",
+        "Cases (row checkboxes, Choose all cases)",
+        "Cases.run-cases",
+        "Run.progress-bar",
+        "Run.stop-run",
+        "Run.case-proof"
+      ],
+      "gaps": [
+        {
+          "gap": "No finished or stopped state of the run page is drawn",
+          "proposal": "Same page at the end: heading 'Ran 11 cases', chip 'Done' (green) or 'Stopped' (grey), Stop the run hidden, the line '11 of 11 done'."
+        },
+        {
+          "gap": "The seeded run is drawn mid-run but is finished elsewhere",
+          "proposal": "Seed it finished (11 of 11); a new template run shows screen 10 while it plays."
+        },
+        {
+          "gap": "Connect with no system or a new system with no call",
+          "proposal": "'0 of 18 chosen, 0 tools'; check step line 'No call received yet.'"
+        }
+      ]
+    },
+    {
+      "step": "D proofs, run again, compare, share",
+      "controls": [
+        "Run.case-proof -> Main",
+        "Compare.open-proof-a -> ProofFailed",
+        "Main.run-again",
+        "ProofFailed.run-again",
+        "Main.compare",
+        "ProofFailed.compare",
+        "Run.compare",
+        "Main.share-proof",
+        "ProofFailed.share-proof",
+        "Main.open-record",
+        "Main.download-file"
+      ],
+      "gaps": [
+        {
+          "gap": "A failed proof is reached only through Compare or a new own-agent run; no list of runs",
+          "proposal": "New /runs page: heading 'Runs', table columns 'Run', 'Company', 'Agent', 'Cases', 'Status' with rows 'Run of 22 Dec 2026' (link to /runs/:id); empty state 'No runs yet.' Same table, filtered, on the company Runs tab."
+        },
+        {
+          "gap": "Main and ProofFailed breadcrumb 'Run of 22 Dec 2026' is plain text",
+          "proposal": "Make it a link to /runs/:id, no new words."
+        },
+        {
+          "gap": "Main Compare pairs the template run with screen 6, whose words say both are LangGraph agents",
+          "proposal": "Main Compare opens the drawn pair a=naive, b=ported for BQ-7606."
+        },
+        {
+          "gap": "Compare Run B has no Open proof",
+          "proposal": "Add 'Open proof' under Run B as under Run A, to /runs/run-2026-12-22-bq-ported/cases/bq-7606."
+        }
+      ]
+    },
+    {
+      "step": "E look inside",
+      "controls": [
+        "Company.tab-look-inside",
+        "LookInside.system-link",
+        "LookInside.record-set-link",
+        "LookInside.view-now",
+        "LookInside.view-start",
+        "LookInside.only-changed",
+        "LookInside.reset",
+        "LookInside.see-the-proof"
+      ],
+      "gaps": [
+        {
+          "gap": "No way to choose a record in a record set",
+          "proposal": "Above the record panel, one line of id links in Space Mono: 'Records in sv_brokers:' then the ids (BRK-7501 ... ); the chosen id in gold."
+        },
+        {
+          "gap": "Words after a reset",
+          "proposal": "Count chip 'No record changed'; Call-back requests reads 'Before the run: no request on file.'; small confirmation 'Back to starting data.'"
+        }
+      ]
+    },
+    {
+      "step": "F templates",
+      "controls": [
+        "Company.run-template",
+        "Templates.pack",
+        "Templates.find-template",
+        "Templates.area",
+        "Templates.template-link",
+        "Template.see-the-cases",
+        "Template.run-its-cases",
+        "Template.see-a-proof",
+        "Template.show-all",
+        "Template.get-the-files"
+      ],
+      "gaps": [
+        {
+          "gap": "Cases page runs only your own agent; arriving with ?template=broker-query there is no way to run the template",
+          "proposal": "On Cases, beside Runs per case, a select 'Agent' with 'Your agent' and 'Broker Query, a template' (preselected when ?template= came from a template page); the button keeps 'Run 11 cases'."
+        },
+        {
+          "gap": "Template.see-a-proof needs the seeded run id",
+          "proposal": "Use run-2026-12-22-bq-template."
+        }
+      ]
+    },
+    {
+      "step": "G company of your own",
+      "controls": [
+        "Companies.own-company",
+        "YourCompany (steps 1 to 5 fields)",
+        "YourCompany.make-company",
+        "Companies.company-link"
+      ],
+      "gaps": [
+        {
+          "gap": "How the new company shows in Companies and on its overview is not drawn",
+          "proposal": "New row at the top of Companies with the same mark 'Simulated', What it is 'Started from Thornmere Mutual Insurance', its systems and operations, Templates 'Insurance, 31', status 'Not started' with Start; facts become 20 companies and the sums; overview is the Company page with its own data."
+        },
+        {
+          "gap": "Per-system operation counts for recounting",
+          "proposal": "Take them from Company's systems table (policy 9 ... quotes 12, sum 330)."
+        }
+      ]
+    },
+    {
+      "step": "H named systems",
+      "controls": [
+        "CompanyNamed.all-products",
+        "CompaniesNamed.all-products",
+        "YourCompany.all-products",
+        "NamedSystems.find-product",
+        "NamedSystems.kind",
+        "NamedSystems.status",
+        "NamedSystems.step",
+        "Companies.company-link (Tarnwell)",
+        "CompanyNamed.system-link",
+        "ConnectNamed.system",
+        "ConnectNamed.door",
+        "NamedSystems.product-zendesk",
+        "CompaniesNamed.shaped-like",
+        "CompaniesNamed.clear-filter"
+      ],
+      "gaps": [
+        {
+          "gap": "Companies found by product (screen 15) cannot be reached",
+          "proposal": "Show the 'Has a system shaped like' select and the 'All 66 products' link on /companies always (screen 15's filter row); the Named systems column only when a product is chosen."
+        },
+        {
+          "gap": "Named systems has no link from Companies or the main nav",
+          "proposal": "Covered by the 'All 66 products' link on Companies above; no nav change."
+        },
+        {
+          "gap": "Named systems has no link to Companies by product",
+          "proposal": "Make the company part of each 'Sits on' cell (for example 'Tarnwell Group') a link to /companies?product=:productId; Zendesk keeps its link to Connect."
+        }
+      ]
+    },
+    {
+      "step": "I log out",
+      "controls": [],
+      "gaps": [
+        {
+          "gap": "No account menu and no Log out on any screen",
+          "proposal": "At the right end of the dark top bar on every signed-in page, 'Demo user' with a small down mark; the menu holds the line 'This is a demo. The runs and results shown are examples.' and the item 'Log out' (DELETE /api/session, then /sign-in; replace history so Back shows the sign-in page)."
+        }
+      ]
+    }
+  ],
+  "openQuestions": [
+    {
+      "q": "One id scheme: company thornmere or demo-insurer; run ids; case id case",
+      "screens": [
+        "Cases",
+        "Run",
+        "LookInside",
+        "Compare",
+        "Main",
+        "YourCompany",
+        "Template",
+        "Templates"
+      ],
+      "recommended": "thornmere; runs run-2026-12-22-bq-template / -bq-naive / -bq-ported; case ids lower case in routes (bq-7606), shown upper case"
+    },
+    {
+      "q": "Is the seeded template run finished or running",
+      "screens": [
+        "Main",
+        "Run"
+      ],
+      "recommended": "Seed finished 11 of 11 (Cases, Template, Main say so); a new template run shows screen 10 while it plays; a test can catch it at 8 done"
+    },
+    {
+      "q": "Which runs fill Compare from each page, and the case param",
+      "screens": [
+        "Main",
+        "Compare",
+        "Run",
+        "ProofFailed"
+      ],
+      "recommended": "Add &case= to /compare; from ProofFailed and Main open the drawn naive vs ported pair; from a new run, a = latest earlier run of the same case; none: empty state 'No other run of this case yet.'"
+    },
+    {
+      "q": "Is run-2026-12-22-bq-ported (ported) a separate run from the template run; which run saved CBK-7503-1",
+      "screens": [
+        "Compare",
+        "LookInside",
+        "Main"
+      ],
+      "recommended": "Separate seeded run; LookInside See the proof goes to the template run as drawn; seed one draft only"
+    },
+    {
+      "q": "Where does the logo go",
+      "screens": [
+        "Cases",
+        "Companies",
+        "Company",
+        "Compare",
+        "Connect",
+        "ConnectNamed",
+        "Templates"
+      ],
+      "recommended": "/companies everywhere (home after sign-in)"
+    },
+    {
+      "q": "Company Runs tab target (design points at Main)",
+      "screens": [
+        "Cases",
+        "LookInside"
+      ],
+      "recommended": "/companies/:id/runs, the new company runs list, per brief"
+    },
+    {
+      "q": "What does a new own-agent run of BQ-7606 repeat: fail or pass",
+      "screens": [
+        "ProofFailed",
+        "Cases"
+      ],
+      "recommended": "Own agent repeats the naive fail; template agent repeats the pass"
+    },
+    {
+      "q": "How does the user reach Companies by product",
+      "screens": [
+        "CompaniesNamed",
+        "NamedSystems"
+      ],
+      "recommended": "Product select and All 66 products always on /companies; Sits on cells link to /companies?product=:productId"
+    },
+    {
+      "q": "Product ids",
+      "screens": [
+        "CompaniesNamed"
+      ],
+      "recommended": "lower-case slug of the name (zendesk, jira-confluence)"
+    },
+    {
+      "q": "Cases: run a template or your own agent; runsPerCase and reach fields",
+      "screens": [
+        "Cases",
+        "Template"
+      ],
+      "recommended": "Add an Agent select on Cases; POST /api/runs takes runsPerCase (only 1) and reach; Template Run its cases starts the template run at once"
+    },
+    {
+      "q": "Your agent column: show seeded own runs or only session runs",
+      "screens": [
+        "Cases"
+      ],
+      "recommended": "Show 'Not run yet' as drawn on starting data; fill from runs started in this session"
+    },
+    {
+      "q": "Run page finished and stopped words; data of cases 9 to 11; proofs of cases with no drawn proof",
+      "screens": [
+        "Run"
+      ],
+      "recommended": "'Ran 11 cases', 'Done' or 'Stopped'; cases 9 to 11 from the catalogue tests, else empty cells; other proofs show the proof layout with the plain line 'This demo build holds no proof for this case yet.'"
+    },
+    {
+      "q": "Look inside: choosing a record, other systems' records, start state, reset confirm",
+      "screens": [
+        "LookInside"
+      ],
+      "recommended": "Id link line per record set; records from the catalogue seeds else empty state; start in the drawn state (CBK-7503-1 saved); reset acts at once with a small confirmation"
+    },
+    {
+      "q": "Connect with several or no systems; new system with no call",
+      "screens": [
+        "Connect"
+      ],
+      "recommended": "One address block per chosen system; '0 of 18 chosen, 0 tools'; 'No call received yet.'"
+    },
+    {
+      "q": "ConnectNamed: one system or several; Intercom door; Plain door address; check step",
+      "screens": [
+        "ConnectNamed"
+      ],
+      "recommended": "Several as on Connect; show only doors drawn plus one per product that fits (Intercom); Plain door = screen 2 layout with 62 tools from the catalogue; show the check step as on screen 2"
+    },
+    {
+      "q": "CompanyNamed: status row and Start for Tarnwell; links on other named systems; empty tabs",
+      "screens": [
+        "CompanyNamed"
+      ],
+      "recommended": "Show the status row when the data has one (merged page); link every system with a named door to Connect; empty-state line for tabs with no data"
+    },
+    {
+      "q": "Change date, Reset on Company",
+      "screens": [
+        "Company"
+      ],
+      "recommended": "In-place date field with Save and Cancel, PATCH; reset as on Look inside"
+    },
+    {
+      "q": "Deploy on Katonic, Get the files, Copy and change, Add a cases file",
+      "screens": [
+        "Company",
+        "Companies",
+        "Templates",
+        "Template",
+        "YourCompany"
+      ],
+      "recommended": "Shared note 'Not part of this demo build.'; Template Get the files downloads the catalogue folder as a zip"
+    },
+    {
+      "q": "Templates: default pack, ids, other packs",
+      "screens": [
+        "Templates",
+        "Company",
+        "CompanyNamed"
+      ],
+      "recommended": "?pack= is the contract; default Insurance; ids are slugs; other packs and templates from the catalogue, else empty state"
+    },
+    {
+      "q": "Template: Show all words, the 11 case ids, the No id case",
+      "screens": [
+        "Template"
+      ],
+      "recommended": "Show all 95 lines then 'Show fewer'; internal ids for No id cases, shown as 'No id'"
+    },
+    {
+      "q": "Companies: filtered result line; own company in the list; counts",
+      "screens": [
+        "Companies",
+        "YourCompany"
+      ],
+      "recommended": "'<n> of 19 companies' + Clear the filter; own company joins the list and the counts go up"
+    },
+    {
+      "q": "Companies product view drops 'Where a company runs'; empty product",
+      "screens": [
+        "CompaniesNamed"
+      ],
+      "recommended": "Keep the drawn difference; '0 of 19 companies' with Clear the filter"
+    },
+    {
+      "q": "NamedSystems: filters change counts? Sits on links?",
+      "screens": [
+        "NamedSystems"
+      ],
+      "recommended": "Group counts follow the filter, the four facts stay; Sits on links to Companies by product"
+    },
+    {
+      "q": "YourCompany: start-from list, per-system operations, products per system, own company overview",
+      "screens": [
+        "YourCompany"
+      ],
+      "recommended": "Only Thornmere as drawn; operations from Company's systems table; products only where named-systems.json gives them else plain note; overview = Company page with its data"
+    },
+    {
+      "q": "Open the record / Download as a file on proofs",
+      "screens": [
+        "ProofFailed",
+        "Main"
+      ],
+      "recommended": "In-place record panel and a JSON download, no new facts"
+    },
+    {
+      "q": "'No named door is built' vs a working Zendesk door",
+      "screens": [
+        "CompanyNamed",
+        "ConnectNamed"
+      ],
+      "recommended": "Keep the screen words; the demo serves the door as drawn on ConnectNamed (owner to confirm)"
+    },
+    {
+      "q": "By hand reach mode has no designed step",
+      "screens": [
+        "Cases"
+      ],
+      "recommended": "Choice changes the highlight and is sent with the run"
+    }
+  ],
+  "scripts": [],
+  "scriptsNote": "The scripts that wrote this cross-check were not copied into the project."
+}

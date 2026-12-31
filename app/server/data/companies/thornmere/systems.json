@@ -1,0 +1,167 @@
+{
+  "_source": "design/spec/Company.json, data.tables systems, in the drawn order (counts checked against the catalogue by tools/seed-company-systems.ts). Written by tools/seed-company-overview.ts.",
+  "systemList": [
+    {
+      "id": "policy",
+      "holds": "Policies with their schedules and endorsements",
+      "operations": 9,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "claims",
+      "holds": "Loss reports, claims with their documents, settlements",
+      "operations": 36,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "health",
+      "holds": "Two group medical schemes, members, medical claims held for review",
+      "operations": 35,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "underwriting",
+      "holds": "The underwriting guidelines as numbered rules, submissions from brokers",
+      "operations": 30,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "investigations",
+      "holds": "Closed claims with their payment files, claims referred to the investigations desk",
+      "operations": 28,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "servicing",
+      "holds": "Change requests, certificate requests, brokers, broker questions and call-back requests",
+      "operations": 30,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "conduct",
+      "holds": "Complaints with the complaint categories and the handling rules",
+      "operations": 31,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "reinsurance",
+      "holds": "Two binders and two treaties with numbered terms, the bordereaux sent under them",
+      "operations": 28,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "portfolio",
+      "holds": "The product catalogue, the pricing method, the exposure warehouse",
+      "operations": 20,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "billing",
+      "holds": "A billing account for each of 13 policies, its invoices and payments",
+      "operations": 21,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "data",
+      "holds": "Four outside services the insurer looks things up in",
+      "operations": 7,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "customers",
+      "holds": "One record for each person who holds a policy",
+      "operations": 4,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "documents",
+      "holds": "Each document sent to a customer, and whether it was delivered",
+      "operations": 7,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "ledger",
+      "holds": "The accounts of the general ledger for cash, the trial balance",
+      "operations": 8,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "producers",
+      "holds": "The agencies that sell the policies, the commission statements",
+      "operations": 9,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "reserving",
+      "holds": "Paid and incurred claims by accident year and age, the reserve carried",
+      "operations": 8,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "returns",
+      "holds": "The returns owed to the regulator with their due dates",
+      "operations": 7,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    },
+    {
+      "id": "quotes",
+      "holds": "The rating tables and the quoting rules, each quote from draft to binding",
+      "operations": 12,
+      "doors": [
+        "MCP",
+        "OpenAPI"
+      ]
+    }
+  ]
+}
