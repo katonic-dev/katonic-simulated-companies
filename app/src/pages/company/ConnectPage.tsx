@@ -39,6 +39,7 @@ import { useKeepPlace } from '../../components/tabs/useKeepPlace';
 const MASK = '••••••••••••••••••••••••';
 
 export default function ConnectPage() {
+  const hosted = useHosted();
   const { company } = useCompany();
   const id = company.id;
   const load = useLoad(() => api.get<Connection>(`/companies/${encodeURIComponent(id)}/connection`), [id], { poll: () => (company.real ? REAL_POLL_MS : false) });
@@ -65,8 +66,12 @@ export default function ConnectPage() {
   return (
     <>
       <section className="tabs-head">
-        <h1 className="h1">Connect your own agent</h1>
-        <p className="intro">Any framework, any model. Your agent runs where you built it. Sicaya sees only the calls your agent makes and the replies it gives.</p>
+        <h1 className="h1">{hosted ? 'How your own agent connects' : 'Connect your own agent'}</h1>
+        <p className="intro">
+          {hosted
+            ? 'Any framework, any model. Your agent runs where you built it. In this preview the steps are shown with an example: your agent cannot reach a company here yet.'
+            : 'Any framework, any model. Your agent runs where you built it. Sicaya sees only the calls your agent makes and the replies it gives.'}
+        </p>
       </section>
       <Loaded state={load}>
         {(conn) => (

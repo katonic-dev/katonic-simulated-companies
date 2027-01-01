@@ -10,6 +10,10 @@ export const NOT_IN_REAL = 'Not available yet for a company running on this comp
 export const SHIPPED: RunFact = { label: 'This run', value: 'Shipped with the build' };
 /** A scripted run of "your own agent": it repeats the saved results of an example agent, and no agent was called. */
 export const EXAMPLE_RUN: RunFact = { label: 'This run', value: 'An example. No agent of yours was called.' };
+/** A scripted run of a template: it repeats saved results, and no model was called. */
+export const EXAMPLE_TEMPLATE_RUN: RunFact = { label: 'This run', value: 'An example. No model was called.' };
+/** A run that came with the app, in the runs lists of a company that does not run for real. */
+export const CAME_WITH_APP = 'An example that came with the app';
 /** How often a page asks again for what a running company does by itself. */
 export const REAL_POLL_MS = 2000;
 

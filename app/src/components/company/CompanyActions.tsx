@@ -11,7 +11,7 @@ import { slugId } from '../../../shared/ids';
 import { api } from '../../api/client';
 import { useAction } from '../../api/useAction';
 import { CompanyHeaderActions, CompanyStatusActions, useCompany } from '../../company/CompanyFrame';
-import { NOT_IN_REAL } from '../real';
+import { NOT_IN_REAL, useHosted } from '../real';
 import { ActionError, Button, ButtonLink, Input } from '../ui';
 
 type Answer = { company: Company };
@@ -28,11 +28,12 @@ export function templatesHref(company: Company): string {
 
 export function OverviewHeaderActions() {
   const { company } = useCompany();
+  const hosted = useHosted();
   return (
     <CompanyHeaderActions>
       <ButtonLink to={templatesHref(company)}>Run a template</ButtonLink>
       <ButtonLink variant="primary" to={`/companies/${company.id}/connect`}>
-        Connect your agent
+        {hosted ? 'See how an agent connects' : 'Connect your agent'}
       </ButtonLink>
     </CompanyHeaderActions>
   );

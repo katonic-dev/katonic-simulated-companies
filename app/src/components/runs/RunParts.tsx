@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { CaseStatus, RunStatus, RunSummary } from '../../../shared/types';
 import { ActionLink, Chip, Loaded, Mark, PageHead, Table } from '../ui';
+import { CAME_WITH_APP } from '../real';
 
 type LoadState<T> = Parameters<typeof Loaded<T>>[0]['state'];
 
@@ -101,6 +102,8 @@ export function RunsTable({ runs, company = true }: { runs: RunSummary[]; compan
             <Link to={`/runs/${r.id}`} className="cell-link">
               {runListLabel(r)}
             </Link>
+            {/* A run nobody here started: it came with the app, and the list says so. */}
+            {r.seeded && !r.real && <span className="runs-came-with">{CAME_WITH_APP}</span>}
           </td>
           {company && <td role="cell" className="runs-cell-company">{r.companyName}</td>}
           <td role="cell" className="runs-cell-agent">{r.agent.kind === 'own' && /\.\w+$/.test(r.agentLabel) ? <span className="mono runs-mono">{r.agentLabel}</span> : r.agentLabel}</td>

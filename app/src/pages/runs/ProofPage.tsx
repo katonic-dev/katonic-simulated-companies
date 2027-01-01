@@ -30,7 +30,7 @@ import {
   Verdict,
   usePageTitle,
 } from '../../components/ui';
-import { EXAMPLE_RUN, NOT_IN_REAL, SHIPPED, useHosted, useRealCompanies } from '../../components/real';
+import { EXAMPLE_RUN, EXAMPLE_TEMPLATE_RUN, NOT_IN_REAL, SHIPPED, useHosted, useRealCompanies } from '../../components/real';
 import { CallCounts, CallsTable, CheckList, MissingLine, Paragraphs } from '../../components/runs/ProofParts';
 import { RunsLoaded } from '../../components/runs/RunParts';
 import { CasePath, VerdictPanel } from '../../components/runs/VerdictPanel';
@@ -189,7 +189,7 @@ export default function ProofPage() {
           <VerdictPanel
             label={proof.label}
             title={proof.title}
-            facts={shipped ? [...proof.facts, SHIPPED] : !real && proof.runAgain.agent.kind === 'own' ? [...proof.facts, EXAMPLE_RUN] : proof.facts}
+            facts={shipped ? [...proof.facts, SHIPPED] : real ? proof.facts : [...proof.facts, proof.runAgain.agent.kind === 'own' ? EXAMPLE_RUN : EXAMPLE_TEMPLATE_RUN]}
             picture={proof.path ? <CasePath path={proof.path} /> : undefined}
             actions={
               <>

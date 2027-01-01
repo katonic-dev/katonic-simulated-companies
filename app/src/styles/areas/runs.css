@@ -19,6 +19,8 @@
 /* The runs lists (/runs, /companies/:id/runs) */
 .runs-status-cell { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .runs-mono { white-space: nowrap; }
+/* Under the label of a run that came with the app. */
+.runs-came-with { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
 
 /* Screens 4 and 5: the proof of a case (builder B2) */
 .runs-share { position: relative; display: inline-flex; }

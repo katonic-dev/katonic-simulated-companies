@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import type { Company, CompanySystem, Product } from '../../../shared/types';
 import { ActionLink, Card, Chip, EmptyState, Table, Tag, useNotInDemo } from '../ui';
 import { templatesHref } from './CompanyActions';
+import { useHosted } from '../real';
 
 /** Screen 1 draws these links as items of their card's column, so their target is the card's full width. */
 const STRETCH = { alignSelf: 'stretch' } as const;
@@ -13,6 +14,8 @@ const systemsTitle = (n: number) => `The ${n} ${n === 1 ? 'system' : 'systems'}`
 
 export function TwoWaysToTest({ company }: { company: Company }) {
   const templates = (company.packs ?? []).reduce((n, p) => n + p.count, 0);
+  // A hosted copy: an agent cannot reach a company there yet, so the card does not invite to connect one.
+  const hosted = useHosted();
   return (
     <section className="company-two-ways" aria-labelledby="two-ways">
       <h2 className="h2" id="two-ways">
@@ -21,9 +24,13 @@ export function TwoWaysToTest({ company }: { company: Company }) {
       <div className="company-way-row">
         <div className="company-way">
           <h3 className="h3">Your own agent</h3>
-          <p>Any agent, on any framework, with any model. It connects through MCP or OpenAPI.</p>
+          <p>
+            {hosted
+              ? 'Any agent, on any framework, with any model. It connects through MCP or OpenAPI. In this preview you see how; to test your own agent, run Sicaya on your own computer.'
+              : 'Any agent, on any framework, with any model. It connects through MCP or OpenAPI.'}
+          </p>
           <ActionLink to={`/companies/${company.id}/connect`} style={STRETCH}>
-            Connect your agent
+            {hosted ? 'See how an agent connects' : 'Connect your agent'}
           </ActionLink>
         </div>
         <div className="company-way">

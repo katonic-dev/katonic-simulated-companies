@@ -33,7 +33,7 @@ import {
   Table,
   usePageTitle,
 } from '../../components/ui';
-import { EXAMPLE_RUN, SHIPPED, useRealCompanies } from '../../components/real';
+import { EXAMPLE_RUN, EXAMPLE_TEMPLATE_RUN, SHIPPED, useRealCompanies } from '../../components/real';
 import { CaseStatusMark, RunStatusChip } from '../../components/runs/RunParts';
 import { VerdictPanel } from '../../components/runs/VerdictPanel';
 import NotFoundPage from '../NotFoundPage';
@@ -145,7 +145,9 @@ export default function RunPage() {
         const shippedHere = run.seeded && realCompanies.includes(run.companyId);
         // A scripted run of your own agent repeats an example agent's saved results: the page says so.
         const example = !run.real && run.agent.kind === 'own';
-        const facts = [...page.facts, ...(shippedHere ? [SHIPPED] : example ? [EXAMPLE_RUN] : [])];
+        // A scripted run of a template repeats saved results too, and no model is called: it says so as well.
+        const exampleTemplate = !run.real && run.agent.kind !== 'own';
+        const facts = [...page.facts, ...(shippedHere ? [SHIPPED] : example ? [EXAMPLE_RUN] : exampleTemplate ? [EXAMPLE_TEMPLATE_RUN] : [])];
         const cases = (
           <Card title="Cases">
             <Table
