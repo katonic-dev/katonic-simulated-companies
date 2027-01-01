@@ -1,4 +1,4 @@
-// Real mode for a hand check: the app on 8870 with SICAYA_REAL=thornmere (design/build/real-backend-plan.md).
+// Real mode for a hand check: the app on 8870 with SICAYA_REAL=thornmere (the README of the app, under Real mode).
 //
 //   npm run dev:real
 //   npm run dev:real -- --port 8872     another port (8871 belongs to the real-mode tests)

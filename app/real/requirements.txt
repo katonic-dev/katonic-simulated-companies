@@ -1,7 +1,5 @@
 # The packages of the app's own Python (real/.venv): what the case worker, the stub agent and the copied agents need.
-# The versions are the ones the own-agent proof used. Install, from the app's folder:
-#   py -3.11 -m venv real/.venv
-#   real/.venv/Scripts/python.exe -m pip install -r real/requirements.txt
+# Install them as the README of the app says, under Real mode. The insurer's own packages go into the same Python.
 langchain-core==1.9.6
 langchain-mcp-adapters==0.3.2
 langchain-openai==1.8.11

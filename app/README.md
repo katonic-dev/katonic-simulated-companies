@@ -37,13 +37,48 @@ npm run test:e2e
 
 ## Real mode
 
-Off by default. With `SICAYA_REAL=thornmere` set, the app starts the insurer from [`companies/demo-insurer`](../companies/demo-insurer/) on this computer and runs your own agent on the Broker Query cases for real. It needs Python 3.11 or newer with the insurer's packages installed, and a model for the agent.
+Off by default. In real mode the app starts the insurer from [`companies/demo-insurer`](../companies/demo-insurer/) on this computer and runs an agent on the Broker Query cases for real. It needs Python 3.11 or newer, and a model for the agent.
+
+**1. Give the app a Python of its own.** From this folder, once:
+
+```
+python -m venv real/.venv
+real/.venv/bin/python -m pip install -r real/requirements.txt -r ../companies/demo-insurer/requirements.txt
+```
+
+On Windows the second line starts with `real\.venv\Scripts\python.exe`. This one Python runs the insurer and the agent.
+
+**2. Name your model.** The agent runs on any model behind an OpenAI-compatible address. Set three variables in the terminal you start the app from:
+
+| Variable | What it holds |
+|---|---|
+| `MODEL_NAME` | The model's name. |
+| `MODEL_BASE_URL` | The address of the model's API. |
+| `MODEL_API_KEY` | Your key for it. It is passed to the agent alone, and is never stored, shown or logged. |
+
+Without them the insurer still starts, and a run of the agent is refused with the names that are missing.
+
+**3. Start it.**
 
 ```
 npm run dev:real
 ```
 
-The settings are in `server/real/config.ts`. Real mode has had less testing from this repository than the demo build.
+Open <http://localhost:8870> (not 8860, which is the demo build). `npm run dev:real -- --port 8872` uses another port. Sign in with the demo account, open Thornmere Mutual Insurance and press Start. The insurer itself listens on 8216.
+
+**The agent it runs** is [`real/agents/ported_agent.py`](real/agents/ported_agent.py), a LangGraph agent with the instructions of the Broker Query agent template. To run your own, name it:
+
+| Variable | What it changes | If left out |
+|---|---|---|
+| `SICAYA_OWN_AGENT` | Your agent, as `<file.py>:<function>`, in the shape the [test kit](../kit/README.md) uses. | `real/agents/ported_agent.py:agent` |
+| `SICAYA_AGENT_PYTHON` | The Python that runs the agent, if its packages are somewhere else. | `real/.venv` |
+| `SICAYA_THORNMERE_PYTHON` | The Python that runs the insurer: a whole path, or a command name such as `python`. | `real/.venv` |
+| `SICAYA_THORNMERE_PORT` | The port of the insurer. | 8216 |
+| `SICAYA_THORNMERE_DIR` | The folder of the insurer. | `../companies/demo-insurer` |
+
+If Start answers "The Python that runs it is not on this computer", step 1 is not done, or one of the two Python variables names a file that is not there.
+
+Real mode has had less testing from this repository than the demo build, and it is tested on Windows only.
 
 ## The hosted edition
 
