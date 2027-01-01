@@ -10,7 +10,7 @@ export interface RealCompany {
   id: string;
   /** The working folder of the company's program (the read-only export). Nothing is written there. */
   dir: string;
-  /** The Python that runs the company and its seed dump. */
+  /** The Python that runs the company and its seed dump: a whole path, or a command name found on the PATH. */
   python: string;
   port: number;
   /** http://127.0.0.1:<port>. The address of a system is `<base>/<system>/...`. */
@@ -22,6 +22,15 @@ export interface RealCompany {
 }
 
 const text = (env: Env, name: string, otherwise: string) => env[name]?.trim() || otherwise;
+
+/** The app's own Python, where the README's setup puts it: real/.venv. Windows keeps it in Scripts, the others in bin. */
+export function ownPython(platform: string = process.platform): string {
+  const venv = path.resolve(process.cwd(), 'real', '.venv');
+  return platform === 'win32' ? path.join(venv, 'Scripts', 'python.exe') : path.join(venv, 'bin', 'python');
+}
+
+/** True for a bare command such as `python` or `py`: the system finds it on the PATH, so it is not a file to look for. */
+export const isCommandName = (python: string) => !/[\\/]/.test(python);
 
 function whole(env: Env, name: string, otherwise: number, min: number, max: number): number {
   const given = env[name]?.trim();
@@ -37,7 +46,7 @@ function thornmere(env: Env): RealCompany {
     id: 'thornmere',
     // A path that is not whole is read from the app's folder.
     dir: path.resolve(process.cwd(), text(env, 'SICAYA_THORNMERE_DIR', '../companies/demo-insurer')),
-    python: text(env, 'SICAYA_THORNMERE_PYTHON', 'python'),
+    python: text(env, 'SICAYA_THORNMERE_PYTHON', ownPython()),
     port,
     base: `http://127.0.0.1:${port}`,
     today: '2026-11-26',
@@ -86,7 +95,7 @@ export function workerSettings(env: Env = process.env): WorkerSettings {
   const real = path.resolve(process.cwd(), 'real');
   return {
     dir: path.join(real, 'worker'),
-    python: text(env, 'SICAYA_AGENT_PYTHON', path.join(real, '.venv', 'Scripts', 'python.exe')),
+    python: text(env, 'SICAYA_AGENT_PYTHON', ownPython()),
     agent: text(env, 'SICAYA_OWN_AGENT', `${path.join(real, 'agents', 'ported_agent.py')}:agent`),
     rateWaitSeconds: whole(env, 'SICAYA_RATE_WAIT_SECONDS', 90, 0, 3600),
     rateRetries: whole(env, 'SICAYA_RATE_RETRIES', 3, 0, 20),

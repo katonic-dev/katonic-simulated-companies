@@ -18,7 +18,7 @@ import type { Company, RealState } from '../../shared/types';
 import { formatCompanyDate, parseCompanyDate } from '../../shared/types/company';
 import { HttpError } from '../context';
 import type { Store } from '../store';
-import { realCompany, redact, windowsBasics, workerSettings, type RealCompany } from './config';
+import { isCommandName, realCompany, redact, windowsBasics, workerSettings, type RealCompany } from './config';
 import { createInsurer, type Insurer } from './insurer';
 import { isReal } from './mode';
 
@@ -120,7 +120,9 @@ export class Supervisor {
     await this.ending;
     const { cfg } = this;
     const host = path.join(workerSettings().dir, 'company_host.py');
-    if (!fs.existsSync(cfg.python)) return this.fail(turn, 'The company could not start. The Python that runs it is not on this computer.');
+    if (!isCommandName(cfg.python) && !fs.existsSync(cfg.python)) {
+      return this.fail(turn, 'The company could not start. The Python that runs it is not on this computer. Set it up as the README of the app says, under Real mode.');
+    }
     if (!fs.existsSync(path.join(cfg.dir, 'main.py')) || !fs.existsSync(host)) {
       return this.fail(turn, 'The company could not start. Its program is not on this computer.');
     }
