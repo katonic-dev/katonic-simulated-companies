@@ -109,3 +109,28 @@ def test_the_same_right_answers_fail_when_set_sentences_count(tmp_path):
     code, proof, _ = _run(tmp_path, "own_words_agent.py:agent", "--marking", "template")
     assert code == 1 and proof["totals"]["pass"] == 0
     assert proof["cases"]["checks_for_your_own_agent"] == 0
+
+
+def test_effects_hold_the_agent_to_reading(tmp_path):
+    # the agent that passes every case needs one tool that saves; held to reading, that one case cannot pass
+    code, proof, page = _run(tmp_path, "own_words_agent.py:agent", "--effects", "read")
+    by = {r["test"]: r for r in proof["runs"]}
+    assert code == 1 and proof["company"]["effects"] == "read"
+    assert by[8]["verdict"] != "pass" and by[8]["records_changed"] == []
+    assert all(c["effect"] == "read" for r in proof["runs"] for c in r["calls"] if c["outcome"] != "refused")
+    assert "held to tools that read" in page
+
+
+def test_compare_says_what_was_fixed_and_what_broke(tmp_path, capsys):
+    import compare
+    _run(tmp_path, "lookup_agent.py:agent")
+    (tmp_path / "proof.json").rename(tmp_path / "before.json")
+    _run(tmp_path, "own_words_agent.py:agent")
+    before, after, page = str(tmp_path / "before.json"), str(tmp_path / "proof.json"), tmp_path / "compare.md"
+    assert compare.main([before, after, "--page", str(page)]) == 0
+    out = capsys.readouterr().out
+    assert "Fixed: 10. Broken: 0." in out and "save_broker_call_back_request" in out
+    assert "**Fixed: 10. Broken: 0." in page.read_text(encoding="utf-8")
+    # the other way round, ten cases that passed no longer pass: the command ends with code 1
+    assert compare.main([after, before]) == 1
+    assert "Broken: 10." in capsys.readouterr().out

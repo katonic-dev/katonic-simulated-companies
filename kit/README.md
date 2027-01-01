@@ -117,11 +117,36 @@ The company's key is made fresh for each run and kept in memory. It is never wri
 | `--company insurer` | Start another company from `companies/`. The case set names its company, so this is rarely needed. |
 | `--attach http://host:port` | Use a company that is already running. Its key is read from the environment variable `SICAYA_COMPANY_KEY`. |
 | `--systems servicing` | The company's systems the agent may use, comma separated. |
+| `--effects read,draft` or `read` | Hold the agent to tools that read and draft, or that only read. It is given no tool that changes a record. |
 | `--only 2,3` | Run only these cases. |
 | `--runs 5` | Run each case this many times. |
 | `--pause 60` | Seconds to wait between runs, for a model's rate limit. |
 | `--retries 3` | A rate-limit error from the model reruns the case from the reset, after 90 seconds. |
 | `--log company.log` | Keep the company's own output in a file. |
+
+## See what a change did
+
+Run the cases before and after a change to your agent, each into its own proof, then compare the two:
+
+```
+python kit/run.py kit/cases/insurer-broker-query my_agent.py:agent --proof before.json
+python kit/run.py kit/cases/insurer-broker-query my_agent.py:agent --proof after.json
+python kit/compare.py before.json after.json --page compare.md
+```
+
+For every case it gives the verdict in each run. For a case that moved it gives the checks that changed and the operations the company recorded each time. To try it with no model, compare `kit/examples/lookup_agent.py` with `kit/examples/own_words_agent.py`: ten cases come out as fixed.
+
+It ends with code 1 when a case that passed in the first proof does not pass in the second, so it can sit in a build and stop a change that makes the agent worse.
+
+## Hold the agent to reading and drafting
+
+Every operation of a company says what it does to the data: it reads, it drafts, or it changes a record. Before you let an agent act, run it with the tools that change a record taken away:
+
+```
+python kit/run.py kit/cases/insurer-broker-query my_agent.py:agent --effects read,draft
+```
+
+The company then lists, and answers, only tools that read or draft. `--effects read` takes the drafting tools away too. The proof says which was used. A case that needs a tool the agent was not given cannot pass, and the proof shows it.
 
 ## Case sets
 

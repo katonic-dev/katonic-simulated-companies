@@ -85,9 +85,12 @@ class Company:
         r.raise_for_status()
         return r.json()
 
-    def servers(self, systems):
-        """What the agent is given: one MCP address per system, with the key header."""
-        return {s: {"url": f"{self.url}/{s}/mcp", "headers": {"X-API-Key": self.key}} for s in systems}
+    def servers(self, systems, effects=None):
+        """What the agent is given: one MCP address per system, with the key header.
+
+        effects: "read" or "read,draft". The company then lists, and answers, only tools with that effect."""
+        limit = f"?effects={effects}" if effects else ""
+        return {s: {"url": f"{self.url}/{s}/mcp{limit}", "headers": {"X-API-Key": self.key}} for s in systems}
 
     def read_record(self, operation, args):
         """For record_holds checks: call one read operation over the plain API and return its list of items."""
