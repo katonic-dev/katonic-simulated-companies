@@ -1,5 +1,5 @@
 // Cases (screen 3). Owned by builder A2.
-//   GET /companies/:id/case-sets                       { sets: CaseSet[], latest } in the order of the company's cases;
+//   GET /companies/:id/case-sets                       { sets: CaseSet[], latest, recordedAt } in the order of the company's cases;
 //                                                      latest = the set of the company's latest run (screen 3 opens on it)
 //   GET /companies/:id/case-proofs?runs=<id>,<id>      CaseProofs: the finished cases of each run with a true proof
 // The results per case are B1's GET /companies/:id/case-results?set=; a run starts with B1's POST /runs.
@@ -7,7 +7,7 @@ import { defineRoutes, HttpError } from '../context';
 import { realSet } from '../real/cases';
 import { isReal } from '../real/mode';
 import { listRuns, settleRuns } from '../runs/engine';
-import type { CaseProofs, CaseSet } from '../../shared/types';
+import type { CaseProofs, CaseSet, RecordedAt } from '../../shared/types';
 
 export default defineRoutes((router, { store }) => {
   router.get('/companies/:id/case-sets', (req, res) => {
@@ -17,18 +17,36 @@ export default defineRoutes((router, { store }) => {
     for (const c of company.cases ?? []) if (c.set) counts.set(c.set, (counts.get(c.set) ?? 0) + 1);
     const home = company.startsFrom ?? company.id;
     const real = isReal(store, company.id);
+    settleRuns(store);
+    // The demo build repeats the results of the template runs that came with it (runs/script.ts). A case none of
+    // them holds ends with "No result", so the page says beforehand which sets hold results.
+    const shipped = listRuns(store).filter((r) => r.seeded && r.agent.kind === 'template');
+    const held = (templateId: string) => {
+      const run = shipped.find((r) => r.agent.templateId === templateId && (r.companyId === company.id || r.companyId === company.startsFrom));
+      return new Set(run?.cases.map((c) => c.caseId));
+    };
     const sets: CaseSet[] = [...counts].map(([id, count]) => {
       const t = store.templates.get(id);
-      return { id, name: t?.name ?? id, count, runnable: !!t && (t.companyId === home || t.companyId === company.id), ...(real ? { realRunnable: !!realSet(company.id, id) } : {}) };
+      const runnable = !!t && (t.companyId === home || t.companyId === company.id);
+      if (real) return { id, name: t?.name ?? id, count, runnable, realRunnable: !!realSet(company.id, id) };
+      const has = held(id);
+      return { id, name: t?.name ?? id, count, runnable, recorded: (company.cases ?? []).filter((c) => c.set === id && has.has(c.id)).length };
     });
+    let recordedAt: RecordedAt | null = null;
+    if (!real) {
+      const own = sets.find((s) => s.recorded);
+      const other = shipped.find((r) => r.agent.templateId && store.templates.has(r.agent.templateId));
+      if (own) recordedAt = { companyId: company.id, companyName: company.name, setId: own.id, setName: own.name };
+      else if (other?.agent.templateId)
+        recordedAt = { companyId: other.companyId, companyName: other.companyName, setId: other.agent.templateId, setName: store.templates.get(other.agent.templateId)?.name ?? other.agent.templateId };
+    }
     // The set of the latest run on this company: what screen 3 shows when the address names no set.
-    settleRuns(store);
     const setOf = new Map((company.cases ?? []).map((c) => [c.id, c.set]));
     const latestRun = listRuns(store)
       .filter((r) => r.companyId === company.id)
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
     const latest = latestRun ? (latestRun.cases.map((c) => setOf.get(c.caseId)).find((x) => x && counts.has(x)) ?? null) : null;
-    res.json({ sets, latest });
+    res.json({ sets, latest, recordedAt });
   });
 
   router.get('/companies/:id/case-proofs', (req, res) => {
