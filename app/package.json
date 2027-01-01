@@ -13,6 +13,7 @@
     "start": "node dist-server/index.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test:e2e": "playwright test",
+    "test:laptop": "playwright test --config playwright.laptop.config.ts",
     "test:real": "playwright test --config playwright.real.config.ts",
     "test:hosted": "playwright test --config playwright.hosted.config.ts",
     "test:hosted:open": "playwright test --config playwright.hosted-open.config.ts",

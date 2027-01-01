@@ -14,7 +14,14 @@ npm install
 npm run dev -- --port 8860 --strictPort
 ```
 
-Open http://localhost:8860 and choose **Use the demo account**.
+Open http://localhost:8860. There is no sign-in: on the computer the app runs on, you land on Companies as the demo user.
+
+**Signing in.** No password ships with the app.
+
+- **On your own computer** nothing is asked. If you sign out, the page offers **Use the demo account**, and one click signs you in again.
+- **From another computer** there is no way in, and the demo account is closed. To open the app to others, start it with a password of your own in `SICAYA_PASSWORD`. The sign-in page then shows a form, for the email `demo.user@example.com` and that password, and nobody is signed in without it.
+
+This is for trying the app out. It is not how a shared copy should be protected: see [SECURITY.md](../SECURITY.md).
 
 ## What you can see
 
@@ -68,7 +75,7 @@ Without them the insurer still starts, and a run of the agent is refused with th
 npm run dev:real
 ```
 
-Open <http://localhost:8870> (not 8860, which is the demo build). `npm run dev:real -- --port 8872` uses another port. Sign in with the demo account, open Thornmere Mutual Insurance and press Start. The insurer itself listens on 8216.
+Open <http://localhost:8870> (not 8860, which is the demo build). `npm run dev:real -- --port 8872` uses another port. Open Thornmere Mutual Insurance and press Start. The insurer itself listens on 8216.
 
 **The agent it runs** is [`real/agents/ported_agent.py`](real/agents/ported_agent.py), a LangGraph agent with the instructions of the Broker Query agent template. To run your own, name it:
 
