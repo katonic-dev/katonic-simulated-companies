@@ -19,8 +19,9 @@
 /* The runs lists (/runs, /companies/:id/runs) */
 .runs-status-cell { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .runs-mono { white-space: nowrap; }
-/* Under the label of a run that came with the app. */
-.runs-came-with { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+/* Under the label of a run that came with the app. The link above it has a negative margin of 10 px (.cell-link),
+   so the mark stands 12 px lower to clear the link's underline. */
+.runs-came-with { display: block; margin-top: 12px; font-size: 12px; line-height: 1.35; color: var(--muted); }
 
 /* Screens 4 and 5: the proof of a case (builder B2) */
 .runs-share { position: relative; display: inline-flex; }
