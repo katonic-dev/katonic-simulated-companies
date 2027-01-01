@@ -13,6 +13,9 @@ const companyPort = Number(process.env.REAL_E2E_COMPANY_PORT ?? 8227);
 const baseURL = `http://localhost:${port}`;
 const built = process.env.REAL_E2E_BUILT === '1';
 const stub = `${path.resolve('real', 'worker', 'stub_agent.py')}:draft`;
+// No password ships with the app, and without one a laptop copy asks for no sign-in (server/local.ts). These tests read
+// the sign-in page and sign in through it, so they start the app with a password of their own, as e2e does.
+process.env.SICAYA_PASSWORD ||= 'for-these-tests-only';
 
 // Playwright takes no snapshot of the page when a test ends on an error or on its time limit: the Connect page can be
 // showing the company key at that moment. (A failed expect on a locator still brings its own, so none runs while the
@@ -42,6 +45,7 @@ export default defineConfig({
       PORT: String(port),
       SICAYA_PORT: String(port),
       SICAYA_REAL: 'thornmere',
+      SICAYA_PASSWORD: process.env.SICAYA_PASSWORD,
       SICAYA_THORNMERE_PORT: String(companyPort),
       SICAYA_OWN_AGENT: stub,
       SICAYA_PERSIST: '0',
