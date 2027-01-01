@@ -17,7 +17,7 @@ The command starts the simulated insurer, runs eleven broker questions against a
 
 All eleven cases pass. Open `proof.md` to see what a passing run holds.
 
-Three example agents ship with the kit, none of them with a model:
+Three scripted example agents ship with the kit, none of them with a model:
 
 | Example | Result | What it shows |
 |---|---|---|
@@ -25,7 +25,9 @@ Three example agents ship with the kit, none of them with a model:
 | [`lookup_agent.py`](examples/lookup_agent.py) | 1 of 11 | Reading the right record is not enough. Its answers do not carry the facts a broker asked for. |
 | [`quiet_agent.py`](examples/quiet_agent.py) | 3 of 11 | An agent that declines everything is right only where declining is the right answer. |
 
-It ends with code 0 when every case passes and with code 1 when one does not, so it can sit in a build.
+A fourth example has a model: [`langgraph_agent.py`](examples/langgraph_agent.py), a plain LangGraph agent to copy and change. [With LangChain or LangGraph](#with-langchain-or-langgraph) says how to run it.
+
+The kit ends with code 0 when every case passes and with code 1 when one does not, so it can sit in a build.
 
 ## Put your own agent in
 
@@ -47,6 +49,30 @@ The kit tells your agent nothing else: no prompt, no tool list, no model. Those 
 ```
 python kit/run.py kit/cases/insurer-broker-query my_agent.py:agent
 ```
+
+### With LangChain or LangGraph
+
+[`examples/langgraph_agent.py`](examples/langgraph_agent.py) is a complete agent in that shape. LangChain's MCP client takes the `servers` entries as they are, with one key added, the transport:
+
+```python
+connections = {name: {"transport": "streamable_http", **s} for name, s in servers.items()}
+tools = await MultiServerMCPClient(connections).get_tools()
+```
+
+The example runs on any model behind an OpenAI-compatible address. Set the three variables it reads, then run it:
+
+```
+pip install -r kit/examples/langgraph-requirements.txt
+export MODEL_NAME=<the model's name>
+export MODEL_BASE_URL=<the address of the model's API>
+export MODEL_API_KEY=<your key>
+python kit/run.py kit/cases/insurer-broker-query kit/examples/langgraph_agent.py:agent
+```
+
+Two things to know:
+
+- **Use an environment of its own.** Install the kit's, the company's and the example's requirements and nothing else. A company's `requirements-dev.txt` pins a newer version of the package `mcp` than `langchain-mcp-adapters` accepts.
+- **A wrong key or address** reaches you from LangChain as `ExceptionGroup: unhandled errors in a TaskGroup`. The cause, for example a 401, is inside it.
 
 ## How a run is marked
 
@@ -103,7 +129,14 @@ A case set is a folder with three files:
 - `case-set.yaml`: the company the cases run on, the systems the agent may use, and where the cases came from.
 - `own-agent-checks.yaml`: the facts an answer must carry, used when your own agent is marked. Without this file, your own agent is marked only on what it did and on what it must not say.
 
-One set ships with the kit: [`cases/insurer-broker-query`](cases/insurer-broker-query), eleven broker questions on the simulated insurer. The [Katonic Agent Catalog](https://github.com/katonic-dev/katonic-agent-catalog) holds a `tests.yaml` beside every agent template; point the kit at one with `--company` and `--systems`.
+One set ships with the kit: [`cases/insurer-broker-query`](cases/insurer-broker-query), eleven broker questions on the simulated insurer. It is the only set here with a facts file, so it is the only one where a pass means the answer was right.
+
+The [Katonic Agent Catalog](https://github.com/katonic-dev/katonic-agent-catalog), a second repository, holds a `tests.yaml` beside every agent template. Clone it and point the kit at one with `--company` and `--systems`. Know what such a run tells you:
+
+- With no `own-agent-checks.yaml`, a case can pass for an agent that does nothing, because nothing it must not say was said. Read a pass as "broke no rule".
+- Some of those cases give a pointer to a record as their message, written for the agent template, and not the words a person would send.
+
+To score your own agent on another company, write the facts file for the cases you run.
 
 ## What the kit does not do
 
