@@ -146,7 +146,7 @@ Every operation of a company says what it does to the data: it reads, it drafts,
 python kit/run.py kit/cases/insurer-broker-query my_agent.py:agent --effects read,draft
 ```
 
-The company then lists, and answers, only tools that read or draft. `--effects read` takes the drafting tools away too. The proof says which was used. A case that needs a tool the agent was not given cannot pass, and the proof shows it.
+The company then lists, and answers, only tools that read or draft. A tool that drafts does save something: a draft, such as a note or a request for a person to ring back. It is stored beside the records, it shows in the proof under the records changed, and it changes no record of the company. `--effects read` takes the drafting tools away too, and then nothing is saved at all. The proof says which was used. A case that needs a tool the agent was not given cannot pass, and the proof shows it.
 
 ## Case sets
 

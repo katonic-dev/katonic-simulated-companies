@@ -70,7 +70,9 @@ Or point your agent at one system yourself:
 | MCP | `http://127.0.0.1:8080/servicing/mcp` |
 | OpenAPI | `http://127.0.0.1:8080/servicing/openapi.json` |
 
-Send the key in the header `X-API-Key`. Add `?effects=read,draft` to an MCP address and it lists no tool that changes a record.
+Send the key in the header `X-API-Key`. Every read of data, every call and every MCP address needs it. The OpenAPI document itself, the list of operations, can be read without the key.
+
+Add `?effects=read,draft` to an MCP address and it lists no tool that changes a record. A tool that drafts does save something: a draft, such as a note or a request for a person, stored beside the records and shown in the run's changes. It changes no record of the company.
 
 Write `127.0.0.1` and not `localhost` in your agent's settings. The company listens on 127.0.0.1, and on Windows each request to `localhost` can take about two seconds longer.
 
