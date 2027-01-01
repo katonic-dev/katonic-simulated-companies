@@ -1,5 +1,6 @@
 // Builder C2. Route /templates (screen 8): ?pack=<pack id> chooses the pack (Insurance when none is given, as
 // drawn), ?q=<text> and ?area=<area> narrow its table. Packs from GET /api/packs, rows from GET /api/templates?pack=.
+import { RecordedNote } from '../../components/RecordedNote';
 import { useMemo } from 'react';
 import { liveParams, useQueryField } from '../../components/named/useQueryField';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -63,6 +64,7 @@ export default function TemplatesPage() {
               title="Agent templates"
               intro={`An agent template is a ready-made agent you can read here, with its instructions, its systems and its cases. ${data.total} agent templates in ${data.packCount} packs.`}
             />
+            <RecordedNote />
             <Columns>
               <aside className="catalog-packs">
                 <h2 className="h2-side">Packs</h2>

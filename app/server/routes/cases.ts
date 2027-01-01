@@ -2,6 +2,7 @@
 //   GET /companies/:id/case-sets                       { sets: CaseSet[], latest, recordedAt } in the order of the company's cases;
 //                                                      latest = the set of the company's latest run (screen 3 opens on it)
 //   GET /companies/:id/case-proofs?runs=<id>,<id>      CaseProofs: the finished cases of each run with a true proof
+//   GET /recorded                                      { sets: RecordedAt[] }: where the demo build holds recorded results
 // The results per case are B1's GET /companies/:id/case-results?set=; a run starts with B1's POST /runs.
 import { defineRoutes, HttpError } from '../context';
 import { realSet } from '../real/cases';
@@ -47,6 +48,18 @@ export default defineRoutes((router, { store }) => {
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
     const latest = latestRun ? (latestRun.cases.map((c) => setOf.get(c.caseId)).find((x) => x && counts.has(x)) ?? null) : null;
     res.json({ sets, latest, recordedAt });
+  });
+
+  // Where the demo build holds recorded results: the case sets of the template runs that came with it, but not
+  // those of a company that runs for real.
+  router.get('/recorded', (_req, res) => {
+    const sets: RecordedAt[] = [];
+    for (const r of listRuns(store)) {
+      const id = r.agent.kind === 'template' ? r.agent.templateId : undefined;
+      if (!r.seeded || !id || isReal(store, r.companyId) || sets.some((s) => s.companyId === r.companyId && s.setId === id)) continue;
+      sets.push({ companyId: r.companyId, companyName: r.companyName, setId: id, setName: store.templates.get(id)?.name ?? id });
+    }
+    res.json({ sets });
   });
 
   router.get('/companies/:id/case-proofs', (req, res) => {

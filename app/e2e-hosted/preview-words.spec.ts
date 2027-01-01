@@ -132,3 +132,36 @@ test('the Cases page says, before a run, which case sets hold recorded results a
   await expect(page).toHaveURL(/\/companies\/thornmere\/cases\?template=broker-query$/);
   await expect(warning).toHaveCount(0);
 });
+
+test('the pages a person meets before Cases say which case set holds recorded results', async ({ page }) => {
+  await signIn(page, 'microsoft', atMicrosoft(asha));
+  const main = page.getByRole('main');
+  const way = { name: 'Broker Query on Thornmere Mutual Insurance' };
+
+  // The list of companies and the agent templates: the one case set that holds results, with the way to it.
+  for (const path of ['/companies', '/templates']) {
+    await page.goto(path);
+    const note = main.getByRole('note').filter({ hasText: 'This demo build holds recorded results for one case set' });
+    await expect(note).toContainText('A run of any other case set ends with no result.');
+    await expect(note.getByRole('link', way)).toHaveAttribute('href', '/companies/thornmere/cases?template=broker-query');
+  }
+
+  // A company that holds none, and the one that holds them.
+  await page.goto('/companies/meridian');
+  await expect(main.getByRole('note').filter({ hasText: 'A run on this company ends with no result.' }).getByRole('link', way)).toBeVisible();
+  await page.goto('/companies/thornmere');
+  const here = main.getByRole('note').filter({ hasText: 'Recorded results here:' });
+  await expect(here.getByRole('link', { name: 'Broker Query', exact: true })).toHaveAttribute('href', '/companies/thornmere/cases?template=broker-query');
+
+  // A template with no recorded result says so; the one that holds them does not.
+  await page.goto('/templates/claims-processing');
+  await expect(main.getByRole('note').filter({ hasText: 'A run of this template ends with no result.' }).getByRole('link', way)).toBeVisible();
+  await page.goto('/templates/broker-query');
+  await expect(main.getByRole('heading', { level: 1, name: 'Broker Query' })).toBeVisible();
+  await expect(main.getByRole('note').filter({ hasText: 'ends with no result' })).toHaveCount(0);
+
+  // Each case runs once here: a list with one choice is not shown.
+  await page.goto('/companies/thornmere/cases?template=broker-query');
+  await expect(main.getByRole('button', { name: 'Run 11 cases' })).toBeVisible();
+  await expect(main.getByLabel('Runs per case')).toHaveCount(0);
+});

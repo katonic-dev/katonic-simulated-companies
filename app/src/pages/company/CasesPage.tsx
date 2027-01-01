@@ -163,14 +163,6 @@ function CasesBody({ sets, latest, recordedAt }: { sets: CaseSet[]; latest: stri
             ))}
           </Select>
         </div>
-        <div className="field-group" style={{ flex: '0 1 140px' }}>
-          <label htmlFor="runs-per-case" className="label-filter">
-            Runs per case
-          </label>
-          <Select id="runs-per-case" value="1" onChange={() => undefined}>
-            <option value="1">1</option>
-          </Select>
-        </div>
         <div className="field-group" style={{ flex: '0 1 240px' }}>
           <label htmlFor="agent" className="label-filter">
             Agent

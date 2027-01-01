@@ -1,4 +1,5 @@
 // Builder C1. Route /companies (screens 7 and 15 as one page, ruling 7; ?product=<id> filters by named system).
+import { RecordedNote } from '../../components/RecordedNote';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { liveParams, useQueryField } from '../../components/named/useQueryField';
@@ -154,6 +155,7 @@ function Companies({ data, product, setData }: { data: PageData; product: string
         title="Simulated companies"
         intro={`${fmt(total)} simulated companies. Every system of every company can be reached through MCP and OpenAPI.`}
       />
+      <RecordedNote />
       <Facts
         items={[
           { label: 'Companies', value: fmt(total), kind: 'number', basis: '150px' },

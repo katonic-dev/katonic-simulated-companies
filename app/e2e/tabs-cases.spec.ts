@@ -17,7 +17,12 @@ test('Thornmere cases shows screen 3 in order', async ({ page }) => {
   await page.goto('/companies/thornmere/cases?template=broker-query');
   await seen(page);
   await expect(page.getByRole('combobox', { name: 'Agent' })).toHaveValue('own');
-  await expectSpecTextInOrder(page, specText('Cases'));
+  // The design drew a "Runs per case" list with the one choice 1. The page leaves it out: a list with one choice
+  // does nothing (each case runs once in this build).
+  const drawn = specText('Cases');
+  const at = drawn.indexOf('Runs per case');
+  expect(drawn.slice(at, at + 2)).toEqual(['Runs per case', '1']);
+  await expectSpecTextInOrder(page, [...drawn.slice(0, at), ...drawn.slice(at + 2)]);
 });
 
 test('the Cases tab opens the same page', async ({ page }) => {
@@ -48,7 +53,8 @@ test('choosing cases changes the run button; Add a case says it is not in the de
   await expect(page.getByRole('button', { name: 'Run 0 cases' })).toBeDisabled();
   await page.getByRole('button', { name: 'Add a case' }).click();
   await expect(page.getByText('Not part of this demo build.')).toBeVisible();
-  await expect(page.getByRole('combobox', { name: 'Runs per case' })).toHaveValue('1');
+  // Each case runs once in this build: a list with one choice is not shown.
+  await expect(page.getByRole('combobox', { name: 'Runs per case' })).toHaveCount(0);
   await expect(page.getByRole('combobox', { name: 'Case set' })).toHaveValue('broker-query');
 });
 
