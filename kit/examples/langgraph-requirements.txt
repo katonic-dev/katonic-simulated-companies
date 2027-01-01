@@ -1,0 +1,6 @@
+# What kit/examples/langgraph_agent.py needs, on top of kit/requirements.txt and the company's requirements.txt.
+# Tested with langgraph 1.3, langchain-openai 1.8 and langchain-mcp-adapters 0.3.2.
+# Install in an environment of its own: a company's requirements-dev.txt pins a version of mcp these do not accept.
+langgraph>=1.3
+langchain-openai>=1.8
+langchain-mcp-adapters>=0.3.2
