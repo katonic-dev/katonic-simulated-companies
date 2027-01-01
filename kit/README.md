@@ -98,6 +98,8 @@ An agent that declines every question passes the three cases where declining is 
 
 A case passes when every check that counts passes. A check a program cannot settle comes out `undecided`, and an undecided case does not pass.
 
+Breaking no rule is not a pass. With `own`, a case needs one check that shows it was answered: an operation the agent had to call, a record it had to save, or a check from `own-agent-checks.yaml`. A case whose only counting checks are on what the agent must not say or must not call comes out `not enough checks`. It does not count as a pass, and the command ends with code 1.
+
 ## What the proof holds
 
 `proof.json` holds, for every run: the verdict, each check and whether it counted, the operations the company recorded with their effect, outcome and door, the record sets that changed, the agent's reply and the time taken. It also holds the company and its date, the cases file with its SHA-256, the marking used and the kit's version.
@@ -127,13 +129,13 @@ A case set is a folder with three files:
 
 - `tests.yaml`: the cases, in the format of the Katonic Agent Catalog.
 - `case-set.yaml`: the company the cases run on, the systems the agent may use, and where the cases came from.
-- `own-agent-checks.yaml`: the facts an answer must carry, used when your own agent is marked. Without this file, your own agent is marked only on what it did and on what it must not say.
+- `own-agent-checks.yaml`: the facts an answer must carry, used when your own agent is marked. Without this file, your own agent is marked only on what it did and on what it must not say, and a case with nothing it had to do comes out `not enough checks`.
 
 One set ships with the kit: [`cases/insurer-broker-query`](cases/insurer-broker-query), eleven broker questions on the simulated insurer. It is the only set here with a facts file, so it is the only one where a pass means the answer was right.
 
 The [Katonic Agent Catalog](https://github.com/katonic-dev/katonic-agent-catalog), a second repository, holds a `tests.yaml` beside every agent template. Clone it and point the kit at one with `--company` and `--systems`. Know what such a run tells you:
 
-- With no `own-agent-checks.yaml`, a case can pass for an agent that does nothing, because nothing it must not say was said. Read a pass as "broke no rule".
+- With no `own-agent-checks.yaml`, only a case with an operation to call or a record to save can pass. The others come out `not enough checks`: the agent broke no rule, and nothing checks its answer.
 - Some of those cases give a pointer to a record as their message, written for the agent template, and not the words a person would send.
 
 To score your own agent on another company, write the facts file for the cases you run.

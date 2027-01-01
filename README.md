@@ -106,7 +106,7 @@ Your agent can reach every other company today, through the same addresses, and 
 - Mark a run by hand with the admin routes below, against the right answers in the company's `SCENARIOS.md`.
 - Or write a case set for the company, with its facts file. [`kit/README.md`](kit/README.md#case-sets) says what a case set holds.
 
-The kit can also run a `tests.yaml` from the Katonic Agent Catalog on another company. Without a facts file those runs are marked only on what the agent did and on what it must not say, so an agent that does nothing can pass a case. Read such a pass as "broke no rule", not as "answered well".
+The kit can also run a `tests.yaml` from the Katonic Agent Catalog on another company. Without a facts file those runs are marked only on what the agent did and on what it must not say. A case with nothing the agent had to do then comes out as "not enough checks", not as a pass: the agent broke no rule, and nothing checked its answer.
 
 ### By hand
 

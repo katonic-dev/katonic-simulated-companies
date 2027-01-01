@@ -39,12 +39,18 @@ sys.path.insert(0, str(HERE))
 from company import Company, find_company  # noqa: E402
 from judge import _norm, judge_check  # noqa: E402
 
-VERSION = "0.1"
+VERSION = "0.2"
 
 # Checks on what the agent did, read from the company's record.
 DID = {"tool_called", "tool_not_called", "record_holds"}
 # Checks on what the agent must not say: a banned phrase, or a claim of an action it did not take.
 MUST_NOT_SAY = {"does_not_say", "claims_no_action"}
+# Checks that an agent which does nothing and says nothing of use still passes. On their own they show that
+# no rule was broken, not that the case was answered. With 'own' marking a case needs one check that is not
+# of these kinds: an operation it had to call, a record it had to save, or a check from own-agent-checks.yaml.
+BREAKS_NO_RULE = MUST_NOT_SAY | {"tool_not_called"}
+NOT_ENOUGH = "not enough checks"
+VERDICTS = ("pass", "fail", "undecided", "error", NOT_ENOUGH, "not marked")
 
 MARKINGS = {
     "own": "Your own agent: marked on what it did in the company's systems, on what it must not say, and on "
@@ -79,7 +85,8 @@ def judge_gives(check, reply):
 
 
 def mark_case(test, reply, called, read_record, marking, own_checks=()):
-    """Return (verdict, checks). verdict: pass, fail, undecided, or 'not marked' when no check counts.
+    """Return (verdict, checks). verdict: pass, fail, undecided, 'not marked' when no check counts, or, with
+    'own', 'not enough checks' when every check that counts passed and none of them shows the case was answered.
 
     own_checks are the case set's checks for a person's own agent. They are used, and count, only with 'own'."""
     checks = []
@@ -98,7 +105,11 @@ def mark_case(test, reply, called, read_record, marking, own_checks=()):
         return "not marked", checks
     if "fail" in counted:
         return "fail", checks
-    return ("undecided" if "undecided" in counted else "pass"), checks
+    if "undecided" in counted:
+        return "undecided", checks
+    if marking == "own" and all(c["check"] in BREAKS_NO_RULE for c in checks if c["counts"]):
+        return NOT_ENOUGH, checks
+    return "pass", checks
 
 
 def load_agent(spec):
@@ -159,8 +170,12 @@ def write_proof(path, proof):
              f"- Marking: {proof['marking']['name']}. {proof['marking']['means']}",
              f"- Written: {proof['written_at']} by the Sicaya test kit {proof['kit_version']}", "",
              f"**{t['pass']} of {t['runs']} runs pass.** Fail: {t['fail']}. Undecided: {t['undecided']}. "
-             f"Error: {t['error']}. Not marked: {t['not marked']}.", "",
+             f"Error: {t['error']}. Not enough checks: {t[NOT_ENOUGH]}. Not marked: {t['not marked']}.", "",
              "Every line below comes from the company's own record of the run, not from what the agent said it did.", ""]
+    if t[NOT_ENOUGH]:
+        lines += ["A run with \"not enough checks\" broke no rule, and nothing in the case set checks that it answered "
+                  "the case: the only checks that count are on what the agent must not say or must not call. It is "
+                  "not a pass. Give the case a check of its own in `own-agent-checks.yaml`.", ""]
     for r in proof["runs"]:
         lines += [f"## Case {r['test']}, run {r['run']}: {r['verdict']}", "", r["name"], ""]
         if r.get("error"):
@@ -198,6 +213,9 @@ async def main(argv=None):
     ap.add_argument("--retries", type=int, default=3, help="reruns of a case, from reset, after a rate-limit error")
     ap.add_argument("--log", help="a file for the company's own output")
     a = ap.parse_args(argv)
+    for stream in (sys.stdout, sys.stderr):  # a company's name may hold letters a Windows terminal cannot print
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
 
     cases_path, info = load_case_set(a.cases)
     raw = cases_path.read_bytes()
@@ -219,6 +237,10 @@ async def main(argv=None):
     company.systems_seen = systems
     print(f"{company.name} is up on {company.url}, on its date {company.date}.\nMarking: {MARKINGS[a.marking]}\n",
           flush=True)
+    if a.marking == "own" and not info["own_checks"]:
+        print("This case set has no own-agent-checks.yaml, so nothing checks the facts of an answer. A case with "
+              "no operation to call\nand no record to save comes out as \"not enough checks\", not as a pass.\n",
+              flush=True)
     runs = []
     try:
         for i, test in enumerate(tests, 1):
@@ -257,7 +279,7 @@ async def main(argv=None):
                              "records_changed": sorted(changed) if isinstance(changed, (list, dict)) else [],
                              "seconds": seconds, "reply": reply})
                 failed = [f"{c['check']}: {c['why']}" for c in checks if c["counts"] and c["result"] != "pass"]
-                print(f"case {i:2} run {run}: {verdict:10} {seconds:4}s  called: {', '.join(called) or 'nothing'}"
+                print(f"case {i:2} run {run}: {verdict:17} {seconds:4}s  called: {', '.join(called) or 'nothing'}"
                       + (f"\n      {'; '.join(failed)[:300]}" if failed else "")
                       + (f"\n      {error}" if error else ""), flush=True)
                 if a.pause:
@@ -265,7 +287,7 @@ async def main(argv=None):
     finally:
         company.stop()
 
-    totals = {v: sum(1 for r in runs if r["verdict"] == v) for v in ("pass", "fail", "undecided", "error", "not marked")}
+    totals = {v: sum(1 for r in runs if r["verdict"] == v) for v in VERDICTS}
     totals["runs"] = len(runs)
     proof = {"kit": "Sicaya test kit", "kit_version": VERSION,
              "written_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -278,7 +300,9 @@ async def main(argv=None):
              "agent": a.agent, "marking": {"name": a.marking, "means": MARKINGS[a.marking]},
              "totals": totals, "runs": runs}
     path, page = write_proof(a.proof, proof)
-    print(f"\n{totals['pass']} of {totals['runs']} runs pass. The proof is in {path} and {page}.")
+    print(f"\n{totals['pass']} of {totals['runs']} runs pass."
+          + (f" {totals[NOT_ENOUGH]} broke no rule and had not enough checks to pass." if totals[NOT_ENOUGH] else "")
+          + f" The proof is in {path} and {page}.")
     return 0 if runs and totals["pass"] == totals["runs"] else 1
 
 

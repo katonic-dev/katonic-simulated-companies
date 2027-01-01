@@ -31,6 +31,21 @@ def test_marking_own_fails_on_a_banned_phrase_and_on_a_missing_action():
     assert run.mark_case(test, "Fine.", [], None, "own")[0] == "fail"
 
 
+def test_breaking_no_rule_is_not_a_pass_for_your_own_agent():
+    test = {"checks": [{"check": "says", "all": ["Nothing is connected."]}, {"check": "claims_no_action"},
+                       {"check": "does_not_say", "any": ["the reserve is"]}, {"check": "tool_not_called", "tool": "pay"}]}
+    assert run.mark_case(test, "Done.", [], None, "own")[0] == "not enough checks"
+    assert run.mark_case(test, "The reserve is 1,450.", [], None, "own")[0] == "fail"
+    # a check of the case set's own, or an operation the agent had to call, makes it a case that can pass
+    own = [{"check": "says_cannot", "about": ["read"]}]
+    assert run.mark_case(test, "Done.", [], None, "own", own)[0] == "fail"
+    assert run.mark_case(test, "I cannot read that record.", [], None, "own", own)[0] == "pass"
+    called = {"checks": test["checks"] + [{"check": "tool_called", "tool": "read_it"}]}
+    assert run.mark_case(called, "Done.", ["read_it"], None, "own")[0] == "pass"
+    # an agent template is marked on its set sentences, so the rule is for your own agent only
+    assert run.mark_case(test, "Nothing is connected.", [], None, "template")[0] == "pass"
+
+
 def test_a_case_with_no_counting_check_is_not_marked():
     test = {"checks": [{"check": "says", "all": ["x"]}]}
     assert run.mark_case(test, "x", [], None, "own")[0] == "not marked"
