@@ -73,7 +73,7 @@ test('the sign-in page of a hosted copy: the three services, by invitation, no f
   // Nothing of the laptop install: no form, no demo account, no note.
   await expect(page.getByLabel('Email')).toHaveCount(0);
   await expect(page.getByLabel('Password')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Use the demo account' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Continue on this computer' })).toHaveCount(0);
   await expect(page.getByRole('alert')).toHaveCount(0);
   // The three buttons are the same size, one under the other, and big enough for a finger.
   // Whole pixels: a browser may lay a box out a hair off (47.99997 px).

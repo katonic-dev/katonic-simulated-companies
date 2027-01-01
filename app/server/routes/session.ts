@@ -12,7 +12,7 @@ const TEST_VISITORS = process.env.SICAYA_TEST_VISITORS === '1';
 
 const NOTE_KINDS: readonly SignInNote['kind'][] = ['not-invited', 'cancelled', 'expired', 'service', 'token', 'no-address', 'personal', 'guest', 'blocked', 'full'];
 
-export default defineRoutes((router, { sessions, people, hosted }) => {
+export default defineRoutes((router, { store, sessions, people, hosted }) => {
   // Who am I: { user }, or { user: null } when signed out (200 either way, so a signed-out page load logs no error).
   // A laptop copy asks for no sign-in from a browser on the same computer (server/local.ts): the demo user is signed
   // in here, by itself. Not after a sign-out, not where a password was chosen, and never on a hosted copy.
@@ -31,7 +31,13 @@ export default defineRoutes((router, { sessions, people, hosted }) => {
   // (server/hosted.ts): the buttons, and the note of a sign-in of this browser that did not end well. The note is
   // given once: asking for it clears it.
   router.get('/session/ways', (req, res) => {
-    if (!hosted) return void res.json({ hosted: false, ways: [], form: LAPTOP_PASSWORD !== '', demo: isLocalRequest(req) } satisfies SignInWays);
+    if (!hosted) {
+      // What the copy holds, for the sign-in page: counted from the starting data, so the page never states a number
+      // the app does not have.
+      const all = [...store.companies.values()];
+      const facts = { companies: all.length, systems: all.reduce((n, c) => n + c.systems, 0), operations: all.reduce((n, c) => n + c.operations, 0) };
+      return void res.json({ hosted: false, ways: [], form: LAPTOP_PASSWORD !== '', demo: isLocalRequest(req), facts } satisfies SignInWays);
+    }
     const name = cookieName(NOTE_COOKIE, hosted.config.secure);
     const raw = cookieValue(req, name);
     const kept = hosted.signer.open<{ kind?: unknown; via?: unknown; address?: unknown }>(NOTE_PURPOSE, raw);
@@ -49,13 +55,15 @@ export default defineRoutes((router, { sessions, people, hosted }) => {
   router.post('/session', (req, res, next) => {
     if (hosted) return next();
     const { email, password } = (req.body ?? {}) as { email?: unknown; password?: unknown };
-    const user = people.users.find(
-      (u) => typeof email === 'string' && u.email.toLowerCase() === email.trim().toLowerCase(),
-    );
+    // A laptop copy has one person, so its form asks for the password alone: with no email, it is the demo user.
+    const named = typeof email === 'string' && email.trim() !== '';
+    const user = named
+      ? people.users.find((u) => u.email.toLowerCase() === (email as string).trim().toLowerCase())
+      : people.users.find((u) => u.demo);
     // A user with no password (a visitor signed in another way) can never be signed in here, not with "" either.
     const expected = user?.demo ? LAPTOP_PASSWORD : user?.password;
     if (!user || typeof password !== 'string' || !expected || expected !== password) {
-      return void res.status(401).json({ error: 'The email or the password is not right.' });
+      return void res.status(401).json({ error: named ? 'The email or the password is not right.' : 'The password is not right.' });
     }
     clearCookie(res, OUT_COOKIE, false);
     sessions.create(res, user);

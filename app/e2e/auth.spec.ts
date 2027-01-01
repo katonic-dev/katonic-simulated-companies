@@ -16,23 +16,21 @@ test('A. signed out, / shows the sign-in page; a wrong password shows an error; 
   // A wrong password is an expected answer: the page says so, and the browser logs no failed request.
   const errors: string[] = [];
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-  await page.getByLabel('Email').fill(user.email);
   await page.getByLabel('Password').fill('not-the-password');
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
-  await expect(page.getByRole('alert')).toHaveText('The email or the password is not right.');
+  await expect(page.getByRole('alert')).toHaveText('The password is not right.');
   await expect(page).toHaveURL(/\/sign-in/);
   expect(errors).toEqual([]);
 
-  await page.getByRole('button', { name: 'Use the demo account' }).click();
+  await page.getByRole('button', { name: 'Continue on this computer' }).click();
   await expect(page).toHaveURL(/\/companies$/);
   await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Companies' })).toHaveAttribute('aria-current', 'page');
   await expect(page.getByRole('button', { name: user.name })).toBeVisible();
 });
 
-test('A. the right email and password sign in', async ({ page }) => {
+test('A. the right password signs in', async ({ page }) => {
   const user = demoUser();
   await page.goto('/sign-in');
-  await page.getByLabel('Email').fill(user.email);
   await page.getByLabel('Password').fill(user.password);
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   await expect(page).toHaveURL(/\/companies$/);
@@ -41,7 +39,7 @@ test('A. the right email and password sign in', async ({ page }) => {
 test('the guard sends a signed-out visitor to sign in and back to where they were going', async ({ page }) => {
   await page.goto('/companies/thornmere/cases');
   await expect(page).toHaveURL(/\/sign-in\?next=%2Fcompanies%2Fthornmere%2Fcases$/);
-  await page.getByRole('button', { name: 'Use the demo account' }).click();
+  await page.getByRole('button', { name: 'Continue on this computer' }).click();
   await expect(page).toHaveURL(/\/companies\/thornmere\/cases$/);
   await expect(page.getByRole('navigation', { name: 'Company' }).getByRole('link', { name: 'Cases' })).toHaveAttribute('aria-current', 'page');
 });
@@ -66,7 +64,7 @@ test('a signed-out page load asks for the session once and logs no error', async
   });
   await page.goto('/companies/thornmere');
   await expect(page).toHaveURL(/\/sign-in\?next=/);
-  await expect(page.getByRole('button', { name: 'Use the demo account' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Continue on this computer' })).toBeVisible();
   await page.waitForTimeout(500);
   expect(calls).toEqual([200]);
   expect(errors).toEqual([]);
@@ -111,7 +109,7 @@ test('a session check that answers late does not undo a sign in made after it wa
   const check = await holdNextSessionCheck(page);
   await page.goto('/sign-in');
   await check.asked;
-  await page.getByRole('button', { name: 'Use the demo account' }).click();
+  await page.getByRole('button', { name: 'Continue on this computer' }).click();
   await expect(page).toHaveURL(/\/companies$/);
   await expect(page.locator('.account-button')).toBeVisible();
 
@@ -119,14 +117,14 @@ test('a session check that answers late does not undo a sign in made after it wa
   // Nothing may change: still signed in, still on Companies.
   await expect(page).toHaveURL(/\/companies$/);
   await expect(page.locator('.account-button')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Use the demo account' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Continue on this computer' })).toHaveCount(0);
   // And the next page opens: the sign-in page does not come back.
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Agent templates' }).click();
   await expect(page).toHaveURL(/\/templates(\?|$)/);
   await expect(page.locator('.account-button')).toBeVisible();
 });
 
-test('a check made when the window gets the focus, answered late, does not undo a sign in with email and password', async ({ page }) => {
+test('a check made when the window gets the focus, answered late, does not undo a sign in with the password', async ({ page }) => {
   const user = demoUser();
   // The first check of the page load answers as usual, so the one held is the check the focus starts.
   const first = page.waitForResponse((r) => r.request().method() === 'GET' && new URL(r.url()).pathname === '/api/session');
@@ -139,7 +137,6 @@ test('a check made when the window gets the focus, answered late, does not undo 
   await page.evaluate(() => window.dispatchEvent(new Event('focus')));
   await check.asked;
 
-  await page.getByLabel('Email').fill(user.email);
   await page.getByLabel('Password').fill(user.password);
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   await expect(page).toHaveURL(/\/companies$/);
@@ -148,7 +145,7 @@ test('a check made when the window gets the focus, answered late, does not undo 
   await check.letThrough();
   await expect(page).toHaveURL(/\/companies$/);
   await expect(page.locator('.account-button')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Use the demo account' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Continue on this computer' })).toHaveCount(0);
 });
 
 test('a session check that answers late does not sign the page back in after Log out', async ({ page }) => {
@@ -162,7 +159,7 @@ test('a session check that answers late does not sign the page back in after Log
   await page.locator('.account-button').click();
   await page.getByRole('group', { name: 'Account' }).getByRole('button', { name: 'Log out' }).click();
   await expect(page).toHaveURL(/\/sign-in$/);
-  await expect(page.getByRole('button', { name: 'Use the demo account' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Continue on this computer' })).toBeVisible();
 
   // A late "signed in" would send the page into the app and back out again. Every move from here on is recorded.
   const moves: string[] = [];
@@ -171,7 +168,7 @@ test('a session check that answers late does not sign the page back in after Log
   });
   await check.letThrough();
   await expect(page).toHaveURL(/\/sign-in$/);
-  await expect(page.getByRole('button', { name: 'Use the demo account' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Continue on this computer' })).toBeVisible();
   await expect(page.locator('.account-button')).toHaveCount(0);
   expect(moves).toEqual([]);
   expect((await page.request.get('/api/companies')).status()).toBe(401);
@@ -189,7 +186,7 @@ test('I. Log out from the account menu; Back and a typed address show nothing un
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Agent templates' }).click();
   await expect(page).toHaveURL(/\/templates$/);
 
-  await page.getByRole('button', { name: 'Demo user' }).click();
+  await page.getByRole('button', { name: 'Local user' }).click();
   const menu = page.getByRole('group', { name: 'Account' });
   await expect(menu.getByText('This is a demo. The runs and results shown are examples.')).toBeVisible();
   await menu.getByRole('button', { name: 'Log out' }).click();
@@ -212,7 +209,7 @@ test('I. Back after log out shows nothing, also across full page loads', async (
   await page.goto('/companies/thornmere');
   await expect(page.getByRole('heading', { level: 1, name: 'Thornmere Mutual Insurance' })).toBeVisible();
   await page.goto('/templates');
-  await page.getByRole('button', { name: 'Demo user' }).click();
+  await page.getByRole('button', { name: 'Local user' }).click();
   await page.getByRole('button', { name: 'Log out' }).click();
   await expect(page).toHaveURL(/\/sign-in$/);
   await page.goBack();

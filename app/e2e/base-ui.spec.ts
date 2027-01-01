@@ -10,7 +10,7 @@ test.beforeEach(async ({ request }) => {
 test('every page has its own title', async ({ page }) => {
   await page.goto('/sign-in');
   await expect(page).toHaveTitle('Sign in · Sicaya');
-  await page.getByRole('button', { name: 'Use the demo account' }).click();
+  await page.getByRole('button', { name: 'Continue on this computer' }).click();
   await page.goto('/companies/thornmere/connect');
   await expect(page).toHaveTitle('Connect · Thornmere Mutual Insurance · Sicaya');
   await page.goto('/no-such-page');
@@ -35,7 +35,7 @@ test('a broken company record shows a note under the shell, not a blank app', as
 
 test('account menu: Log out shows a navy focus ring, Escape gives focus back, Tab out closes it', async ({ page }) => {
   await signInDemo(page);
-  const button = page.getByRole('button', { name: 'Demo user' });
+  const button = page.getByRole('button', { name: 'Local user' });
   await expect(button).toHaveAttribute('aria-haspopup', 'true');
   await expect(button).not.toHaveAttribute('aria-controls');
   await button.focus();
@@ -56,26 +56,30 @@ test('account menu: Log out shows a navy focus ring, Escape gives focus back, Ta
 
 test('sign in: ?next= that points at another site goes to Companies', async ({ page }) => {
   await page.goto('/sign-in?next=%2F%5Cevil.test%2Fx');
-  await page.getByRole('button', { name: 'Use the demo account' }).click();
+  await page.getByRole('button', { name: 'Continue on this computer' }).click();
   await expect(page).toHaveURL(/\/companies$/);
   await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
 });
 
-test('sign in: Email has focus; errors mark the fields and focus the field to fix', async ({ page }) => {
+test('sign in: one person, so no email is asked; Password has focus; an error marks it and keeps the focus there', async ({ page }) => {
   await page.goto('/sign-in');
-  const email = page.getByLabel('Email');
   const password = page.getByLabel('Password');
-  await expect(email).toBeFocused();
+  await expect(page.getByLabel('Email')).toHaveCount(0);
+  await expect(password).toBeFocused();
+  // The field is described by the line that says which password is meant.
+  await expect(page.locator('#signin-hint')).toHaveText('The password chosen when this copy was started.');
+  await expect(password).toHaveAttribute('aria-describedby', 'signin-hint');
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
-  await expect(email).toHaveAttribute('aria-invalid', 'true');
-  await expect(email).toHaveAttribute('aria-describedby', 'signin-error');
-  await expect(email).toBeFocused();
-  await email.fill('demo.user@example.com');
+  await expect(page.getByRole('alert')).toHaveText('Enter the password.');
+  await expect(password).toHaveAttribute('aria-invalid', 'true');
+  await expect(password).toBeFocused();
   await password.fill('wrong');
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
-  await expect(page.getByRole('alert')).toHaveText('The email or the password is not right.');
+  await expect(page.getByRole('alert')).toHaveText('The password is not right.');
   await expect(password).toBeFocused();
-  await expect(password).toHaveAttribute('aria-describedby', 'signin-error');
+  await expect(password).toHaveAttribute('aria-describedby', 'signin-error signin-hint');
+  // On the computer the copy runs on, the other way in says why it needs no password.
+  await expect(page.getByText('You are on the computer this copy runs on, so no password is needed.')).toBeVisible();
 });
 
 test('log out in one tab signs out the other tab', async ({ page, context }) => {
@@ -84,7 +88,7 @@ test('log out in one tab signs out the other tab', async ({ page, context }) => 
   await other.goto('/companies/thornmere');
   await expect(other.getByRole('heading', { level: 1, name: 'Thornmere Mutual Insurance' })).toBeVisible();
   await page.bringToFront();
-  await page.getByRole('button', { name: 'Demo user' }).click();
+  await page.getByRole('button', { name: 'Local user' }).click();
   await page.getByRole('button', { name: 'Log out' }).click();
   await expect(page).toHaveURL(/\/sign-in$/);
   await expect(other).toHaveURL(/\/sign-in$/);
@@ -174,7 +178,7 @@ test('the area styles load after app.css, so an area rule of the same specificit
 
 test('the account menu panel has the hairline border and the soft shadow of the look layer (look.css)', async ({ page }) => {
   await signInDemo(page);
-  await page.getByRole('button', { name: /Demo user/ }).click();
+  await page.getByRole('button', { name: /Local user/ }).click();
   const panel = page.locator('.account-panel');
   await expect(panel).toBeVisible();
   const [border, shadow] = await panel.evaluate((e) => [getComputedStyle(e).borderTopColor, getComputedStyle(e).boxShadow]);
@@ -266,10 +270,10 @@ test('the account menu opened while a page loads stays open when the page comes 
     await route.continue();
   });
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Agent templates' }).click();
-  await page.getByRole('button', { name: 'Demo user' }).click();
+  await page.getByRole('button', { name: 'Local user' }).click();
   await expect(page.locator('main h1')).toHaveText('Agent templates');
   await page.waitForTimeout(300);
-  await expect(page.getByRole('button', { name: 'Demo user' })).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Local user' })).toBeFocused();
   await expect(page.getByRole('group', { name: 'Account' }).getByRole('button', { name: 'Log out' })).toBeVisible();
 });
 

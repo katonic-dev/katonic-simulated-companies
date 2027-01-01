@@ -2,7 +2,7 @@
 // Log out, through the controls on the pages only. The back end is put back to its starting data before the
 // test (setup, not part of the journey); after that every step is a click, a key or a typed value on a page.
 import { expect, test, type Page } from '@playwright/test';
-import { demoUser, resetData } from './helpers';
+import { resetData } from './helpers';
 
 test.describe.configure({ timeout: 300_000 });
 test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
@@ -34,12 +34,11 @@ test('the journey of the brief, A to I, in one session', async ({ page }) => {
   await expect(page).toHaveURL(/\/sign-in/);
   await expect(page.getByRole('heading', { name: 'Sign in', level: 1 })).toBeVisible();
   await expect(nav(page)).toHaveCount(0);
-  await page.getByLabel('Email').fill(demoUser().email);
   await page.getByLabel('Password').fill('not-the-password');
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   await expect(page.getByRole('alert')).toBeVisible();
   await expect(page).toHaveURL(/\/sign-in/);
-  await page.getByRole('button', { name: 'Use the demo account' }).click();
+  await page.getByRole('button', { name: 'Continue on this computer' }).click();
   await expect(page).toHaveURL(/\/companies$/);
   await expect(main.getByRole('heading', { name: 'Simulated companies', level: 1 })).toBeVisible();
 
@@ -239,7 +238,7 @@ test('the journey of the brief, A to I, in one session', async ({ page }) => {
   await expect(main.locator('table tbody tr').first()).toContainText('Broker Query, a template');
 
   // I. Account menu, Log out: back on sign in. Back and a typed address show no page until signing in again.
-  await page.getByRole('button', { name: 'Demo user' }).click();
+  await page.getByRole('button', { name: 'Local user' }).click();
   await expect(page.getByRole('group', { name: 'Account' })).toContainText('This is a demo. The runs and results shown are examples.');
   await page.getByRole('button', { name: 'Log out' }).click();
   await expect(page).toHaveURL(/\/sign-in$/);

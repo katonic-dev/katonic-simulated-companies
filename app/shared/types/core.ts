@@ -18,6 +18,8 @@ export interface SignInWays {
   form?: boolean;
   /** A laptop copy only. True for a browser on the computer the app runs on: the demo account opens there. */
   demo?: boolean;
+  /** A laptop copy only. What the copy holds, counted from its data, for the sign-in page. */
+  facts?: { companies: number; systems: number; operations: number };
 }
 export type SignInWayId = 'microsoft' | 'google' | 'github';
 export interface SignInNote {
