@@ -1,0 +1,70 @@
+// What a hosted copy says differently from a copy on your own computer, seen by a signed-in person:
+//   Connect says, before the addresses, that an agent cannot reach a company in the preview, and marks them as examples;
+//   the form of a company of your own shows the plain labels of the settings and not their own names (INSURER_...);
+//   the day and the time of a run are the visitor's own, whatever the clock of the server.
+import { expect, test } from '@playwright/test';
+import { atMicrosoft, resetInvited, signIn } from './helpers';
+import { PEOPLE } from './settings';
+
+const { asha } = PEOPLE;
+
+test.beforeEach(() => resetInvited());
+
+test('a hosted copy: Connect says first that an agent cannot reach a company here, and the addresses are marked as examples', async ({ page }) => {
+  await signIn(page, 'microsoft', atMicrosoft(asha));
+  await page.goto('/companies/thornmere/connect');
+  const main = page.getByRole('main');
+  const note = main.getByRole('note').filter({ hasText: 'Your agent cannot reach a company in this preview yet.' });
+  await expect(note).toBeVisible();
+  await expect(note.getByRole('link', { name: 'github.com/katonic-dev/sicaya' })).toHaveAttribute('href', 'https://github.com/katonic-dev/sicaya');
+  const address = main.getByLabel('MCP address (example)').first();
+  await expect(address).toBeVisible();
+  // The note stands above the first address.
+  const [noteBox, addressBox] = [await note.boundingBox(), await address.boundingBox()];
+  expect(noteBox!.y).toBeLessThan(addressBox!.y);
+  await expect(main.getByText('Addresses shown are for a company running on this laptop.')).toHaveCount(0);
+});
+
+test('a hosted copy: the form of a company of your own shows no setting by its own name', async ({ page }) => {
+  await signIn(page, 'microsoft', atMicrosoft(asha));
+  await page.goto('/companies/new');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('button', { name: 'Make the company' })).toBeVisible();
+  expect((await main.innerText()).match(/\b[A-Z]{3,}_[A-Z_]{3,}\b/g) ?? []).toEqual([]);
+});
+
+// A zone no server of these tests is in: 14 hours ahead of UTC, so its clock never reads as the server's does.
+test.describe('in the time zone of the visitor', () => {
+  test.use({ timezoneId: 'Pacific/Kiritimati' });
+
+  test('a hosted copy: a run is dated and timed by the clock of the visitor', async ({ page }) => {
+    test.setTimeout(120_000);
+    await signIn(page, 'microsoft', atMicrosoft(asha));
+    await page.goto('/companies/thornmere/cases');
+    await page.locator('#case-set').selectOption('broker-query');
+    // One case: the copy of these tests lets a run hold only a few.
+    await page.getByRole('checkbox', { name: 'Choose all cases' }).uncheck();
+    await page.getByRole('checkbox', { name: 'Choose case BQ-7601' }).check();
+    await page.getByRole('main').getByRole('button', { name: 'Run 1 case' }).click();
+    await page.waitForURL(/\/runs\/run-\d{4}-\d{2}-\d{2}-\d+$/);
+    const id = page.url().split('/').pop()!;
+
+    // What the visitor's own clock reads, as the page's browser tells it.
+    const mine = await page.evaluate(() => {
+      const d = new Date();
+      return { minutes: d.getHours() * 60 + d.getMinutes(), day: d.getDate(), year: d.getFullYear() };
+    });
+    const crumb = page.getByRole('navigation', { name: 'Breadcrumb' }).getByText(/^Run of /);
+    await expect(crumb).toHaveText(new RegExp(`^Run of ${mine.day} [A-Z][a-z]{2} ${mine.year}$`));
+
+    await page.goto('/runs');
+    const row = page.getByRole('main').locator('table tbody tr').filter({ has: page.locator(`a[href="/runs/${id}"]`) }).first();
+    const words = await row.innerText();
+    const at = words.match(/Run of (\d{1,2}) [A-Z][a-z]{2} \d{4}, (\d{2}):(\d{2})/);
+    expect(at, words).not.toBeNull();
+    expect(Number(at![1])).toBe(mine.day);
+    const shown = Number(at![2]) * 60 + Number(at![3]);
+    const apart = Math.min(Math.abs(shown - mine.minutes), 1440 - Math.abs(shown - mine.minutes));
+    expect(apart).toBeLessThanOrEqual(3);
+  });
+});

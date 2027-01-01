@@ -48,9 +48,28 @@ export function dayWords(dayOrIso: string): string {
   const [y, m, d] = dayOrIso.slice(0, 10).split('-').map(Number);
   return `${d} ${MONTHS[m - 1]} ${y}`;
 }
-/** The day a run is dated by: the server's local day when it was started (extra.day), else the day of createdAt (seeded). */
-export const runDay = (run: { createdAt: string; extra?: Record<string, unknown> }) =>
-  dayWords(typeof run.extra?.day === 'string' ? run.extra.day : run.createdAt);
+/** The visitor's time zone as the page sent it (X-Time-Zone), or undefined when it sent none or one that is not a zone. */
+export function zoneOf(header: unknown): string | undefined {
+  if (typeof header !== 'string' || header.length > 64) return undefined;
+  try {
+    new Intl.DateTimeFormat('en-CA', { timeZone: header });
+    return header;
+  } catch {
+    return undefined;
+  }
+}
+/** The day (yyyy-mm-dd) of a moment in a time zone. */
+function dayIn(iso: string, zone: string): string | undefined {
+  const at = Date.parse(iso);
+  if (Number.isNaN(at)) return undefined;
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(at);
+  const get = (t: string) => parts.find((p) => p.type === t)?.value;
+  return `${get('year')}-${get('month')}-${get('day')}`;
+}
+/** The day a run is dated by. A run started here (it holds extra.day): the visitor's own day when the page sent its
+ *  time zone, else the server's local day (extra.day). A seeded run: the day of createdAt. */
+export const runDay = (run: { createdAt: string; extra?: Record<string, unknown> }, zone?: string) =>
+  dayWords(typeof run.extra?.day === 'string' ? ((zone && dayIn(run.createdAt, zone)) || run.extra.day) : run.createdAt);
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const NUMBER_WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
@@ -88,7 +107,7 @@ function runCrumbs(store: Store, run: Run, last: Crumb): Crumb[] {
   ];
 }
 
-const runLabel = (run: Run) => `Run of ${runDay(run)}`;
+const runLabel = (run: Run, zone?: string) => `Run of ${runDay(run, zone)}`;
 const builtWith = (run: Run) => (typeof run.extra?.builtWith === 'string' ? run.extra.builtWith : '');
 const ownAgentFile = (run: Run) => run.agent.kind === 'own' && /\.\w+$/.test(run.agentLabel);
 
@@ -125,12 +144,12 @@ export function compareCase(store: Store, run: Run): { caseId: string; b: string
 }
 
 /** GET /api/runs/:id -> page */
-export function runPage(store: Store, run: Run): RunPage {
+export function runPage(store: Store, run: Run, zone?: string): RunPage {
   const company = companyOf(store, run);
   const w = words(store).run;
   const pick = compareCase(store, run);
   return {
-    crumbs: runCrumbs(store, run, { label: runLabel(run) }),
+    crumbs: runCrumbs(store, run, { label: runLabel(run, zone) }),
     label: `Run · ${run.title}`,
     facts: [...detailFacts(run, company), { label: 'Runs per case', value: String(run.runsPerCase) }],
     whenEnds: w.whenEnds,
@@ -175,7 +194,7 @@ export function plainReply(paragraphs: string[]): string[] {
 }
 
 /** GET /api/runs/:id/cases/:caseId */
-export function proofOf(store: Store, runId: string, caseId: string): { proof: Proof; compareWith: string | null } {
+export function proofOf(store: Store, runId: string, caseId: string, zone?: string): { proof: Proof; compareWith: string | null } {
   const run = getRun(store, runId);
   const c = findCase(run, caseId);
   const company = companyOf(store, run);
@@ -190,7 +209,7 @@ export function proofOf(store: Store, runId: string, caseId: string): { proof: P
     ref: c.ref,
     no: c.no,
     companyId: run.companyId,
-    crumbs: runCrumbs(store, run, { label: runLabel(run), to: `/runs/${run.id}` }),
+    crumbs: runCrumbs(store, run, { label: runLabel(run, zone), to: `/runs/${run.id}` }),
     label: `Proof · Case ${caseName(c)}`,
     title: sp.title ?? c.checks,
     verdict: outcome.verdict,
@@ -333,7 +352,7 @@ export function recordOf(store: Store, runId: string, caseId: string): CaseRecor
 }
 
 /** GET /api/compare?a=&b=&case= (rule 4) */
-export function compareOf(store: Store, aId: string, bId: string | undefined, caseId: string): Comparison {
+export function compareOf(store: Store, aId: string, bId: string | undefined, caseId: string, zone?: string): Comparison {
   if (!caseId) throw new HttpError(400, 'Choose a case to compare.');
   const w = words(store);
   const ra = getRun(store, aId);
@@ -364,7 +383,7 @@ export function compareOf(store: Store, aId: string, bId: string | undefined, ca
     };
   };
   const a = side(ra, ca, 'Run A');
-  const days = [...new Set([ra, rb].filter(Boolean).map((r) => runDay(r!)))];
+  const days = [...new Set([ra, rb].filter(Boolean).map((r) => runDay(r!, zone)))];
   const crumbs: Crumb[] = runCrumbs(store, ra, { label: `Compare runs of ${days.join(' and ')}` });
   const base: Comparison = {
     caseId,

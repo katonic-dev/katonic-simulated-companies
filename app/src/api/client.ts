@@ -42,6 +42,16 @@ export function setUnauthorizedHandler(fn: () => void) {
   onUnauthorized = fn;
 }
 
+/** The visitor's time zone ("Asia/Dubai"), so the days the server words are the visitor's and not the server's. */
+const ZONE = ((): Record<string, string> => {
+  try {
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    return zone ? { 'X-Time-Zone': zone } : {};
+  } catch {
+    return {};
+  }
+})();
+
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
   let res: Response;
   try {
@@ -54,8 +64,8 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
       // shows the answer in its own words. The server decides which statuses are quiet; the rest stay as they are.
       headers:
         body === undefined
-          ? { Accept: 'application/json', 'X-Sicaya-Quiet': '1' }
-          : { Accept: 'application/json', 'Content-Type': 'application/json', 'X-Sicaya-Quiet': '1' },
+          ? { Accept: 'application/json', 'X-Sicaya-Quiet': '1', ...ZONE }
+          : { Accept: 'application/json', 'Content-Type': 'application/json', 'X-Sicaya-Quiet': '1', ...ZONE },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
