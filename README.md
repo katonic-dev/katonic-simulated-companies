@@ -8,6 +8,18 @@ Sicaya, by Katonic, gives your agent a company to work in: an insurer, a bank, a
 
 It works with any framework and any model: a LangChain or LangGraph agent, one built on another framework, or plain Python. Your agent stays where you built it. Every company, person, account and record here is simulated.
 
+## The app
+
+The same work in a browser: pick a company, connect your agent, run the cases, and read the proof of each one. The proof shows which systems the agent reached, which operations it called, and the one it was expected to call and did not.
+
+[![The proof of a failed case in the Sicaya app. The agent reached one of the insurer's 18 systems and read the claim, but the call-back request it was expected to save was not found. Two of seven checks passed.](app/docs/journey/13-d-proof-of-a-failed-case.png)](app/README.md)
+
+| Pick a company | Compare two runs |
+|---|---|
+| [![The list of 20 simulated companies in the app, with their systems, operations and agent templates, and a Start button for each.](app/docs/journey/03-a-demo-account-lands-on-companies.png)](app/README.md) | [![Two runs of the same case side by side in the app. One agent passed 7 of 7 checks and the other 2 of 7, and a table shows which operations each one called.](app/docs/journey/16-d-compare-two-runs.png)](app/README.md) |
+
+The app is in [`app/`](app/README.md) and starts with two commands. It is a demo build: these screens play back example runs on sample data, and each screen says so. More screens are in [`app/docs/journey`](app/docs/journey).
+
 ## What is here today
 
 - **The simulated companies**, in [`companies/`](companies/README.md). Every system of every company is an MCP server and an OpenAPI document. The page of that folder lists them all, with their systems, operations and ports.
