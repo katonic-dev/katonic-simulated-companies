@@ -2,7 +2,8 @@
 import { defineRoutes } from '../context';
 import { OWNER_ID, OWNER_ID_RULE } from '../persist';
 import { MODE } from '../real/mode';
-import { clearCookie, cookieName, cookieValue, publicUser } from '../session';
+import { clearCookie, cookieName, cookieValue, publicUser, setCookie } from '../session';
+import { isLocalRequest, LAPTOP_PASSWORD, OUT_COOKIE } from '../local';
 import { NOTE_COOKIE, NOTE_PURPOSE } from '../signin';
 import type { SignInNote, SignInWays } from '../../shared/types';
 
@@ -13,7 +14,16 @@ const NOTE_KINDS: readonly SignInNote['kind'][] = ['not-invited', 'cancelled', '
 
 export default defineRoutes((router, { sessions, people, hosted }) => {
   // Who am I: { user }, or { user: null } when signed out (200 either way, so a signed-out page load logs no error).
+  // A laptop copy asks for no sign-in from a browser on the same computer (server/local.ts): the demo user is signed
+  // in here, by itself. Not after a sign-out, not where a password was chosen, and never on a hosted copy.
   router.get('/session', (req, res) => {
+    if (!req.user && !hosted && !LAPTOP_PASSWORD && isLocalRequest(req) && cookieValue(req, OUT_COOKIE) === undefined) {
+      const demo = people.users.find((u) => u.demo);
+      if (demo) {
+        sessions.create(res, demo);
+        return void res.json({ user: publicUser(demo) });
+      }
+    }
     res.json({ user: req.user ?? null });
   });
 
@@ -21,7 +31,7 @@ export default defineRoutes((router, { sessions, people, hosted }) => {
   // (server/hosted.ts): the buttons, and the note of a sign-in of this browser that did not end well. The note is
   // given once: asking for it clears it.
   router.get('/session/ways', (req, res) => {
-    if (!hosted) return void res.json({ hosted: false, ways: [] } satisfies SignInWays);
+    if (!hosted) return void res.json({ hosted: false, ways: [], form: LAPTOP_PASSWORD !== '', demo: isLocalRequest(req) } satisfies SignInWays);
     const name = cookieName(NOTE_COOKIE, hosted.config.secure);
     const raw = cookieValue(req, name);
     const kept = hosted.signer.open<{ kind?: unknown; via?: unknown; address?: unknown }>(NOTE_PURPOSE, raw);
@@ -34,8 +44,8 @@ export default defineRoutes((router, { sessions, people, hosted }) => {
     res.json(answer);
   });
 
-  // The form and the demo account are for one person on their own computer. On a hosted copy neither is there (404):
-  // the demo user's password is in the image, and the demo account has no password at all.
+  // The form and the demo account are for one person on their own computer. On a hosted copy neither is there (404).
+  // No password ships with the app: the demo user's password is the one chosen at start (SICAYA_PASSWORD), or none.
   router.post('/session', (req, res, next) => {
     if (hosted) return next();
     const { email, password } = (req.body ?? {}) as { email?: unknown; password?: unknown };
@@ -43,17 +53,24 @@ export default defineRoutes((router, { sessions, people, hosted }) => {
       (u) => typeof email === 'string' && u.email.toLowerCase() === email.trim().toLowerCase(),
     );
     // A user with no password (a visitor signed in another way) can never be signed in here, not with "" either.
-    if (!user || typeof password !== 'string' || !user.password || user.password !== password) {
+    const expected = user?.demo ? LAPTOP_PASSWORD : user?.password;
+    if (!user || typeof password !== 'string' || !expected || expected !== password) {
       return void res.status(401).json({ error: 'The email or the password is not right.' });
     }
+    clearCookie(res, OUT_COOKIE, false);
     sessions.create(res, user);
     res.json({ user: publicUser(user) });
   });
 
-  router.post('/session/demo', (_req, res, next) => {
+  router.post('/session/demo', (req, res, next) => {
     if (hosted) return next();
+    // Only from a browser on this computer. A copy someone opened to a network is not an open door.
+    if (!isLocalRequest(req)) {
+      return void res.status(403).json({ error: 'The demo account opens only on the computer the app runs on.' });
+    }
     const user = people.users.find((u) => u.demo);
     if (!user) return void res.status(500).json({ error: 'There is no demo account.' });
+    clearCookie(res, OUT_COOKIE, false);
     sessions.create(res, user);
     res.json({ user: publicUser(user) });
   });
@@ -73,6 +90,8 @@ export default defineRoutes((router, { sessions, people, hosted }) => {
   });
 
   router.delete('/session', (req, res) => {
+    // On a laptop, signing out holds until the visitor signs in again: the app does not sign them back in by itself.
+    if (!hosted) setCookie(res, OUT_COOKIE, '1', 30 * 24 * 60 * 60, false);
     sessions.destroy(req, res);
     res.status(204).end();
   });

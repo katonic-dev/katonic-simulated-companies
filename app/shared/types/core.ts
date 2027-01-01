@@ -14,6 +14,10 @@ export interface SignInWays {
   ways: { id: SignInWayId; label: string; open?: boolean }[];
   /** Why the last sign-in of this browser did not end well. Given once. */
   note?: SignInNote;
+  /** A laptop copy only. True where who started the app chose a password (SICAYA_PASSWORD): the form is shown. */
+  form?: boolean;
+  /** A laptop copy only. True for a browser on the computer the app runs on: the demo account opens there. */
+  demo?: boolean;
 }
 export type SignInWayId = 'microsoft' | 'google' | 'github';
 export interface SignInNote {

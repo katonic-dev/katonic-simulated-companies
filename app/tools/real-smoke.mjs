@@ -64,7 +64,7 @@ try {
   const mode = await api('GET', '/session/mode');
   step('real mode is on for thornmere', mode.json?.companies?.includes('thornmere'), JSON.stringify(mode.json?.companies));
   if (!mode.json?.companies?.includes('thornmere')) throw new Error('Start the app with npm run dev:real first.');
-  const signIn = await api('POST', '/session', { email: user.email, password: user.password });
+  const signIn = await api('POST', '/session/demo');
   step('sign in', signIn.status < 300, String(signIn.status));
 
   await api('POST', '/companies/thornmere/start');

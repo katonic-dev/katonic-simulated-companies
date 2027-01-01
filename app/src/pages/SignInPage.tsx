@@ -53,7 +53,7 @@ export default function SignInPage() {
         ) : ways.hosted ? (
           <InvitedSignIn ways={ways} next={nextPath(search)} />
         ) : (
-          <FormSignIn />
+          <FormSignIn form={ways.form === true} demo={ways.demo !== false} />
         )}
         <BuildLine />
       </main>
@@ -169,8 +169,11 @@ function MicrosoftMark() {
   );
 }
 
-/** One person on their own computer: the form, and the demo account. */
-function FormSignIn() {
+/**
+ * One person on their own computer. The demo account, for a browser on that computer; the form, where who started
+ * the app chose a password. From another computer with no password chosen there is no way in, and the page says why.
+ */
+function FormSignIn({ form, demo }: { form: boolean; demo: boolean }) {
   const { signIn, signInDemo } = useAuth();
   const navigate = useNavigate();
   const { search } = useLocation();
@@ -202,6 +205,33 @@ function FormSignIn() {
     }
     void go(() => signIn(email, password));
   };
+
+  if (!form) {
+    return (
+      <Card>
+        {demo ? (
+          <>
+            <p className="card-intro">This copy runs on your own computer, so it asks for no password.</p>
+            {error && (
+              <p className="error-text" role="alert" id="signin-error">
+                {error}
+              </p>
+            )}
+            <div>
+              <Button variant="primary" onClick={() => void go(signInDemo)} disabled={busy}>
+                Use the demo account
+              </Button>
+            </div>
+          </>
+        ) : (
+          <p className="card-intro" role="alert">
+            This copy of Sicaya is for one person, on the computer it runs on. Open it there. To sign in from another
+            computer, the person who started it has to choose a password first: the README of the app says how.
+          </p>
+        )}
+      </Card>
+    );
+  }
 
   return (
     <Card>
@@ -242,12 +272,16 @@ function FormSignIn() {
           </Button>
         </div>
       </form>
-      <div className="or-line">or</div>
-      <div>
-        <Button onClick={() => void go(signInDemo)} disabled={busy}>
-          Use the demo account
-        </Button>
-      </div>
+      {demo && (
+        <>
+          <div className="or-line">or</div>
+          <div>
+            <Button onClick={() => void go(signInDemo)} disabled={busy}>
+              Use the demo account
+            </Button>
+          </div>
+        </>
+      )}
     </Card>
   );
 }
