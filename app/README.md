@@ -18,6 +18,10 @@ Open http://localhost:8860 and choose **Use the demo account**.
 
 ## What you can see
 
+[![The proof of a failed case: the systems the agent reached, the operation it called, and the one it was expected to call and did not.](docs/journey/13-d-proof-of-a-failed-case.png)](docs/journey)
+
+The 38 screens of one walk through the app are in [`docs/journey`](docs/journey).
+
 - **Companies.** The list of simulated companies, each with its systems, its operations, and the page that connects an agent through MCP or OpenAPI.
 - **Cases, runs and proof.** A set of cases, a run of them, and the proof of one case: what was asked, what the agent called, what changed in the company, and each check.
 - **Agent templates.** The templates by pack, each with its instructions and tests.
