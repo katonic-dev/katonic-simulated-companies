@@ -25,6 +25,9 @@ export default function SignInPage() {
   // The service does not answer: say so, rather than a form whose buttons can only fail.
   if (user === undefined && unreachable) return <WaitPage down onRetry={retry} />;
 
+  // A laptop copy with no password chosen, seen from its own computer: nothing to sign in with, one button to go on.
+  const open = !!ways && !ways.hosted && ways.form !== true && ways.demo !== false;
+
   return (
     <div className="page signin-page">
       <div className="signin-hero">
@@ -37,11 +40,12 @@ export default function SignInPage() {
           </div>
         </header>
         <SignInArt />
+        {ways && !ways.hosted && ways.facts && <HeroFacts facts={ways.facts} />}
       </div>
       <main className="signin-wrap">
         <section className="page-head">
-          <PageLabel>Sign in</PageLabel>
-          <H1>Sign in to Sicaya</H1>
+          <PageLabel>{open ? 'This computer' : 'Sign in'}</PageLabel>
+          <H1>{open ? 'Welcome back' : 'Sign in to Sicaya'}</H1>
           <p className="intro">Test your own agent on a simulated company.</p>
         </section>
         {ways === undefined ? (
@@ -57,6 +61,37 @@ export default function SignInPage() {
         )}
         <BuildLine />
       </main>
+    </div>
+  );
+}
+
+/** On the picture side of a laptop copy: what the copy holds, and where to read more. */
+function HeroFacts({ facts }: { facts: NonNullable<SignInWays['facts']> }) {
+  const rows: [number, string][] = [
+    [facts.companies, 'simulated companies'],
+    [facts.systems, 'systems'],
+    [facts.operations, 'operations'],
+  ];
+  return (
+    <div className="signin-facts">
+      <dl>
+        {rows.map(([n, label]) => (
+          <div key={label}>
+            <dt>{n.toLocaleString('en-US')}</dt>
+            <dd>{label}</dd>
+          </div>
+        ))}
+      </dl>
+      <p>
+        Every system can be reached through MCP and OpenAPI.{' '}
+        <a href="https://sicaya.ai/docs/" target="_blank" rel="noreferrer">
+          Read the docs
+        </a>
+        <span aria-hidden="true"> · </span>
+        <a href="https://github.com/katonic-dev/sicaya" target="_blank" rel="noreferrer">
+          GitHub
+        </a>
+      </p>
     </div>
   );
 }
@@ -170,18 +205,17 @@ function MicrosoftMark() {
 }
 
 /**
- * One person on their own computer. The demo account, for a browser on that computer; the form, where who started
- * the app chose a password. From another computer with no password chosen there is no way in, and the page says why.
+ * One person on their own computer. "Continue on this computer", for a browser on that computer; the password, where
+ * who started the app chose one (there is one person, so no email is asked). From another computer with no password
+ * chosen there is no way in, and the page says why.
  */
 function FormSignIn({ form, demo }: { form: boolean; demo: boolean }) {
   const { signIn, signInDemo } = useAuth();
   const navigate = useNavigate();
   const { search } = useLocation();
-  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
 
   const go = async (fn: () => Promise<unknown>) => {
@@ -198,13 +232,20 @@ function FormSignIn({ form, demo }: { form: boolean; demo: boolean }) {
   };
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (!email.trim() || !password) {
-      setError('Enter your email and your password.');
-      (!email.trim() ? emailRef : passwordRef).current?.focus();
+    if (!password) {
+      setError('Enter the password.');
+      passwordRef.current?.focus();
       return;
     }
-    void go(() => signIn(email, password));
+    void go(() => signIn('', password));
   };
+  const onThisComputer = (primary: boolean) => (
+    <div>
+      <Button variant={primary ? 'primary' : undefined} onClick={() => void go(signInDemo)} disabled={busy}>
+        Continue on this computer
+      </Button>
+    </div>
+  );
 
   if (!form) {
     return (
@@ -217,11 +258,7 @@ function FormSignIn({ form, demo }: { form: boolean; demo: boolean }) {
                 {error}
               </p>
             )}
-            <div>
-              <Button variant="primary" onClick={() => void go(signInDemo)} disabled={busy}>
-                Use the demo account
-              </Button>
-            </div>
+            {onThisComputer(true)}
           </>
         ) : (
           <p className="card-intro" role="alert">
@@ -236,31 +273,22 @@ function FormSignIn({ form, demo }: { form: boolean; demo: boolean }) {
   return (
     <Card>
       <form className="signin-form" onSubmit={submit} noValidate>
-        <Field label="Email" htmlFor="email">
-          <Input
-            ref={emailRef}
-            id="email"
-            type="email"
-            autoComplete="username"
-            autoFocus
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            aria-invalid={error ? true : undefined}
-            aria-describedby={error ? 'signin-error' : undefined}
-          />
-        </Field>
         <Field label="Password" htmlFor="password">
           <Input
             ref={passwordRef}
             id="password"
             type="password"
             autoComplete="current-password"
+            autoFocus
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             aria-invalid={error ? true : undefined}
-            aria-describedby={error ? 'signin-error' : undefined}
+            aria-describedby={error ? 'signin-error signin-hint' : 'signin-hint'}
           />
         </Field>
+        <p className="note signin-hint" id="signin-hint">
+          The password chosen when this copy was started.
+        </p>
         {error && (
           <p className="error-text" role="alert" id="signin-error">
             {error}
@@ -275,11 +303,8 @@ function FormSignIn({ form, demo }: { form: boolean; demo: boolean }) {
       {demo && (
         <>
           <div className="or-line">or</div>
-          <div>
-            <Button onClick={() => void go(signInDemo)} disabled={busy}>
-              Use the demo account
-            </Button>
-          </div>
+          <p className="note signin-local">You are on the computer this copy runs on, so no password is needed.</p>
+          {onThisComputer(false)}
         </>
       )}
     </Card>

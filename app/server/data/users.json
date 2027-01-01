@@ -1,8 +1,8 @@
 [
   {
     "id": "demo",
-    "name": "Demo user",
-    "email": "demo.user@example.com",
+    "name": "Local user",
+    "email": "local.user@example.com",
     "demo": true
   }
 ]

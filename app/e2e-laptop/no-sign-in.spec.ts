@@ -16,7 +16,12 @@ test('signing out holds: the page offers the demo account and no password form, 
   await expect(page).toHaveURL(/\/sign-in/);
   await expect(page.getByLabel('Password')).toHaveCount(0);
   await expect(page.getByText('it asks for no password')).toBeVisible();
-  await page.getByRole('button', { name: 'Use the demo account' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Welcome back' })).toBeVisible();
+  // The picture side says what the copy holds, counted from its data, and where to read more.
+  const facts = await (await page.request.get('/api/session/ways')).json();
+  expect(facts.facts.companies).toBeGreaterThan(0);
+  await expect(page.getByRole('link', { name: 'Read the docs' })).toHaveAttribute('href', 'https://sicaya.ai/docs/');
+  await page.getByRole('button', { name: 'Continue on this computer' }).click();
   await expect(page).toHaveURL(/\/companies$/);
   // Signed in again by choice: a new page load no longer needs the button.
   await page.goto('/');
@@ -27,7 +32,7 @@ test('no password ships with the app: the form route signs nobody in', async ({ 
   const fresh = await playwright.request.newContext({ baseURL });
   try {
     for (const password of ['', 'demo', 'password', 'undefined']) {
-      const r = await fresh.post('/api/session', { data: { email: 'demo.user@example.com', password } });
+      const r = await fresh.post('/api/session', { data: { email: 'local.user@example.com', password } });
       expect(r.status(), JSON.stringify(password)).toBe(401);
     }
   } finally {

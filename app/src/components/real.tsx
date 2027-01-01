@@ -70,5 +70,5 @@ export function useRealCompanies(): readonly string[] {
 export function BuildLine({ keepRoom }: { keepRoom?: boolean }) {
   const real = useMode();
   const [early] = useState(!real);
-  return <p className={`demo-line${keepRoom && early ? ' demo-line-room' : ''}`}>{!real ? '\u00a0' : real.length > 0 ? REAL_LINE : preview ? PREVIEW_LINE : DEMO_LINE}</p>;
+  return <p className={`demo-line${keepRoom && early ? ' demo-line-room' : ''}${!real ? ' demo-line-empty' : ''}`}>{!real ? '\u00a0' : real.length > 0 ? REAL_LINE : preview ? PREVIEW_LINE : DEMO_LINE}</p>;
 }

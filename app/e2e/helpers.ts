@@ -11,10 +11,10 @@ export function demoUser(): { name: string; email: string; password: string } {
   return { ...users.find((u: { demo?: boolean }) => u.demo), password: process.env.SICAYA_PASSWORD ?? '' };
 }
 
-/** Sign in through the page with "Use the demo account"; ends on Companies. */
+/** Sign in through the page with "Continue on this computer"; ends on Companies. */
 export async function signInDemo(page: Page) {
   await page.goto('/sign-in');
-  await page.getByRole('button', { name: 'Use the demo account' }).click();
+  await page.getByRole('button', { name: 'Continue on this computer' }).click();
   await expect(page).toHaveURL(/\/companies$/);
 }
 

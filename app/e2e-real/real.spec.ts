@@ -106,7 +106,7 @@ test('the sign-in page and the account menu say what runs for real', async ({ pa
   await expect(page.locator('.demo-line')).toHaveText(REAL_LINE);
   await expect(page.getByText(DEMO_LINE)).toHaveCount(0);
 
-  await page.getByRole('button', { name: 'Use the demo account' }).click();
+  await page.getByRole('button', { name: 'Continue on this computer' }).click();
   await expect(page).toHaveURL(/\/companies$/);
   await page.locator('.account-button').click();
   const panel = page.locator('.account-panel');
