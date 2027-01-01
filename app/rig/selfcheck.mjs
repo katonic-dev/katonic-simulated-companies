@@ -99,7 +99,7 @@ try {
     await page.locator('#sign-in').click();
     await app.getByRole('heading', { name: 'Simulated companies', level: 1 }).waitFor({ timeout: 20000 });
     assert((await framePath()) === '/companies', 'frame at ' + (await framePath()));
-    await until(async () => (await page.locator('#state-facts').textContent()).includes('Demo user'), 'State does not show Demo user');
+    await until(async () => (await page.locator('#state-facts').textContent()).includes('Local user'), 'State does not show Local user');
   });
   await shot('01-state-tab-signed-in.png');
 
@@ -164,7 +164,7 @@ try {
   const presetChecks = {
     'signed-in': async () => {
       await atPage(/^\/companies$/);
-      assert((await api('GET', '/session')).json.user?.name === 'Demo user', 'not signed in');
+      assert((await api('GET', '/session')).json.user?.name === 'Local user', 'not signed in');
       assert((await started()) === 'thornmere', 'started: ' + (await started()));
       assert((await runsCount()) === 3, 'runs ' + (await runsCount()));
       await app.getByRole('heading', { name: 'Simulated companies' }).waitFor();
@@ -220,7 +220,7 @@ try {
     'own-company': async () => {
       await atPage(/^\/companies\/harrow-mutual$/);
       const list = await companies();
-      assert(list[0].id === 'harrow-mutual' && list.length === 20, 'first ' + list[0].id + ', ' + list.length);
+      assert(list[0].id === 'harrow-mutual' && list.length === 21, 'first ' + list[0].id + ', ' + list.length);
       await app.getByRole('heading', { name: 'The 17 systems' }).waitFor();
     },
     'inside-changed': async () => {

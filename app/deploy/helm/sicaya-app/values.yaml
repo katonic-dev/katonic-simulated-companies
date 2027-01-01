@@ -31,12 +31,13 @@ ingress:
     enabled: false
     # A secret of type kubernetes.io/tls in the same namespace (cert-manager can make it).
     secretName: ""
-  # An ingress puts the app at an address others can open. Without hosted.enabled below, anyone who finds that
-  # address signs in with the demo account, with no password. The chart refuses that unless this says it is meant.
+  # An ingress puts the app at an address others can open. Without hosted.enabled below it stands there as one
+  # person's own copy: nobody gets in without the one password of SICAYA_PASSWORD, and everybody who has it is the
+  # same user. The chart refuses that unless this says it is meant.
   openDemo: false
 
 # A hosted copy: the app at a public address, for invited people only, who sign in with a Microsoft or Google work
-# account or with a GitHub account (README, "Hosting"). With it on, the form and the demo account are not there. A hosted copy that is not set
+# account or with a GitHub account (README, "Hosting"). With it on, the password form and "Continue on this computer" are not there. A hosted copy that is not set
 # up right does not start: the pod ends and its log says what is missing.
 hosted:
   enabled: false

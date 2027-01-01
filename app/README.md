@@ -14,12 +14,12 @@ npm install
 npm run dev -- --port 8860 --strictPort
 ```
 
-Open http://localhost:8860. There is no sign-in: on the computer the app runs on, you land on Companies as the demo user.
+Open http://localhost:8860. There is no sign-in: on the computer the app runs on, you land on Companies as the local user.
 
 **Signing in.** No password ships with the app.
 
-- **On your own computer** nothing is asked. If you sign out, the page offers **Use the demo account**, and one click signs you in again.
-- **From another computer** there is no way in, and the demo account is closed. To open the app to others, start it with a password of your own in `SICAYA_PASSWORD`. The sign-in page then shows a form, for that password, and nobody is signed in without it.
+- **On your own computer** nothing is asked. If you sign out, the page offers **Continue on this computer**, and one click signs you in again.
+- **From another computer** there is no way in. To open the app to others, start it with a password of your own in `SICAYA_PASSWORD`. The sign-in page then shows a form, for that password, and nobody is signed in without it.
 
 This is for trying the app out. It is not how a shared copy should be protected: see [SECURITY.md](../SECURITY.md).
 

@@ -20,7 +20,7 @@ then http://localhost:8860
 
 This is a hosted copy: {{ if $open }}the addresses on the invitation list sign in with{{ else }}only the addresses on the invitation list get in, and they sign in with{{ end }}
 {{ if gt (len $ways) 1 }}{{ join ", " (initial $ways) }} or {{ last $ways }}{{ else }}{{ first $ways }}{{ end }}.
-The form and the demo account are not there.
+The password form and "Continue on this computer" are not there.
 {{- if $open }}
 GITHUB IS OPEN TO ANYONE (hosted.github.open): a person who is not on the list signs in with GitHub too, as
 their GitHub account, with data of their own on the volume. The list keeps nobody out of GitHub.
@@ -48,7 +48,9 @@ If the pod does not become ready, its log says which setting is missing or wrong
   kubectl -n {{ .Release.Namespace }} logs deploy/{{ include "sicaya-app.fullname" . }}
 {{- else }}
 
-This is NOT a hosted copy: whoever reaches it signs in with the demo account, with no password.
+This is NOT a hosted copy. It is the app as one person runs it on their own computer: a browser that reaches it
+from another address finds no way in, unless the app was started with a password in SICAYA_PASSWORD, and then
+that one password lets anyone who has it in as the same user.
 {{- end }}
 
 {{- if not .Values.persistence.enabled }}

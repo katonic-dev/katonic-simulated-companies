@@ -78,7 +78,9 @@ function startApp() {
     cwd: ROOT,
     // SICAYA_TEST_HOLDS=1 lets the rig hold a run part way (screen 10), as the tests do. Nothing else changes.
     // SICAYA_REAL is empty on purpose: the rig never runs in real mode.
-    env: { ...process.env, PORT: String(APP_PORT), SICAYA_TEST_HOLDS: '1', SICAYA_REAL: '' },
+    // A password of the rig's own, so the sign-in page and its form are there to walk (journey A and I). Without
+    // one the app asks for no sign-in on the computer it runs on (server/local.ts).
+    env: { ...process.env, PORT: String(APP_PORT), SICAYA_TEST_HOLDS: '1', SICAYA_REAL: '', SICAYA_PASSWORD: process.env.SICAYA_PASSWORD || 'for-the-rig-only' },
     stdio: ['pipe', 'pipe', 'pipe'],
   });
   proc.stdout.on('data', (d) => process.stdout.write(`[app] ${d}`));

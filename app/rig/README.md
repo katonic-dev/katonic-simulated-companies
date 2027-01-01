@@ -24,6 +24,10 @@ Plain JavaScript and Node built-ins only; no build step and no dependency of its
 | Playwright runs from the Tests tab | its own copy on 8880 | `RIG_TEST_PORT` (default 8880) |
 | Where marks, reports and test results are kept | `rig\results\` | `RIG_RESULTS` |
 
+The rig starts the app with a password of its own (`SICAYA_PASSWORD`, `for-the-rig-only` unless you set one), so
+the sign-in page and its form are there to walk. On its own, with no password, the app asks for no sign-in on the
+computer it runs on.
+
 Everything is bound to 127.0.0.1 only. The app is used at http://localhost:8850/ exactly as on its own: every
 request outside `/rig` passes through unchanged (method, body, status, headers, cookies).
 
