@@ -33,6 +33,46 @@ test('a hosted copy: the form of a company of your own shows no setting by its o
   expect((await main.innerText()).match(/\b[A-Z]{3,}_[A-Z_]{3,}\b/g) ?? []).toEqual([]);
 });
 
+test('a hosted copy: the company page does not invite to connect an agent, and Connect is headed as a look at how', async ({ page }) => {
+  await signIn(page, 'microsoft', atMicrosoft(asha));
+  await page.goto('/companies/thornmere');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('link', { name: 'See how an agent connects' }).first()).toBeVisible();
+  await expect(main.getByRole('link', { name: 'Connect your agent' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Connect your agent' })).toHaveCount(0);
+  await expect(main.getByText('to test your own agent, run Sicaya on your own computer.')).toBeVisible();
+  await page.goto('/companies/thornmere/connect');
+  await expect(page.getByRole('heading', { level: 1, name: 'How your own agent connects' })).toBeVisible();
+  await expect(main.getByText('your agent cannot reach a company here yet.')).toBeVisible();
+});
+
+test('a hosted copy: a run of a template says it is an example, and the runs that came with the app are marked in the list', async ({ page }) => {
+  test.setTimeout(120_000);
+  await signIn(page, 'microsoft', atMicrosoft(asha));
+  await page.goto('/runs');
+  const rows = page.getByRole('main').locator('table tbody tr');
+  await expect(rows.first()).toBeVisible();
+  // Before this person starts a run, every run in the list came with the app.
+  const n = await rows.count();
+  await expect(rows.filter({ hasText: 'An example that came with the app' })).toHaveCount(n);
+
+  await page.goto('/companies/thornmere/cases?template=broker-query');
+  await page.locator('#agent').selectOption('template');
+  await page.getByRole('checkbox', { name: 'Choose all cases' }).uncheck();
+  await page.getByRole('checkbox', { name: 'Choose case BQ-7601' }).check();
+  await page.getByRole('main').getByRole('button', { name: 'Run 1 case' }).click();
+  await page.waitForURL(/\/runs\/run-\d{4}-\d{2}-\d{2}-\d+$/);
+  const id = page.url().split('/').pop()!;
+  await expect(page.getByRole('main').getByText('An example. No model was called.')).toBeVisible();
+  // The case has to end before its proof is there.
+  await expect(page.locator('main h1').filter({ hasText: /^Ran 1 case/ })).toBeVisible({ timeout: 60_000 });
+  await page.goto(`/runs/${id}/cases/bq-7601`);
+  await expect(page.getByRole('main').getByText('An example. No model was called.')).toBeVisible();
+  // The run this person started is theirs: the list does not mark it.
+  await page.goto('/runs');
+  await expect(rows.filter({ has: page.locator(`a[href="/runs/${id}"]`) }).getByText('An example that came with the app')).toHaveCount(0);
+});
+
 // A zone no server of these tests is in: 14 hours ahead of UTC, so its clock never reads as the server's does.
 test.describe('in the time zone of the visitor', () => {
   test.use({ timezoneId: 'Pacific/Kiritimati' });
