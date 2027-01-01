@@ -178,6 +178,18 @@ function ConnectBody({ conn, busy, error, change }: { conn: Connection; busy: bo
         )}
 
         <Card step={next()} title="Give your agent the address and the key">
+          {/* A hosted copy: said before the addresses, not under them, so nobody points an agent at an address that
+              reaches nothing. */}
+          {hosted && (
+            <p className="tabs-hosted-note" role="note">
+              <strong>Your agent cannot reach a company in this preview yet.</strong> The addresses and the key below are an example of what a company gives you
+              when it runs on your own computer. To test your own agent today, run Sicaya on your own computer:{' '}
+              <a href="https://github.com/katonic-dev/sicaya" target="_blank" rel="noreferrer">
+                github.com/katonic-dev/sicaya
+              </a>
+              .
+            </p>
+          )}
           {chosen.length === 0 && <p className="tabs-note-14">Choose a system first.</p>}
           {chosen.map((s) => {
             const d = doorOf(s);
@@ -192,7 +204,7 @@ function ConnectBody({ conn, busy, error, change }: { conn: Connection; busy: bo
                   <>
                     <div className="field-group">
                       <label htmlFor={`mcp-address${suffix}`} className="label-form">
-                        MCP address
+                        {hosted ? 'MCP address (example)' : 'MCP address'}
                       </label>
                       <div className="copy-row">
                         <Input id={`mcp-address${suffix}`} className="tabs-addr" type="text" mono readOnly value={d.mcp} aria-describedby={named ? `mcp-address-note${suffix}` : undefined} />
@@ -207,7 +219,7 @@ function ConnectBody({ conn, busy, error, change }: { conn: Connection; busy: bo
                     {!named && (
                       <div className="field-group">
                         <label htmlFor={`openapi-doc${suffix}`} className="label-form">
-                          OpenAPI document
+                          {hosted ? 'OpenAPI document (example)' : 'OpenAPI document'}
                         </label>
                         <div className="copy-row">
                           <Input id={`openapi-doc${suffix}`} className="tabs-addr" type="text" mono readOnly value={d.openapi ?? ''} />
@@ -235,13 +247,7 @@ function ConnectBody({ conn, busy, error, change }: { conn: Connection; busy: bo
               <CopyButton text={conn.key} />
             </div>
           </div>
-          {reachable.length > 0 && (
-            <p className="tabs-note-14">
-              {hosted
-                ? 'These addresses are an example, as a company gives them on your laptop. A company in this preview cannot be reached by your agent yet.'
-                : 'Addresses shown are for a company running on this laptop.'}
-            </p>
-          )}
+          {reachable.length > 0 && !hosted && <p className="tabs-note-14">Addresses shown are for a company running on this laptop.</p>}
           {!allNamed && reachable.length > 0 && (
             <>
               <div className="tabs-snippet-head">

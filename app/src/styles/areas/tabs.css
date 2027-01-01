@@ -9,6 +9,8 @@
 .tabs-sys-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
 .tabs-line { margin: 0; font-size: 14px; font-weight: 500; }
 .tabs-note-14 { margin: 0; font-size: 14px; color: var(--muted); }
+.tabs-hosted-note { margin: 0; padding: 12px 14px; font-size: 14px; line-height: 1.5; color: var(--navy); background: var(--gold-pale); border-left: 3px solid var(--gold-text); border-radius: 4px; }
+.tabs-hosted-note a { color: var(--navy); text-decoration: underline; }
 .tabs-key-label { font-size: 14px; font-weight: 600; }
 .tabs-key-label > span { font-weight: 400; color: var(--muted); }
 .tabs-key-input { letter-spacing: 0.08em; }

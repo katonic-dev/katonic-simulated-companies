@@ -39,11 +39,20 @@ export function dayWords(dayOrIso: string): string {
 }
 
 type Dated = { createdAt: string; extra?: Record<string, unknown> };
-/** "Run of 22 Dec 2026": a run started here is dated by the server's local day (extra.day), a seeded run by createdAt. */
-export const runLabel = (r: Dated) => `Run of ${dayWords(typeof r.extra?.day === 'string' ? r.extra.day : r.createdAt)}`;
-/** The runs lists (ruling 12): "Run of 22 Dec 2026, 21:16", one format for every row. A run started here holds the
- *  time it started (extra.time, the server's clock); a seeded run gives the time of its createdAt (UTC, as its day). */
-export const runListLabel = (r: Dated) => `${runLabel(r)}, ${typeof r.extra?.time === 'string' ? r.extra.time : r.createdAt.slice(11, 16)}`;
+const two = (n: number) => String(n).padStart(2, '0');
+/** A run started here (it holds extra.day) is dated in the visitor's own time zone, from the moment it started. */
+const startedHere = (r: Dated) => (typeof r.extra?.day === 'string' && !Number.isNaN(Date.parse(r.createdAt)) ? new Date(r.createdAt) : null);
+/** "Run of 22 Dec 2026": a run started here by the visitor's own day, a seeded run by the day of createdAt. */
+export const runLabel = (r: Dated) => {
+  const at = startedHere(r);
+  return `Run of ${dayWords(at ? `${at.getFullYear()}-${two(at.getMonth() + 1)}-${two(at.getDate())}` : r.createdAt)}`;
+};
+/** The runs lists (ruling 12): "Run of 22 Dec 2026, 21:16", one format for every row. A run started here shows the
+ *  time it started on the visitor's own clock; a seeded run gives the time of its createdAt (UTC, as its day). */
+export const runListLabel = (r: Dated) => {
+  const at = startedHere(r);
+  return `${runLabel(r)}, ${at ? `${two(at.getHours())}:${two(at.getMinutes())}` : r.createdAt.slice(11, 16)}`;
+};
 
 /** The run's state: Running (pale gold, screen 10), Done or Stopped (grey). Done says the run ended, not how it
  *  went, so it is not green: the result is beside it (RunResult), or in the verdict panel of the run. */

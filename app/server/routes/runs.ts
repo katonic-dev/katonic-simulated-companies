@@ -5,7 +5,7 @@ import { defineRoutes, HttpError } from '../context';
 import { afterRunStart, checkRunRoom } from '../limits';
 import { realRunEnded } from '../real/executor';
 import { caseResults, listRuns, settleRuns, startRun, stopRun, viewRun, type StartRunBody } from '../runs/engine';
-import { runPage } from '../runs/views';
+import { runPage, zoneOf } from '../runs/views';
 
 export default defineRoutes((router, { store, hosted }) => {
   // A hosted copy: how many cases a run holds, how many one person starts within a minute, and how many runs they
@@ -42,7 +42,7 @@ export default defineRoutes((router, { store, hosted }) => {
     const run = store.runs.get(req.params.id);
     if (!run) throw new HttpError(404, 'There is no such run.');
     const view = viewRun(run);
-    res.json({ run: view, page: runPage(store, view) });
+    res.json({ run: view, page: runPage(store, view, zoneOf(req.headers['x-time-zone'])) });
   });
 
   router.post('/runs/:id/stop', async (req, res) => {

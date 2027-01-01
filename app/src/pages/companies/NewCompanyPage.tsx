@@ -22,6 +22,7 @@ import {
   usePageTitle,
 } from '../../components/ui';
 import { count, SideItem } from '../../components/named/parts';
+import { useHosted } from '../../components/real';
 import type { Company, NewCompanyOptions, NewCompanyRequest, SettingField } from '../../../shared/types';
 
 type StartFrom = NewCompanyOptions['companies'][number];
@@ -91,6 +92,7 @@ const startValues = (c: StartFrom) => Object.fromEntries(c.settings.flatMap((g) 
 const doorsOf = (c: StartFrom, system: string) => c.secondDoors.find((d) => d.system === system)?.products ?? [];
 
 function Form({ options }: { options: StartFrom[] }) {
+  const hosted = useHosted();
   const navigate = useNavigate();
   const [startId, setStartId] = useState(options[0].id);
   const from = options.find((c) => c.id === startId) ?? options[0];
@@ -188,7 +190,8 @@ function Form({ options }: { options: StartFrom[] }) {
       <div key={f.id} className="field-group">
         <label htmlFor={f.id} className="named-label">
           <span className="label-form">{f.label}</span>
-          <span className="named-key">{f.key}</span>
+          {/* The setting's own name helps where the company runs on your computer. A hosted copy has no such file to set. */}
+          {!hosted && <span className="named-key">{f.key}</span>}
         </label>
         {f.kind === 'select' ? (
           <Select id={f.id} value={v} mono={f.mono} onChange={(e) => set(e.target.value)} aria-describedby={describedBy} style={{ width: '100%' }}>
@@ -275,7 +278,7 @@ function Form({ options }: { options: StartFrom[] }) {
                   <legend className="legend">
                     <span className="named-legend">
                       <span className="h3">{g.legend}</span>
-                      <span className="named-key">{g.key}</span>
+                      {!hosted && <span className="named-key">{g.key}</span>}
                     </span>
                   </legend>
                 ) : (
@@ -286,7 +289,7 @@ function Form({ options }: { options: StartFrom[] }) {
                 {g.panel && (
                   <div className="named-key-panel">
                     <span className="label-form">{g.panel.label}</span>
-                    <span className="named-key">{g.panel.key}</span>
+                    {!hosted && <span className="named-key">{g.panel.key}</span>}
                     <span style={{ fontSize: 14 }}>{g.panel.text}</span>
                   </div>
                 )}
