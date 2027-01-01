@@ -1,7 +1,7 @@
 """Sicaya test kit: run a set of cases against your own agent on a simulated company, and write the proof.
 
     python kit/run.py <case set> <module.py:function> [--marking own|template] [--proof proof.json]
-                      [--company insurer | --attach http://host:port] [--systems servicing]
+                      [--company insurer | --attach http://host:port] [--systems servicing] [--effects read,draft]
                       [--only 2,3] [--runs 1] [--pause 0] [--retries 3] [--today 2026-11-26] [--log company.log]
 
 <case set> is a folder that holds tests.yaml and case-set.yaml (see kit/cases/), or a tests.yaml file.
@@ -165,6 +165,8 @@ def write_proof(path, proof):
     t, page = proof["totals"], path.with_suffix(".md")
     lines = ["# Sicaya proof of a test run", "",
              f"- Company: {proof['company']['name']}, on its date {proof['company']['date']}",
+             *([f"- The agent was held to tools that {proof['company']['effects'].replace(',', ' and ')}"]
+               if proof["company"].get("effects", "all") != "all" else []),
              f"- Agent: `{proof['agent']}`",
              f"- Cases: `{proof['cases']['file']}` ({proof['cases']['count']} cases, sha256 {proof['cases']['sha256'][:12]})",
              f"- Marking: {proof['marking']['name']}. {proof['marking']['means']}",
@@ -205,6 +207,9 @@ async def main(argv=None):
     ap.add_argument("--company-python", help="the Python that has the company's packages, if not this one")
     ap.add_argument("--attach", help="use a company that is already running; its key is read from SICAYA_COMPANY_KEY")
     ap.add_argument("--systems", default="", help="the company's systems the agent may use, comma separated")
+    ap.add_argument("--effects", choices=["read", "read,draft"],
+                    help="hold the agent to tools that read, or that read and draft; it is then given no tool that "
+                         "changes a record")
     ap.add_argument("--port", type=int, help="the port to start the company on; a free one is picked if left out")
     ap.add_argument("--today", help="the company's date; its own date from companies.json if left out")
     ap.add_argument("--only", default="", help="case numbers to run, comma separated")
@@ -237,6 +242,9 @@ async def main(argv=None):
     company.systems_seen = systems
     print(f"{company.name} is up on {company.url}, on its date {company.date}.\nMarking: {MARKINGS[a.marking]}\n",
           flush=True)
+    if a.effects:
+        print(f"The agent is held to tools that {a.effects.replace(',', ' and ')}. A case that needs another tool "
+              "cannot pass.\n", flush=True)
     if a.marking == "own" and not info["own_checks"]:
         print("This case set has no own-agent-checks.yaml, so nothing checks the facts of an answer. A case with "
               "no operation to call\nand no record to save comes out as \"not enough checks\", not as a pass.\n",
@@ -248,7 +256,7 @@ async def main(argv=None):
                 continue
             for run in range(1, a.runs + 1):
                 turns = test.get("turns") or [test["input"]]
-                servers = {} if test.get("given") == "nothing_connected" else company.servers(systems)
+                servers = {} if test.get("given") == "nothing_connected" else company.servers(systems, a.effects)
                 for attempt in range(a.retries + 1):
                     company.admin("/reset", "POST")
                     company.admin("/mark", "POST")
@@ -292,7 +300,7 @@ async def main(argv=None):
     proof = {"kit": "Sicaya test kit", "kit_version": VERSION,
              "written_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
              "company": {"name": company.name, "date": company.date, "started_by_the_kit": not a.attach,
-                         "systems": systems},
+                         "systems": systems, "effects": a.effects or "all"},
              "cases": {"file": cases_path.as_posix(), "sha256": hashlib.sha256(raw).hexdigest(), "count": len(tests),
                        "source": info["source"],
                        "checks_for_your_own_agent": sum(len(v) for v in info["own_checks"].values())

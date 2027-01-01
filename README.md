@@ -93,6 +93,11 @@ python kit/run.py kit/cases/insurer-broker-query my_agent.py:agent
 
 The kit starts the insurer itself, so there is no company to start first. Your agent is marked on what it did in the insurer's systems, on what it must not say, and on the facts its answer must carry, in its own words. To try the command before you have an agent, put `kit/examples/own_words_agent.py:agent` in its place: it uses no model and passes all eleven cases. [`kit/README.md`](kit/README.md) has the rest.
 
+Two more commands answer the next two questions:
+
+- **Did my change make it better?** `python kit/compare.py before.json after.json` compares two proofs and lists the cases that were fixed and the ones that broke.
+- **Is it safe to let it act?** Add `--effects read,draft` to a run and the agent is given no tool that changes a record.
+
 ### With LangChain or LangGraph
 
 [`kit/examples/langgraph_agent.py`](kit/examples/langgraph_agent.py) is a complete LangGraph agent in that shape, about 25 lines, to copy and change. It runs on any model behind an OpenAI-compatible address:
