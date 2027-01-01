@@ -6,7 +6,7 @@
 // the test kit. Every other choice is shown, is off, and says so.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import type { CaseProofs, CaseResults, CaseSet, Company, OwnCaseResult, StartRunRequest } from '../../../shared/types';
+import type { CaseProofs, CaseResults, CaseSet, Company, OwnCaseResult, RecordedAt, StartRunRequest } from '../../../shared/types';
 import { api, ApiError } from '../../api/client';
 import { useAction } from '../../api/useAction';
 import { useLoad } from '../../api/useLoad';
@@ -27,7 +27,7 @@ const REACH: { id: Reach; lead: string; rest: string }[] = [
 export default function CasesPage() {
   const { company } = useCompany();
   const id = company.id;
-  const sets = useLoad(() => api.get<{ sets: CaseSet[]; latest: string | null }>(`/companies/${encodeURIComponent(id)}/case-sets`), [id]);
+  const sets = useLoad(() => api.get<{ sets: CaseSet[]; latest: string | null; recordedAt?: RecordedAt | null }>(`/companies/${encodeURIComponent(id)}/case-sets`), [id]);
 
   return (
     <>
@@ -35,7 +35,7 @@ export default function CasesPage() {
         <h1 className="h1">Cases</h1>
         <p className="intro">Cases with right answers, planted in this company. Each run is marked from the company's record.</p>
       </section>
-      <Loaded state={sets}>{({ sets: list, latest }) => (list.length === 0 ? <EmptyState /> : <CasesBody sets={list} latest={latest} />)}</Loaded>
+      <Loaded state={sets}>{({ sets: list, latest, recordedAt }) => (list.length === 0 ? <EmptyState /> : <CasesBody sets={list} latest={latest} recordedAt={recordedAt ?? null} />)}</Loaded>
     </>
   );
 }
@@ -44,7 +44,7 @@ function reachKey(companyId: string) {
   return `sicaya-reach-${companyId}`;
 }
 
-function CasesBody({ sets, latest }: { sets: CaseSet[]; latest: string | null }) {
+function CasesBody({ sets, latest, recordedAt }: { sets: CaseSet[]; latest: string | null; recordedAt: RecordedAt | null }) {
   const { company, setCompany } = useCompany();
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
@@ -158,6 +158,7 @@ function CasesBody({ sets, latest }: { sets: CaseSet[]; latest: string | null })
             {sets.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.name} ({s.count} {s.count === 1 ? 'case' : 'cases'}){real && !s.realRunnable && s.id !== set.id && `. ${NOT_IN_REAL}`}
+                {!!s.recorded && '. Recorded results'}
               </option>
             ))}
           </Select>
@@ -192,6 +193,22 @@ function CasesBody({ sets, latest }: { sets: CaseSet[]; latest: string | null })
         {setOff && (
           <p className="note" id="set-off" style={{ flex: '1 1 100%', margin: 0 }}>
             {NOT_IN_REAL}
+          </p>
+        )}
+        {set.recorded === 0 && (
+          <p className="tabs-hosted-note" role="note" style={{ flex: '1 1 100%' }}>
+            <strong>A run of this case set ends with no result.</strong> This demo build holds no recorded result for it yet.
+            {recordedAt && (
+              <>
+                {' '}
+                To see a run with results, open{' '}
+                <Link to={`/companies/${encodeURIComponent(recordedAt.companyId)}/cases?template=${encodeURIComponent(recordedAt.setId)}`}>
+                  {recordedAt.setName}
+                  {recordedAt.companyId !== company.id && ` on ${recordedAt.companyName}`}
+                </Link>
+                .
+              </>
+            )}
           </p>
         )}
         {company.status !== 'running' && !setOff && (

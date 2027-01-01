@@ -93,6 +93,17 @@ export interface CaseSet {
   runnable: boolean;
   /** Only on a company that runs for real: whether real mode offers this set. */
   realRunnable?: boolean;
+  /** Only on a company of the demo build: how many of the set's cases a template run holds a recorded result for.
+   *  A run of a case with none ends with "No result". */
+  recorded?: number;
+}
+
+/** Where the demo build holds recorded results: the nearest case set that has them. */
+export interface RecordedAt {
+  companyId: string;
+  companyName: string;
+  setId: string;
+  setName: string;
 }
 
 /** GET /api/companies/:id/case-proofs?runs=<id>,<id>: the cases of each run that have a proof page with true data. */

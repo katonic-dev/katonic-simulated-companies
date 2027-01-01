@@ -108,3 +108,27 @@ test.describe('in the time zone of the visitor', () => {
     expect(apart).toBeLessThanOrEqual(3);
   });
 });
+
+test('the Cases page says, before a run, which case sets hold recorded results and where to see a run with results', async ({ page }) => {
+  await signIn(page, 'microsoft', atMicrosoft(asha));
+  const main = page.getByRole('main');
+  const warning = main.getByRole('note').filter({ hasText: 'A run of this case set ends with no result.' });
+
+  // The set that holds recorded results: marked in the list, and no warning.
+  await page.goto('/companies/thornmere/cases?template=broker-query');
+  await expect(page.locator('#case-set option:checked')).toHaveText('Broker Query (11 cases). Recorded results');
+  await expect(page.locator('#case-set option').filter({ hasText: 'Recorded results' })).toHaveCount(1);
+  await expect(warning).toHaveCount(0);
+
+  // A set of the same company that holds none: the warning, with the way to the set that does.
+  await page.locator('#case-set').selectOption('claims-processing');
+  await expect(warning).toBeVisible();
+  await expect(warning.getByRole('link', { name: 'Broker Query', exact: true })).toBeVisible();
+
+  // Another company holds none at all: the way leads to the insurer.
+  await page.goto('/companies/meridian/cases');
+  await expect(warning).toBeVisible();
+  await warning.getByRole('link', { name: 'Broker Query on Thornmere Mutual Insurance' }).click();
+  await expect(page).toHaveURL(/\/companies\/thornmere\/cases\?template=broker-query$/);
+  await expect(warning).toHaveCount(0);
+});
