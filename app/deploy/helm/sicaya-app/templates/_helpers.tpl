@@ -59,7 +59,7 @@ What the chart refuses before anything is installed. The app checks its settings
 {{- end }}
 {{- end }}
 {{- if and .Values.ingress.enabled (not .Values.hosted.enabled) (not .Values.ingress.openDemo) }}
-{{- fail "The ingress is on and hosted.enabled is off: anyone who finds the address would sign in with the demo account, with no password. Turn hosted.enabled on (invited people sign in with Microsoft, Google or GitHub), or set ingress.openDemo=true to say the open demo is meant." }}
+{{- fail "The ingress is on and hosted.enabled is off: the app would stand at that address as one person's own copy, where nobody gets in without the one password of SICAYA_PASSWORD, and everybody who has it is the same user. Turn hosted.enabled on (invited people sign in with Microsoft, Google or GitHub), or set ingress.openDemo=true to say this is meant." }}
 {{- end }}
 {{- if .Values.hosted.enabled }}
 {{- $h := .Values.hosted }}

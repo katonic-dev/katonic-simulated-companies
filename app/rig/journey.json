@@ -7,13 +7,13 @@
       "checkpoints": [
         { "id": "01", "shot": "01-a-sign-in-page.png", "title": "The sign-in page", "go": "/",
           "do": "Signed out (State tab: Log out), open / .",
-          "see": "The address becomes /sign-in. The heading Sign in. No main navigation." },
+          "see": "The address becomes /sign-in. The heading Sign in to Sicaya, and a form that asks for the password alone (the rig and the tests start the app with a password; without one this page says Welcome back). No main navigation." },
         { "id": "02", "shot": "02-a-wrong-password-error.png", "title": "A wrong password shows an error", "go": "/sign-in",
-          "do": "Type the demo email (demo.user@example.com) and a wrong password, press Sign in.",
+          "do": "Type a wrong password, press Sign in.",
           "see": "An error under the form. Still on /sign-in." },
-        { "id": "03", "shot": "03-a-demo-account-lands-on-companies.png", "title": "The demo account lands on Companies",
-          "do": "Press Use the demo account.",
-          "see": "The address becomes /companies. The heading Simulated companies. 19 rows in the table." }
+        { "id": "03", "shot": "03-a-demo-account-lands-on-companies.png", "title": "Continue on this computer lands on Companies",
+          "do": "Press Continue on this computer.",
+          "see": "The address becomes /companies. The heading Simulated companies. 20 rows in the table." }
       ]
     },
     {
@@ -25,7 +25,7 @@
           "see": "One row, Thornmere Mutual Insurance. The line 1 of 20 companies." },
         { "id": "05", "shot": "05-b-companies-filter-industry-telecom.png", "title": "Industry filter, then Clear the filter",
           "do": "Empty the search. Industry: Banking, then Telecom. Then Clear the filter.",
-          "see": "Banking: one row, Meridian Trust Bank. Telecom: Larkstone Telecom. Clear the filter: all 19 rows again." },
+          "see": "Banking: one row, Meridian Trust Bank. Telecom: Larkstone Telecom. Clear the filter: all 20 rows again." },
         { "id": "06", "shot": "06-b-larkstone-started-now-running.png", "title": "Start a company that was not started",
           "do": "In the row of Larkstone Telecom (Not started), press Start Larkstone Telecom.",
           "see": "The row says Running and has no button left." }
@@ -121,7 +121,7 @@
           "see": "The address /companies/new. The side panel follows each choice." },
         { "id": "27", "shot": "27-g-companies-lists-harrow-mutual-first.png", "title": "Companies lists Harrow Mutual first",
           "do": "Press Make the company. Then Companies in the main navigation. Search harrow.",
-          "see": "Make the company opens /companies/harrow-mutual. On Companies, Harrow Mutual is the first row and the heading says All 20 companies. Search harrow: one row." },
+          "see": "Make the company opens /companies/harrow-mutual. On Companies, Harrow Mutual is the first row and the heading says All 21 companies. Search harrow: one row." },
         { "id": "28", "shot": "28-g-harrow-mutual-overview.png", "title": "Harrow Mutual's overview and tabs", "go": "/companies/harrow-mutual",
           "do": "Open Harrow Mutual. Visit the tabs Connect, Cases, Runs, Look inside.",
           "see": "The card The 17 systems. Connect: Connect your own agent. Cases. Runs: No runs yet. Look inside: the Systems list. No tab says This page could not be shown." }
@@ -156,7 +156,7 @@
       "title": "Account and log out",
       "checkpoints": [
         { "id": "35", "shot": "35-i-account-menu.png", "title": "The account menu",
-          "do": "Press Demo user at the top right.",
+          "do": "Press Local user at the top right.",
           "see": "The menu says This is a demo. The runs and results shown are examples." },
         { "id": "36", "shot": "36-i-logged-out-sign-in-page.png", "title": "Log out",
           "do": "Press Log out.",
