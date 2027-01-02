@@ -1,6 +1,7 @@
 import type { Router } from 'express';
 import type { Blocked } from './blocked';
 import type { Hosted, WayId } from './hosted';
+import type { Activity } from './activity';
 import type { Invited } from './invited';
 import type { People } from './people';
 import type { Way } from './oidc';
@@ -20,6 +21,8 @@ export interface HostedParts {
   blocked: Blocked;
   /** The people as the owners keep them in the app (server/people.ts). */
   people: People;
+  /** What each person did here, for the owners (server/activity.ts). */
+  activity: Activity;
   /** The ways to sign in that are set up. */
   ways: Map<WayId, Way>;
 }

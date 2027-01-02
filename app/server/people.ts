@@ -37,7 +37,7 @@ interface Saved {
   added: Record<string, Act>;
   removed: Record<string, Act & { dataGone?: string }>;
   blocked: Record<string, Act>;
-  seen: Record<string, { first: string; last: string; name?: string }>;
+  seen: Record<string, { first: string; last: string; name?: string; count?: number }>;
 }
 const empty = (): Saved => ({ version: 1, added: {}, removed: {}, blocked: {}, seen: {} });
 
@@ -110,7 +110,7 @@ function read(file: string): Saved {
     if (!isRecord(raw.seen)) throw new Error('Its "seen" is not a list of addresses.');
     for (const [address, s] of Object.entries(raw.seen)) {
       if (plainAddress(address) !== address || !isRecord(s) || typeof s.first !== 'string' || typeof s.last !== 'string') continue;
-      out.seen[address] = { first: s.first, last: s.last, ...(typeof s.name === 'string' ? { name: s.name.slice(0, 200) } : {}) };
+      out.seen[address] = { first: s.first, last: s.last, ...(typeof s.name === 'string' ? { name: s.name.slice(0, 200) } : {}), ...(typeof s.count === 'number' && Number.isInteger(s.count) && s.count > 0 ? { count: s.count } : {}) };
     }
   }
   return out;
@@ -245,7 +245,7 @@ export function createPeople(options: PeopleOptions): People {
           from: owners.has(address) ? 'settings' : base.has(address) ? 'list' : 'app',
           can: [],
           ...(seen?.name ? { name: seen.name } : {}),
-          ...(seen ? { firstSeen: seen.first, lastSeen: seen.last } : {}),
+          ...(seen ? { firstSeen: seen.first, lastSeen: seen.last, signIns: seen.count ?? 1 } : {}),
           ...(address === me ? { you: true } : {}),
         };
         if (row.role === 'owner') {
@@ -331,7 +331,9 @@ export function createPeople(options: PeopleOptions): People {
       if (!plain) return;
       const at = new Date(now()).toISOString();
       const next = copy();
-      next.seen[plain] = { first: state.seen[plain]?.first ?? at, last: at, ...(name ? { name: name.slice(0, 200) } : {}) };
+      const before = state.seen[plain];
+      // A person seen before sign-ins were counted has signed in once at the least.
+      next.seen[plain] = { first: before?.first ?? at, last: at, count: (before ? (before.count ?? 1) : 0) + 1, ...(name ? { name: name.slice(0, 200) } : {}) };
       write(next);
     },
   };

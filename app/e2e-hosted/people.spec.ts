@@ -347,7 +347,7 @@ test('the People screen: an owner invites a person, removes them after a second 
   await signIn(page, 'microsoft', atMicrosoft(olga));
   await expect(page).toHaveURL(/\/companies$/);
   const menu = page.getByRole('navigation', { name: 'Main' });
-  await expect(menu.getByRole('link')).toHaveText(['Companies', 'Agent templates', 'Runs', 'People']);
+  await expect(menu.getByRole('link')).toHaveText(['Companies', 'Agent templates', 'Runs', 'People', 'Activity']);
   await menu.getByRole('link', { name: 'People' }).click();
   try {
     await expect(page).toHaveURL(/\/people$/);

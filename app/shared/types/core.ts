@@ -28,6 +28,8 @@ export interface PersonRow {
   at?: string;
   firstSeen?: string;
   lastSeen?: string;
+  /** How often the person signed in since sign-ins are recorded. */
+  signIns?: number;
   dataUntil?: string;
   dataGone?: string;
   /** Blocked by the block list in the settings of the copy: not changed here. */
@@ -36,6 +38,42 @@ export interface PersonRow {
   you?: boolean;
   /** What the owner can do with this person now. */
   can: ('invite' | 'remove' | 'block' | 'unblock')[];
+}
+/** One person on the Activity screen of a hosted copy (GET /api/activity). Runs that came with the app are not counted. */
+export interface PersonActivity {
+  address: string;
+  name?: string;
+  role: PersonRow['role'];
+  status: PersonRow['status'];
+  you?: boolean;
+  signIns: number;
+  lastSeen?: string;
+  /** The latest of: a sign-in, a change they made, a run they started. */
+  lastActive?: string;
+  /** Companies of their own, and companies they started that are running now (not the ones that run from the start). */
+  ownCompanies: number;
+  started: number;
+  /** Runs they started and keep, and the cases of those runs by how they ended. */
+  runs: number;
+  passed: number;
+  failed: number;
+  noResult: number;
+  /** The size of their saved data. Not there when nothing of theirs is on disk. */
+  dataMb?: number;
+}
+export interface ActivityAnswer {
+  people: PersonActivity[];
+  totals: { mayIn: number; active: number; runs: number; runsLately: number; passed: number; failed: number; noResult: number };
+  /** Runs started on each of the last days (days of UTC, yyyy-mm-dd), oldest first. */
+  days: { day: string; runs: number }[];
+  topCompanies: { name: string; runs: number }[];
+  topAgents: { name: string; runs: number }[];
+  /** The most one person keeps here. */
+  limits: { companies: number; runs: number; dataMb: number };
+  /** "Active" and "lately" mean within this many days. */
+  activeDays: number;
+  /** People who are not invited and hold data here (GitHub open to anyone). They are not in the figures above. */
+  uninvited?: number;
 }
 export interface PeopleAnswer {
   people: PersonRow[];
@@ -59,6 +97,8 @@ export interface SignInWays {
   form?: boolean;
   /** A laptop copy only. True for a browser on the computer the app runs on: the demo account opens there. */
   demo?: boolean;
+  /** A hosted copy with owners: they see who signed in and how much each person uses the copy. The page says so. */
+  watched?: boolean;
   /** A laptop copy only. What the copy holds, counted from its data, for the sign-in page. */
   facts?: { companies: number; systems: number; operations: number };
 }

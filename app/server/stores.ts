@@ -83,6 +83,8 @@ export interface Stores {
    * a request of that visitor is being answered.
    */
   forget(userId: string): boolean;
+  /** The store of a visitor when it is in memory now, without bringing it there (server/activity.ts). */
+  peek(userId: string): Store | undefined;
 }
 
 /** The limits of a hosted copy that the stores keep (server/limits.ts). */
@@ -312,6 +314,7 @@ export function createStores(options: StoresOptions = {}): Stores {
     },
     count: () => byUser.size,
     roomFor: (userId) => roomFor(checked(userId)),
+    peek: (userId) => byUser.get(checked(userId))?.store,
     forget(userId) {
       const kept = byUser.get(checked(userId));
       if (kept) {

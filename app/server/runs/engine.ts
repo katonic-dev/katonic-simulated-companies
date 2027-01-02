@@ -246,6 +246,17 @@ function elapsed(plan: NonNullable<StoredRun['plan']>, now: number): number {
   return plan.holdAt === undefined ? t : Math.min(t, plan.holdAt * plan.stepMs);
 }
 
+/**
+ * Until when the view of a run still changes with the clock; 0 when it no longer does (no plan, or stopped). From
+ * that moment on viewRun(run, now) gives the same answer at every later `now`.
+ */
+export function movesUntil(run: StoredRun): number {
+  const plan = run.plan;
+  if (!plan || plan.stoppedAt !== undefined) return 0;
+  const steps = plan.holdAt === undefined ? run.cases.length : Math.min(plan.holdAt, run.cases.length);
+  return plan.startedAt + steps * plan.stepMs;
+}
+
 /** The run as it stands at `now`. */
 export function viewRun(run: StoredRun, now = Date.now()): Run {
   let cases: RunCase[];

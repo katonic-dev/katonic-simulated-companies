@@ -493,6 +493,8 @@ test('two invited people have data of their own; one person has the same data th
 test('the ways of the laptop install are not there, and nothing of the app answers a person who is not signed in', async ({ request }) => {
   expect(await json(request, '/api/session/ways')).toEqual({
     hosted: true,
+    // The copy of the tests has owners (settings.ts): the page says what they can see of a person (Activity).
+    watched: true,
     ways: [
       { id: 'microsoft', label: 'Microsoft' },
       { id: 'google', label: 'Google' },
