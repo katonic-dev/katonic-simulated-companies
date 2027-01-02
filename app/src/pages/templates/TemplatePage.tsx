@@ -1,6 +1,7 @@
 // Builder C2. Route /templates/:id (screen 9). The template and its detail from GET /api/templates/:id; the result of
 // its latest finished run on its company from GET /api/companies/:id/case-results?set=<id>; "Run its cases" starts a
 // template run of all its cases (POST /api/runs; its company is started first when it is not) and opens /runs/:id.
+import { RecordedNote } from '../../components/RecordedNote';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, ApiError } from '../../api/client';
@@ -124,6 +125,7 @@ function TemplateView({ data }: { data: TemplateAnswer }) {
         </div>
         <p className="catalog-desc">{d ? d.description : t.whatItDoes}</p>
       </PageHead>
+      <RecordedNote template={t} />
 
       {d && (
         <Facts

@@ -109,7 +109,7 @@ test('Start marks a company running, in the list and in the back end', async ({ 
 test('links: a company, a company of your own, All 66 products; Get the files is not in the demo', async ({ page }) => {
   await page.getByRole('button', { name: 'Get the files' }).click();
   await expect(page.getByText('Not part of this demo build.')).toBeVisible();
-  await page.getByRole('link', { name: 'Thornmere Mutual Insurance' }).click();
+  await page.getByRole('link', { name: 'Thornmere Mutual Insurance', exact: true }).click();
   await expect(page).toHaveURL(/\/companies\/thornmere$/);
   await page.goto('/companies');
   await page.getByRole('link', { name: 'Tarnwell Group', exact: true }).click();

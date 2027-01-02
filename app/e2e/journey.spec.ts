@@ -61,7 +61,7 @@ test('the journey of the brief, A to I, in one session', async ({ page }) => {
   await larkstone.getByRole('button', { name: 'Start Larkstone Telecom' }).click();
   await expect(larkstone).toContainText('Running');
   await expect(larkstone.getByRole('button')).toHaveCount(0);
-  await main.getByRole('link', { name: 'Thornmere Mutual Insurance' }).click();
+  await main.getByRole('link', { name: 'Thornmere Mutual Insurance', exact: true }).click();
 
   // C. Company overview, Connect (choose a system, copy the address and the key), Cases, run your own agent.
   await expect(page).toHaveURL(/\/companies\/thornmere$/);

@@ -1,6 +1,7 @@
 // Builder A1. Route /companies/:id (screens 1 and 13), inside the company frame (the frame draws the header and
 // the tabs; this page adds the header actions and the sections). A company with named doors shows the parts of
 // screen 13, every other company those of screen 1, all from its data (facts, systemList, namedDoors, packs).
+import { RecordedNote } from '../../components/RecordedNote';
 import type { Company, CompanyFact, Product, ProductsAnswer } from '../../../shared/types';
 import { api } from '../../api/client';
 import { useLoad } from '../../api/useLoad';
@@ -45,6 +46,7 @@ export default function OverviewPage() {
     <>
       <OverviewHeaderActions />
       <OverviewStatusActions />
+      {!company.real && <RecordedNote company={company} />}
       <Facts items={factsOf(company)} />
       {named ? (
         <Named company={company} />
