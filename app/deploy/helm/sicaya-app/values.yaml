@@ -92,6 +92,9 @@ hosted:
   # list above and the block list below, which both still count, and is kept in the file _people.json on the volume
   # (persistence.enabled): without a volume it is lost when the pod restarts. An owner may always sign in and cannot
   # be removed or blocked in the app: owners are named here only. Empty: no People screen.
+  # An owner also has an Activity screen (server/activity.ts): how much each person uses the copy, in counts worked
+  # out from what each person keeps. It shows nothing a person typed or made, and the sign-in page of a copy with
+  # owners tells people what the owners can see.
   owners: []
   # How long the saved data of a person an owner removed is kept, in days (1 to 365). After that it is deleted for
   # good. A person invited again before then gets their data back.

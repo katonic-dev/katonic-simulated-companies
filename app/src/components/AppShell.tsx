@@ -4,18 +4,19 @@ import { useAuth } from '../auth/AuthProvider';
 import { askMode, BuildLine } from './real';
 import { initialsOf } from './ui';
 
-type Section = 'companies' | 'templates' | 'runs' | 'people';
+type Section = 'companies' | 'templates' | 'runs' | 'people' | 'activity';
 
 function sectionOf(pathname: string): Section {
   if (pathname.startsWith('/templates')) return 'templates';
   if (pathname.startsWith('/runs') || pathname.startsWith('/compare')) return 'runs';
   if (pathname.startsWith('/people')) return 'people';
+  if (pathname.startsWith('/activity')) return 'activity';
   return 'companies';
 }
 
 /**
  * The top bar of every signed-in page: logo, Companies, Agent templates, Runs, and the account menu. An owner of a
- * hosted copy also has People (who may sign in).
+ * hosted copy also has People (who may sign in) and Activity (how much each person uses the copy).
  */
 export function TopBar() {
   const { pathname } = useLocation();
@@ -38,6 +39,7 @@ export function TopBar() {
           {item('templates', '/templates', 'Agent templates')}
           {item('runs', '/runs', 'Runs')}
           {user?.owner && item('people', '/people', 'People')}
+          {user?.owner && item('activity', '/activity', 'Activity')}
         </nav>
         <AccountMenu />
       </div>

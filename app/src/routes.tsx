@@ -60,6 +60,8 @@ export const shellRoutes: PageRoute[] = [
   { path: '/named-systems', Page: page(() => import('./pages/named-systems/NamedSystemsPage')) },
   // A hosted copy, for its owners: who may sign in. To everybody else the page says there is nothing here.
   { path: '/people', Page: page(() => import('./pages/people/PeoplePage')) },
+  // A hosted copy, for its owners: how much each person uses it.
+  { path: '/activity', Page: page(() => import('./pages/people/ActivityPage')) },
 ];
 
 /** The tabs of /companies/:id, inside the company frame. path is relative; '' is the index (Overview). */

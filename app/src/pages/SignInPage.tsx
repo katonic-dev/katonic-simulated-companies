@@ -123,6 +123,8 @@ function InvitedSignIn({ ways, next }: { ways: SignInWays; next: string }) {
       (githubIsOpen(ways)
         ? 'With GitHub, your account needs a verified email address. If you were invited, that has to be the address of your invitation, or you start with new data.'
         : 'With GitHub, the address of your invitation has to be a verified email address of your account.'),
+    // A copy with owners: they see figures of each person's use (server/activity.ts). Said before a person signs in.
+    ways.watched === true && 'The owners of this copy can see when you sign in and how much you use it, in numbers. They do not see what your companies or runs hold.',
   ].filter((hint): hint is string => typeof hint === 'string');
   return (
     <Card>

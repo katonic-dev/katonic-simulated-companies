@@ -13,17 +13,44 @@
 .people-confirm { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; font-size: 13px; line-height: 1.4; color: var(--navy); text-align: right; }
 .people-asked > * { background: var(--gold-pale); }
 .people-list .help { margin-top: 16px; }
+/* The Activity screen (src/pages/people/ActivityPage.tsx). */
+.activity-card { margin-top: 24px; }
+.activity-days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 8px; align-items: end; }
+.activity-days li { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.activity-day-n { min-height: 18px; font-family: var(--mono); font-size: 12px; color: var(--navy); }
+.activity-day-bar { display: flex; align-items: flex-end; width: 100%; max-width: 44px; height: 120px; background: var(--ground); border-radius: 4px; overflow: hidden; }
+.activity-day-bar > span { display: block; width: 100%; min-height: 0; background: var(--navy); border-radius: 4px 4px 0 0; }
+.activity-day-label { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.activity-used { display: flex; flex-direction: column; gap: 6px; }
+.activity-meter { display: block; width: 100%; max-width: 120px; height: 4px; background: var(--grey-pale); border-radius: 2px; overflow: hidden; }
+.activity-meter > span { display: block; height: 100%; background: var(--green); border-radius: 2px; }
+.activity-meter-full > span { background: var(--gold-text); }
+.activity-people .help, .activity-sum { margin-top: 16px; }
+.activity-tops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+.activity-top-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.activity-top-list li { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; font-size: 14px; }
+.activity-top-n { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.activity-top-list .activity-meter { grid-column: 1 / -1; max-width: none; }
+.activity-top-list .activity-meter > span { background: var(--navy); }
+@media (max-width: 760px) {
+  .activity-tops { grid-template-columns: 1fr; }
+  .activity-days { gap: 3px; }
+  .activity-day-label { font-size: 10px; writing-mode: vertical-rl; transform: rotate(180deg); }
+}
 @media (max-width: 640px) {
   .people-form-row { flex-direction: column; align-items: stretch; }
   /* Each person becomes a block: the address, then role, status, last sign-in and the buttons under it. */
-  .people-list .t { min-width: 0 !important; display: block; }
-  .people-list .t thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .people-list .t tbody { display: block; }
-  .people-list .t tr { display: block; padding: 14px 16px; border-top: 1px solid var(--line, rgba(51, 67, 90, 0.12)); }
-  .people-list .t tbody tr:first-child { border-top: 0; }
-  .people-list .t th, .people-list .t td { display: block; width: auto !important; padding: 0; border: 0; text-align: left; background: none; }
-  .people-list .t td { margin-top: 8px; }
-  .people-list .t td[data-label]::before { content: attr(data-label) ': '; color: var(--muted); }
+  .people-list .t, .activity-people .t { min-width: 0 !important; display: block; }
+  .people-list .t thead, .activity-people .t thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .people-list .t tbody, .activity-people .t tbody { display: block; }
+  .people-list .t tr, .activity-people .t tr { display: block; padding: 14px 16px; border-top: 1px solid var(--line, rgba(51, 67, 90, 0.12)); }
+  .people-list .t tbody tr:first-child, .activity-people .t tbody tr:first-child { border-top: 0; }
+  .people-list .t th, .people-list .t td, .activity-people .t th, .activity-people .t td { display: block; width: auto !important; padding: 0; border: 0; text-align: left; background: none; }
+  .people-list .t td, .activity-people .t td { margin-top: 8px; }
+  .people-list .t td[data-label]::before, .activity-people .t td[data-label]::before { content: attr(data-label) ': '; color: var(--muted); }
+  .activity-people .t td.n { text-align: left; }
+  /* The value stands beside its label, with its meter under it. */
+  .activity-people .t td .activity-used { display: inline-flex; min-width: 120px; vertical-align: top; }
   .people-asked { background: var(--gold-pale); }
   .people-buttons { justify-content: flex-start; }
   .people-confirm { align-items: flex-start; text-align: left; }

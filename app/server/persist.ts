@@ -121,6 +121,32 @@ export function hasSaved(owner: string): boolean {
   return PERSIST && fs.existsSync(stateFile(owner));
 }
 
+/** The saved file of a visitor as it is on disk now: its size, when it was last written, and a stamp that changes with it. */
+export function savedStamp(owner: string): { stamp: string; bytes: number; savedAt: string } | null {
+  if (!PERSIST) return null;
+  try {
+    const st = fs.statSync(stateFile(owner));
+    return { stamp: `${st.mtimeMs}:${st.size}`, bytes: st.size, savedAt: new Date(st.mtimeMs).toISOString() };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The companies and runs in the saved file of a visitor, read without making a store (server/activity.ts). Null
+ * when there is no file, or it cannot be read or is not valid saved data: the file is left as it is.
+ */
+export function savedOf(owner: string): { companies: Company[]; runs: StoredRun[] } | null {
+  if (!PERSIST) return null;
+  try {
+    const saved = JSON.parse(fs.readFileSync(stateFile(owner), 'utf8')) as Saved;
+    if (saved?.version !== 1 || !Array.isArray(saved.companies) || !Array.isArray(saved.runs)) return null;
+    return { companies: saved.companies.map(([, c]) => c), runs: saved.runs.map(([, r]) => r) };
+  } catch {
+    return null;
+  }
+}
+
 /** The ids of the visitors with saved data on disk that `which` takes (the demo user of a laptop is never one). */
 export function savedOwners(which: (id: string) => boolean): string[] {
   if (!PERSIST) return [];
