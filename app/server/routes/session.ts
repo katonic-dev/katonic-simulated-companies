@@ -24,7 +24,9 @@ export default defineRoutes((router, { store, sessions, people, hosted }) => {
         return void res.json({ user: publicUser(demo) });
       }
     }
-    res.json({ user: req.user ?? null });
+    // An owner of a hosted copy is told so: the page then shows the People screen (server/people.ts).
+    const owner = Boolean(req.user && hosted?.people.isOwnerUser(req.user));
+    res.json({ user: req.user ? (owner ? { ...req.user, owner: true } : req.user) : null });
   });
 
   // How this copy signs people in, for the sign-in page. On a laptop: the form and the demo account. On a hosted copy

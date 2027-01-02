@@ -58,9 +58,15 @@ export const PEOPLE = {
   dev: { email: 'sicaya.test.person@gmail.com', name: 'Dev Mehta' },
   /** Invited; a GitHub account that holds the address as a verified one. */
   eve: { email: 'eve.tanaka@contoso.example', name: 'Eve Tanaka' },
+  /** An owner of the copy (SICAYA_OWNERS), on no invitation list: an owner may always sign in. A work account at Microsoft. */
+  olga: { email: 'olga.petrov@northwind.example', name: 'Olga Petrov' },
   /** Not invited. */
   mallory: { email: 'mallory.vance@elsewhere.example', name: 'Mallory Vance' },
   /** Not invited either. */
   noor: { email: 'noor.haddad@elsewhere.example', name: 'Noor Haddad' },
+  /** Not invited: the person an owner invites on the People screen (e2e-hosted/people.spec.ts). */
+  pia: { email: 'pia.moreau@elsewhere.example', name: 'Pia Moreau' },
 } as const;
+/** The owners of the copy under test (SICAYA_OWNERS): they keep the people on the People screen (e2e-hosted/people.spec.ts). */
+export const OWNERS: readonly string[] = [PEOPLE.olga.email];
 export const INVITED: readonly string[] = [PEOPLE.asha.email, PEOPLE.ben.email, PEOPLE.cara.email, PEOPLE.dev.email, PEOPLE.eve.email];

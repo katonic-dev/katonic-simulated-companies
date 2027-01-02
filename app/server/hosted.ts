@@ -19,6 +19,9 @@
 //   SICAYA_SESSION_DAYS               how long a sign-in lasts, 1 to 30 days (7 unless set)
 //   SICAYA_BLOCKED_FILE               the block list, if there is one: addresses and GitHub accounts that are never
 //                                     signed in, invited or not (server/blocked.ts)
+//   SICAYA_OWNERS                     the addresses of the owners, with a comma between them: they invite, remove
+//                                     and block people on the People screen (server/people.ts). None: no such screen
+//   SICAYA_REMOVED_KEEP_DAYS          how long the saved data of a removed person is kept, 1 to 365 days (30)
 //   SICAYA_LIMIT_...                  how much one person can keep and do here (server/limits.ts); each has a
 //                                     number it starts with
 //
@@ -27,6 +30,7 @@
 // only; a GitHub Enterprise Server); the tests point them at a stand-in on this computer, which is taken only when
 // the public address is on this computer too.
 
+import { plainAddress } from './invited';
 import { LIMIT_SETTINGS, limitsOf, type Limits } from './limits';
 
 export type WayId = 'microsoft' | 'google' | 'github';
@@ -60,6 +64,10 @@ export interface Hosted {
   githubOpen: boolean;
   /** The block list (server/blocked.ts), or null when there is none. */
   blockedFile: string | null;
+  /** The addresses of the owners (SICAYA_OWNERS): they keep the people on the People screen (server/people.ts). */
+  owners: string[];
+  /** How long the saved data of a removed person is kept, in days (SICAYA_REMOVED_KEEP_DAYS). */
+  removedKeepDays: number;
   /** How much one person can keep and do here (server/limits.ts). */
   limits: Limits;
 }
@@ -85,6 +93,8 @@ const HOSTED_SETTINGS: readonly string[] = [
   'SICAYA_GITHUB_URL',
   'SICAYA_GITHUB_OPEN',
   'SICAYA_BLOCKED_FILE',
+  'SICAYA_OWNERS',
+  'SICAYA_REMOVED_KEEP_DAYS',
   ...LIMIT_SETTINGS.map((s) => s.name),
 ];
 
@@ -221,10 +231,26 @@ export function hostedOf(env: Record<string, string | undefined>): Hosted | null
   }
 
   const blockedFile = set(env.SICAYA_BLOCKED_FILE) || null;
+
+  // The owners: addresses with a comma or a space between them. They keep the people on the People screen. None: the
+  // copy has no People screen, and people are let in and kept out with the two files alone.
+  const owners: string[] = [];
+  for (const word of set(env.SICAYA_OWNERS).split(/[\s,;]+/).filter(Boolean)) {
+    const address = plainAddress(word);
+    if (!address) problems.push(`SICAYA_OWNERS holds "${word.slice(0, 80)}", which is not a plain email address. It is the addresses of the owners, with a comma between them.`);
+    else if (!owners.includes(address)) owners.push(address);
+  }
+  let removedKeepDays = 30;
+  const keepText = set(env.SICAYA_REMOVED_KEEP_DAYS);
+  if (keepText) {
+    const days = Number(keepText);
+    if (/^[0-9]+$/.test(keepText) && days >= 1 && days <= 365) removedKeepDays = days;
+    else problems.push(`SICAYA_REMOVED_KEEP_DAYS is "${keepText.slice(0, 40)}". It is a whole number of days from 1 to 365: how long the data of a removed person is kept.`);
+  }
   const limits = limitsOf(env, problems);
 
   if (problems.length > 0 || !publicUrl) {
     throw new Error(`The hosted copy (SICAYA_HOSTED) cannot start:\n${problems.map((p) => `- ${p}`).join('\n')}`);
   }
-  return { publicUrl, secure: publicUrl.protocol === 'https:', secret, sessionDays, invitedFile, ways, githubOpen, blockedFile, limits };
+  return { publicUrl, secure: publicUrl.protocol === 'https:', secret, sessionDays, invitedFile, ways, githubOpen, blockedFile, owners, removedKeepDays, limits };
 }

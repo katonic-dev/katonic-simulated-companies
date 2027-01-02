@@ -41,6 +41,8 @@ export interface Invited {
   has(address: string): boolean;
   /** How many addresses are on the list as it is now. */
   count(): number;
+  /** The addresses on the list as it is now. */
+  addresses(): string[];
 }
 
 export interface InvitedOptions {
@@ -104,6 +106,10 @@ export function createInvited(file: string, options: InvitedOptions = {}): Invit
     count() {
       fresh();
       return addresses.size;
+    },
+    addresses() {
+      fresh();
+      return [...addresses];
     },
   };
 }

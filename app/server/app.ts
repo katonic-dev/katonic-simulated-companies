@@ -9,6 +9,7 @@ import { HttpError, type Ctx, type HostedParts, type RouteModule } from './conte
 import { hostedOf } from './hosted';
 import { createBlocked } from './blocked';
 import { createInvited } from './invited';
+import { createPeople } from './people';
 import { createAnswers, createShare, NOT_SAVED_TEXT, SHARE_TEXT, TOLD, tooLargeText, Unavailable } from './limits';
 import { PERSIST, sweepTemps } from './persist';
 import { createGitHubWay, githubOpenOf } from './github';
@@ -31,6 +32,11 @@ const QUIET_STATUSES = new Set([400, 404, 409]);
 const QUIET_CHANGES: Record<string, Set<number>> = {
   'POST /session': new Set([401]),
   'POST /companies': new Set([400]),
+  // The People screen: an address that is not one, or a person who is invited, removed or blocked already.
+  'POST /people': new Set([400, 409]),
+  'POST /people/remove': new Set([400, 409]),
+  'POST /people/block': new Set([400, 409]),
+  'POST /people/unblock': new Set([400, 409]),
 };
 
 /** The statuses that a request asking to be quiet gets back as 200, or null when it cannot be quiet. */
@@ -48,20 +54,24 @@ const modules = import.meta.glob<{ default: RouteModule }>('./routes/*.ts', { ea
 /** "Microsoft", "Microsoft or Google", "Microsoft, Google or GitHub". */
 const listOf = (names: string[]): string => (names.length > 1 ? `${names.slice(0, -1).join(', ')} or ${names[names.length - 1]}` : (names[0] ?? ''));
 
-function hostedParts(): HostedParts | null {
+function hostedParts(forgetData: (userId: string) => boolean): HostedParts | null {
   const config = hostedOf(process.env);
   if (!config) return null;
-  let invited;
-  let blocked;
+  let people;
   try {
-    invited = createInvited(config.invitedFile);
-    blocked = createBlocked(config.blockedFile);
+    // The two files on the computer of the copy, and over them what the owners did on the People screen.
+    people = createPeople({ invited: createInvited(config.invitedFile), blocked: createBlocked(config.blockedFile), owners: config.owners, keepDays: config.removedKeepDays, forgetData });
   } catch (err) {
     throw new Error(`The hosted copy (SICAYA_HOSTED) cannot start:\n- ${err instanceof Error ? err.message : String(err)}`);
   }
   console.log(
     `Hosted copy at ${config.publicUrl.origin}: invited people sign in with ${listOf(config.ways.map((w) => w.label))}.` +
       (config.githubOpen ? ' GitHub is OPEN TO ANYONE (SICAYA_GITHUB_OPEN=1): a person who is not invited signs in with GitHub too, with data of their own.' : ''),
+  );
+  console.log(
+    config.owners.length
+      ? `Owners (SICAYA_OWNERS): ${config.owners.length}. They invite, remove and block people on the People screen; the data of a removed person is kept for ${config.removedKeepDays} days.`
+      : 'No owners (SICAYA_OWNERS is not set): the copy has no People screen. People are let in with the invitation list and kept out with the block list.',
   );
   const { limits } = config;
   console.log(
@@ -77,12 +87,13 @@ function hostedParts(): HostedParts | null {
   // A process that was killed in the middle of a save left a half-written file behind: it goes now.
   const leftovers = sweepTemps();
   if (leftovers) console.log(`Removed ${leftovers} half-written ${leftovers === 1 ? 'file' : 'files'} a save left behind when the app was stopped in the middle of it.`);
-  return { config, signer: createSigner(config.secret, Date.now, config.publicUrl.origin), invited, blocked, ways: new Map(config.ways.map((w) => [w.id, w.id === 'github' ? createGitHubWay(w, { log: (line) => console.log(line) }) : createWay(w)])) };
+  return { config, signer: createSigner(config.secret, Date.now, config.publicUrl.origin), invited: people.invited, blocked: people.blocked, people, ways: new Map(config.ways.map((w) => [w.id, w.id === 'github' ? createGitHubWay(w, { log: (line) => console.log(line) }) : createWay(w)])) };
 }
 
 export function createApp() {
   // First of all: a hosted copy that is not set up right must not come up as the open demo.
-  const hosted = hostedParts();
+  // The data of a removed person is deleted through the stores, which are made a few lines down: asked for only later.
+  const hosted = hostedParts((userId) => stores.forget(userId));
   const stores = createStores(
     hosted ? { limits: { dataBytes: hosted.config.limits.dataMb * 1_048_576, openPeople: hosted.config.limits.openPeople, isNewcomer: isNewcomerId } } : {},
   );

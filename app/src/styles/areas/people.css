@@ -1,0 +1,30 @@
+/* The People screen of a hosted copy (src/pages/people/PeoplePage.tsx). */
+.people-invite, .people-list { margin-top: 24px; }
+.people-form { display: flex; flex-direction: column; gap: 8px; max-width: 640px; }
+.people-form-row { display: flex; gap: 12px; align-items: center; }
+.people-form-row .input { flex: 1 1 auto; min-width: 0; }
+.people-said { margin: 0; min-height: 21px; font-size: 14px; color: var(--green); }
+.people-said:empty { display: none; }
+.people-person { word-break: break-all; }
+.people-name { display: block; margin-top: 2px; font-family: var(--sans, inherit); font-size: 13px; color: var(--muted); word-break: normal; }
+.people-about { display: block; margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.people-do { text-align: right; }
+.people-buttons { display: inline-flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.people-confirm { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; font-size: 13px; line-height: 1.4; color: var(--navy); text-align: right; }
+.people-asked > * { background: var(--gold-pale); }
+.people-list .help { margin-top: 16px; }
+@media (max-width: 640px) {
+  .people-form-row { flex-direction: column; align-items: stretch; }
+  /* Each person becomes a block: the address, then role, status, last sign-in and the buttons under it. */
+  .people-list .t { min-width: 0 !important; display: block; }
+  .people-list .t thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .people-list .t tbody { display: block; }
+  .people-list .t tr { display: block; padding: 14px 16px; border-top: 1px solid var(--line, rgba(51, 67, 90, 0.12)); }
+  .people-list .t tbody tr:first-child { border-top: 0; }
+  .people-list .t th, .people-list .t td { display: block; width: auto !important; padding: 0; border: 0; text-align: left; background: none; }
+  .people-list .t td { margin-top: 8px; }
+  .people-list .t td[data-label]::before { content: attr(data-label) ': '; color: var(--muted); }
+  .people-asked { background: var(--gold-pale); }
+  .people-buttons { justify-content: flex-start; }
+  .people-confirm { align-items: flex-start; text-align: left; }
+}

@@ -4,6 +4,47 @@ export interface User {
   id: string;
   name: string;
   email: string;
+  /** A hosted copy only, and only in the answer of GET /api/session: this person is an owner and keeps the people. */
+  owner?: boolean;
+}
+
+/** One person on the People screen of a hosted copy (GET /api/people). */
+export interface PersonRow {
+  address: string;
+  /** The name the sign-in service gave at their last sign-in. */
+  name?: string;
+  role: 'owner' | 'member';
+  /**
+   * signed-in  may sign in, and has done so
+   * invited    may sign in, and has not yet
+   * removed    may no longer sign in; the data is kept until `dataUntil`, or was deleted on `dataGone`
+   * blocked    is never signed in
+   */
+  status: 'signed-in' | 'invited' | 'removed' | 'blocked';
+  /** Where the address comes from: the settings of the copy (an owner), its invitation list, or an invitation made here. */
+  from: 'settings' | 'list' | 'app';
+  /** Who invited, removed or blocked the person here, and when. */
+  by?: string;
+  at?: string;
+  firstSeen?: string;
+  lastSeen?: string;
+  dataUntil?: string;
+  dataGone?: string;
+  /** Blocked by the block list in the settings of the copy: not changed here. */
+  locked?: boolean;
+  /** The owner who asks. */
+  you?: boolean;
+  /** What the owner can do with this person now. */
+  can: ('invite' | 'remove' | 'block' | 'unblock')[];
+}
+export interface PeopleAnswer {
+  people: PersonRow[];
+  /** How long the data of a removed person is kept, in days. */
+  keepDays: number;
+  /** The names of the services people sign in with here: "GitHub". */
+  ways: string[];
+  /** What the change just made did, in a sentence. */
+  said?: string;
 }
 
 /** GET /api/session/ways: how this copy signs people in. */
