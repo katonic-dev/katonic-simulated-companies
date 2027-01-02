@@ -67,6 +67,8 @@ export default defineRoutes((router, { hosted, sessions, people }) => {
     if (raw !== undefined) clearCookie(res, flowCookie, config.secure);
     const goingTo = flow ? safeNext(flow.next, origin) : '';
     const back = (kind: 'expired' | 'cancelled' | 'service' | 'token' | 'no-address' | 'personal' | 'guest' | 'not-invited' | 'blocked' | 'full', address?: string) => {
+      // For the owners: how many people were turned away, and why. The line names nobody (server/record.ts).
+      if (kind === 'not-invited' || kind === 'blocked' || kind === 'full') hosted.record?.add(undefined, 'refused', { why: kind, way: via });
       leaveNote(res, hosted, address ? { kind, via, address } : { kind, via });
       res.redirect(302, signInPath(goingTo));
     };
@@ -106,7 +108,8 @@ export default defineRoutes((router, { hosted, sessions, people }) => {
       // address. The address shown and logged is the first one GitHub vouches for.
       const id = githubUserIdOf(githubOpen, person.account);
       // Not here before, and the copy holds as many people who are not invited as it has room for: not let in.
-      if (people.roomFor(id) === 'full') {
+      const room = people.roomFor(id);
+      if (room === 'full') {
         log(`Sign-in refused: ${person.address} (${way.config.label}, ${person.subject}) is not invited, and the copy is full for people who are not invited.`);
         return back('full');
       }
@@ -115,6 +118,8 @@ export default defineRoutes((router, { hosted, sessions, people }) => {
       user.email = person.address;
       // The session carries the other addresses GitHub vouched for, so the block list ends it by any of them.
       sessions.create(res, user, { via: 'github', account: person.account }, vouched);
+      // A sign-up when the copy had nothing of theirs: no data, and no line in the record.
+      hosted.record?.add(user.id, 'signed-in', { ...(room === 'room' && !hosted.record.knows(user.id) ? { first: true } : {}), way: via });
       log(`Signed in, not invited: ${person.address} (${way.config.label}, ${person.subject}) as ${user.id}.`);
       return void res.redirect(302, goingTo || '/companies');
     }
@@ -129,8 +134,9 @@ export default defineRoutes((router, { hosted, sessions, people }) => {
     const user = people.addUser({ id: userIdOf(address), name: person.name, email: address });
     user.name = person.name;
     sessions.create(res, user, undefined, vouched);
-    // For the People screen: when this person first and last signed in (server/people.ts).
-    hosted.people.signedIn(address, person.name);
+    // For the People screen: when this person first and last signed in (server/people.ts). And for the record.
+    const first = hosted.people.signedIn(address, person.name);
+    hosted.record?.add(user.id, 'signed-in', { ...(first && !hosted.record.knows(user.id) ? { first: true } : {}), way: via });
     log(`Signed in: ${address} (${way.config.label}, ${person.subject}) as ${user.id}.`);
     res.redirect(302, goingTo || '/companies');
   });

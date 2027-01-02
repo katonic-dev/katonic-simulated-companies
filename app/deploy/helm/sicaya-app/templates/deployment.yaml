@@ -113,6 +113,8 @@ spec:
               value: {{ join "," . | quote }}
             - name: SICAYA_REMOVED_KEEP_DAYS
               value: {{ int $.Values.hosted.removedKeepDays | quote }}
+            - name: SICAYA_RECORD_KEEP_MONTHS
+              value: {{ int $.Values.hosted.recordKeepMonths | quote }}
             {{- end }}
             - name: SICAYA_LIMIT_COMPANIES
               value: {{ int .Values.hosted.limits.companies | quote }}

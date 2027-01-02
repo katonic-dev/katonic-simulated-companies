@@ -11,8 +11,9 @@ import { createBlocked } from './blocked';
 import { createActivity } from './activity';
 import { createInvited } from './invited';
 import { createPeople } from './people';
-import { createAnswers, createShare, NOT_SAVED_TEXT, SHARE_TEXT, TOLD, tooLargeText, Unavailable } from './limits';
+import { createAnswers, createShare, LimitReached, NOT_SAVED_TEXT, SHARE_TEXT, TOLD, tooLargeText, Unavailable } from './limits';
 import { PERSIST, savedOwners, sweepTemps } from './persist';
+import { createRecord } from './record';
 import { createGitHubWay, githubOpenOf } from './github';
 import { createWay } from './oidc';
 import { createSessions, isNewcomerId } from './session';
@@ -59,10 +60,24 @@ const listOf = (names: string[]): string => (names.length > 1 ? `${names.slice(0
 function hostedParts(theStores: () => Stores): HostedParts | null {
   const config = hostedOf(process.env);
   if (!config) return null;
+  // One line for each thing that happens here, for the Activity screen of the owners (server/record.ts). A copy
+  // without owners has nobody to show it to, and keeps none.
+  const record = config.owners.length ? createRecord({ keepMonths: config.recordKeepMonths }) : null;
   let people;
   try {
     // The two files on the computer of the copy, and over them what the owners did on the People screen.
-    people = createPeople({ invited: createInvited(config.invitedFile), blocked: createBlocked(config.blockedFile), owners: config.owners, keepDays: config.removedKeepDays, forgetData: (userId) => theStores().forget(userId) });
+    people = createPeople({
+      invited: createInvited(config.invitedFile),
+      blocked: createBlocked(config.blockedFile),
+      owners: config.owners,
+      keepDays: config.removedKeepDays,
+      forgetData: (userId) => {
+        if (!theStores().forget(userId)) return false;
+        // Their lines in the record stay as counts, and nothing in them says any more whose they were. False when
+        // a file of the record could not be rewritten: the person is looked at again in an hour (server/people.ts).
+        return record ? record.forget(userId) : true;
+      },
+    });
   } catch (err) {
     throw new Error(`The hosted copy (SICAYA_HOSTED) cannot start:\n- ${err instanceof Error ? err.message : String(err)}`);
   }
@@ -72,7 +87,7 @@ function hostedParts(theStores: () => Stores): HostedParts | null {
   );
   console.log(
     config.owners.length
-      ? `Owners (SICAYA_OWNERS): ${config.owners.length}. They invite, remove and block people on the People screen; the data of a removed person is kept for ${config.removedKeepDays} days.`
+      ? `Owners (SICAYA_OWNERS): ${config.owners.length}. They invite, remove and block people on the People screen; the data of a removed person is kept for ${config.removedKeepDays} days. What people do here is kept in a record, for the Activity screen: ${config.recordKeepMonths} ${config.recordKeepMonths === 1 ? 'month' : 'months'} of it, this month included.`
       : 'No owners (SICAYA_OWNERS is not set): the copy has no People screen. People are let in with the invitation list and kept out with the block list.',
   );
   const { limits } = config;
@@ -96,8 +111,9 @@ function hostedParts(theStores: () => Stores): HostedParts | null {
     peek: (userId) => theStores().peek(userId),
     runningAtStart: () => new Set([...theStores().lobby.companies.values()].filter((c) => c.status === 'running').map((c) => c.id)),
     uninvited: () => savedOwners(isNewcomerId).length,
+    record,
   });
-  return { config, signer: createSigner(config.secret, Date.now, config.publicUrl.origin), invited: people.invited, blocked: people.blocked, people, activity, ways: new Map(config.ways.map((w) => [w.id, w.id === 'github' ? createGitHubWay(w, { log: (line) => console.log(line) }) : createWay(w)])) };
+  return { config, signer: createSigner(config.secret, Date.now, config.publicUrl.origin), invited: people.invited, blocked: people.blocked, people, activity, record, ways: new Map(config.ways.map((w) => [w.id, w.id === 'github' ? createGitHubWay(w, { log: (line) => console.log(line) }) : createWay(w)])) };
 }
 
 export function createApp() {
@@ -221,12 +237,14 @@ export function createApp() {
     const userId = req.user.id;
     const wait = share.wait(userId);
     if (wait > 0) {
+      hosted.record?.limit(userId, 'pace');
       res.setHeader('Retry-After', String(wait));
       return void res.status(429).json({ error: SHARE_TEXT });
     }
     // Nor does one person have more than so many answers under way at once: an answer that is not read stays in
     // memory, and nothing else counts it (server/limits.ts).
     if (answers.full(userId)) {
+      hosted.record?.limit(userId, 'pace');
       res.setHeader('Retry-After', '1');
       return void res.status(429).json({ error: SHARE_TEXT });
     }
@@ -286,6 +304,10 @@ export function createApp() {
           if (status >= 400) unsaved();
           else {
             const how = keep();
+            if (how === 'too-large') hosted.record?.limit(userId, 'saved-data');
+            // The change is on disk: what the route noted of it goes into the record (server/record.ts). A change
+            // that was not kept leaves no line.
+            else if (how !== 'failed') hosted.record?.flush(res, userId);
             if (how === 'too-large' || how === 'failed') {
               drop();
               if (!res.headersSent) {
@@ -310,7 +332,9 @@ export function createApp() {
   });
   api.use((_req, res) => void res.status(404).json({ error: 'Not found.' }));
 
-  const onError: ErrorRequestHandler = (err, _req, res, _next) => {
+  const onError: ErrorRequestHandler = (err, req, res, _next) => {
+    // A person who reached one of their limits (server/limits.ts): the record of the copy notes which one.
+    if (err instanceof LimitReached && req.user) hosted?.record?.limit(req.user.id, err.limit);
     if (err instanceof HttpError) return void res.status(err.status).json({ error: err.message });
     if (err instanceof Unavailable) {
       res.setHeader('Retry-After', err.kind === 'busy' ? '5' : '3600');

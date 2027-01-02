@@ -42,6 +42,18 @@
 import { HttpError } from './context';
 import type { Store } from './store';
 
+/**
+ * A person was refused because they reached one of these limits. Answered like any other refusal; a copy that keeps
+ * a record notes which limit it was (server/record.ts, server/app.ts).
+ */
+export class LimitReached extends HttpError {
+  limit: string;
+  constructor(status: number, message: string, limit: string) {
+    super(status, message);
+    this.limit = limit;
+  }
+}
+
 export interface Limits {
   /** Companies of their own one person keeps. */
   companies: number;
@@ -106,7 +118,7 @@ export function checkCompanyRoom(store: Store, limits: Limits | undefined) {
   if (!limits) return;
   let own = 0;
   for (const c of store.companies.values()) if (c.own) own++;
-  if (own >= limits.companies) throw new HttpError(409, companiesFullText(limits.companies));
+  if (own >= limits.companies) throw new LimitReached(409, companiesFullText(limits.companies), 'companies');
 }
 export const companiesFullText = (most: number): string =>
   `You have ${most} ${most === 1 ? 'company' : 'companies'} of your own, the most one person keeps in this preview.`;
@@ -152,13 +164,13 @@ const forgetOldStarts = (now: number) => {
 export function checkRunRoom(store: Store, limits: Limits | undefined, cases: number, now = Date.now()) {
   if (!limits) return;
   if (cases > limits.casesARun) {
-    throw new HttpError(400, `A run holds at most ${limits.casesARun} cases in this preview. Choose fewer cases, or run one case set at a time.`);
+    throw new LimitReached(400, `A run holds at most ${limits.casesARun} cases in this preview. Choose fewer cases, or run one case set at a time.`, 'cases-a-run');
   }
   const recent = lately(starts(store).get(), now);
   starts(store).set(recent);
   const started = recent.reduce((n, s) => n + s.cases, 0);
   if (started + cases > limits.casesAMinute) {
-    throw new HttpError(429, `You started ${started} cases within a minute, and this preview takes ${limits.casesAMinute}. Wait a minute, then start the run again.`);
+    throw new LimitReached(429, `You started ${started} cases within a minute, and this preview takes ${limits.casesAMinute}. Wait a minute, then start the run again.`, 'cases-a-minute');
   }
 }
 

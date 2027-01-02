@@ -4,6 +4,7 @@ import type { Hosted, WayId } from './hosted';
 import type { Activity } from './activity';
 import type { Invited } from './invited';
 import type { People } from './people';
+import type { ActivityRecord } from './record';
 import type { Way } from './oidc';
 import type { Signer } from './signed';
 import type { Store } from './store';
@@ -23,6 +24,8 @@ export interface HostedParts {
   people: People;
   /** What each person did here, for the owners (server/activity.ts). */
   activity: Activity;
+  /** One line for each thing that happens here, for the owners (server/record.ts). Null on a copy without owners. */
+  record: ActivityRecord | null;
   /** The ways to sign in that are set up. */
   ways: Map<WayId, Way>;
 }

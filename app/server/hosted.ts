@@ -22,6 +22,9 @@
 //   SICAYA_OWNERS                     the addresses of the owners, with a comma between them: they invite, remove
 //                                     and block people on the People screen (server/people.ts). None: no such screen
 //   SICAYA_REMOVED_KEEP_DAYS          how long the saved data of a removed person is kept, 1 to 365 days (30)
+//   SICAYA_RECORD_KEEP_MONTHS         how many months of the record of what people did here are kept, this month
+//                                     included, 1 to 60 (13): no line is kept longer. A copy with owners keeps a
+//                                     record, for their Activity screen (server/record.ts)
 //   SICAYA_LIMIT_...                  how much one person can keep and do here (server/limits.ts); each has a
 //                                     number it starts with
 //
@@ -68,6 +71,8 @@ export interface Hosted {
   owners: string[];
   /** How long the saved data of a removed person is kept, in days (SICAYA_REMOVED_KEEP_DAYS). */
   removedKeepDays: number;
+  /** How many months of the record of what people did here are kept, this month included (SICAYA_RECORD_KEEP_MONTHS, server/record.ts). */
+  recordKeepMonths: number;
   /** How much one person can keep and do here (server/limits.ts). */
   limits: Limits;
 }
@@ -95,6 +100,7 @@ const HOSTED_SETTINGS: readonly string[] = [
   'SICAYA_BLOCKED_FILE',
   'SICAYA_OWNERS',
   'SICAYA_REMOVED_KEEP_DAYS',
+  'SICAYA_RECORD_KEEP_MONTHS',
   ...LIMIT_SETTINGS.map((s) => s.name),
 ];
 
@@ -247,10 +253,17 @@ export function hostedOf(env: Record<string, string | undefined>): Hosted | null
     if (/^[0-9]+$/.test(keepText) && days >= 1 && days <= 365) removedKeepDays = days;
     else problems.push(`SICAYA_REMOVED_KEEP_DAYS is "${keepText.slice(0, 40)}". It is a whole number of days from 1 to 365: how long the data of a removed person is kept.`);
   }
+  let recordKeepMonths = 13;
+  const monthsText = set(env.SICAYA_RECORD_KEEP_MONTHS);
+  if (monthsText) {
+    const months = Number(monthsText);
+    if (/^[0-9]+$/.test(monthsText) && months >= 1 && months <= 60) recordKeepMonths = months;
+    else problems.push(`SICAYA_RECORD_KEEP_MONTHS is "${monthsText.slice(0, 40)}". It is a whole number of months from 1 to 60: how many months of the record of what people did here are kept, this month included.`);
+  }
   const limits = limitsOf(env, problems);
 
   if (problems.length > 0 || !publicUrl) {
     throw new Error(`The hosted copy (SICAYA_HOSTED) cannot start:\n${problems.map((p) => `- ${p}`).join('\n')}`);
   }
-  return { publicUrl, secure: publicUrl.protocol === 'https:', secret, sessionDays, invitedFile, ways, githubOpen, blockedFile, owners, removedKeepDays, limits };
+  return { publicUrl, secure: publicUrl.protocol === 'https:', secret, sessionDays, invitedFile, ways, githubOpen, blockedFile, owners, removedKeepDays, recordKeepMonths, limits };
 }

@@ -65,8 +65,11 @@ export interface People {
   remove(address: unknown, by: string): string;
   block(address: unknown, by: string): string;
   unblock(address: unknown, by: string): string;
-  /** An invited person signed in just now. Never fails a sign-in: what cannot be written is left out. */
-  signedIn(address: string, name: string): void;
+  /**
+   * An invited person signed in just now. True when the copy never saw them before: no earlier sign-in, nothing
+   * saved. Never fails a sign-in: what cannot be written is left out.
+   */
+  signedIn(address: string, name: string): boolean;
 }
 
 export interface PeopleOptions {
@@ -165,24 +168,45 @@ export function createPeople(options: PeopleOptions): People {
   // The data of a removed person goes once it was kept for the set time. Looked at once an hour at the most, when
   // somebody asks the app for something, and whenever an owner opens the People screen.
   let sweptAt = -Infinity;
+  // The people whose data was marked as deleted before this start. A copy that stopped between marking a person and
+  // deleting their data left the data behind, so each of them is deleted once more at the first look after a start:
+  // deleting what is not there changes nothing.
+  let marked: string[] | null = Object.entries(state.removed)
+    .filter(([address, r]) => r.dataGone && !owners.has(address))
+    .map(([address]) => address);
   const sweep = (force = false): void => {
     const at = now();
     if (!force && at - sweptAt < HOUR) return;
     sweptAt = at;
+    if (marked) {
+      const again = marked;
+      marked = null;
+      for (const address of again) {
+        const r = state.removed[address];
+        if (!r?.dataGone || options.forgetData(userIdOf(address))) continue;
+        // Not deleted this time: the mark comes off, and the person is due again at the next look.
+        const back = copy();
+        const { dataGone: _gone, ...rest } = r;
+        back.removed[address] = rest;
+        write(back);
+      }
+    }
     const due = Object.entries(state.removed).filter(([address, r]) => !r.dataGone && !owners.has(address) && at - Date.parse(r.at) >= keepMs);
     if (due.length === 0) return;
     const next = copy();
     let gone = 0;
     for (const [address, r] of due) {
       // The person is marked first: should the app stop between the two steps, the file says the data is gone and
-      // the data is deleted at the next look (forgetData on data that is not there changes nothing).
+      // the data is deleted at the first look after the next start (`marked` above; forgetData on data that is
+      // not there changes nothing).
       next.removed[address] = { ...r, dataGone: new Date(at).toISOString() };
     }
     if (!write(next)) return;
     for (const [address] of due) {
       if (options.forgetData(userIdOf(address))) gone++;
       else {
-        // In use at this very moment, which a removed person's data should never be: tried again at the next look.
+        // In use at this very moment, which a removed person's data should never be, or the record of the copy
+        // could not be rewritten (server/record.ts): tried again at the next look.
         const back = copy();
         const { dataGone: _gone, ...rest } = back.removed[address];
         back.removed[address] = rest;
@@ -328,13 +352,15 @@ export function createPeople(options: PeopleOptions): People {
 
     signedIn(address, name) {
       const plain = plainAddress(address);
-      if (!plain) return;
+      if (!plain) return false;
       const at = new Date(now()).toISOString();
       const next = copy();
       const before = state.seen[plain];
+      const first = !before && !hasSaved(userIdOf(plain));
       // A person seen before sign-ins were counted has signed in once at the least.
       next.seen[plain] = { first: before?.first ?? at, last: at, count: (before ? (before.count ?? 1) : 0) + 1, ...(name ? { name: name.slice(0, 200) } : {}) };
       write(next);
+      return first;
     },
   };
 }

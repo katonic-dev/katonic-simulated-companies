@@ -4,6 +4,7 @@
 import { defineRoutes, HttpError } from '../context';
 import { afterRunStart, checkRunRoom } from '../limits';
 import { realRunEnded } from '../real/executor';
+import { companyFields } from '../record';
 import { caseResults, listRuns, settleRuns, startRun, stopRun, viewRun, type StartRunBody } from '../runs/engine';
 import { runPage, zoneOf } from '../runs/views';
 
@@ -25,6 +26,18 @@ export default defineRoutes((router, { store, hosted }) => {
       const other = store.runs.get(id);
       return !!other && viewRun(other).status === 'running';
     });
+    if (hosted?.record) {
+      const company = store.companies.get(run.companyId);
+      const ends = (verdict: string) => run.cases.filter((c) => c.outcome?.verdict === verdict).length;
+      hosted.record.note(res, 'run-started', {
+        run: run.id,
+        ...(company ? companyFields(company, (id) => store.companies.get(id)) : {}),
+        agent: run.agent.kind === 'template' ? run.agent.templateId : 'own',
+        cases: run.cases.length,
+        // A scripted run: how each of its cases is going to end is known when it starts.
+        ...(run.plan ? { passed: ends('pass'), failed: ends('fail'), none: ends('none') } : {}),
+      });
+    }
     res.status(201).json({ id: run.id });
   });
 
@@ -46,10 +59,15 @@ export default defineRoutes((router, { store, hosted }) => {
   });
 
   router.post('/runs/:id/stop', async (req, res) => {
+    const before = store.runs.get(req.params.id);
+    const wasRunning = !!before && viewRun(before).status === 'running';
     const run = stopRun(store, req.params.id);
     // A real run: answer when its worker is gone, so the next run can start at once.
     if (run.real) await realRunEnded(run.companyId);
-    res.json({ run: viewRun(run) });
+    const view = viewRun(run);
+    // Noted only for a run this request stopped: how many of its cases had ended by then.
+    if (wasRunning) hosted?.record?.note(res, 'run-stopped', { run: run.id, passed: view.counts.passed, failed: view.counts.failed, none: view.counts.noResult ?? 0 });
+    res.json({ run: view });
   });
 
   // Screens 3 and 9: the template's latest finished run on the company, and your own agent's latest result per case.
