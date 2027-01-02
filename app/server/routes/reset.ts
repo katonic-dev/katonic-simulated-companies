@@ -5,12 +5,13 @@ import { defineRoutes } from '../context';
 import { resetRealCompany } from '../real/executor';
 import { isReal, MODE } from '../real/mode';
 
-export default defineRoutes((router, { store }) => {
+export default defineRoutes((router, { store, hosted }) => {
   router.post('/reset', async (_req, res) => {
     for (const id of MODE.ids) {
       if (isReal(store, id)) await resetRealCompany(id);
     }
     store.reset();
+    hosted?.record?.note(res, 'started-again');
     res.status(204).end();
   });
 });

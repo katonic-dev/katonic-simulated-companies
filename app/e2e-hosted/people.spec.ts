@@ -177,6 +177,44 @@ test('the data of a removed person is deleted once it was kept for the set time,
   expect(second.people.list(olga.email).find((p) => p.address === ben.email)?.dataGone).toBeTruthy();
 });
 
+test('a copy that stopped between marking a person and deleting their data deletes it at the first look after the next start', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sicaya-people-'));
+  const file = path.join(dir, 'state', '_people.json');
+  try {
+    // The copy stops at the worst moment: the person is marked in the file, and their data is still there.
+    const first = made({
+      file,
+      forgetData: () => {
+        throw new Error('the copy stops here');
+      },
+    });
+    first.people.remove(ben.email, olga.email);
+    first.pass(31 * DAY);
+    expect(() => first.people.list(olga.email)).toThrow('the copy stops here');
+    expect(JSON.parse(fs.readFileSync(file, 'utf8')).removed[ben.email].dataGone).toBeTruthy();
+
+    // The next start: the data goes at the first look, whoever asks the app for something, and once.
+    const second = made({ file });
+    expect(second.forgotten).toEqual([]);
+    expect(second.people.invited.has(asha.email)).toBe(true);
+    expect(second.forgotten).toEqual([userIdOf(ben.email)]);
+    second.pass(2 * 60 * 60 * 1000);
+    second.people.list(olga.email);
+    expect(second.forgotten).toHaveLength(1);
+
+    // It cannot be deleted at that look (in use, or the record of the copy could not be rewritten): the mark comes
+    // off, and the person is due again at the next look.
+    let stuck = true;
+    const third = made({ file, forgetData: () => !stuck });
+    third.pass(31 * DAY);
+    expect(third.people.list(olga.email).find((p) => p.address === ben.email)?.dataGone).toBeUndefined();
+    stuck = false;
+    expect(third.people.list(olga.email).find((p) => p.address === ben.email)?.dataGone).toBeTruthy();
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('what the owners did is kept in a file, and a file that is not right stops the copy', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sicaya-people-'));
   const file = path.join(dir, 'state', '_people.json');

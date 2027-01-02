@@ -172,6 +172,8 @@ export default defineRoutes((router, { store, hosted }) => {
     store.companies.clear();
     store.companies.set(id, company);
     for (const [k, v] of rest) store.companies.set(k, v);
+    // For the record of a hosted copy: named by the company it was started from, never by the name just typed.
+    hosted?.record?.note(res, 'company-made', { company: source.id, own: true });
     res.status(201).json({ id, company });
   });
 });

@@ -47,7 +47,7 @@ export default defineRoutes((router, { store, sessions, people, hosted }) => {
     const way = kept ? hosted.config.ways.find((w) => w.id === kept.via) : undefined;
     const kind = kept ? NOTE_KINDS.find((k) => k === kept.kind) : undefined;
     // "open": anyone with an account at that service can sign in, invited or not (GitHub with SICAYA_GITHUB_OPEN=1).
-    const answer: SignInWays = { hosted: true, ways: hosted.config.ways.map(({ id, label }) => ({ id, label, ...(id === 'github' && hosted.config.githubOpen ? { open: true } : {}) })), ...(hosted.people.hasOwners() ? { watched: true } : {}) };
+    const answer: SignInWays = { hosted: true, ways: hosted.config.ways.map(({ id, label }) => ({ id, label, ...(id === 'github' && hosted.config.githubOpen ? { open: true } : {}) })), ...(hosted.people.hasOwners() ? { watched: true, ...(hosted.record ? { recordMonths: hosted.record.keepMonths } : {}) } : {}) };
     if (way && kind) answer.note = { kind, via: way.id, ...(typeof kept?.address === 'string' ? { address: kept.address } : {}) };
     res.json(answer);
   });

@@ -60,6 +60,30 @@ export interface PersonActivity {
   noResult: number;
   /** The size of their saved data. Not there when nothing of theirs is on disk. */
   dataMb?: number;
+  /**
+   * How far they got: 0 signed in, 1 started a company, 2 started a run, 3 ran their own agent. Not there for a
+   * person who never signed in.
+   */
+  step?: 0 | 1 | 2 | 3;
+  /** They were here in more than one week. */
+  cameBack?: boolean;
+}
+/** What the record of a hosted copy holds, counted (server/record.ts): the past, which what people keep cannot tell. */
+export interface RecordSums {
+  /** When the oldest line that is still kept was written. Not there while the record is empty. */
+  since?: string;
+  /** How many months of the record the copy keeps, this month included: no line is kept longer. */
+  keepMonths: number;
+  /** First sign-ins since the record began. */
+  signUps: number;
+  /** People with a line of their own, whatever they did. */
+  people: number;
+  /** The last weeks, oldest first. `week` is its Monday (UTC), yyyy-mm-dd. */
+  weeks: { week: string; signUps: number; active: number; runs: number; refused: number }[];
+  /** How many of the people did each of these at least once. */
+  did: { startedCompany: number; madeCompany: number; startedRun: number; ranTemplate: number; ranOwn: number; cameBack: number };
+  /** People turned away at sign-in since the record began. */
+  refused: { notInvited: number; blocked: number; full: number };
 }
 export interface ActivityAnswer {
   people: PersonActivity[];
@@ -74,6 +98,8 @@ export interface ActivityAnswer {
   activeDays: number;
   /** People who are not invited and hold data here (GitHub open to anyone). They are not in the figures above. */
   uninvited?: number;
+  /** The past, from the record of the copy. Everyone is in it, invited or not. */
+  record?: RecordSums;
 }
 export interface PeopleAnswer {
   people: PersonRow[];
@@ -97,8 +123,10 @@ export interface SignInWays {
   form?: boolean;
   /** A laptop copy only. True for a browser on the computer the app runs on: the demo account opens there. */
   demo?: boolean;
-  /** A hosted copy with owners: they see who signed in and how much each person uses the copy. The page says so. */
+  /** A hosted copy with owners: it keeps a record of who signed in and what each person uses. The page says so. */
   watched?: boolean;
+  /** On such a copy: how many months of that record are kept at the most. */
+  recordMonths?: number;
   /** A laptop copy only. What the copy holds, counted from its data, for the sign-in page. */
   facts?: { companies: number; systems: number; operations: number };
 }

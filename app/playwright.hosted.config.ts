@@ -76,6 +76,7 @@ export default defineConfig({
         // The owners, who keep the people on the People screen (e2e-hosted/people.spec.ts).
         SICAYA_OWNERS: OWNERS.join(','),
         SICAYA_REMOVED_KEEP_DAYS: '',
+        SICAYA_RECORD_KEEP_MONTHS: '',
         SICAYA_LIMIT_COMPANIES: String(LIMITS.companies),
         SICAYA_LIMIT_RUNS: String(LIMITS.runs),
         SICAYA_LIMIT_CASES_A_RUN: String(LIMITS.casesARun),

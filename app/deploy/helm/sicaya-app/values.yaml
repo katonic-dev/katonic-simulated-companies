@@ -92,13 +92,21 @@ hosted:
   # list above and the block list below, which both still count, and is kept in the file _people.json on the volume
   # (persistence.enabled): without a volume it is lost when the pod restarts. An owner may always sign in and cannot
   # be removed or blocked in the app: owners are named here only. Empty: no People screen.
-  # An owner also has an Activity screen (server/activity.ts): how much each person uses the copy, in counts worked
-  # out from what each person keeps. It shows nothing a person typed or made, and the sign-in page of a copy with
-  # owners tells people what the owners can see.
+  # An owner also has an Activity screen (server/activity.ts): how much each person uses the copy, and how that
+  # changes week by week. For the past the copy keeps a record (server/record.ts): one line for each sign-in, company
+  # started and run started, in the folder _record on the volume (persistence.enabled). A line holds the time, the
+  # person and names that ship with the app, never anything a person typed or made, and the sign-in page of a copy
+  # with owners tells people what is kept. Without a volume the record is lost when the pod restarts. When the data
+  # of a removed person is deleted for good, their lines stay as counts: under a made-up name, with the time cut to
+  # the day, and nothing in the record says any more whose they were.
   owners: []
   # How long the saved data of a person an owner removed is kept, in days (1 to 365). After that it is deleted for
   # good. A person invited again before then gets their data back.
   removedKeepDays: 30
+  # How many months of that record are kept, this month included (1 to 60): no line is kept longer, and a month
+  # that is further back is deleted. The Activity screen shows the last 12 weeks, so 4 is the least that keeps its
+  # charts whole.
+  recordKeepMonths: 13
   # Who is never signed in, invited or not (server/blocked.ts): a GitHub account by its lasting number, written
   # "github:4242", or an email address. The log names the number at every sign-in of a person who is not invited:
   # "Signed in, not invited: <address> (GitHub, 4242 <name>) as g-...". Block a GitHub account by its number: a

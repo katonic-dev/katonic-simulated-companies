@@ -6,6 +6,7 @@ import { resetRealCompany } from '../real/executor';
 import { isReal } from '../real/mode';
 import { dropLiveRecords } from '../real/records';
 import { liveCompany, supervisorOf } from '../real/supervisor';
+import { companyFields } from '../record';
 import { resetCompanyRecords } from '../records';
 import { markCompanyReset, settleRuns } from '../runs/engine';
 import { loadCompanies } from '../store';
@@ -28,7 +29,11 @@ export function toRow(c: Company): CompanyRow & { area?: string } & Partial<Reco
   return row;
 }
 
-export default defineRoutes((router, { store }) => {
+export default defineRoutes((router, { store, hosted }) => {
+  // A hosted copy with owners keeps a line for a company that is started or reset (server/record.ts).
+  const record = hosted?.record;
+  const named = (company: Company) => companyFields(company, (id) => store.companies.get(id));
+
   router.get('/companies', (req, res) => {
     const product = typeof req.query.product === 'string' && req.query.product ? req.query.product : undefined;
     const all = [...store.companies.values()];
@@ -48,10 +53,15 @@ export default defineRoutes((router, { store }) => {
     // A real company answers at once with the state "starting"; its program is up about 20 seconds later.
     if (isReal(store, company.id)) {
       const supervisor = supervisorOf(company.id);
-      if (!supervisor.running) dropLiveRecords(company.id);
+      if (!supervisor.running) {
+        dropLiveRecords(company.id);
+        record?.note(res, 'company-started', named(company));
+      }
       supervisor.start();
       return void res.json({ company: liveCompany(store, company) });
     }
+    // Asked for a company that is running already: nothing starts, and nothing is noted.
+    if (company.status !== 'running') record?.note(res, 'company-started', named(company));
     company.status = 'running';
     res.json({ company });
   });
@@ -76,6 +86,7 @@ export default defineRoutes((router, { store }) => {
     }
     resetCompanyRecords(store, company.id);
     markCompanyReset(store, company.id);
+    record?.note(res, 'company-reset', named(company));
     res.json({ company: liveCompany(store, company) });
   });
 });

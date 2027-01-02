@@ -10,12 +10,17 @@
 //     file changed (its time and size), or while a run in it is still going: its counts change with the clock.
 // Days are days of UTC: the owner and the people may be anywhere.
 //
+// The past comes from the record of the copy (server/record.ts), which keeps one line for each sign-in, company
+// started and run started: sign-ups and active people week by week, how far people got, and the runs of a day whether
+// they were kept or not. What a person keeps today still gives the figures of each person against their limits.
+//
 // What the owners are NOT shown: anything a person typed or made. The sign-in page promises it ("They do not see
 // what your companies or runs hold"). So a run on a company of the person's own is counted under the company it was
 // started from, never under the name the person gave it, and a run of their own agent is "Their own agent".
 import type { Limits } from './limits';
 import type { People } from './people';
 import { savedOf, savedStamp } from './persist';
+import type { ActivityRecord, Step } from './record';
 import { movesUntil, viewRun, type StoredRun } from './runs/engine';
 import { userIdOf } from './session';
 import type { Store } from './store';
@@ -27,6 +32,8 @@ export const ACTIVITY_DAYS = 14;
 /** "Active": signed in, changed something or started a run within this many days. */
 export const ACTIVE_DAYS = 7;
 const TOP = 5;
+/** How a run of a person's own agent is named: never by a name the person gave it. */
+const OWN_AGENT = 'Their own agent';
 
 /** What one person keeps, counted. Runs that came with the app are never counted: only the ones the person started. */
 export interface Figures {
@@ -81,7 +88,7 @@ export function figuresOf(companies: Iterable<Company>, runs: Iterable<StoredRun
       add(f.byDay, iso.slice(0, 10));
     }
     add(f.byCompany, companyLabel(byId, run.companyId));
-    add(f.byAgent, run.agent.kind === 'template' ? run.agentLabel || 'An agent template' : 'Their own agent');
+    add(f.byAgent, run.agent.kind === 'template' ? run.agentLabel || 'An agent template' : OWN_AGENT);
   }
   return f;
 }
@@ -95,6 +102,8 @@ export interface ActivityOptions {
   runningAtStart?: () => ReadonlySet<string>;
   /** How many people who are not invited hold data here (GitHub open to anyone). They are not in the figures. */
   uninvited?: () => number;
+  /** The record of the copy (server/record.ts): what happened here over time. */
+  record?: ActivityRecord | null;
   now?: () => number;
 }
 
@@ -102,8 +111,12 @@ export interface Activity {
   answer(me: string): ActivityAnswer;
 }
 
+/** Monday-to-Sunday weeks of UTC: two times in the same one give the same number. */
+const weekOf = (iso: string): number => Math.floor((Math.floor(Date.parse(iso) / DAY) + 3) / 7);
+
 export function createActivity(options: ActivityOptions): Activity {
   const now = options.now ?? Date.now;
+  const record = options.record ?? null;
   const kept = new Map<string, { stamp: string; figures: Figures; savedAt?: string }>();
   let atStart: ReadonlySet<string> | undefined;
   const runningAtStart = (): ReadonlySet<string> => (atStart ??= options.runningAtStart?.() ?? new Set());
@@ -141,8 +154,16 @@ export function createActivity(options: ActivityOptions): Activity {
       const latelyFrom = new Date(at - ACTIVE_DAYS * DAY).toISOString();
       const people: PersonActivity[] = [];
       for (const row of rows) {
-        const found = of(userIdOf(row.address), at);
+        const userId = userIdOf(row.address);
+        const found = of(userId, at);
         const f = found?.figures;
+        // How far they got: the furthest of what the record holds of them and of what they keep today (a person who
+        // was here before the record began has runs it never saw).
+        const did = record?.of(userId);
+        const here = Boolean(row.lastSeen) || row.status === 'signed-in' || Boolean(found) || Boolean(did);
+        const keeps: Step = f ? (f.byAgent.has(OWN_AGENT) ? 3 : f.runs > 0 ? 2 : f.started > 0 || f.ownCompanies > 0 ? 1 : 0) : 0;
+        const step = here ? (Math.max(keeps, did?.step ?? 0) as Step) : undefined;
+        const cameBack = (did?.weeks ?? 0) > 1 || (row.firstSeen !== undefined && row.lastSeen !== undefined && weekOf(row.firstSeen) !== weekOf(row.lastSeen));
         const lastActive = [row.lastSeen, found?.savedAt, f?.lastRunAt].filter((x): x is string => Boolean(x)).sort().pop();
         if (row.status === 'signed-in' || row.status === 'invited') totals.mayIn++;
         if (lastActive && lastActive >= latelyFrom) totals.active++;
@@ -173,6 +194,8 @@ export function createActivity(options: ActivityOptions): Activity {
           ...(row.you ? { you: true } : {}),
           ...(row.lastSeen ? { lastSeen: row.lastSeen } : {}),
           ...(lastActive ? { lastActive } : {}),
+          ...(step !== undefined ? { step } : {}),
+          ...(cameBack ? { cameBack: true } : {}),
           ...(found?.bytes !== undefined ? { dataMb: Math.round((found.bytes / 1_048_576) * 10) / 10 } : {}),
         });
       }
@@ -182,17 +205,34 @@ export function createActivity(options: ActivityOptions): Activity {
           .slice(0, TOP)
           .map(([name, runs]) => ({ name, runs }));
       const uninvited = options.uninvited?.() ?? 0;
+      // From the day the record began, a run counts on the day it was started whoever started it, invited or not,
+      // and whether it was kept or not. Before that only the runs invited people still keep are known. The larger
+      // of the two is shown: right on every day but the first of the record, when each of the two misses a part
+      // (the record what came before it began, the kept runs what was deleted and what people who are not invited
+      // started), and the larger is the nearer.
+      // The runs of the last seven days are then today's and those of the six days before it: the last seven bars.
+      let runsLately = totals.runsLately;
+      if (record) {
+        runsLately = 0;
+        const firstDay = new Date(at - (ACTIVE_DAYS - 1) * DAY).toISOString().slice(0, 10);
+        for (const [day, keptRuns] of days) {
+          const runs = Math.max(keptRuns, record.runsOn(day));
+          days.set(day, runs);
+          if (day >= firstDay) runsLately += runs;
+        }
+      }
       // The busiest first; among those who did nothing, by address.
       people.sort((a, b) => b.runs - a.runs || (b.lastActive ?? '').localeCompare(a.lastActive ?? '') || a.address.localeCompare(b.address));
       return {
         people,
-        totals,
+        totals: { ...totals, runsLately },
         days: [...days.entries()].map(([day, runs]) => ({ day, runs })),
         topCompanies: top(companies),
         topAgents: top(agents),
         limits: { companies: options.limits.companies, runs: options.limits.runs, dataMb: options.limits.dataMb },
         activeDays: ACTIVE_DAYS,
         ...(uninvited > 0 ? { uninvited } : {}),
+        ...(record ? { record: record.sums() } : {}),
       };
     },
   };

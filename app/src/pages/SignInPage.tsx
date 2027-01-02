@@ -123,8 +123,6 @@ function InvitedSignIn({ ways, next }: { ways: SignInWays; next: string }) {
       (githubIsOpen(ways)
         ? 'With GitHub, your account needs a verified email address. If you were invited, that has to be the address of your invitation, or you start with new data.'
         : 'With GitHub, the address of your invitation has to be a verified email address of your account.'),
-    // A copy with owners: they see figures of each person's use (server/activity.ts). Said before a person signs in.
-    ways.watched === true && 'The owners of this copy can see when you sign in and how much you use it, in numbers. They do not see what your companies or runs hold.',
   ].filter((hint): hint is string => typeof hint === 'string');
   return (
     <Card>
@@ -144,6 +142,21 @@ function InvitedSignIn({ ways, next }: { ways: SignInWays; next: string }) {
         ))}
       </div>
       {hints.length > 0 && <p className="note">{hints.join(' ')}</p>}
+      {/* A copy with owners keeps a record of what each person does (server/record.ts, server/activity.ts). Said before
+          a person signs in: what it comes to in two sentences, and the whole list one click away. */}
+      {ways.watched === true && (
+        <div className="signin-kept">
+          <p className="note">The owners of this copy can see when you sign in and what you do here. They do not see what your companies or runs hold.</p>
+          <details>
+            <summary>What they see</summary>
+            <p className="note">
+              The companies you start or make, the runs you start or stop and how their cases ended, which agent template a run used or that it used your own agent, what
+              you reset, the limits you reach, how much data you keep, and the time of each.
+              {ways.recordMonths ? ` The record of it is kept for up to ${ways.recordMonths} ${ways.recordMonths === 1 ? 'month' : 'months'}.` : ''}
+            </p>
+          </details>
+        </div>
+      )}
     </Card>
   );
 }

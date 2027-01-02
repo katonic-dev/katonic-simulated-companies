@@ -305,7 +305,7 @@ test('the Activity screen: the copy in numbers, the runs of the last days, and e
     await runTwoCases(member.request);
     // The sign-in page of a copy with owners says what they can see, before a person signs in.
     await page.goto('/sign-in');
-    await expect(page.getByText('The owners of this copy can see when you sign in and how much you use it, in numbers. They do not see what your companies or runs hold.')).toBeVisible();
+    await expect(page.getByText('The owners of this copy can see when you sign in and what you do here. They do not see what your companies or runs hold.')).toBeVisible();
 
     await signIn(page, 'microsoft', atMicrosoft(olga));
     await expect(page).toHaveURL(/\/companies$/);
@@ -316,7 +316,7 @@ test('the Activity screen: the copy in numbers, the runs of the last days, and e
     await expect(page.getByRole('heading', { level: 1, name: 'Activity' })).toBeVisible();
     await expect(menu.getByRole('link', { name: 'Activity' })).toHaveAttribute('aria-current', 'page');
     await expect(page.getByText('The figures are counts: nothing of what a person\'s companies or runs hold is shown here.')).toBeVisible();
-    for (const label of ['May sign in', 'Active in the last 7 days', 'Runs in the last 7 days', 'Runs kept in all']) {
+    for (const label of ['May sign in', 'Signed up', 'Active in the last 7 days', 'Runs in the last 7 days']) {
       await expect(page.getByText(label, { exact: true })).toBeVisible();
     }
     await expect(page.getByRole('heading', { level: 2, name: /Runs started each day/ })).toBeVisible();
@@ -331,7 +331,8 @@ test('the Activity screen: the copy in numbers, the runs of the last days, and e
     await expect(row).toContainText('no result');
     await expect(page.getByRole('heading', { level: 2, name: 'Most used companies' })).toBeVisible();
     await expect(page.getByText('Thornmere Mutual Insurance').first()).toBeVisible();
-    await expect(page.getByText('Their own agent')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Most used agents' })).toBeVisible();
+    await expect(page.getByText('Their own agent', { exact: true })).toBeVisible();
     expect(problems).toEqual([]);
   } finally {
     await member.request.post('/api/reset').catch(() => undefined);
