@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { defineConfig } from '@playwright/test';
-import { baseURL, blockedFile, clients, githubOpen, INVITED, invitedFile, issuers, LIMITS, port, sessionSecret, standInBase, standInPort } from './e2e-hosted/settings';
+import { baseURL, blockedFile, clients, githubOpen, INVITED, invitedFile, issuers, LIMITS, OWNERS, port, sessionSecret, standInBase, standInPort } from './e2e-hosted/settings';
 
 const built = process.env.HOSTED_E2E_BUILT === '1';
 
@@ -73,6 +73,9 @@ export default defineConfig({
         SICAYA_GITHUB_OPEN: githubOpen ? '1' : '',
         // The block list and the limits for one person (e2e-hosted/limits.spec.ts).
         SICAYA_BLOCKED_FILE: blockedFile,
+        // The owners, who keep the people on the People screen (e2e-hosted/people.spec.ts).
+        SICAYA_OWNERS: OWNERS.join(','),
+        SICAYA_REMOVED_KEEP_DAYS: '',
         SICAYA_LIMIT_COMPANIES: String(LIMITS.companies),
         SICAYA_LIMIT_RUNS: String(LIMITS.runs),
         SICAYA_LIMIT_CASES_A_RUN: String(LIMITS.casesARun),

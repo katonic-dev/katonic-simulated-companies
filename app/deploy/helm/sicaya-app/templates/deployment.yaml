@@ -107,6 +107,13 @@ spec:
             # Who is never signed in (server/blocked.ts), and how much one person can keep and do (server/limits.ts).
             - name: SICAYA_BLOCKED_FILE
               value: /app/blocked/blocked.txt
+            {{- with .Values.hosted.owners }}
+            # The owners: they invite, remove and block people on the People screen (server/people.ts).
+            - name: SICAYA_OWNERS
+              value: {{ join "," . | quote }}
+            - name: SICAYA_REMOVED_KEEP_DAYS
+              value: {{ int $.Values.hosted.removedKeepDays | quote }}
+            {{- end }}
             - name: SICAYA_LIMIT_COMPANIES
               value: {{ int .Values.hosted.limits.companies | quote }}
             - name: SICAYA_LIMIT_RUNS

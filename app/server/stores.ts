@@ -36,7 +36,7 @@
 import v8 from 'node:v8';
 import { readSeed } from './data';
 import { memoryOf, NEWCOMER_FREE_MB, Unavailable } from './limits';
-import { freeBytes, hasSaved, OWNER_ID, OWNER_ID_RULE, PERSIST, savedOwners, type SaveResult } from './persist';
+import { forget as forgetFile, freeBytes, hasSaved, OWNER_ID, OWNER_ID_RULE, PERSIST, savedOwners, type SaveResult } from './persist';
 import { MODE } from './real/mode';
 import { createStore, loadTemplates, type Shared, type Store, type StoredUser } from './store';
 
@@ -77,6 +77,12 @@ export interface Stores {
    * is room for one more, "full" when there is not. Always "room" where there are no limits.
    */
   roomFor(userId: string): 'known' | 'room' | 'full';
+  /**
+   * Delete everything a visitor keeps here, in memory and on disk, for good (a person the owners removed from a
+   * hosted copy, once their data was kept for the set time: server/people.ts). False, and nothing is deleted, while
+   * a request of that visitor is being answered.
+   */
+  forget(userId: string): boolean;
 }
 
 /** The limits of a hosted copy that the stores keep (server/limits.ts). */
@@ -306,5 +312,14 @@ export function createStores(options: StoresOptions = {}): Stores {
     },
     count: () => byUser.size,
     roomFor: (userId) => roomFor(checked(userId)),
+    forget(userId) {
+      const kept = byUser.get(checked(userId));
+      if (kept) {
+        if (kept.busy > 0) return false;
+        remove(userId, kept);
+      }
+      forgetFile(userId);
+      return true;
+    },
   };
 }

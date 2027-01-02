@@ -4,17 +4,22 @@ import { useAuth } from '../auth/AuthProvider';
 import { askMode, BuildLine } from './real';
 import { initialsOf } from './ui';
 
-type Section = 'companies' | 'templates' | 'runs';
+type Section = 'companies' | 'templates' | 'runs' | 'people';
 
 function sectionOf(pathname: string): Section {
   if (pathname.startsWith('/templates')) return 'templates';
   if (pathname.startsWith('/runs') || pathname.startsWith('/compare')) return 'runs';
+  if (pathname.startsWith('/people')) return 'people';
   return 'companies';
 }
 
-/** The top bar of every signed-in page: logo, Companies, Agent templates, Runs, and the account menu. */
+/**
+ * The top bar of every signed-in page: logo, Companies, Agent templates, Runs, and the account menu. An owner of a
+ * hosted copy also has People (who may sign in).
+ */
 export function TopBar() {
   const { pathname } = useLocation();
+  const { user } = useAuth();
   const current = sectionOf(pathname);
   const item = (s: Section, to: string, label: string) => (
     <Link to={to} aria-current={current === s ? 'page' : undefined}>
@@ -32,6 +37,7 @@ export function TopBar() {
           {item('companies', '/companies', 'Companies')}
           {item('templates', '/templates', 'Agent templates')}
           {item('runs', '/runs', 'Runs')}
+          {user?.owner && item('people', '/people', 'People')}
         </nav>
         <AccountMenu />
       </div>

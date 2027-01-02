@@ -129,6 +129,8 @@ export default defineRoutes((router, { hosted, sessions, people }) => {
     const user = people.addUser({ id: userIdOf(address), name: person.name, email: address });
     user.name = person.name;
     sessions.create(res, user, undefined, vouched);
+    // For the People screen: when this person first and last signed in (server/people.ts).
+    hosted.people.signedIn(address, person.name);
     log(`Signed in: ${address} (${way.config.label}, ${person.subject}) as ${user.id}.`);
     res.redirect(302, goingTo || '/companies');
   });

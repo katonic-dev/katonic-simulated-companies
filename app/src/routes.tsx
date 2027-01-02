@@ -58,6 +58,8 @@ export const shellRoutes: PageRoute[] = [
   { path: '/runs/:id/cases/:caseId', Page: page(() => import('./pages/runs/ProofPage')) },
   { path: '/compare', Page: page(() => import('./pages/runs/ComparePage')) },
   { path: '/named-systems', Page: page(() => import('./pages/named-systems/NamedSystemsPage')) },
+  // A hosted copy, for its owners: who may sign in. To everybody else the page says there is nothing here.
+  { path: '/people', Page: page(() => import('./pages/people/PeoplePage')) },
 ];
 
 /** The tabs of /companies/:id, inside the company frame. path is relative; '' is the index (Overview). */

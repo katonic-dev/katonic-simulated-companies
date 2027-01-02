@@ -2,6 +2,7 @@ import type { Router } from 'express';
 import type { Blocked } from './blocked';
 import type { Hosted, WayId } from './hosted';
 import type { Invited } from './invited';
+import type { People } from './people';
 import type { Way } from './oidc';
 import type { Signer } from './signed';
 import type { Store } from './store';
@@ -13,10 +14,12 @@ import type { User } from '../shared/types';
 export interface HostedParts {
   config: Hosted;
   signer: Signer;
-  /** The invitation list. */
+  /** The invitation list: the file on the computer of the copy, and what the owners did on the People screen. */
   invited: Invited;
-  /** The block list: who is never signed in, invited or not. Empty when the copy has none. */
+  /** The block list: who is never signed in, invited or not. The file, and the addresses the owners blocked. */
   blocked: Blocked;
+  /** The people as the owners keep them in the app (server/people.ts). */
+  people: People;
   /** The ways to sign in that are set up. */
   ways: Map<WayId, Way>;
 }

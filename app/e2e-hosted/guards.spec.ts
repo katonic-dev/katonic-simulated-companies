@@ -465,7 +465,7 @@ test('at an https address the cookies carry the marks that keep them to this add
   expect(cookieName(COOKIE, false)).toBe('sicaya_session');
 
   const list = ['asha.rao@northwind.example'];
-  const invited = { has: (a: string) => list.includes(a), count: () => list.length };
+  const invited = { has: (a: string) => list.includes(a), count: () => list.length, addresses: () => [...list] };
   const signer = createSigner(SECRET);
   const secure = createSessions(people(), { signer, invited, blocked: NOBODY_BLOCKED, days: 7, secure: true, githubOpen: null });
   const made = answer();
@@ -493,7 +493,7 @@ test('at an https address the cookies carry the marks that keep them to this add
 test('a session of a hosted copy names an invited address, and is believed only while every part of it holds', () => {
   let clock = 1_800_000_000_000;
   const list = new Set(['asha.rao@northwind.example', 'ben.okafor@northwind.example']);
-  const invited = { has: (a: string) => list.has(a), count: () => list.size };
+  const invited = { has: (a: string) => list.has(a), count: () => list.size, addresses: () => [...list] };
   const signer = createSigner(SECRET, () => clock);
   const known = people();
   const sessions = createSessions(known, { signer, invited, blocked: NOBODY_BLOCKED, days: 7, secure: false, githubOpen: null });
@@ -559,7 +559,7 @@ test('GitHub open to anyone: a person who is not invited is their GitHub account
 test('GitHub open to anyone: the session of a person who is not invited is believed only as what it is, and only while GitHub is open', () => {
   let clock = 1_800_000_000_000;
   const list = new Set(['asha.rao@northwind.example']);
-  const invited = { has: (a: string) => list.has(a), count: () => list.size };
+  const invited = { has: (a: string) => list.has(a), count: () => list.size, addresses: () => [...list] };
   const signer = createSigner(SECRET, () => clock);
   const home = 'https://github.com';
   const open = createSessions(people(), { signer, invited, blocked: NOBODY_BLOCKED, days: 7, secure: false, githubOpen: home });
@@ -1366,7 +1366,7 @@ test('the block list is read again when the file changes; a named list that is n
 
 test('the block list ends a session at the next request: by its address for anybody, by the number of the GitHub account for a person who is not invited', () => {
   const invitedList = new Set(['asha.rao@northwind.example']);
-  const invited = { has: (a: string) => invitedList.has(a), count: () => invitedList.size };
+  const invited = { has: (a: string) => invitedList.has(a), count: () => invitedList.size, addresses: () => [...invitedList] };
   const addresses = new Set<string>();
   const accounts = new Set<string>();
   const blocked = { address: (a: string) => addresses.has(a), account: (n: string) => accounts.has(n), count: () => addresses.size + accounts.size };
